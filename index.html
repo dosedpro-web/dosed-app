@@ -1066,9 +1066,27 @@
           <h2>Free Weekly EU Biohacking Protocols</h2>
           <p>Join European biohackers getting one practical, legal-first protocol tip every week.</p>
         </div>
-        <div class="email-card-form" style="min-height:160px">
-          <script async src="https://subscribe-forms.beehiiv.com/embed.js"></script>
-          <iframe src="https://subscribe-forms.beehiiv.com/12f5fb3b-94f4-464b-988f-3e68be987b01" class="beehiiv-embed" data-test-id="beehiiv-embed" frameborder="0" scrolling="no" style="width:100%;max-width:500px;height:160px;margin:0 auto;display:block;border-radius:10px;background-color:transparent;border:none;"></iframe>
+        <div class="email-card-form">
+          <form id="emailForm" onsubmit="handleBeehiivSubmit(event)">
+            <div class="form-row">
+              <div class="form-group" style="flex:1">
+                <input type="email" placeholder="Enter your email" name="email" id="emailInput" required style="width:100%;padding:14px 16px;background:var(--surface-2);border:1px solid var(--surface-off);border-radius:var(--radius-sm);color:var(--text);font-size:15px;font-family:var(--font-body);outline:none;transition:border-color .2s" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--surface-off)'">
+              </div>
+              <button type="submit" id="emailBtn" class="btn btn-primary" style="white-space:nowrap;padding:14px 28px">Get DOSED →</button>
+            </div>
+            <div style="margin-top:10px">
+              <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:12px;color:var(--muted)">
+                <input type="checkbox" required style="accent-color:var(--primary);margin-top:2px">
+                <span>I agree to the <a href="#terms" style="color:var(--primary);text-decoration:underline">Terms of Service</a> and <a href="#privacy" style="color:var(--primary);text-decoration:underline">Privacy Policy</a>.</span>
+              </label>
+            </div>
+          </form>
+          <div class="email-success" id="emailSuccess" style="display:none;text-align:center;padding:20px">
+            <div class="success-icon">✓</div>
+            <h3>You're in.</h3>
+            <p>Welcome to DOSED. Check your inbox.</p>
+          </div>
+
         </div>
       </div>
     </div>
@@ -1568,8 +1586,19 @@
       <h2 style="font-size:20px;font-weight:700;margin-bottom:8px">Get Weekly Updates</h2>
       <p style="font-size:14px;color:var(--muted);margin-bottom:20px">Subscribe to receive monthly protocol updates and EU regulatory news.</p>
       <!-- Beehiiv embed -->
-      <div style="min-height:160px">
-        <iframe src="https://subscribe-forms.beehiiv.com/12f5fb3b-94f4-464b-988f-3e68be987b01" class="beehiiv-embed" data-test-id="beehiiv-embed" frameborder="0" scrolling="no" style="width:100%;max-width:500px;height:160px;margin:0 auto;display:block;border-radius:10px;background-color:transparent;border:none;"></iframe>
+      <form onsubmit="handleBeehiivSubmit(event,'thankyou')" id="thankyouEmailForm">
+        <div class="form-row" style="margin-bottom:12px">
+          <div class="form-group" style="flex:1"><input type="email" placeholder="Enter your email" name="email" required style="width:100%;padding:14px 16px;background:var(--surface-2);border:1px solid var(--surface-off);border-radius:var(--radius-sm);color:var(--text);font-size:15px;font-family:var(--font-body);outline:none" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--surface-off)'"></div>
+          <button type="submit" class="btn btn-primary" style="white-space:nowrap;padding:14px 28px">Get DOSED →</button>
+        </div>
+        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:12px;color:var(--muted)">
+          <input type="checkbox" required style="accent-color:var(--primary);margin-top:2px">
+          <span>I agree to the <a href="#terms" style="color:var(--primary);text-decoration:underline">Terms of Service</a> and <a href="#privacy" style="color:var(--primary);text-decoration:underline">Privacy Policy</a>.</span>
+        </label>
+      </form>
+      <div id="thankyouEmailSuccess" style="display:none;text-align:center;padding:20px">
+        <div style="font-size:28px;margin-bottom:8px">✓</div>
+        <p style="font-size:14px;color:var(--muted)">You're in. Welcome to DOSED.</p>
       </div>
     </div>
 
@@ -1846,11 +1875,33 @@ function injectFooters() {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// EMAIL FORMS
+// EMAIL FORMS (Beehiiv integration)
 // ═══════════════════════════════════════════════════════════════
-function handleEmailSubmit(e, isThankyou = false) {
+function handleBeehiivSubmit(e, variant) {
   e.preventDefault();
-  if (isThankyou) {
+  const form = e.target;
+  const email = form.querySelector('input[type="email"]').value;
+  if (!email) return;
+
+  const BEEHIIV_FORM_ID = '8c8d99b2-fa14-4923-be6a-ebc3fabca05f';
+
+  // Submit to Beehiiv via fetch
+  const formData = new FormData();
+  formData.append('form[email]', email);
+  formData.append('form[consent]', '1');
+  formData.append('form_id', BEEHIIV_FORM_ID);
+  formData.append('referrer', window.location.href);
+  formData.append('utm_source', 'dosed.pro');
+  formData.append('utm_medium', 'website');
+
+  fetch('https://subscribe-forms.beehiiv.com/api/submit', {
+    method: 'POST',
+    body: formData,
+    mode: 'no-cors'
+  }).catch(() => {});
+
+  // Show success state
+  if (variant === 'thankyou') {
     document.getElementById('thankyouEmailForm').style.display = 'none';
     document.getElementById('thankyouEmailSuccess').style.display = 'block';
   } else {
