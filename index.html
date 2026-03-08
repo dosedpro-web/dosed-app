@@ -1058,8 +1058,7 @@
     </div>
   </div>
 
-  <!-- EMAIL CAPTURE -->
-  <!-- REPLACE WITH BEEHIIV OR MAILERLITE EMBED CODE -->
+  <!-- EMAIL CAPTURE (Beehiiv) -->
   <div class="email-section">
     <div class="container">
       <div class="email-card" id="emailCard">
@@ -1067,24 +1066,9 @@
           <h2>Free Weekly EU Biohacking Protocols</h2>
           <p>Join European biohackers getting one practical, legal-first protocol tip every week.</p>
         </div>
-        <div class="email-card-form">
-          <form id="emailForm" onsubmit="handleEmailSubmit(event)">
-            <div class="form-row">
-              <div class="form-group">
-                <input type="text" placeholder="First name" name="name" required>
-              </div>
-              <div class="form-group">
-                <input type="email" placeholder="Email address" name="email" required>
-              </div>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%">Subscribe Free →</button>
-            <p style="font-size:11px;color:var(--faint);margin-top:10px;text-align:center">No spam. Unsubscribe anytime. EU-first content.</p>
-          </form>
-          <div class="email-success" id="emailSuccess">
-            <div class="success-icon">✓</div>
-            <h3>You're in.</h3>
-            <p>Check your inbox to confirm. First protocol tip coming soon.</p>
-          </div>
+        <div class="email-card-form" style="min-height:160px">
+          <script async src="https://subscribe-forms.beehiiv.com/embed.js"></script>
+          <iframe src="https://subscribe-forms.beehiiv.com/12f5fb3b-94f4-464b-988f-3e68be987b01" class="beehiiv-embed" data-test-id="beehiiv-embed" frameborder="0" scrolling="no" style="width:100%;max-width:500px;height:160px;margin:0 auto;display:block;border-radius:10px;background-color:transparent;border:none;"></iframe>
         </div>
       </div>
     </div>
@@ -1583,17 +1567,9 @@
     <div class="card" style="max-width:600px;margin:0 auto 40px">
       <h2 style="font-size:20px;font-weight:700;margin-bottom:8px">Get Weekly Updates</h2>
       <p style="font-size:14px;color:var(--muted);margin-bottom:20px">Subscribe to receive monthly protocol updates and EU regulatory news.</p>
-      <!-- REPLACE WITH BEEHIIV OR MAILERLITE EMBED CODE -->
-      <form onsubmit="handleEmailSubmit(event,true)" id="thankyouEmailForm">
-        <div class="form-row" style="margin-bottom:12px">
-          <div class="form-group"><input type="text" placeholder="First name" name="name" required></div>
-          <div class="form-group"><input type="email" placeholder="Email address" name="email" required></div>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%">Subscribe to Updates →</button>
-      </form>
-      <div id="thankyouEmailSuccess" style="display:none;text-align:center;padding:20px">
-        <div style="font-size:28px;margin-bottom:8px">✓</div>
-        <p style="font-size:14px;color:var(--muted)">You're subscribed. Updates coming soon.</p>
+      <!-- Beehiiv embed -->
+      <div style="min-height:160px">
+        <iframe src="https://subscribe-forms.beehiiv.com/12f5fb3b-94f4-464b-988f-3e68be987b01" class="beehiiv-embed" data-test-id="beehiiv-embed" frameborder="0" scrolling="no" style="width:100%;max-width:500px;height:160px;margin:0 auto;display:block;border-radius:10px;background-color:transparent;border:none;"></iframe>
       </div>
     </div>
 
@@ -1707,7 +1683,7 @@
       <h2>4. Third-Party Processors</h2>
       <ul>
         <li><strong>LemonSqueezy (Lemon Squeezy, LLC):</strong> Payment processing and merchant of record. View their <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>.</li>
-        <li><strong>Email provider (PLACEHOLDER — Beehiiv/MailerLite):</strong> Newsletter delivery and subscriber management.</li>
+        <li><strong>Beehiiv (beehiiv.com):</strong> Newsletter delivery and subscriber management.</li>
         <li><strong>Hosting provider:</strong> Web hosting and content delivery.</li>
       </ul>
       <p>All processors are contractually bound to process data only as instructed and in compliance with GDPR.</p>
