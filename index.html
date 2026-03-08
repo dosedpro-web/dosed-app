@@ -1068,25 +1068,20 @@
         </div>
         <div class="email-card-form">
           <form id="emailForm" onsubmit="handleBeehiivSubmit(event)">
-            <div class="form-row">
-              <div class="form-group" style="flex:1">
-                <input type="email" placeholder="Enter your email" name="email" id="emailInput" required style="width:100%;padding:14px 16px;background:var(--surface-2);border:1px solid var(--surface-off);border-radius:var(--radius-sm);color:var(--text);font-size:15px;font-family:var(--font-body);outline:none;transition:border-color .2s" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--surface-off)'">
-              </div>
-              <button type="submit" id="emailBtn" class="btn btn-primary" style="white-space:nowrap;padding:14px 28px">Get DOSED →</button>
+            <div style="display:flex;gap:10px;align-items:stretch">
+              <input type="email" placeholder="Enter your email" name="email" id="emailInput" required style="flex:1;padding:14px 16px;background:var(--surface-2);border:1px solid var(--surface-off);border-radius:var(--radius-sm);color:var(--text);font-size:15px;font-family:var(--font-body);outline:none;transition:border-color .2s" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--surface-off)'">
+              <button type="submit" id="emailBtn" class="btn btn-primary" style="white-space:nowrap;padding:14px 28px;border-radius:var(--radius-sm)">Get DOSED →</button>
             </div>
-            <div style="margin-top:10px">
-              <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:12px;color:var(--muted)">
-                <input type="checkbox" required style="accent-color:var(--primary);margin-top:2px">
-                <span>I agree to the <a href="#terms" style="color:var(--primary);text-decoration:underline">Terms of Service</a> and <a href="#privacy" style="color:var(--primary);text-decoration:underline">Privacy Policy</a>.</span>
-              </label>
-            </div>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--muted);margin-top:14px;line-height:1.4">
+              <input type="checkbox" required style="-webkit-appearance:none;appearance:none;width:16px;height:16px;min-width:16px;border:2px solid var(--surface-off);border-radius:3px;background:var(--surface-2);cursor:pointer;position:relative;transition:all .15s" onclick="this.style.background=this.checked?'var(--primary)':'var(--surface-2)';this.style.borderColor=this.checked?'var(--primary)':'var(--surface-off)'">
+              <span>I agree to the <a href="#terms" style="color:var(--primary);text-decoration:none">Terms of Service</a> and <a href="#privacy" style="color:var(--primary);text-decoration:none">Privacy Policy</a>.</span>
+            </label>
           </form>
           <div class="email-success" id="emailSuccess" style="display:none;text-align:center;padding:20px">
             <div class="success-icon">✓</div>
             <h3>You're in.</h3>
             <p>Welcome to DOSED. Check your inbox.</p>
           </div>
-
         </div>
       </div>
     </div>
@@ -1587,13 +1582,13 @@
       <p style="font-size:14px;color:var(--muted);margin-bottom:20px">Subscribe to receive monthly protocol updates and EU regulatory news.</p>
       <!-- Beehiiv embed -->
       <form onsubmit="handleBeehiivSubmit(event,'thankyou')" id="thankyouEmailForm">
-        <div class="form-row" style="margin-bottom:12px">
-          <div class="form-group" style="flex:1"><input type="email" placeholder="Enter your email" name="email" required style="width:100%;padding:14px 16px;background:var(--surface-2);border:1px solid var(--surface-off);border-radius:var(--radius-sm);color:var(--text);font-size:15px;font-family:var(--font-body);outline:none" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--surface-off)'"></div>
-          <button type="submit" class="btn btn-primary" style="white-space:nowrap;padding:14px 28px">Get DOSED →</button>
+        <div style="display:flex;gap:10px;align-items:stretch">
+          <input type="email" placeholder="Enter your email" name="email" required style="flex:1;padding:14px 16px;background:var(--surface-2);border:1px solid var(--surface-off);border-radius:var(--radius-sm);color:var(--text);font-size:15px;font-family:var(--font-body);outline:none;transition:border-color .2s" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--surface-off)'">
+          <button type="submit" class="btn btn-primary" style="white-space:nowrap;padding:14px 28px;border-radius:var(--radius-sm)">Get DOSED →</button>
         </div>
-        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:12px;color:var(--muted)">
-          <input type="checkbox" required style="accent-color:var(--primary);margin-top:2px">
-          <span>I agree to the <a href="#terms" style="color:var(--primary);text-decoration:underline">Terms of Service</a> and <a href="#privacy" style="color:var(--primary);text-decoration:underline">Privacy Policy</a>.</span>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--muted);margin-top:14px;line-height:1.4">
+          <input type="checkbox" required style="-webkit-appearance:none;appearance:none;width:16px;height:16px;min-width:16px;border:2px solid var(--surface-off);border-radius:3px;background:var(--surface-2);cursor:pointer;position:relative;transition:all .15s" onclick="this.style.background=this.checked?'var(--primary)':'var(--surface-2)';this.style.borderColor=this.checked?'var(--primary)':'var(--surface-off)'">
+          <span>I agree to the <a href="#terms" style="color:var(--primary);text-decoration:none">Terms of Service</a> and <a href="#privacy" style="color:var(--primary);text-decoration:none">Privacy Policy</a>.</span>
         </label>
       </form>
       <div id="thankyouEmailSuccess" style="display:none;text-align:center;padding:20px">
