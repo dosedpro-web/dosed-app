@@ -30,4 +30,3 @@
   { "compound": "Glycine", "category": "Amino Acid", "countries": { "default": "legal", "notes": "Legal food supplement. Used in sleep and recovery protocols." }, "lastUpdated": "2026-03" },
   { "compound": "Racetams (Aniracetam, Oxiracetam)", "category": "Nootropic", "countries": { "default": "grey", "exceptions": { "IT": "prescription" }, "notes": "Unregulated in many EU countries. Not approved as food supplements. Prescription in Italy. Legal grey area elsewhere." }, "lastUpdated": "2026-03" }
 ]
-
