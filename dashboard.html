@@ -140,6 +140,25 @@
       0%, 100% { opacity: 0.4; }
       50% { opacity: 0.8; }
     }
+    @keyframes fireFlicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); filter: drop-shadow(0 0 4px rgba(255,120,0,0.5)); }
+      25% { transform: scale(1.08) rotate(2deg); filter: drop-shadow(0 0 8px rgba(255,80,0,0.7)); }
+      50% { transform: scale(0.96) rotate(-1deg); filter: drop-shadow(0 0 6px rgba(255,150,0,0.6)); }
+      75% { transform: scale(1.05) rotate(3deg); filter: drop-shadow(0 0 10px rgba(255,60,0,0.8)); }
+    }
+    @keyframes ringGlow {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(170,255,0,0.3)); }
+      50% { filter: drop-shadow(0 0 12px rgba(170,255,0,0.6)); }
+    }
+    @keyframes savePulse {
+      0% { box-shadow: 0 0 0 0 rgba(170,255,0,0.5); }
+      70% { box-shadow: 0 0 0 12px rgba(170,255,0,0); }
+      100% { box-shadow: 0 0 0 0 rgba(170,255,0,0); }
+    }
+    @keyframes insightSlide {
+      from { opacity: 0; transform: translateX(-8px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
 
     /* ─── STAGGERED FADE-IN ─────────────────────────────────────── */
     .anim-section {
@@ -495,19 +514,19 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin-bottom: 36px;
+      margin-bottom: 20px;
     }
     .stat-card {
       background: rgba(20,20,24,0.6);
       border: 1px solid var(--divider);
       border-radius: var(--radius-xl);
-      padding: 24px 20px;
+      padding: 28px 22px;
       text-align: center;
       position: relative;
       overflow: hidden;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      transition: all .3s;
+      transition: transform .3s cubic-bezier(0.4,0,0.2,1), box-shadow .3s, border-color .3s;
     }
     .stat-card::before {
       content: '';
@@ -521,9 +540,35 @@
       mask-composite: exclude;
       pointer-events: none;
     }
-    .stat-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(170,255,0,0.15);
+    /* Streak card: warm orange-red gradient */
+    .stat-card-streak {
+      background: linear-gradient(160deg, rgba(255,80,20,0.05) 0%, rgba(20,20,24,0.7) 60%);
+    }
+    .stat-card-streak:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255,100,30,0.25);
+      box-shadow: 0 8px 28px rgba(255,80,20,0.1);
+    }
+    /* Completion card stays with primary glow */
+    .stat-card-completion {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: linear-gradient(160deg, rgba(170,255,0,0.04) 0%, rgba(20,20,24,0.7) 60%);
+    }
+    .stat-card-completion:hover {
+      transform: translateY(-3px);
+      border-color: rgba(170,255,0,0.2);
+      box-shadow: 0 8px 28px rgba(170,255,0,0.08);
+    }
+    /* Days logged: cool blue-cyan gradient */
+    .stat-card-logged {
+      background: linear-gradient(160deg, rgba(56,189,248,0.05) 0%, rgba(20,20,24,0.7) 60%);
+    }
+    .stat-card-logged:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56,189,248,0.2);
+      box-shadow: 0 8px 28px rgba(56,189,248,0.08);
     }
     .stat-icon {
       display: flex;
@@ -532,22 +577,24 @@
       margin: 0 auto 12px;
     }
     .stat-icon svg {
-      width: 20px;
-      height: 20px;
+      width: 24px;
+      height: 24px;
       color: var(--primary);
-      opacity: 0.7;
+      opacity: 0.8;
     }
-    /* Completion card with ring */
-    .stat-card-completion {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    .stat-icon-fire svg {
+      color: #FF6020;
+      animation: fireFlicker 2.4s ease-in-out infinite;
     }
+    .stat-icon-blue svg {
+      color: #38BDF8;
+    }
+    /* Progress ring */
     .progress-ring-container {
       position: relative;
-      width: 72px;
-      height: 72px;
-      margin-bottom: 8px;
+      width: 88px;
+      height: 88px;
+      margin-bottom: 10px;
     }
     .progress-ring-container svg {
       transform: rotate(-90deg);
@@ -555,17 +602,20 @@
     .progress-ring-bg {
       fill: none;
       stroke: var(--surface-off);
-      stroke-width: 5;
+      stroke-width: 6;
     }
     .progress-ring-fill {
       fill: none;
       stroke: var(--primary);
-      stroke-width: 5;
+      stroke-width: 6;
       stroke-linecap: round;
-      stroke-dasharray: 188.5;
-      stroke-dashoffset: 188.5;
+      stroke-dasharray: 238.76;
+      stroke-dashoffset: 238.76;
       transition: stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1);
       filter: drop-shadow(0 0 4px rgba(170,255,0,0.3));
+    }
+    .progress-ring-fill.glowing {
+      animation: ringGlow 2s ease-in-out infinite;
     }
     .progress-ring-value {
       position: absolute;
@@ -573,25 +623,74 @@
       left: 50%;
       transform: translate(-50%, -50%);
       font-family: var(--font-display);
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--primary);
     }
     .stat-value {
       font-family: var(--font-display);
-      font-size: 34px;
+      font-size: 36px;
       font-weight: 700;
       letter-spacing: -.02em;
       color: var(--primary);
       animation: countUp 0.5s ease-out forwards;
+      line-height: 1;
+      margin-bottom: 4px;
     }
+    .stat-value-streak { color: #FF8040; }
+    .stat-value-logged { color: #38BDF8; }
     .stat-label {
       font-size: 11px;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: .06em;
       font-weight: 600;
-      margin-top: 4px;
+      margin-top: 2px;
+    }
+    .stat-sublabel {
+      font-size: 11px;
+      color: var(--faint);
+      margin-top: 5px;
+      font-style: italic;
+      letter-spacing: 0;
+      font-weight: 400;
+    }
+
+    /* ─── INSIGHT CARD ──────────────────────────────────────────── */
+    .insight-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: rgba(20,20,24,0.7);
+      border: 1px solid var(--divider);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--radius-lg);
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      animation: insightSlide 0.5s ease-out forwards;
+    }
+    .insight-icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(170,255,0,0.08);
+      border-radius: 8px;
+    }
+    .insight-icon svg {
+      width: 16px;
+      height: 16px;
+      color: var(--primary);
+    }
+    .insight-text {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.5;
     }
 
     /* ─── 90-DAY GRID ──────────────────────────────────────────── */
@@ -613,119 +712,147 @@
       color: var(--primary);
       opacity: 0.6;
     }
+    /* Heatmap grid — compact GitHub-style cells */
     .day-grid-wrapper {
-      display: grid;
-      grid-template-columns: 32px 1fr;
-      gap: 0;
-    }
-    .week-labels {
       display: flex;
       flex-direction: column;
-      padding-top: 30px;
+      gap: 0;
     }
-    .week-label {
-      font-size: 10px;
-      font-weight: 500;
-      color: var(--faint);
-      height: calc((100% - 0px) / 13);
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      padding-right: 8px;
-      font-family: var(--font-display);
-      letter-spacing: 0.02em;
-    }
-    .day-grid {
+    .day-grid-header-row {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(7, 18px);
+      gap: 3px;
+      margin-bottom: 4px;
     }
     .day-header {
-      font-size: 10px;
+      width: 18px;
+      height: 14px;
+      font-size: 9px;
       font-weight: 600;
       color: var(--faint);
       text-align: center;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      padding: 6px 0;
-    }
-    .day-cell {
-      aspect-ratio: 1;
-      border-radius: 6px;
-      border: 1px solid rgba(255,255,255,0.03);
-      background: rgba(28,28,34,0.4);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
+      font-family: var(--font-display);
+      letter-spacing: 0;
+    }
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 18px);
+      gap: 3px;
+    }
+    .day-cell {
+      width: 18px;
+      height: 18px;
+      border-radius: 3px;
+      border: 1px solid rgba(255,255,255,0.04);
+      background: rgba(255,255,255,0.03);
       cursor: pointer;
-      transition: all .2s cubic-bezier(0.4,0,0.2,1);
+      transition: transform .15s cubic-bezier(0.4,0,0.2,1), box-shadow .15s;
       position: relative;
-      min-height: 44px;
+      flex-shrink: 0;
     }
     .day-cell:hover {
-      border-color: var(--primary);
-      background: var(--surface-off);
-      transform: scale(1.1);
-      z-index: 2;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      transform: scale(1.5);
+      z-index: 10;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.6);
     }
     .day-cell:hover::after {
-      content: attr(title);
+      content: attr(data-tip);
       position: absolute;
-      bottom: calc(100% + 6px);
+      bottom: calc(100% + 8px);
       left: 50%;
-      transform: translateX(-50%);
-      background: var(--surface-off);
+      transform: translateX(-50%) scale(0.67);
+      transform-origin: bottom center;
+      background: #1C1C22;
       color: var(--text);
-      padding: 4px 8px;
-      border-radius: 6px;
+      padding: 6px 10px;
+      border-radius: 7px;
       font-size: 11px;
-      font-weight: 600;
-      white-space: nowrap;
+      font-weight: 500;
+      white-space: pre;
       pointer-events: none;
-      border: 1px solid var(--divider);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-      z-index: 10;
-      font-family: var(--font-display);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+      z-index: 100;
+      font-family: var(--font-body);
+      line-height: 1.6;
+      min-width: max-content;
     }
-    .day-cell.logged {
-      background: linear-gradient(160deg, rgba(170,255,0,0.18) 0%, rgba(170,255,0,0.06) 100%);
-      border-color: rgba(170,255,0,.2);
+    /* Heatmap intensity classes */
+    .day-cell.heat-empty {
+      background: rgba(255,255,255,0.03);
+      border-color: rgba(255,255,255,0.04);
     }
-    .day-cell.logged:hover {
-      background: rgba(170,255,0,.25);
+    .day-cell.heat-min {
+      background: rgba(170,255,0,0.12);
+      border-color: rgba(170,255,0,0.15);
+    }
+    .day-cell.heat-mid {
+      background: rgba(170,255,0,0.25);
+      border-color: rgba(170,255,0,0.25);
+    }
+    .day-cell.heat-full {
+      background: rgba(170,255,0,0.45);
+      border-color: rgba(170,255,0,0.4);
     }
     .day-cell.today {
       animation: pulseGlow 2s infinite;
-      border-color: var(--primary);
+      border-color: var(--primary) !important;
     }
     .day-cell.future {
-      opacity: 0.15;
+      opacity: 0.08;
       cursor: default;
-      background: rgba(28,28,34,0.2);
+      background: rgba(255,255,255,0.03);
     }
     .day-cell.future:hover {
       transform: none;
-      border-color: rgba(255,255,255,0.03);
-      background: rgba(28,28,34,0.2);
       box-shadow: none;
     }
     .day-cell.future:hover::after {
       display: none;
     }
-    .day-num {
-      font-family: var(--font-display);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
+    /* Month markers row */
+    .month-markers-row {
+      display: grid;
+      grid-template-columns: repeat(7, 18px);
+      gap: 3px;
+      margin-top: 7px;
+      min-height: 16px;
     }
-    .day-cell.logged .day-num { color: var(--primary); font-weight: 700; }
-    .day-cell.today .day-num { color: var(--primary); }
-    .day-check {
-      font-size: 8px;
-      color: var(--primary);
-      margin-top: 0;
+    .month-marker {
+      position: relative;
+      height: 16px;
+    }
+    .month-marker span {
+      position: absolute;
+      top: 0;
+      left: 0;
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--faint);
+      font-family: var(--font-display);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    /* Legend */
+    .heatmap-legend {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 12px;
+    }
+    .heatmap-legend span {
+      font-size: 10px;
+      color: var(--faint);
+    }
+    .legend-sq {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      display: inline-block;
     }
 
     /* ─── CHARTS ────────────────────────────────────────────────── */
@@ -1012,38 +1139,203 @@
     }
 
     /* ─── RATING BUTTONS ───────────────────────────────────────── */
+    /* Modal progress indicator */
+    .modal-progress {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      margin-bottom: 22px;
+    }
+    .modal-progress-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+    }
+    .modal-progress-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--surface-off);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: background .3s, box-shadow .3s;
+      flex-shrink: 0;
+    }
+    .modal-progress-dot.filled {
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 0 8px rgba(170,255,0,0.4);
+    }
+    .modal-progress-label {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      font-family: var(--font-display);
+      white-space: nowrap;
+      text-align: center;
+    }
+    .modal-progress-label.filled { color: var(--primary); }
+    .modal-progress-connector {
+      flex: 1;
+      height: 1px;
+      background: var(--divider);
+      margin-top: 3px;
+      transition: background .3s;
+    }
+    .modal-progress-connector.filled { background: rgba(170,255,0,0.4); }
+
+    /* Sleep slider */
+    .sleep-slider-wrap {
+      position: relative;
+      padding-top: 30px;
+      padding-bottom: 4px;
+    }
+    .sleep-slider-badge {
+      position: absolute;
+      top: 0;
+      background: var(--primary);
+      color: #0C0C0F;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      transform: translateX(-50%);
+      transition: left .05s;
+    }
+    .sleep-slider-badge::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 4px solid var(--primary);
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: var(--surface-off);
+      border-radius: 2px;
+      border: none;
+      padding: 0;
+      outline: none;
+      cursor: pointer;
+      box-shadow: none;
+    }
+    input[type="range"]:focus {
+      box-shadow: none;
+      border: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid #0C0C0F;
+      cursor: pointer;
+      box-shadow: 0 0 6px rgba(170,255,0,0.3);
+      transition: box-shadow .2s;
+    }
+    input[type="range"]:hover::-webkit-slider-thumb {
+      box-shadow: 0 0 12px rgba(170,255,0,0.5);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid #0C0C0F;
+      cursor: pointer;
+    }
+    .sleep-fallback-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .sleep-fallback-label {
+      font-size: 11px;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+    .sleep-fallback-input {
+      width: 80px !important;
+      flex-shrink: 0;
+    }
+
     .rating-group {
       display: flex;
-      gap: 8px;
+      gap: 6px;
     }
     .rating-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2px solid var(--divider);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 8px 4px 7px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--divider);
       background: var(--surface-2);
       color: var(--muted);
       font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 700;
       cursor: pointer;
       transition: all .2s cubic-bezier(0.4,0,0.2,1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      flex: 1;
+      min-width: 0;
     }
+    .rating-btn .r-emoji { font-size: 15px; line-height: 1; }
+    .rating-btn .r-num { font-size: 13px; font-weight: 700; color: var(--muted); }
+    .rating-btn .r-hint { font-size: 8px; font-weight: 600; color: var(--faint); text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; overflow: hidden; }
     .rating-btn:hover {
       border-color: var(--primary);
       color: var(--text);
-      transform: scale(1.08);
+      transform: translateY(-1px);
     }
     .rating-btn.active {
-      background: var(--primary);
-      color: #0C0C0F;
-      border-color: var(--primary);
-      box-shadow: 0 0 12px rgba(170,255,0,0.2);
-      transform: scale(1.05);
+      background: linear-gradient(135deg, rgba(170,255,0,0.18), rgba(170,255,0,0.06));
+      color: var(--primary);
+      border-color: rgba(170,255,0,0.35);
+      box-shadow: 0 0 12px rgba(170,255,0,0.12);
     }
+    .rating-btn.active .r-num { color: var(--primary); }
+    .rating-btn.active .r-hint { color: rgba(170,255,0,0.5); }
+
+    /* Save btn + delete link */
+    .save-btn-full {
+      width: 100%;
+      height: 48px;
+      font-size: 15px;
+    }
+    .save-btn-full.pulse-save {
+      animation: savePulse 0.5s ease-out;
+    }
+    .delete-entry-link {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      font-size: 12px;
+      color: rgba(239,68,68,0.4);
+      cursor: pointer;
+      background: none;
+      border: none;
+      width: 100%;
+      transition: color .2s;
+      font-family: var(--font-body);
+      padding: 4px 0;
+    }
+    .delete-entry-link:hover { color: var(--error); }
 
     /* ─── SAVE SUCCESS ANIMATION ───────────────────────────────── */
     #saveMsg {
@@ -1104,34 +1396,40 @@
       .products-grid { grid-template-columns: 1fr; max-width: 360px; }
       .charts-grid { grid-template-columns: 1fr; }
       .pro-grid { grid-template-columns: 1fr; }
-      .stats-row { grid-template-columns: 1fr; max-width: 360px; }
+      .stats-row { grid-template-columns: repeat(3, 1fr); max-width: none; }
     }
     @media (max-width: 768px) {
       .nav-links { display: none; }
       .hamburger { display: flex; }
-      .day-grid { gap: 3px; }
-      .day-cell { min-height: 36px; }
-      .day-num { font-size: 10px; }
+      .day-grid { gap: 2px; grid-template-columns: repeat(7, 15px); }
+      .day-grid-header-row { gap: 2px; grid-template-columns: repeat(7, 15px); }
+      .month-markers-row { gap: 2px; grid-template-columns: repeat(7, 15px); }
+      .day-cell { width: 15px; height: 15px; }
+      .day-header { width: 15px; }
       .day-cell:hover::after { display: none; }
-      .day-grid-wrapper { grid-template-columns: 24px 1fr; }
-      .week-label { font-size: 9px; padding-right: 4px; }
       .checkbox-grid { gap: 6px; }
       .checkbox-item { padding: 7px 12px; font-size: 12px; }
+      .stats-row { grid-template-columns: 1fr 1fr 1fr; }
+      .stat-value { font-size: 28px; }
+      .progress-ring-container { width: 72px; height: 72px; }
+    }
+    @media (max-width: 600px) {
+      .stats-row { grid-template-columns: 1fr; max-width: 320px; }
     }
     @media (max-width: 480px) {
       .container { padding: 0 16px; }
-      .day-grid { gap: 2px; }
-      .day-cell { min-height: 30px; border-radius: 4px; }
-      .day-num { font-size: 9px; }
-      .day-check { font-size: 7px; }
-      .modal { padding: 22px; }
+      .day-grid { gap: 2px; grid-template-columns: repeat(7, 12px); }
+      .day-grid-header-row { gap: 2px; grid-template-columns: repeat(7, 12px); }
+      .month-markers-row { gap: 2px; grid-template-columns: repeat(7, 12px); }
+      .day-cell { width: 12px; height: 12px; }
+      .day-header { width: 12px; font-size: 8px; }
+      .modal { padding: 20px; }
       .card { padding: 18px; }
       .chart-wrap { height: 160px; }
       .stat-value { font-size: 28px; }
-      .progress-ring-container { width: 60px; height: 60px; }
-      .day-grid-wrapper { grid-template-columns: 20px 1fr; }
-      .week-label { font-size: 8px; padding-right: 2px; }
-      .rating-btn { width: 38px; height: 38px; font-size: 13px; }
+      .progress-ring-container { width: 72px; height: 72px; }
+      .rating-btn { padding: 6px 2px; }
+      .rating-btn .r-hint { display: none; }
     }
 
     /* Scrollbar styling */
@@ -1577,31 +1875,47 @@
         <!-- Stats Row -->
         <div class="anim-section">
           <div class="stats-row">
-            <div class="stat-card">
-              <div class="stat-icon">
+            <!-- Streak -->
+            <div class="stat-card stat-card-streak">
+              <div class="stat-icon stat-icon-fire">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.657 18.657A8 8 0 0 1 6.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0 1 20 13a7.975 7.975 0 0 1-2.343 5.657z"/><path d="M9.879 16.121A3 3 0 1 0 12.015 11L11 14H9c0 .768.293 1.536.879 2.121z"/></svg>
               </div>
-              <div class="stat-value" id="statStreak">0</div>
+              <div class="stat-value stat-value-streak" id="statStreak">0</div>
               <div class="stat-label">Day Streak</div>
+              <div class="stat-sublabel" id="streakSubLabel">Start logging daily</div>
             </div>
+            <!-- Completion Ring -->
             <div class="stat-card stat-card-completion">
               <div class="progress-ring-container" id="progressRing">
-                <svg width="72" height="72" viewBox="0 0 72 72">
-                  <circle class="progress-ring-bg" cx="36" cy="36" r="30"/>
-                  <circle class="progress-ring-fill" id="progressRingFill" cx="36" cy="36" r="30"/>
+                <svg width="88" height="88" viewBox="0 0 88 88">
+                  <circle class="progress-ring-bg" cx="44" cy="44" r="38"/>
+                  <circle class="progress-ring-fill" id="progressRingFill" cx="44" cy="44" r="38"/>
                 </svg>
                 <span class="progress-ring-value" id="progressRingValue">0%</span>
               </div>
               <div class="stat-value" style="display:none" id="statCompletion">0%</div>
               <div class="stat-label">Completion</div>
+              <div class="stat-sublabel" id="completionSubLabel">0 / 90 days</div>
             </div>
-            <div class="stat-card">
-              <div class="stat-icon">
+            <!-- Days Logged -->
+            <div class="stat-card stat-card-logged">
+              <div class="stat-icon stat-icon-blue">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               </div>
-              <div class="stat-value" id="statLogged">0</div>
+              <div class="stat-value stat-value-logged" id="statLogged">0</div>
               <div class="stat-label">Days Logged</div>
+              <div class="stat-sublabel">of 90 total</div>
             </div>
+          </div>
+        </div>
+
+        <!-- Insight Card -->
+        <div class="anim-section" id="insightSection">
+          <div class="insight-card" id="insightCard">
+            <div class="insight-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+            <div class="insight-text" id="insightText">Start logging daily to see patterns emerge</div>
           </div>
         </div>
 
@@ -1613,8 +1927,17 @@
               90-Day Tracker
             </div>
             <div class="day-grid-wrapper">
-              <div class="week-labels" id="weekLabels"></div>
+              <div class="day-grid-header-row" id="dayGridHeader"></div>
               <div class="day-grid" id="dayGrid"></div>
+              <div class="month-markers-row" id="monthMarkers"></div>
+              <div class="heatmap-legend" id="heatmapLegend">
+                <span>Less</span>
+                <span class="legend-sq" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08)"></span>
+                <span class="legend-sq" style="background:rgba(170,255,0,0.12)"></span>
+                <span class="legend-sq" style="background:rgba(170,255,0,0.25)"></span>
+                <span class="legend-sq" style="background:rgba(170,255,0,0.45)"></span>
+                <span>More</span>
+              </div>
             </div>
           </div>
         </div>
@@ -1686,9 +2009,32 @@
 <!-- ═══ LOG ENTRY MODAL ═══ -->
 <div class="modal-overlay" id="logModal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal()">✕</button>
+    <button class="modal-close" onclick="closeModal()">&#x2715;</button>
     <h3 class="modal-title" id="modalTitle">Day 1</h3>
     <p class="modal-subtitle" id="modalSubtitle">Log your daily entry</p>
+
+    <!-- Progress indicator -->
+    <div class="modal-progress" id="modalProgress">
+      <div class="modal-progress-step">
+        <div class="modal-progress-dot" id="pdot-supps"></div>
+        <div class="modal-progress-label" id="plbl-supps">Supps</div>
+      </div>
+      <div class="modal-progress-connector" id="pcon-1"></div>
+      <div class="modal-progress-step">
+        <div class="modal-progress-dot" id="pdot-sleep"></div>
+        <div class="modal-progress-label" id="plbl-sleep">Sleep</div>
+      </div>
+      <div class="modal-progress-connector" id="pcon-2"></div>
+      <div class="modal-progress-step">
+        <div class="modal-progress-dot" id="pdot-rating"></div>
+        <div class="modal-progress-label" id="plbl-rating">Rating</div>
+      </div>
+      <div class="modal-progress-connector" id="pcon-3"></div>
+      <div class="modal-progress-step">
+        <div class="modal-progress-dot" id="pdot-notes"></div>
+        <div class="modal-progress-label" id="plbl-notes">Notes</div>
+      </div>
+    </div>
 
     <form id="logForm" onsubmit="saveLog(event)">
       <!-- Supplements -->
@@ -1722,21 +2068,28 @@
         </div>
       </div>
 
-      <!-- Sleep Hours -->
+      <!-- Sleep Hours - Slider + fallback input -->
       <div class="form-group">
-        <label class="form-label" for="sleepInput">Sleep Hours</label>
-        <input type="number" id="sleepInput" min="0" max="24" step="0.5" placeholder="e.g. 7.5">
+        <label class="form-label">Sleep Hours</label>
+        <div class="sleep-slider-wrap">
+          <div class="sleep-slider-badge" id="sleepBadge">-- h</div>
+          <input type="range" id="sleepSlider" min="0" max="12" step="0.5" value="0" oninput="updateSleepSlider(this.value)">
+        </div>
+        <div class="sleep-fallback-row">
+          <span class="sleep-fallback-label">Or type:</span>
+          <input type="number" id="sleepInput" class="sleep-fallback-input" min="0" max="24" step="0.5" placeholder="7.5" oninput="updateSleepFromInput(this.value)">
+        </div>
       </div>
 
       <!-- Energy Level -->
       <div class="form-group">
         <label class="form-label">Energy Level</label>
         <div class="rating-group" id="energyRating">
-          <button type="button" class="rating-btn" data-val="1" onclick="setRating('energy',1)">1</button>
-          <button type="button" class="rating-btn" data-val="2" onclick="setRating('energy',2)">2</button>
-          <button type="button" class="rating-btn" data-val="3" onclick="setRating('energy',3)">3</button>
-          <button type="button" class="rating-btn" data-val="4" onclick="setRating('energy',4)">4</button>
-          <button type="button" class="rating-btn" data-val="5" onclick="setRating('energy',5)">5</button>
+          <button type="button" class="rating-btn" data-val="1" onclick="setRating('energy',1)"><span class="r-emoji">&#x1F634;</span><span class="r-num">1</span><span class="r-hint">Low</span></button>
+          <button type="button" class="rating-btn" data-val="2" onclick="setRating('energy',2)"><span class="r-emoji">&#x1F610;</span><span class="r-num">2</span><span class="r-hint">Below</span></button>
+          <button type="button" class="rating-btn" data-val="3" onclick="setRating('energy',3)"><span class="r-emoji">&#x26A1;</span><span class="r-num">3</span><span class="r-hint">Avg</span></button>
+          <button type="button" class="rating-btn" data-val="4" onclick="setRating('energy',4)"><span class="r-emoji">&#x1F525;</span><span class="r-num">4</span><span class="r-hint">Good</span></button>
+          <button type="button" class="rating-btn" data-val="5" onclick="setRating('energy',5)"><span class="r-emoji">&#x1F4AA;</span><span class="r-num">5</span><span class="r-hint">Peak</span></button>
         </div>
       </div>
 
@@ -1744,11 +2097,11 @@
       <div class="form-group">
         <label class="form-label">Focus Level</label>
         <div class="rating-group" id="focusRating">
-          <button type="button" class="rating-btn" data-val="1" onclick="setRating('focus',1)">1</button>
-          <button type="button" class="rating-btn" data-val="2" onclick="setRating('focus',2)">2</button>
-          <button type="button" class="rating-btn" data-val="3" onclick="setRating('focus',3)">3</button>
-          <button type="button" class="rating-btn" data-val="4" onclick="setRating('focus',4)">4</button>
-          <button type="button" class="rating-btn" data-val="5" onclick="setRating('focus',5)">5</button>
+          <button type="button" class="rating-btn" data-val="1" onclick="setRating('focus',1)"><span class="r-emoji">&#x1F634;</span><span class="r-num">1</span><span class="r-hint">Low</span></button>
+          <button type="button" class="rating-btn" data-val="2" onclick="setRating('focus',2)"><span class="r-emoji">&#x1F610;</span><span class="r-num">2</span><span class="r-hint">Below</span></button>
+          <button type="button" class="rating-btn" data-val="3" onclick="setRating('focus',3)"><span class="r-emoji">&#x26A1;</span><span class="r-num">3</span><span class="r-hint">Avg</span></button>
+          <button type="button" class="rating-btn" data-val="4" onclick="setRating('focus',4)"><span class="r-emoji">&#x1F525;</span><span class="r-num">4</span><span class="r-hint">Good</span></button>
+          <button type="button" class="rating-btn" data-val="5" onclick="setRating('focus',5)"><span class="r-emoji">&#x1F4AA;</span><span class="r-num">5</span><span class="r-hint">Peak</span></button>
         </div>
       </div>
 
@@ -1758,10 +2111,8 @@
         <textarea id="notesInput" placeholder="How did you feel today? Any observations…"></textarea>
       </div>
 
-      <div style="display:flex;gap:10px">
-        <button type="submit" class="btn btn-primary" id="saveBtn" style="flex:1">Save Entry</button>
-        <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-      </div>
+      <button type="submit" class="btn btn-primary save-btn-full" id="saveBtn">Save Entry</button>
+      <button type="button" class="delete-entry-link" id="deleteEntryBtn" style="display:none" onclick="deleteLog()">Delete this entry</button>
       <p id="saveMsg" style="display:none;text-align:center;margin-top:14px;font-size:13px;color:var(--success)"><span class="save-checkmark"></span> Saved successfully</p>
     </form>
   </div>
@@ -1910,60 +2261,124 @@ function getLogForDay(dayNum) {
 // ═══════════════════════════════════════════════════════════════
 // 90-DAY GRID
 // ═══════════════════════════════════════════════════════════════
+
+// Helper: get data quality (heatmap intensity) for a log entry
+function getDataQuality(log) {
+  if (!log) return 0;
+  const hasSupps = log.supplements_taken && Array.isArray(log.supplements_taken) && log.supplements_taken.length > 0;
+  const hasSleep = log.sleep_hours != null && log.sleep_hours > 0;
+  const hasEnergy = !!log.energy_level;
+  const hasFocus = !!log.focus_level;
+  // 0: no log, 1: supps only, 2: supps + sleep or energy/focus, 3: all
+  if (!hasSupps && !hasSleep && !hasEnergy && !hasFocus) return 0;
+  if (hasSupps && !hasSleep && !hasEnergy && !hasFocus) return 1;
+  if (hasSupps && (hasSleep || hasEnergy || hasFocus) && !(hasSleep && hasEnergy && hasFocus)) return 2;
+  if (hasSupps && hasSleep && hasEnergy && hasFocus) return 3;
+  // partial — no supps but has other data
+  return 1;
+}
+
 function renderDayGrid() {
   const grid = document.getElementById('dayGrid');
-  const loggedDays = new Set(trackerLogs.map(l => l.day_number));
+  const headerRow = document.getElementById('dayGridHeader');
+  const monthMarkersEl = document.getElementById('monthMarkers');
   const today = getDaysSinceStart();
+  const startDate = getTrackerStartDate();
 
-  // Day headers
-  const headers = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  let html = headers.map(h => `<div class="day-header">${h}</div>`).join('');
+  // Day-of-week single letter headers (M T W T F S S)
+  const dayLetters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  headerRow.innerHTML = dayLetters.map(l => `<div class="day-header">${l}</div>`).join('');
 
-  // Offset: Day 1 starts on row start (no offset needed since it's a simple 90-day grid)
+  // Build log map by day number
+  const logMap = {};
+  trackerLogs.forEach(l => { logMap[l.day_number] = l; });
+
+  // Compute month label positions for the bottom marker row
+  // We map day 1..90 to columns 0..6 (7-col grid, 13 rows)
+  // Figure out what real-world date each day is and note month transitions
+  const monthLabels = new Array(90).fill(null); // index = cell index (0-based)
+  let prevMonth = -1;
   for (let d = 1; d <= 90; d++) {
-    const isLogged = loggedDays.has(d);
-    const isToday = d === today;
-    const isFuture = d > today && today > 0;
-
-    let classes = 'day-cell';
-    if (isLogged) classes += ' logged';
-    if (isToday) classes += ' today';
-    if (isFuture) classes += ' future';
-
-    html += `
-      <div class="${classes}" onclick="${isFuture ? '' : 'openModal(' + d + ')'}" title="Day ${d}">
-        <span class="day-num">${d}</span>
-        ${isLogged ? '<span class="day-check">✓</span>' : ''}
-      </div>
-    `;
-  }
-
-  // Fill remaining cells to complete the last row
-  const remainder = 90 % 7;
-  if (remainder > 0) {
-    for (let i = 0; i < 7 - remainder; i++) {
-      html += '<div style="aspect-ratio:1"></div>';
+    const cellDate = new Date(startDate);
+    cellDate.setDate(cellDate.getDate() + d - 1);
+    const month = cellDate.getMonth();
+    if (month !== prevMonth) {
+      monthLabels[d - 1] = cellDate.toLocaleDateString('en-US', { month: 'short' });
+      prevMonth = month;
     }
   }
 
+  // Build grid cells
+  let html = '';
+  for (let d = 1; d <= 90; d++) {
+    const log = logMap[d];
+    const quality = getDataQuality(log);
+    const isToday = d === today;
+    const isFuture = today > 0 && d > today;
+
+    // Compute the cell date for tooltip
+    const cellDate = new Date(startDate);
+    cellDate.setDate(cellDate.getDate() + d - 1);
+    const dateStr = cellDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+    // Build tooltip
+    let tip = `Day ${d}  ·  ${dateStr}`;
+    if (log) {
+      const suppCount = (log.supplements_taken && Array.isArray(log.supplements_taken)) ? log.supplements_taken.length : 0;
+      const parts = [];
+      if (suppCount > 0) parts.push(`✓ ${suppCount} supp${suppCount !== 1 ? 's' : ''}`);
+      if (log.sleep_hours != null && log.sleep_hours > 0) parts.push(`${log.sleep_hours}h sleep`);
+      if (log.energy_level) parts.push(`Energy ${log.energy_level}/5`);
+      if (log.focus_level) parts.push(`Focus ${log.focus_level}/5`);
+      if (parts.length) tip += '\n' + parts.join('  ·  ');
+    } else if (!isFuture) {
+      tip += '\n(not logged)';
+    }
+
+    // CSS classes
+    let classes = 'day-cell';
+    if (isFuture) {
+      classes += ' future';
+    } else if (isToday && quality === 0) {
+      classes += ' heat-empty today';
+    } else if (isToday && quality > 0) {
+      classes += ' heat-' + ['empty','min','mid','full'][quality] + ' today';
+    } else if (quality === 0) {
+      classes += ' heat-empty';
+    } else {
+      classes += ' heat-' + ['empty','min','mid','full'][quality];
+    }
+
+    const clickHandler = isFuture ? '' : `onclick="openModal(${d})"`;
+    html += `<div class="${classes}" ${clickHandler} data-tip="${tip.replace(/"/g, '&quot;')}"></div>`;
+  }
+
+  // Fill remaining cells to complete last row
+  const remainder = 90 % 7;
+  if (remainder > 0) {
+    for (let i = 0; i < 7 - remainder; i++) {
+      html += '<div style="width:18px;height:18px;flex-shrink:0"></div>';
+    }
+  }
   grid.innerHTML = html;
 
-  // Render week labels
-  const weekLabels = document.getElementById('weekLabels');
-  const totalRows = Math.ceil(90 / 7);
-  let weekHtml = '';
-  for (let w = 0; w < totalRows; w++) {
-    weekHtml += `<div class="week-label">W${w + 1}</div>`;
+  // Month markers row (13 rows x 7 cols = 91 cells, but we only fill 90)
+  const totalCells = Math.ceil(90 / 7) * 7; // 91
+  let markerHtml = '';
+  for (let i = 0; i < totalCells; i++) {
+    if (i < 90 && monthLabels[i]) {
+      markerHtml += `<div class="month-marker"><span>${monthLabels[i]}</span></div>`;
+    } else {
+      markerHtml += '<div class="month-marker"></div>';
+    }
   }
-  weekLabels.innerHTML = weekHtml;
+  if (monthMarkersEl) monthMarkersEl.innerHTML = markerHtml;
 
   // Update stats
   updateStats();
 }
 
 function getDaysSinceStart() {
-  // If user has logs, calculate based on first log date.
-  // Otherwise, return 1 (they just started)
   if (trackerLogs.length === 0) return 1;
 
   const firstLog = trackerLogs.reduce((min, l) => {
@@ -1997,42 +2412,97 @@ function updateStats() {
   document.getElementById('statCompletion').textContent = completion + '%';
   document.getElementById('statLogged').textContent = loggedDays;
 
-  // Update progress ring
+  // Streak sub-label
+  const streakSub = document.getElementById('streakSubLabel');
+  if (streakSub) {
+    if (streak === 0) streakSub.textContent = 'Start logging daily';
+    else if (streak <= 3) streakSub.textContent = 'Building momentum!';
+    else streakSub.textContent = 'Keep it going!';
+  }
+
+  // Completion sub-label
+  const completionSub = document.getElementById('completionSubLabel');
+  if (completionSub) completionSub.textContent = loggedDays + ' / 90 days';
+
+  // Update progress ring (r=38, circumference=2*pi*38≈238.76)
   const ringFill = document.getElementById('progressRingFill');
   const ringValue = document.getElementById('progressRingValue');
   if (ringFill && ringValue) {
-    const circumference = 2 * Math.PI * 30; // r=30
+    const circumference = 2 * Math.PI * 38;
     const offset = circumference - (completion / 100) * circumference;
     ringFill.style.strokeDasharray = circumference;
-    // Use requestAnimationFrame so the transition animates
     requestAnimationFrame(() => {
       ringFill.style.strokeDashoffset = offset;
     });
     ringValue.textContent = completion + '%';
+    // Add glow class when >50%
+    if (completion > 50) {
+      ringFill.classList.add('glowing');
+    } else {
+      ringFill.classList.remove('glowing');
+    }
   }
 
   // Animate count-up for streak and logged
   animateCountUp('statStreak', streak);
   animateCountUp('statLogged', loggedDays);
+
+  // Update insight card
+  updateInsight();
 }
 
-function animateCountUp(elementId, target) {
-  const el = document.getElementById(elementId);
-  if (!el || target === 0) return;
-  let current = 0;
-  const duration = 800;
-  const steps = 30;
-  const increment = target / steps;
-  const stepTime = duration / steps;
-  const counter = setInterval(() => {
-    current += increment;
-    if (current >= target) {
-      current = target;
-      clearInterval(counter);
+function updateInsight() {
+  const insightText = document.getElementById('insightText');
+  if (!insightText) return;
+
+  const loggedDays = trackerLogs.length;
+
+  if (loggedDays < 3) {
+    insightText.textContent = 'Start logging daily to see patterns emerge';
+    return;
+  }
+  if (loggedDays < 7) {
+    insightText.textContent = 'Log 7 days to unlock your first insight';
+    return;
+  }
+
+  // Compute average sleep
+  const sleepLogs = trackerLogs.filter(l => l.sleep_hours != null && l.sleep_hours > 0);
+  if (sleepLogs.length >= 7) {
+    const avgSleep = sleepLogs.reduce((s, l) => s + l.sleep_hours, 0) / sleepLogs.length;
+    // Compare to first-week average
+    const firstWeekLogs = sleepLogs.filter(l => l.day_number <= 7);
+    if (firstWeekLogs.length >= 3) {
+      const firstWeekAvg = firstWeekLogs.reduce((s, l) => s + l.sleep_hours, 0) / firstWeekLogs.length;
+      const diff = avgSleep - firstWeekAvg;
+      if (Math.abs(diff) >= 0.3) {
+        const dir = diff > 0 ? 'above' : 'below';
+        insightText.textContent = `You average ${avgSleep.toFixed(1)}h of sleep — ${Math.abs(diff).toFixed(1)}h ${dir} your first week`;
+        return;
+      }
     }
-    el.textContent = Math.round(current);
-  }, stepTime);
+    insightText.textContent = `You average ${avgSleep.toFixed(1)}h of sleep across your ${sleepLogs.length} logged nights`;
+    return;
+  }
+
+  // Check supplement correlations with high energy
+  const highEnergyLogs = trackerLogs.filter(l => l.energy_level >= 4 && l.supplements_taken && l.supplements_taken.length > 0);
+  if (highEnergyLogs.length >= 3) {
+    // Find most common supplement in high-energy days
+    const suppCount = {};
+    highEnergyLogs.forEach(l => {
+      l.supplements_taken.forEach(s => { suppCount[s] = (suppCount[s] || 0) + 1; });
+    });
+    const topSupp = Object.entries(suppCount).sort((a, b) => b[1] - a[1])[0];
+    if (topSupp && topSupp[1] >= 2) {
+      insightText.textContent = `Your energy tends to be higher on days you take ${topSupp[0]}`;
+      return;
+    }
+  }
+
+  insightText.textContent = `${loggedDays} days logged — keep going to uncover more patterns`;
 }
+
 
 // ═══════════════════════════════════════════════════════════════
 // CHARTS
@@ -2175,15 +2645,23 @@ function openModal(dayNum) {
     cb.checked = false;
     cb.closest('.checkbox-item').classList.remove('checked');
   });
+  // Reset sleep slider
+  const sleepSlider = document.getElementById('sleepSlider');
+  if (sleepSlider) { sleepSlider.value = 0; }
   document.getElementById('sleepInput').value = '';
+  updateSleepSlider(0);
+
   document.getElementById('notesInput').value = '';
   document.querySelectorAll('.rating-btn').forEach(btn => btn.classList.remove('active'));
   document.getElementById('saveMsg').style.display = 'none';
 
-  // Pre-fill if existing log
+  // Show/hide delete button
   const existing = getLogForDay(dayNum);
+  const deleteBtn = document.getElementById('deleteEntryBtn');
+  if (deleteBtn) deleteBtn.style.display = existing ? 'block' : 'none';
+
+  // Pre-fill if existing log
   if (existing) {
-    // Supplements
     if (existing.supplements_taken && Array.isArray(existing.supplements_taken)) {
       existing.supplements_taken.forEach(supp => {
         const cb = document.querySelector(`#supplementCheckboxes input[value="${supp}"]`);
@@ -2193,24 +2671,18 @@ function openModal(dayNum) {
         }
       });
     }
-    // Sleep
     if (existing.sleep_hours != null) {
       document.getElementById('sleepInput').value = existing.sleep_hours;
+      const sliderVal = Math.min(existing.sleep_hours, 12);
+      if (sleepSlider) sleepSlider.value = sliderVal;
+      updateSleepSlider(sliderVal);
     }
-    // Energy
-    if (existing.energy_level) {
-      setRating('energy', existing.energy_level);
-    }
-    // Focus
-    if (existing.focus_level) {
-      setRating('focus', existing.focus_level);
-    }
-    // Notes
-    if (existing.notes) {
-      document.getElementById('notesInput').value = existing.notes;
-    }
+    if (existing.energy_level) setRating('energy', existing.energy_level);
+    if (existing.focus_level) setRating('focus', existing.focus_level);
+    if (existing.notes) document.getElementById('notesInput').value = existing.notes;
   }
 
+  updateModalProgress();
   document.getElementById('logModal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -2219,6 +2691,88 @@ function closeModal() {
   document.getElementById('logModal').classList.remove('open');
   document.body.style.overflow = '';
   selectedDay = null;
+}
+
+// Sleep slider helpers
+function updateSleepSlider(val) {
+  val = parseFloat(val) || 0;
+  const badge = document.getElementById('sleepBadge');
+  const slider = document.getElementById('sleepSlider');
+  if (badge) {
+    badge.textContent = val > 0 ? val + 'h' : '-- h';
+    // Position badge over the thumb
+    if (slider) {
+      const pct = (val - slider.min) / (slider.max - slider.min);
+      const thumbW = 18;
+      const trackW = slider.offsetWidth || 200;
+      const pos = pct * (trackW - thumbW) + thumbW / 2;
+      badge.style.left = pos + 'px';
+    }
+  }
+  // Sync number input
+  const numInput = document.getElementById('sleepInput');
+  if (numInput && val > 0) numInput.value = val;
+  else if (numInput && val === 0) numInput.value = '';
+  updateModalProgress();
+}
+
+function updateSleepFromInput(val) {
+  val = parseFloat(val) || 0;
+  const slider = document.getElementById('sleepSlider');
+  if (slider) {
+    slider.value = Math.min(val, 12);
+    updateSleepSlider(Math.min(val, 12));
+  }
+  updateModalProgress();
+}
+
+// Progress indicator update
+function updateModalProgress() {
+  const hasSupps = document.querySelectorAll('#supplementCheckboxes input[type="checkbox"]:checked').length > 0;
+  const sleepVal = parseFloat(document.getElementById('sleepInput').value) || 0;
+  const hasSleep = sleepVal > 0;
+  const hasRating = ratings.energy > 0 || ratings.focus > 0;
+  const hasNotes = (document.getElementById('notesInput').value || '').trim().length > 0;
+
+  function setStep(dotId, lblId, filled) {
+    const dot = document.getElementById(dotId);
+    const lbl = document.getElementById(lblId);
+    if (dot) dot.classList.toggle('filled', filled);
+    if (lbl) lbl.classList.toggle('filled', filled);
+  }
+  setStep('pdot-supps', 'plbl-supps', hasSupps);
+  setStep('pdot-sleep', 'plbl-sleep', hasSleep);
+  setStep('pdot-rating', 'plbl-rating', hasRating);
+  setStep('pdot-notes', 'plbl-notes', hasNotes);
+
+  // Connectors
+  const setConn = (id, filled) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('filled', filled);
+  };
+  setConn('pcon-1', hasSupps);
+  setConn('pcon-2', hasSleep);
+  setConn('pcon-3', hasRating);
+}
+
+// Delete log entry
+async function deleteLog() {
+  if (!selectedDay || !currentUser) return;
+  const existing = getLogForDay(selectedDay);
+  if (!existing) return;
+  if (!confirm('Delete this entry? This cannot be undone.')) return;
+
+  try {
+    const { error } = await sb.from('tracker_logs').delete().eq('id', existing.id);
+    if (error) throw error;
+    trackerLogs = trackerLogs.filter(l => l.id !== existing.id);
+    renderDayGrid();
+    renderCharts();
+    closeModal();
+  } catch (err) {
+    console.error('Delete error:', err);
+    alert('Failed to delete. Please try again.');
+  }
 }
 
 function getTrackerStartDate() {
@@ -2235,7 +2789,6 @@ function getTrackerStartDate() {
   }
   return new Date();
 }
-
 // ═══════════════════════════════════════════════════════════════
 // RATINGS
 // ═══════════════════════════════════════════════════════════════
@@ -2246,6 +2799,7 @@ function setRating(type, val) {
     const btnVal = parseInt(btn.getAttribute('data-val'));
     btn.classList.toggle('active', btnVal <= val);
   });
+  updateModalProgress();
 }
 
 // Checkbox toggle styling
@@ -2257,6 +2811,14 @@ document.addEventListener('click', function(e) {
       cb.checked = !cb.checked;
     }
     item.classList.toggle('checked', cb.checked);
+    updateModalProgress();
+  }
+});
+
+// Notes change triggers progress update
+document.addEventListener('input', function(e) {
+  if (e.target && e.target.id === 'notesInput') {
+    updateModalProgress();
   }
 });
 
@@ -2321,15 +2883,16 @@ async function saveLog(e) {
       if (data && data[0]) trackerLogs.push(data[0]);
     }
 
-    // Show success
+    // Show success + pulse animation
     document.getElementById('saveMsg').style.display = 'flex';
+    saveBtn.classList.add('pulse-save');
     renderDayGrid();
     renderCharts();
 
     // Close modal after brief delay
     setTimeout(() => {
       closeModal();
-    }, 800);
+    }, 900);
 
   } catch (err) {
     console.error('Save error:', err);
