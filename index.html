@@ -19,6 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     /* ─── DESIGN TOKENS ─────────────────────────────────────────── */
     :root {
@@ -1005,8 +1006,9 @@
     <a href="#about"    onclick="navigate('about')"    id="nav-about">About</a>
     <a href="#contact"  onclick="navigate('contact')"  id="nav-contact">Contact</a>
   </div>
-  <div class="nav-cta">
+  <div class="nav-cta" style="display:flex;gap:8px;align-items:center">
     <a href="#home" onclick="navigate('home'); document.getElementById('pricingSection').scrollIntoView({behavior:'smooth'})" class="btn btn-primary btn-sm">Get DOSED</a>
+    <a href="/login.html" id="authNavBtn" class="btn btn-secondary btn-sm" style="display:none">Login</a>
   </div>
   <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" onclick="toggleMenu()">
     <span></span><span></span><span></span>
@@ -1022,6 +1024,7 @@
   <a href="#tools"    onclick="navigate('tools');toggleMenu()">Tools</a>
   <a href="#about"    onclick="navigate('about');toggleMenu()">About</a>
   <a href="#contact"  onclick="navigate('contact');toggleMenu()">Contact</a>
+  <a href="/login.html" id="authMobileBtn" style="display:none">Login</a>
 </div>
 
 <!-- ═══ HOME ═══════════════════════════════════════════════════ -->
@@ -1116,7 +1119,7 @@
             <li><span class="check">✓</span>Vendor price comparison tool</li>
           </ul>
           <!-- PLACEHOLDER_CHECKOUT_URL_CORE -->
-          <a href="https://dosed.lemonsqueezy.com/checkout/buy/35d8527b-f642-4122-a114-7bc25c5d7d9c" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Buy DOSED Core →</a>
+          <a href="https://dosed.lemonsqueezy.com/checkout/buy/35d8527b-f642-4122-a114-7bc25c5d7d9c" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" onclick="handleBuyClick(event, 'https://dosed.lemonsqueezy.com/checkout/buy/35d8527b-f642-4122-a114-7bc25c5d7d9c')">Buy DOSED Core →</a>
         </div>
         <!-- DOSED Pro (Featured) -->
         <div class="pricing-card featured">
@@ -1135,7 +1138,7 @@
             <li><span class="check">✓</span>Priority updates + new stacks</li>
           </ul>
           <!-- PLACEHOLDER_CHECKOUT_URL_PRO -->
-          <a href="https://dosed.lemonsqueezy.com/checkout/buy/ed0cc2a5-179d-4674-ac9f-86987a789052" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Buy DOSED Pro →</a>
+          <a href="https://dosed.lemonsqueezy.com/checkout/buy/ed0cc2a5-179d-4674-ac9f-86987a789052" class="btn btn-primary" target="_blank" rel="noopener noreferrer" onclick="handleBuyClick(event, 'https://dosed.lemonsqueezy.com/checkout/buy/ed0cc2a5-179d-4674-ac9f-86987a789052')">Buy DOSED Pro →</a>
         </div>
         <!-- DOSED Updates -->
         <div class="pricing-card">
@@ -1153,7 +1156,7 @@
             <li><span class="check">✓</span>Cancel any time</li>
           </ul>
           <!-- PLACEHOLDER_CHECKOUT_URL_SUBSCRIPTION -->
-          <a href="https://dosed.lemonsqueezy.com/checkout/buy/899c67c7-7238-4b0e-af67-99c27b55c8fa" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Subscribe →</a>
+          <a href="https://dosed.lemonsqueezy.com/checkout/buy/899c67c7-7238-4b0e-af67-99c27b55c8fa" class="btn btn-ghost" target="_blank" rel="noopener noreferrer" onclick="handleBuyClick(event, 'https://dosed.lemonsqueezy.com/checkout/buy/899c67c7-7238-4b0e-af67-99c27b55c8fa')">Subscribe →</a>
         </div>
       </div>
     </div>
@@ -1355,7 +1358,7 @@
               <h3>Unlock Full Peptide Database</h3>
               <p>Access regulatory status for 10+ additional peptides including GHRPs, tissue repair peptides, and nootropic peptides.</p>
               <!-- PLACEHOLDER_CHECKOUT_URL_PRO -->
-              <a href="https://dosed.lemonsqueezy.com/checkout/buy/ed0cc2a5-179d-4674-ac9f-86987a789052" class="btn btn-violet" target="_blank" rel="noopener noreferrer">DOSED Pro — €99 →</a>
+              <a href="https://dosed.lemonsqueezy.com/checkout/buy/ed0cc2a5-179d-4674-ac9f-86987a789052" class="btn btn-violet" target="_blank" rel="noopener noreferrer" onclick="handleBuyClick(event, 'https://dosed.lemonsqueezy.com/checkout/buy/ed0cc2a5-179d-4674-ac9f-86987a789052')">DOSED Pro — €99 →</a>
             </div>
           </div>
         </div>
@@ -1605,7 +1608,7 @@
       <h2 style="font-size:22px;font-weight:700;margin-bottom:12px">Don't Have Pro Yet?</h2>
       <p style="font-size:15px;color:var(--muted);margin-bottom:20px">Unlock the full peptide database and advanced protocol tools.</p>
       <!-- PLACEHOLDER_CHECKOUT_URL_PRO -->
-      <a href="https://dosed.lemonsqueezy.com/checkout/buy/ed0cc2a5-179d-4674-ac9f-86987a789052" class="btn btn-violet btn-lg" target="_blank" rel="noopener noreferrer">Upgrade to DOSED Pro — €99 →</a>
+      <a href="https://dosed.lemonsqueezy.com/checkout/buy/ed0cc2a5-179d-4674-ac9f-86987a789052" class="btn btn-violet btn-lg" target="_blank" rel="noopener noreferrer" onclick="handleBuyClick(event, 'https://dosed.lemonsqueezy.com/checkout/buy/ed0cc2a5-179d-4674-ac9f-86987a789052')">Upgrade to DOSED Pro — €99 →</a>
     </div>
   </div>
   <div id="footer-thankyou"></div>
@@ -2227,11 +2230,64 @@ function renderVendors() {
 }
 
 // ═══════════════════════════════════════════════════════════════
+// AUTH (Supabase)
+// ═══════════════════════════════════════════════════════════════
+const DOSED_SUPABASE_URL = 'https://iymmuhvoebfkqtwzilkw.supabase.co';
+const DOSED_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5bW11aHZvZWJma3F0d3ppbGt3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMwNTY0MzQsImV4cCI6MjA4ODYzMjQzNH0.Hn2k3YVrI2XgmUJ64WIH50yHteLJFaJEkOB0i3BZuDc';
+
+let dosedSupabase = null;
+let dosedUser = null;
+
+async function initAuth() {
+  try {
+    dosedSupabase = window.supabase.createClient(DOSED_SUPABASE_URL, DOSED_SUPABASE_ANON_KEY);
+    const { data: { session } } = await dosedSupabase.auth.getSession();
+    dosedUser = session ? session.user : null;
+  } catch(e) {
+    dosedUser = null;
+  }
+  updateAuthUI();
+}
+
+function updateAuthUI() {
+  const navBtn = document.getElementById('authNavBtn');
+  const mobileBtn = document.getElementById('authMobileBtn');
+  if (!navBtn || !mobileBtn) return;
+
+  if (dosedUser) {
+    navBtn.textContent = 'Dashboard';
+    navBtn.href = '/dashboard.html';
+    mobileBtn.textContent = 'Dashboard';
+    mobileBtn.href = '/dashboard.html';
+  } else {
+    navBtn.textContent = 'Login';
+    navBtn.href = '/login.html';
+    mobileBtn.textContent = 'Login';
+    mobileBtn.href = '/login.html';
+  }
+  navBtn.style.display = 'inline-flex';
+  mobileBtn.style.display = 'block';
+}
+
+function handleBuyClick(e, checkoutUrl) {
+  e.preventDefault();
+  if (dosedUser) {
+    // Logged in — go directly to checkout
+    window.open(checkoutUrl, '_blank');
+  } else {
+    // Not logged in — store checkout URL and redirect to login
+    localStorage.setItem('dosed_pending_checkout', checkoutUrl);
+    window.location.href = '/login.html?checkout=' + encodeURIComponent(checkoutUrl);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════════════════
 document.addEventListener('DOMContentLoaded', () => {
   injectFooters();
   initRouter();
+  initAuth();
 
   // Preload stacks data for country dropdown
   loadStacks();
