@@ -978,8 +978,9 @@ async function init() {
   document.getElementById('userAvatar').textContent = email.charAt(0).toUpperCase();
   document.getElementById('welcomeMsg').textContent = 'Welcome back, ' + email.split('@')[0] + '.';
 
-  // Load data
-  await Promise.all([loadPurchases(), loadTrackerLogs()]);
+  // Load data — tracker logs first, then purchases (which triggers render)
+  await loadTrackerLogs();
+  await loadPurchases();
 }
 
 // ═══════════════════════════════════════════════════════════════
