@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — DOSED</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <style>
+    /* ─── DESIGN TOKENS ─────────────────────────────────────────── */
+    :root {
+      --bg:           #0C0C0F;
+      --surface:      #141418;
+      --surface-2:    #1C1C22;
+      --surface-off:  #26262E;
+      --divider:      rgba(255,255,255,0.06);
+      --text:         #EEEEF0;
+      --muted:        #8A8A96;
+      --faint:        #55555F;
+      --primary:      #AAFF00;
+      --primary-dim:  rgba(170,255,0,0.12);
+      --secondary:    #8B5CF6;
+      --secondary-dim:rgba(139,92,246,0.12);
+      --tertiary:     #F59E0B;
+      --tertiary-dim: rgba(245,158,11,0.12);
+      --error:        #EF4444;
+      --success:      #22C55E;
+      --warning:      #F59E0B;
+      --radius-sm:    6px;
+      --radius-md:    10px;
+      --radius-lg:    14px;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+      --nav-h:        64px;
+    }
+
+    /* ─── RESET & BASE ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { cursor: pointer; font-family: var(--font-body); }
+    input, select, textarea {
+      font-family: var(--font-body);
+      background: var(--surface-2);
+      border: 1px solid var(--divider);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color .2s;
+      width: 100%;
+      font-size: 14px;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    textarea { resize: vertical; min-height: 60px; }
+    h1,h2,h3,h4,h5 { font-family: var(--font-display); line-height: 1.2; }
+
+    /* ─── NAV ───────────────────────────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: rgba(12,12,15,.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--divider);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 8px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .nav-logo span {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -.01em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: auto;
+    }
+    .nav-links a, .nav-links button {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      transition: color .2s, background .2s;
+      white-space: nowrap;
+      background: none;
+      border: none;
+    }
+    .nav-links a:hover, .nav-links button:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active { color: var(--primary); background: var(--surface-2); }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 8px;
+      margin-left: auto;
+      cursor: pointer;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all .3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--divider);
+      padding: 12px 0;
+      z-index: 999;
+      flex-direction: column;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a, .mobile-menu button {
+      display: block;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--divider);
+      transition: color .15s, background .15s;
+      background: none;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+    }
+    .mobile-menu a:last-child, .mobile-menu button:last-child { border-bottom: none; }
+    .mobile-menu a:hover, .mobile-menu button:hover { color: var(--primary); background: var(--primary-dim); }
+
+    /* ─── BUTTONS ───────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: var(--font-body);
+      border: none;
+      transition: all .2s;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #0C0C0F; }
+    .btn-primary:hover { background: #c4ff40; text-decoration: none; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(170,255,0,.25); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--divider); }
+    .btn-secondary:hover { background: var(--surface-off); text-decoration: none; border-color: rgba(255,255,255,.12); }
+    .btn-ghost { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-ghost:hover { background: var(--primary-dim); text-decoration: none; }
+    .btn-violet { background: var(--secondary); color: #fff; }
+    .btn-violet:hover { background: #7c3aed; text-decoration: none; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(139,92,246,.25); }
+    .btn-sm { padding: 7px 14px; font-size: 13px; }
+    .btn-lg { padding: 14px 28px; font-size: 16px; }
+
+    /* ─── LAYOUT ────────────────────────────────────────────────── */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .main-content {
+      padding-top: calc(var(--nav-h) + 32px);
+      padding-bottom: 60px;
+    }
+
+    /* ─── CARDS ─────────────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    /* ─── BADGES ────────────────────────────────────────────────── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+    .badge-pro { background: var(--secondary-dim); color: var(--secondary); }
+    .badge-free { background: var(--primary-dim); color: var(--primary); }
+
+    /* ─── PAGE HEADER ───────────────────────────────────────────── */
+    .page-title {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin-bottom: 6px;
+    }
+    .page-subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    /* ─── USER INFO ─────────────────────────────────────────────── */
+    .user-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+    }
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .user-email {
+      font-size: 14px;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ─── PRODUCTS PANEL ───────────────────────────────────────── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-align: center;
+    }
+    .product-card.owned {
+      border-color: rgba(170,255,0,.3);
+      background: linear-gradient(160deg, rgba(170,255,0,.04) 0%, var(--surface) 60%);
+    }
+    .product-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin: 0 auto 12px;
+    }
+    .product-icon.core { background: var(--primary-dim); }
+    .product-icon.pro { background: var(--secondary-dim); }
+    .product-icon.sub { background: var(--tertiary-dim); }
+    .product-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .product-status {
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .product-status.active { color: var(--success); }
+    .product-status.inactive { color: var(--faint); }
+
+    /* ─── STATS ROW ────────────────────────────────────────────── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--primary);
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* ─── 90-DAY GRID ──────────────────────────────────────────── */
+    .tracker-section {
+      margin-bottom: 40px;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .day-header {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--faint);
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      padding: 4px 0;
+    }
+    .day-cell {
+      aspect-ratio: 1;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--divider);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all .15s;
+      position: relative;
+      min-height: 44px;
+    }
+    .day-cell:hover {
+      border-color: var(--primary);
+      background: var(--surface-off);
+      transform: scale(1.05);
+      z-index: 2;
+    }
+    .day-cell.logged {
+      background: var(--primary-dim);
+      border-color: rgba(170,255,0,.3);
+    }
+    .day-cell.logged:hover {
+      background: rgba(170,255,0,.2);
+    }
+    .day-cell.today {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .day-cell.future {
+      opacity: 0.35;
+      cursor: default;
+    }
+    .day-cell.future:hover {
+      transform: none;
+      border-color: var(--divider);
+      background: var(--surface-2);
+    }
+    .day-num {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .day-cell.logged .day-num { color: var(--primary); }
+    .day-check {
+      font-size: 9px;
+      color: var(--primary);
+      margin-top: 1px;
+    }
+
+    /* ─── CHARTS ────────────────────────────────────────────────── */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+    .chart-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: 16px;
+    }
+    .chart-wrap {
+      position: relative;
+      height: 200px;
+    }
+
+    /* ─── PRO SECTION ──────────────────────────────────────────── */
+    .pro-section { margin-bottom: 40px; }
+    .pro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .pro-card {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .pro-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(12,12,15,.5);
+      backdrop-filter: blur(2px);
+      border-radius: inherit;
+    }
+    .pro-card-content {
+      position: relative;
+      z-index: 2;
+    }
+    .pro-card-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .pro-card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    /* ─── CTA BOX ──────────────────────────────────────────────── */
+    .cta-box {
+      background: linear-gradient(160deg, rgba(170,255,0,.06) 0%, var(--surface) 60%);
+      border: 1px solid rgba(170,255,0,.2);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .cta-box h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .cta-box p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* ─── MODAL ─────────────────────────────────────────────────── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.7);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-sm);
+      color: var(--muted);
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all .15s;
+    }
+    .modal-close:hover { color: var(--text); border-color: rgba(255,255,255,.12); }
+    .modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .modal-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 8px;
+    }
+
+    /* ─── SUPPLEMENT CHECKBOXES ─────────────────────────────────── */
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all .15s;
+      font-size: 13px;
+    }
+    .checkbox-item:hover { border-color: var(--primary); }
+    .checkbox-item.checked {
+      background: var(--primary-dim);
+      border-color: rgba(170,255,0,.3);
+      color: var(--primary);
+    }
+    .checkbox-item input[type="checkbox"] {
+      width: auto;
+      accent-color: var(--primary);
+    }
+
+    /* ─── RATING BUTTONS ───────────────────────────────────────── */
+    .rating-group {
+      display: flex;
+      gap: 6px;
+    }
+    .rating-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--divider);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rating-btn:hover { border-color: var(--primary); color: var(--text); }
+    .rating-btn.active {
+      background: var(--primary);
+      color: #0C0C0F;
+      border-color: var(--primary);
+    }
+
+    /* ─── LOADING ──────────────────────────────────────────────── */
+    .page-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 16px;
+    }
+    .spinner {
+      width: 24px; height: 24px;
+      border: 2px solid var(--divider);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ─── FOOTER ───────────────────────────────────────────────── */
+    .dash-footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--divider);
+      font-size: 12px;
+      color: var(--faint);
+    }
+    .dash-footer a { color: var(--faint); }
+    .dash-footer a:hover { color: var(--primary); }
+
+    /* ─── RESPONSIVE ───────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .products-grid { grid-template-columns: 1fr; max-width: 360px; }
+      .charts-grid { grid-template-columns: 1fr; }
+      .pro-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: 1fr; max-width: 360px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .day-grid { gap: 4px; }
+      .day-cell { min-height: 36px; }
+      .day-num { font-size: 11px; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .day-grid { gap: 3px; }
+      .day-cell { min-height: 32px; border-radius: 4px; }
+      .day-num { font-size: 10px; }
+      .day-check { font-size: 7px; }
+      .modal { padding: 20px; }
+      .checkbox-grid { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .chart-wrap { height: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ LOADING STATE ═══ -->
+<div class="page-loading" id="pageLoading">
+  <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED">
+    <rect width="36" height="36" rx="8" fill="#AAFF00"/>
+    <path d="M10 8h7c5.523 0 10 4.477 10 10s-4.477 10-10 10h-7V8zm4 4v12h3c3.314 0 6-2.686 6-6s-2.686-6-6-6h-3z" fill="#0C0C0F"/>
+  </svg>
+  <div class="spinner"></div>
+  <span style="font-size:14px;color:var(--muted)">Loading dashboard…</span>
+</div>
+
+<!-- ═══ DASHBOARD (hidden until auth) ═══ -->
+<div id="dashboardApp" style="display:none">
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a class="nav-logo" href="/">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED">
+        <rect width="36" height="36" rx="8" fill="#AAFF00"/>
+        <path d="M10 8h7c5.523 0 10 4.477 10 10s-4.477 10-10 10h-7V8zm4 4v12h3c3.314 0 6-2.686 6-6s-2.686-6-6-6h-3z" fill="#0C0C0F"/>
+      </svg>
+      <span>DOSED</span>
+    </a>
+    <div class="nav-links">
+      <a href="/dashboard.html" class="active">Dashboard</a>
+      <a href="/">Home</a>
+      <button onclick="handleLogout()" style="color:var(--muted);cursor:pointer">Logout</button>
+    </div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/dashboard.html" style="color:var(--primary)">Dashboard</a>
+    <a href="/">Home</a>
+    <button onclick="handleLogout()">Logout</button>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <div class="container">
+
+      <!-- Header -->
+      <h1 class="page-title">Your Dashboard</h1>
+      <p class="page-subtitle" id="welcomeMsg">Welcome back.</p>
+
+      <!-- User Bar -->
+      <div class="user-bar">
+        <div class="user-avatar" id="userAvatar">D</div>
+        <div class="user-email" id="userEmail">—</div>
+      </div>
+
+      <!-- Products -->
+      <div class="section-title">Your Products</div>
+      <div class="products-grid" id="productsGrid">
+        <div class="product-card" id="productCore">
+          <div class="product-icon core">📦</div>
+          <div class="product-name">DOSED Core</div>
+          <div class="product-status inactive" id="statusCore">Not purchased</div>
+        </div>
+        <div class="product-card" id="productPro">
+          <div class="product-icon pro">⚡</div>
+          <div class="product-name">DOSED Pro</div>
+          <div class="product-status inactive" id="statusPro">Not purchased</div>
+        </div>
+        <div class="product-card" id="productSub">
+          <div class="product-icon sub">🔄</div>
+          <div class="product-name">DOSED Updates</div>
+          <div class="product-status inactive" id="statusSub">Not purchased</div>
+        </div>
+      </div>
+
+      <!-- No Purchase CTA (hidden if has purchases) -->
+      <div class="cta-box" id="noPurchaseCta" style="display:none">
+        <h3>Get Started with DOSED</h3>
+        <p>Unlock the full protocol library, 90-day tracker, and EU legality database.</p>
+        <a href="https://dosed.lemonsqueezy.com/checkout/buy/35d8527b-f642-4122-a114-7bc25c5d7d9c" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">Get DOSED Core — €49 →</a>
+      </div>
+
+      <!-- 90-DAY TRACKER (Core+ only) -->
+      <div id="trackerSection" style="display:none">
+
+        <!-- Stats Row -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-value" id="statStreak">0</div>
+            <div class="stat-label">Day Streak</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statCompletion">0%</div>
+            <div class="stat-label">Completion</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statLogged">0</div>
+            <div class="stat-label">Days Logged</div>
+          </div>
+        </div>
+
+        <!-- Day Grid -->
+        <div class="tracker-section">
+          <div class="section-title">90-Day Tracker</div>
+          <div class="day-grid" id="dayGrid"></div>
+        </div>
+
+        <!-- Trend Charts -->
+        <div class="section-title">Trends (Last 30 Days)</div>
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-title">Energy Level</div>
+            <div class="chart-wrap">
+              <canvas id="energyChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Focus Level</div>
+            <div class="chart-wrap">
+              <canvas id="focusChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRO SECTION -->
+      <div class="pro-section">
+        <div class="section-title">Pro Features</div>
+        <div class="pro-grid">
+          <div class="pro-card">
+            <div class="pro-card-content">
+              <div class="pro-card-title">Stack Builder</div>
+              <div class="pro-card-desc">Build custom supplement stacks with AI-powered recommendations.</div>
+              <span class="badge badge-pro">Coming Soon — Pro</span>
+            </div>
+          </div>
+          <div class="pro-card">
+            <div class="pro-card-content">
+              <div class="pro-card-title">Advanced Analytics</div>
+              <div class="pro-card-desc">Deep insights into your optimization data with correlations and patterns.</div>
+              <span class="badge badge-pro">Coming Soon — Pro</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="dash-footer">
+    <p>© 2026 Globotics sp. z o.o. — DOSED is for informational purposes only. Not medical advice.</p>
+  </div>
+</div>
+
+<!-- ═══ LOG ENTRY MODAL ═══ -->
+<div class="modal-overlay" id="logModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 class="modal-title" id="modalTitle">Day 1</h3>
+    <p class="modal-subtitle" id="modalSubtitle">Log your daily entry</p>
+
+    <form id="logForm" onsubmit="saveLog(event)">
+      <!-- Supplements -->
+      <div class="form-group">
+        <label class="form-label">Supplements Taken</label>
+        <div class="checkbox-grid" id="supplementCheckboxes">
+          <label class="checkbox-item" data-supp="Magnesium">
+            <input type="checkbox" value="Magnesium"> Magnesium
+          </label>
+          <label class="checkbox-item" data-supp="Zinc">
+            <input type="checkbox" value="Zinc"> Zinc
+          </label>
+          <label class="checkbox-item" data-supp="Ashwagandha">
+            <input type="checkbox" value="Ashwagandha"> Ashwagandha
+          </label>
+          <label class="checkbox-item" data-supp="Creatine">
+            <input type="checkbox" value="Creatine"> Creatine
+          </label>
+          <label class="checkbox-item" data-supp="Omega-3">
+            <input type="checkbox" value="Omega-3"> Omega-3
+          </label>
+          <label class="checkbox-item" data-supp="Vitamin D">
+            <input type="checkbox" value="Vitamin D"> Vitamin D
+          </label>
+          <label class="checkbox-item" data-supp="Lion's Mane">
+            <input type="checkbox" value="Lion's Mane"> Lion's Mane
+          </label>
+          <label class="checkbox-item" data-supp="Custom">
+            <input type="checkbox" value="Custom"> Custom
+          </label>
+        </div>
+      </div>
+
+      <!-- Sleep Hours -->
+      <div class="form-group">
+        <label class="form-label" for="sleepInput">Sleep Hours</label>
+        <input type="number" id="sleepInput" min="0" max="24" step="0.5" placeholder="e.g. 7.5">
+      </div>
+
+      <!-- Energy Level -->
+      <div class="form-group">
+        <label class="form-label">Energy Level</label>
+        <div class="rating-group" id="energyRating">
+          <button type="button" class="rating-btn" data-val="1" onclick="setRating('energy',1)">1</button>
+          <button type="button" class="rating-btn" data-val="2" onclick="setRating('energy',2)">2</button>
+          <button type="button" class="rating-btn" data-val="3" onclick="setRating('energy',3)">3</button>
+          <button type="button" class="rating-btn" data-val="4" onclick="setRating('energy',4)">4</button>
+          <button type="button" class="rating-btn" data-val="5" onclick="setRating('energy',5)">5</button>
+        </div>
+      </div>
+
+      <!-- Focus Level -->
+      <div class="form-group">
+        <label class="form-label">Focus Level</label>
+        <div class="rating-group" id="focusRating">
+          <button type="button" class="rating-btn" data-val="1" onclick="setRating('focus',1)">1</button>
+          <button type="button" class="rating-btn" data-val="2" onclick="setRating('focus',2)">2</button>
+          <button type="button" class="rating-btn" data-val="3" onclick="setRating('focus',3)">3</button>
+          <button type="button" class="rating-btn" data-val="4" onclick="setRating('focus',4)">4</button>
+          <button type="button" class="rating-btn" data-val="5" onclick="setRating('focus',5)">5</button>
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <div class="form-group">
+        <label class="form-label" for="notesInput">Notes</label>
+        <textarea id="notesInput" placeholder="How did you feel today? Any observations…"></textarea>
+      </div>
+
+      <div style="display:flex;gap:10px">
+        <button type="submit" class="btn btn-primary" id="saveBtn" style="flex:1">Save Entry</button>
+        <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      </div>
+      <p id="saveMsg" style="display:none;text-align:center;margin-top:12px;font-size:13px;color:var(--success)">✓ Saved</p>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ═══════════════════════════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════════════════════════
+const SUPABASE_URL = 'https://iymmuhvoebfkqtwzilkw.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5bW11aHZvZWJma3F0d3ppbGt3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMwNTY0MzQsImV4cCI6MjA4ODYzMjQzNH0.Hn2k3YVrI2XgmUJ64WIH50yHteLJFaJEkOB0i3BZuDc';
+
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// ═══════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════
+let currentUser = null;
+let purchases = [];
+let trackerLogs = [];
+let selectedDay = null;
+let ratings = { energy: 0, focus: 0 };
+let energyChartInstance = null;
+let focusChartInstance = null;
+
+// ═══════════════════════════════════════════════════════════════
+// AUTH CHECK
+// ═══════════════════════════════════════════════════════════════
+async function init() {
+  const { data: { session } } = await sb.auth.getSession();
+
+  if (!session) {
+    window.location.href = '/login.html';
+    return;
+  }
+
+  currentUser = session.user;
+
+  // Show dashboard
+  document.getElementById('pageLoading').style.display = 'none';
+  document.getElementById('dashboardApp').style.display = 'block';
+
+  // Set user info
+  const email = currentUser.email || '';
+  document.getElementById('userEmail').textContent = email;
+  document.getElementById('userAvatar').textContent = email.charAt(0).toUpperCase();
+  document.getElementById('welcomeMsg').textContent = 'Welcome back, ' + email.split('@')[0] + '.';
+
+  // Load data
+  await Promise.all([loadPurchases(), loadTrackerLogs()]);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PURCHASES
+// ═══════════════════════════════════════════════════════════════
+async function loadPurchases() {
+  try {
+    const { data, error } = await sb
+      .from('customers')
+      .select('*')
+      .eq('email', currentUser.email)
+      .eq('active', true);
+
+    if (error) throw error;
+    purchases = data || [];
+  } catch (e) {
+    console.error('Error loading purchases:', e);
+    purchases = [];
+  }
+
+  renderProducts();
+}
+
+function hasTier(tier) {
+  return purchases.some(p => p.tier === tier);
+}
+
+function hasAnyPurchase() {
+  return purchases.length > 0;
+}
+
+function renderProducts() {
+  const tiers = ['core', 'pro', 'subscription'];
+  const tierMap = {
+    core: { cardId: 'productCore', statusId: 'statusCore' },
+    pro: { cardId: 'productPro', statusId: 'statusPro' },
+    subscription: { cardId: 'productSub', statusId: 'statusSub' }
+  };
+
+  tiers.forEach(tier => {
+    const { cardId, statusId } = tierMap[tier];
+    const card = document.getElementById(cardId);
+    const status = document.getElementById(statusId);
+
+    if (hasTier(tier)) {
+      card.classList.add('owned');
+      status.textContent = '✓ Active';
+      status.classList.remove('inactive');
+      status.classList.add('active');
+    }
+  });
+
+  // Show/hide CTA and tracker
+  if (!hasAnyPurchase()) {
+    document.getElementById('noPurchaseCta').style.display = 'block';
+  } else {
+    document.getElementById('noPurchaseCta').style.display = 'none';
+  }
+
+  // Show tracker for Core+ users
+  if (hasTier('core') || hasTier('pro')) {
+    document.getElementById('trackerSection').style.display = 'block';
+    renderDayGrid();
+    renderCharts();
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TRACKER LOGS
+// ═══════════════════════════════════════════════════════════════
+async function loadTrackerLogs() {
+  try {
+    const { data, error } = await sb
+      .from('tracker_logs')
+      .select('*')
+      .eq('user_id', currentUser.id)
+      .order('day_number', { ascending: true });
+
+    if (error) throw error;
+    trackerLogs = data || [];
+  } catch (e) {
+    console.error('Error loading tracker logs:', e);
+    trackerLogs = [];
+  }
+}
+
+function getLogForDay(dayNum) {
+  return trackerLogs.find(l => l.day_number === dayNum);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// 90-DAY GRID
+// ═══════════════════════════════════════════════════════════════
+function renderDayGrid() {
+  const grid = document.getElementById('dayGrid');
+  const loggedDays = new Set(trackerLogs.map(l => l.day_number));
+  const today = getDaysSinceStart();
+
+  // Day headers
+  const headers = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  let html = headers.map(h => `<div class="day-header">${h}</div>`).join('');
+
+  // Offset: Day 1 starts on row start (no offset needed since it's a simple 90-day grid)
+  for (let d = 1; d <= 90; d++) {
+    const isLogged = loggedDays.has(d);
+    const isToday = d === today;
+    const isFuture = d > today && today > 0;
+
+    let classes = 'day-cell';
+    if (isLogged) classes += ' logged';
+    if (isToday) classes += ' today';
+    if (isFuture) classes += ' future';
+
+    html += `
+      <div class="${classes}" onclick="${isFuture ? '' : 'openModal(' + d + ')'}" title="Day ${d}">
+        <span class="day-num">${d}</span>
+        ${isLogged ? '<span class="day-check">✓</span>' : ''}
+      </div>
+    `;
+  }
+
+  // Fill remaining cells to complete the last row
+  const remainder = 90 % 7;
+  if (remainder > 0) {
+    for (let i = 0; i < 7 - remainder; i++) {
+      html += '<div style="aspect-ratio:1"></div>';
+    }
+  }
+
+  grid.innerHTML = html;
+
+  // Update stats
+  updateStats();
+}
+
+function getDaysSinceStart() {
+  // If user has logs, calculate based on first log date.
+  // Otherwise, return 1 (they just started)
+  if (trackerLogs.length === 0) return 1;
+
+  const firstLog = trackerLogs.reduce((min, l) => {
+    const d = new Date(l.log_date);
+    return d < min ? d : min;
+  }, new Date(trackerLogs[0].log_date));
+
+  const now = new Date();
+  const diffMs = now - firstLog;
+  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24)) + 1;
+  return Math.min(Math.max(diffDays, 1), 90);
+}
+
+function updateStats() {
+  const loggedDays = trackerLogs.length;
+  const completion = Math.round((loggedDays / 90) * 100);
+
+  // Streak: count consecutive days from most recent logged day backwards
+  const loggedSet = new Set(trackerLogs.map(l => l.day_number));
+  let streak = 0;
+  const today = getDaysSinceStart();
+  for (let d = today; d >= 1; d--) {
+    if (loggedSet.has(d)) {
+      streak++;
+    } else {
+      break;
+    }
+  }
+
+  document.getElementById('statStreak').textContent = streak;
+  document.getElementById('statCompletion').textContent = completion + '%';
+  document.getElementById('statLogged').textContent = loggedDays;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CHARTS
+// ═══════════════════════════════════════════════════════════════
+function renderCharts() {
+  // Get last 30 logged entries
+  const recentLogs = [...trackerLogs]
+    .sort((a, b) => a.day_number - b.day_number)
+    .slice(-30);
+
+  const labels = recentLogs.map(l => 'D' + l.day_number);
+  const energyData = recentLogs.map(l => l.energy_level || 0);
+  const focusData = recentLogs.map(l => l.focus_level || 0);
+
+  const chartDefaults = {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      x: {
+        ticks: { color: '#55555F', font: { size: 10 } },
+        grid: { color: 'rgba(255,255,255,0.04)' },
+        border: { color: 'rgba(255,255,255,0.06)' }
+      },
+      y: {
+        min: 0,
+        max: 5,
+        ticks: { color: '#55555F', stepSize: 1, font: { size: 10 } },
+        grid: { color: 'rgba(255,255,255,0.04)' },
+        border: { color: 'rgba(255,255,255,0.06)' }
+      }
+    },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#1C1C22',
+        titleColor: '#EEEEF0',
+        bodyColor: '#8A8A96',
+        borderColor: 'rgba(255,255,255,0.06)',
+        borderWidth: 1,
+        cornerRadius: 6,
+        padding: 10
+      }
+    }
+  };
+
+  // Destroy existing charts
+  if (energyChartInstance) energyChartInstance.destroy();
+  if (focusChartInstance) focusChartInstance.destroy();
+
+  // Energy Chart
+  const eCtx = document.getElementById('energyChart').getContext('2d');
+  energyChartInstance = new Chart(eCtx, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{
+        data: energyData,
+        borderColor: '#AAFF00',
+        backgroundColor: 'rgba(170,255,0,0.08)',
+        borderWidth: 2,
+        fill: true,
+        tension: 0.35,
+        pointBackgroundColor: '#AAFF00',
+        pointBorderColor: '#0C0C0F',
+        pointBorderWidth: 2,
+        pointRadius: 3,
+        pointHoverRadius: 5
+      }]
+    },
+    options: chartDefaults
+  });
+
+  // Focus Chart
+  const fCtx = document.getElementById('focusChart').getContext('2d');
+  focusChartInstance = new Chart(fCtx, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{
+        data: focusData,
+        borderColor: '#8B5CF6',
+        backgroundColor: 'rgba(139,92,246,0.08)',
+        borderWidth: 2,
+        fill: true,
+        tension: 0.35,
+        pointBackgroundColor: '#8B5CF6',
+        pointBorderColor: '#0C0C0F',
+        pointBorderWidth: 2,
+        pointRadius: 3,
+        pointHoverRadius: 5
+      }]
+    },
+    options: chartDefaults
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════════════════════════════
+function openModal(dayNum) {
+  selectedDay = dayNum;
+  ratings = { energy: 0, focus: 0 };
+
+  document.getElementById('modalTitle').textContent = 'Day ' + dayNum;
+
+  // Calculate the date for this day
+  const startDate = getTrackerStartDate();
+  const dayDate = new Date(startDate);
+  dayDate.setDate(dayDate.getDate() + dayNum - 1);
+  document.getElementById('modalSubtitle').textContent = dayDate.toLocaleDateString('en-US', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+  });
+
+  // Reset form
+  document.querySelectorAll('#supplementCheckboxes input[type="checkbox"]').forEach(cb => {
+    cb.checked = false;
+    cb.closest('.checkbox-item').classList.remove('checked');
+  });
+  document.getElementById('sleepInput').value = '';
+  document.getElementById('notesInput').value = '';
+  document.querySelectorAll('.rating-btn').forEach(btn => btn.classList.remove('active'));
+  document.getElementById('saveMsg').style.display = 'none';
+
+  // Pre-fill if existing log
+  const existing = getLogForDay(dayNum);
+  if (existing) {
+    // Supplements
+    if (existing.supplements_taken && Array.isArray(existing.supplements_taken)) {
+      existing.supplements_taken.forEach(supp => {
+        const cb = document.querySelector(`#supplementCheckboxes input[value="${supp}"]`);
+        if (cb) {
+          cb.checked = true;
+          cb.closest('.checkbox-item').classList.add('checked');
+        }
+      });
+    }
+    // Sleep
+    if (existing.sleep_hours != null) {
+      document.getElementById('sleepInput').value = existing.sleep_hours;
+    }
+    // Energy
+    if (existing.energy_level) {
+      setRating('energy', existing.energy_level);
+    }
+    // Focus
+    if (existing.focus_level) {
+      setRating('focus', existing.focus_level);
+    }
+    // Notes
+    if (existing.notes) {
+      document.getElementById('notesInput').value = existing.notes;
+    }
+  }
+
+  document.getElementById('logModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('logModal').classList.remove('open');
+  document.body.style.overflow = '';
+  selectedDay = null;
+}
+
+function getTrackerStartDate() {
+  if (trackerLogs.length > 0) {
+    const firstLog = trackerLogs.reduce((min, l) => {
+      const d = new Date(l.log_date);
+      return d < min ? d : min;
+    }, new Date(trackerLogs[0].log_date));
+
+    const firstDayNum = trackerLogs.reduce((min, l) => Math.min(min, l.day_number), Infinity);
+    const start = new Date(firstLog);
+    start.setDate(start.getDate() - (firstDayNum - 1));
+    return start;
+  }
+  return new Date();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// RATINGS
+// ═══════════════════════════════════════════════════════════════
+function setRating(type, val) {
+  ratings[type] = val;
+  const containerId = type === 'energy' ? 'energyRating' : 'focusRating';
+  document.querySelectorAll(`#${containerId} .rating-btn`).forEach(btn => {
+    const btnVal = parseInt(btn.getAttribute('data-val'));
+    btn.classList.toggle('active', btnVal <= val);
+  });
+}
+
+// Checkbox toggle styling
+document.addEventListener('click', function(e) {
+  const item = e.target.closest('.checkbox-item');
+  if (item) {
+    const cb = item.querySelector('input[type="checkbox"]');
+    if (e.target !== cb) {
+      cb.checked = !cb.checked;
+    }
+    item.classList.toggle('checked', cb.checked);
+  }
+});
+
+// ═══════════════════════════════════════════════════════════════
+// SAVE LOG
+// ═══════════════════════════════════════════════════════════════
+async function saveLog(e) {
+  e.preventDefault();
+  if (!selectedDay || !currentUser) return;
+
+  const saveBtn = document.getElementById('saveBtn');
+  saveBtn.disabled = true;
+  saveBtn.textContent = 'Saving…';
+
+  // Gather supplements
+  const supps = [];
+  document.querySelectorAll('#supplementCheckboxes input[type="checkbox"]:checked').forEach(cb => {
+    supps.push(cb.value);
+  });
+
+  const sleepVal = document.getElementById('sleepInput').value;
+  const notesVal = document.getElementById('notesInput').value.trim();
+
+  // Calculate log_date
+  const startDate = getTrackerStartDate();
+  const logDate = new Date(startDate);
+  logDate.setDate(logDate.getDate() + selectedDay - 1);
+  const logDateStr = logDate.toISOString().split('T')[0];
+
+  const payload = {
+    user_id: currentUser.id,
+    day_number: selectedDay,
+    log_date: logDateStr,
+    supplements_taken: supps,
+    sleep_hours: sleepVal ? parseFloat(sleepVal) : null,
+    energy_level: ratings.energy || null,
+    focus_level: ratings.focus || null,
+    notes: notesVal || null
+  };
+
+  try {
+    // Check if log exists for this day
+    const existing = getLogForDay(selectedDay);
+
+    if (existing) {
+      // Update
+      const { error } = await sb
+        .from('tracker_logs')
+        .update(payload)
+        .eq('id', existing.id);
+      if (error) throw error;
+
+      // Update local state
+      Object.assign(existing, payload);
+    } else {
+      // Insert
+      const { data, error } = await sb
+        .from('tracker_logs')
+        .insert(payload)
+        .select();
+      if (error) throw error;
+      if (data && data[0]) trackerLogs.push(data[0]);
+    }
+
+    // Show success
+    document.getElementById('saveMsg').style.display = 'block';
+    renderDayGrid();
+    renderCharts();
+
+    // Close modal after brief delay
+    setTimeout(() => {
+      closeModal();
+    }, 800);
+
+  } catch (err) {
+    console.error('Save error:', err);
+    alert('Failed to save. Please try again.');
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = 'Save Entry';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LOGOUT
+// ═══════════════════════════════════════════════════════════════
+async function handleLogout() {
+  await sb.auth.signOut();
+  window.location.href = '/';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MOBILE MENU
+// ═══════════════════════════════════════════════════════════════
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Close modal on overlay click
+document.getElementById('logModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// Close modal on Escape
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+
+// ═══════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/webhooks/lemonsqueezy", "destination": "/api/webhooks/lemonsqueezy" }
+  ]
+}

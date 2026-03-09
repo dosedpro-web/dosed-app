@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logging in… — DOSED</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:           #0C0C0F;
+      --surface:      #141418;
+      --divider:      rgba(255,255,255,0.06);
+      --text:         #EEEEF0;
+      --muted:        #8A8A96;
+      --faint:        #55555F;
+      --primary:      #AAFF00;
+      --primary-dim:  rgba(170,255,0,0.12);
+      --error:        #EF4444;
+      --radius-lg:    14px;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    h1,h2,h3 { font-family: var(--font-display); line-height: 1.2; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .callback-card {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      padding: 48px 36px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+    .callback-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      text-decoration: none;
+    }
+    .callback-logo span {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -.01em;
+    }
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--divider);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      margin: 0 auto 20px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .status-text {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .status-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .error-msg {
+      color: var(--error);
+      font-size: 14px;
+      margin-top: 16px;
+      display: none;
+    }
+    .error-msg a { color: var(--primary); }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 600px 400px at 50% 30%, rgba(170,255,0,.03) 0%, transparent 70%),
+        radial-gradient(ellipse 400px 300px at 30% 70%, rgba(139,92,246,.04) 0%, transparent 60%);
+    }
+
+    @media (max-width: 480px) {
+      .callback-card { padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <div class="callback-card">
+    <a href="/" class="callback-logo">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED">
+        <rect width="36" height="36" rx="8" fill="#AAFF00"/>
+        <path d="M10 8h7c5.523 0 10 4.477 10 10s-4.477 10-10 10h-7V8zm4 4v12h3c3.314 0 6-2.686 6-6s-2.686-6-6-6h-3z" fill="#0C0C0F"/>
+      </svg>
+      <span>DOSED</span>
+    </a>
+
+    <div id="spinnerEl" class="spinner"></div>
+    <p class="status-text" id="statusText">Logging you in…</p>
+    <p class="status-sub" id="statusSub">Please wait while we verify your session.</p>
+    <p class="error-msg" id="errorMsg">
+      Something went wrong. <a href="/login.html">Try logging in again →</a>
+    </p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://iymmuhvoebfkqtwzilkw.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5bW11aHZvZWJma3F0d3ppbGt3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMwNTY0MzQsImV4cCI6MjA4ODYzMjQzNH0.Hn2k3YVrI2XgmUJ64WIH50yHteLJFaJEkOB0i3BZuDc';
+
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    async function handleCallback() {
+      try {
+        // Supabase auto-detects the hash fragments and exchanges for a session
+        const { data: { session }, error } = await supabase.auth.getSession();
+
+        if (error) throw error;
+
+        if (session) {
+          // Check for pending checkout redirect
+          const pendingCheckout = localStorage.getItem('dosed_pending_checkout');
+          if (pendingCheckout) {
+            localStorage.removeItem('dosed_pending_checkout');
+            window.location.href = pendingCheckout;
+            return;
+          }
+          // Default: redirect to dashboard
+          window.location.href = '/dashboard.html';
+        } else {
+          // No session yet — wait for auth state change
+          const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+            if (event === 'SIGNED_IN' && session) {
+              subscription.unsubscribe();
+              const pendingCheckout = localStorage.getItem('dosed_pending_checkout');
+              if (pendingCheckout) {
+                localStorage.removeItem('dosed_pending_checkout');
+                window.location.href = pendingCheckout;
+                return;
+              }
+              window.location.href = '/dashboard.html';
+            }
+          });
+
+          // Timeout after 10 seconds
+          setTimeout(() => {
+            document.getElementById('spinnerEl').style.display = 'none';
+            document.getElementById('statusText').textContent = 'Session not found';
+            document.getElementById('statusSub').textContent = '';
+            document.getElementById('errorMsg').style.display = 'block';
+          }, 10000);
+        }
+      } catch (err) {
+        console.error('Auth callback error:', err);
+        document.getElementById('spinnerEl').style.display = 'none';
+        document.getElementById('statusText').textContent = 'Login failed';
+        document.getElementById('statusSub').textContent = '';
+        document.getElementById('errorMsg').style.display = 'block';
+      }
+    }
+
+    handleCallback();
+  </script>
+</body>
+</html>
