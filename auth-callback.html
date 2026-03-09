@@ -135,12 +135,12 @@
     const SUPABASE_URL = 'https://iymmuhvoebfkqtwzilkw.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5bW11aHZvZWJma3F0d3ppbGt3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMwNTY0MzQsImV4cCI6MjA4ODYzMjQzNH0.Hn2k3YVrI2XgmUJ64WIH50yHteLJFaJEkOB0i3BZuDc';
 
-    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     async function handleCallback() {
       try {
         // Supabase auto-detects the hash fragments and exchanges for a session
-        const { data: { session }, error } = await supabase.auth.getSession();
+        const { data: { session }, error } = await sb.auth.getSession();
 
         if (error) throw error;
 
@@ -156,7 +156,7 @@
           window.location.href = '/dashboard.html';
         } else {
           // No session yet — wait for auth state change
-          const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+          const { data: { subscription } } = sb.auth.onAuthStateChange((event, session) => {
             if (event === 'SIGNED_IN' && session) {
               subscription.unsubscribe();
               const pendingCheckout = localStorage.getItem('dosed_pending_checkout');
