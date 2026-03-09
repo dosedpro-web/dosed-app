@@ -1756,6 +1756,746 @@
         padding: 24px 18px;
       }
     }
+
+    /* ═══════════════════════════════════════════════════════════════
+       PRO TOOLS — NEW STYLES
+       ═══════════════════════════════════════════════════════════════ */
+
+    /* ─── PRO TOOLS SECTION CONTAINER ──────────────────────────── */
+    .pro-tools-section { margin-bottom: 40px; }
+    .pro-tools-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .pro-tool-container {
+      background: rgba(20,20,24,0.6);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: relative;
+      transition: border-color .3s;
+    }
+    .pro-tool-container:hover {
+      border-color: rgba(255,255,255,0.1);
+    }
+    .pro-tool-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      cursor: pointer;
+      user-select: none;
+      transition: background .2s;
+    }
+    .pro-tool-header:hover {
+      background: rgba(255,255,255,0.02);
+    }
+    .pro-tool-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .pro-tool-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pro-tool-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+    .pro-tool-icon.icon-checker {
+      background: linear-gradient(135deg, rgba(34,197,94,0.15), rgba(34,197,94,0.05));
+    }
+    .pro-tool-icon.icon-checker svg { color: #22C55E; }
+    .pro-tool-icon.icon-builder {
+      background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(139,92,246,0.05));
+    }
+    .pro-tool-icon.icon-builder svg { color: #8B5CF6; }
+    .pro-tool-icon.icon-blood {
+      background: linear-gradient(135deg, rgba(239,68,68,0.15), rgba(239,68,68,0.05));
+    }
+    .pro-tool-icon.icon-blood svg { color: #EF4444; }
+    .pro-tool-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pro-tool-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .pro-tool-chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--faint);
+      transition: transform .3s cubic-bezier(0.4,0,0.2,1);
+      flex-shrink: 0;
+    }
+    .pro-tool-container.expanded .pro-tool-chevron {
+      transform: rotate(180deg);
+    }
+    .pro-tool-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s cubic-bezier(0.4,0,0.2,1);
+    }
+    .pro-tool-container.expanded .pro-tool-body {
+      max-height: 4000px;
+    }
+    .pro-tool-content {
+      padding: 0 24px 24px;
+      border-top: 1px solid var(--divider);
+    }
+
+    /* ─── LOCKED STATE ─────────────────────────────────────────── */
+    .pro-tool-locked-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 10;
+      background: rgba(12,12,15,0.7);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-radius: inherit;
+    }
+    .pro-tool-locked-overlay .lock-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: rgba(139,92,246,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pro-tool-locked-overlay .lock-badge svg {
+      width: 26px;
+      height: 26px;
+      color: var(--secondary);
+    }
+    .pro-tool-locked-overlay .lock-label {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .pro-tool-locked-overlay .lock-sub {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      max-width: 320px;
+      line-height: 1.5;
+    }
+    .pro-tool-locked-preview {
+      min-height: 200px;
+      filter: blur(4px);
+      opacity: 0.3;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ─── INTERACTION CHECKER ──────────────────────────────────── */
+    .ic-search-wrap {
+      position: relative;
+      margin-top: 20px;
+    }
+    .ic-search-wrap input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+    }
+    .ic-search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--faint);
+      pointer-events: none;
+    }
+    .ic-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-md);
+      max-height: 220px;
+      overflow-y: auto;
+      z-index: 50;
+      display: none;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    }
+    .ic-dropdown.open { display: block; }
+    .ic-dropdown-item {
+      padding: 10px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+    .ic-dropdown-item:hover {
+      background: var(--primary-dim);
+      color: var(--primary);
+    }
+    .ic-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      min-height: 36px;
+    }
+    .ic-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--divider);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      animation: fadeInUp 0.2s ease-out;
+    }
+    .ic-tag-remove {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 11px;
+      color: var(--muted);
+      transition: all .15s;
+      line-height: 1;
+    }
+    .ic-tag-remove:hover {
+      background: rgba(239,68,68,0.2);
+      color: var(--error);
+    }
+    .ic-check-btn {
+      margin-top: 16px;
+    }
+    .ic-results {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ic-result-card {
+      padding: 16px 18px;
+      border-radius: var(--radius-lg);
+      border-left: 4px solid;
+      animation: fadeInUp 0.3s ease-out;
+    }
+    .ic-result-card.ic-green {
+      background: rgba(34,197,94,0.06);
+      border-left-color: #22C55E;
+    }
+    .ic-result-card.ic-yellow {
+      background: rgba(245,158,11,0.06);
+      border-left-color: #F59E0B;
+    }
+    .ic-result-card.ic-red {
+      background: rgba(239,68,68,0.06);
+      border-left-color: #EF4444;
+    }
+    .ic-result-card.ic-blue {
+      background: rgba(56,189,248,0.06);
+      border-left-color: #38BDF8;
+    }
+    .ic-result-type {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 4px;
+    }
+    .ic-green .ic-result-type { color: #22C55E; }
+    .ic-yellow .ic-result-type { color: #F59E0B; }
+    .ic-red .ic-result-type { color: #EF4444; }
+    .ic-blue .ic-result-type { color: #38BDF8; }
+    .ic-result-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .ic-result-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ─── STACK BUILDER WIZARD ─────────────────────────────────── */
+    .sb-progress {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin: 20px 0 24px;
+    }
+    .sb-progress-step {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: all .3s;
+      background: var(--surface-off);
+      color: var(--faint);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .sb-progress-step.active {
+      background: var(--primary);
+      color: #0C0C0F;
+      border-color: var(--primary);
+      box-shadow: 0 0 12px rgba(170,255,0,0.3);
+    }
+    .sb-progress-step.done {
+      background: rgba(170,255,0,0.15);
+      color: var(--primary);
+      border-color: rgba(170,255,0,0.3);
+    }
+    .sb-progress-line {
+      flex: 1;
+      height: 2px;
+      background: var(--surface-off);
+      transition: background .3s;
+    }
+    .sb-progress-line.filled {
+      background: rgba(170,255,0,0.3);
+    }
+    .sb-step {
+      display: none;
+      animation: fadeInUp 0.3s ease-out;
+    }
+    .sb-step.active { display: block; }
+    .sb-question {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: -0.01em;
+    }
+    .sb-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 10px;
+    }
+    .sb-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 18px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: all .2s cubic-bezier(0.4,0,0.2,1);
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .sb-option:hover {
+      border-color: rgba(170,255,0,0.3);
+      background: rgba(170,255,0,0.04);
+      transform: translateY(-2px);
+    }
+    .sb-option.selected {
+      background: linear-gradient(135deg, rgba(170,255,0,0.12), rgba(170,255,0,0.04));
+      border-color: rgba(170,255,0,0.4);
+      color: var(--primary);
+      box-shadow: 0 0 12px rgba(170,255,0,0.08);
+    }
+    .sb-option-icon {
+      font-size: 24px;
+      line-height: 1;
+    }
+    .sb-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      gap: 12px;
+    }
+    .sb-select-wrap select {
+      width: 100%;
+      padding: 12px 16px;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%238A8A96' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 5.646a.5.5 0 0 1 .708 0L8 8.293l2.646-2.647a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+    }
+    .sb-multi-select {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sb-multi-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--divider);
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all .2s;
+      font-size: 13px;
+      user-select: none;
+    }
+    .sb-multi-item:hover {
+      border-color: rgba(170,255,0,0.3);
+    }
+    .sb-multi-item.selected {
+      background: linear-gradient(135deg, rgba(170,255,0,0.12), rgba(170,255,0,0.04));
+      border-color: rgba(170,255,0,0.4);
+      color: var(--primary);
+    }
+    .sb-multi-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--faint);
+      transition: all .2s;
+    }
+    .sb-multi-item.selected .sb-multi-dot {
+      background: var(--primary);
+      box-shadow: 0 0 6px rgba(170,255,0,0.4);
+    }
+
+    /* Stack Builder Results */
+    .sb-results { animation: fadeInUp 0.3s ease-out; }
+    .sb-result-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .sb-result-header h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .sb-result-header p {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    .sb-compound-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .sb-compound-card {
+      background: var(--surface-2);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+    .sb-compound-name {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .sb-compound-dose {
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .sb-compound-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sb-compound-meta span {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sb-compound-meta .timing-badge {
+      display: inline-flex;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .timing-morning { background: rgba(245,158,11,0.12); color: #F59E0B; }
+    .timing-midday { background: rgba(56,189,248,0.12); color: #38BDF8; }
+    .timing-evening { background: rgba(139,92,246,0.12); color: #8B5CF6; }
+    .timing-pre-bed { background: rgba(99,102,241,0.12); color: #6366F1; }
+    .sb-summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 18px;
+      background: var(--surface-2);
+      border-radius: var(--radius-lg);
+      margin-bottom: 16px;
+    }
+    .sb-summary-item {
+      flex: 1;
+      min-width: 140px;
+    }
+    .sb-summary-label {
+      font-size: 11px;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .sb-summary-value {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .sb-result-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    /* ─── BLOOD WORK DECODER ───────────────────────────────────── */
+    .bw-tabs {
+      display: flex;
+      gap: 4px;
+      margin: 20px 0 16px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .bw-tab {
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--font-display);
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--divider);
+      border-radius: 100px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all .2s;
+    }
+    .bw-tab:hover {
+      color: var(--text);
+      border-color: rgba(255,255,255,0.12);
+    }
+    .bw-tab.active {
+      background: var(--primary-dim);
+      color: var(--primary);
+      border-color: rgba(170,255,0,0.3);
+    }
+    .bw-search-wrap {
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .bw-search-wrap input {
+      padding-left: 42px;
+    }
+    .bw-search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--faint);
+      pointer-events: none;
+    }
+    .bw-panel { display: none; }
+    .bw-panel.active { display: block; }
+    .bw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 12px;
+    }
+    .bw-card {
+      background: var(--surface-2);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      transition: border-color .2s;
+    }
+    .bw-card:hover {
+      border-color: rgba(255,255,255,0.1);
+    }
+    .bw-card-name {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .bw-card-ranges {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .bw-range-box {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+    }
+    .bw-range-box.standard {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--divider);
+    }
+    .bw-range-box.optimal {
+      background: rgba(170,255,0,0.06);
+      border: 1px solid rgba(170,255,0,0.15);
+    }
+    .bw-range-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      font-family: var(--font-display);
+      margin-bottom: 3px;
+    }
+    .bw-range-box.standard .bw-range-label { color: var(--faint); }
+    .bw-range-box.optimal .bw-range-label { color: var(--primary); }
+    .bw-range-value {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .bw-card-why {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .bw-lab-section {
+      margin-top: 24px;
+      padding: 20px;
+      background: var(--surface-2);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--divider);
+    }
+    .bw-lab-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bw-lab-title svg {
+      width: 18px;
+      height: 18px;
+      color: var(--primary);
+    }
+    .bw-lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+    }
+    .bw-lab-item {
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.03);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+    }
+    .bw-lab-name {
+      font-weight: 600;
+      font-family: var(--font-display);
+      margin-bottom: 2px;
+    }
+    .bw-lab-desc {
+      font-size: 12px;
+      color: var(--faint);
+    }
+    .bw-schedule {
+      margin-top: 20px;
+      padding: 18px;
+      background: rgba(170,255,0,0.04);
+      border: 1px solid rgba(170,255,0,0.1);
+      border-radius: var(--radius-lg);
+    }
+    .bw-schedule-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .bw-schedule-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bw-schedule-list li {
+      font-size: 13px;
+      color: var(--muted);
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .bw-schedule-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      opacity: 0.5;
+    }
+
+    /* ─── PRO TOOLS RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 768px) {
+      .sb-options { grid-template-columns: repeat(2, 1fr); }
+      .sb-compound-grid { grid-template-columns: 1fr; }
+      .bw-grid { grid-template-columns: 1fr; }
+      .bw-card-ranges { grid-template-columns: 1fr; }
+      .bw-lab-grid { grid-template-columns: 1fr; }
+      .pro-tool-title { font-size: 15px; }
+      .pro-tool-desc { font-size: 12px; }
+      .bw-tabs { gap: 4px; }
+      .bw-tab { padding: 7px 14px; font-size: 12px; }
+      .sb-result-actions { flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .pro-tool-header { padding: 16px; }
+      .pro-tool-content { padding: 0 16px 16px; }
+      .sb-options { grid-template-columns: 1fr 1fr; }
+      .sb-option { padding: 14px 10px; font-size: 13px; }
+    }
   </style>
 </head>
 <body>
@@ -1784,6 +2524,7 @@
     </a>
     <div class="nav-links">
       <a href="/dashboard.html" class="active">Dashboard</a>
+      <a href="#proToolsSection" onclick="scrollToProTools(event)">Pro Tools</a>
       <a href="/">Home</a>
       <button onclick="handleLogout()" style="color:var(--muted);cursor:pointer">Logout</button>
     </div>
@@ -1795,6 +2536,7 @@
   <!-- Mobile Menu -->
   <div class="mobile-menu" id="mobileMenu">
     <a href="/dashboard.html" style="color:var(--primary)">Dashboard</a>
+    <a href="#proToolsSection" onclick="scrollToProTools(event)">Pro Tools</a>
     <a href="/">Home</a>
     <button onclick="handleLogout()">Logout</button>
   </div>
@@ -1965,34 +2707,103 @@
         </div>
       </div>
 
-      <!-- PRO SECTION -->
-      <div class="anim-section">
-        <div class="pro-section">
+      <!-- PRO TOOLS SECTION -->
+      <div class="anim-section" id="proToolsSection">
+        <div class="pro-tools-section">
           <div class="section-title">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            Pro Features
+            Pro Tools
+            <span class="badge badge-pro" style="margin-left:4px">PRO</span>
           </div>
-          <div class="pro-grid">
-            <div class="pro-card">
-              <div class="pro-lock">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <div class="pro-tools-grid" id="proToolsGrid">
+
+            <!-- TOOL 1: INTERACTION CHECKER -->
+            <div class="pro-tool-container expanded" id="icContainer">
+              <div class="pro-tool-header" onclick="toggleProTool('icContainer')">
+                <div class="pro-tool-header-left">
+                  <div class="pro-tool-icon icon-checker">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c1.29 0 2.52.27 3.63.76"/></svg>
+                  </div>
+                  <div>
+                    <div class="pro-tool-title">Interaction Checker</div>
+                    <div class="pro-tool-desc">Check supplement interactions, timing conflicts, and synergies</div>
+                  </div>
+                </div>
+                <svg class="pro-tool-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
               </div>
-              <div class="pro-card-content">
-                <div class="pro-card-title">Stack Builder</div>
-                <div class="pro-card-desc">Build custom supplement stacks with AI-powered recommendations.</div>
-                <span class="badge badge-pro">Coming Soon — Pro</span>
+              <div class="pro-tool-body">
+                <div class="pro-tool-content" id="icContent">
+                  <div class="ic-search-wrap">
+                    <svg class="ic-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="icSearchInput" placeholder="Search compounds (e.g. Ashwagandha, Caffeine)..." autocomplete="off">
+                    <div class="ic-dropdown" id="icDropdown"></div>
+                  </div>
+                  <div class="ic-tags" id="icTags"></div>
+                  <button class="btn btn-primary btn-sm ic-check-btn" id="icCheckBtn" onclick="runInteractionCheck()" disabled>Check Interactions (select 2+)</button>
+                  <div class="ic-results" id="icResults"></div>
+                </div>
               </div>
             </div>
-            <div class="pro-card">
-              <div class="pro-lock">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+
+            <!-- TOOL 2: STACK BUILDER -->
+            <div class="pro-tool-container" id="sbContainer">
+              <div class="pro-tool-header" onclick="toggleProTool('sbContainer')">
+                <div class="pro-tool-header-left">
+                  <div class="pro-tool-icon icon-builder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                  </div>
+                  <div>
+                    <div class="pro-tool-title">Personal Stack Builder</div>
+                    <div class="pro-tool-desc">10-step wizard for a personalized supplement stack</div>
+                  </div>
+                </div>
+                <svg class="pro-tool-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
               </div>
-              <div class="pro-card-content">
-                <div class="pro-card-title">Advanced Analytics</div>
-                <div class="pro-card-desc">Deep insights into your optimization data with correlations and patterns.</div>
-                <span class="badge badge-pro">Coming Soon — Pro</span>
+              <div class="pro-tool-body">
+                <div class="pro-tool-content" id="sbContent">
+                  <div class="sb-progress" id="sbProgress"></div>
+                  <div id="sbSteps"></div>
+                  <div id="sbResults" style="display:none"></div>
+                </div>
               </div>
             </div>
+
+            <!-- TOOL 3: BLOOD WORK DECODER -->
+            <div class="pro-tool-container" id="bwContainer">
+              <div class="pro-tool-header" onclick="toggleProTool('bwContainer')">
+                <div class="pro-tool-header-left">
+                  <div class="pro-tool-icon icon-blood">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                  </div>
+                  <div>
+                    <div class="pro-tool-title">Blood Work Decoder</div>
+                    <div class="pro-tool-desc">Biomarker reference with optimal ranges and EU lab finder</div>
+                  </div>
+                </div>
+                <svg class="pro-tool-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="pro-tool-body">
+                <div class="pro-tool-content" id="bwContent">
+                  <div class="bw-tabs" id="bwTabs"></div>
+                  <div class="bw-search-wrap">
+                    <svg class="bw-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="bwSearchInput" placeholder="Search biomarkers..." oninput="filterBiomarkers()">
+                  </div>
+                  <div id="bwPanels"></div>
+                  <div class="bw-lab-section" id="bwLabSection"></div>
+                  <div class="bw-schedule">
+                    <div class="bw-schedule-title">Recommended Testing Schedule</div>
+                    <ul class="bw-schedule-list">
+                      <li><strong>Before starting any stack:</strong> Essential + Metabolic panel (baseline)</li>
+                      <li><strong>After 90 days:</strong> Re-test key markers to measure changes</li>
+                      <li><strong>Every 6 months:</strong> Full panel review</li>
+                      <li><strong>Annually:</strong> Complete panel including Advanced markers</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
@@ -2233,6 +3044,9 @@ function renderProducts() {
 
   // Render library and upgrade CTAs
   renderLibrary();
+
+  // Render Pro Tools (gated)
+  renderProTools();
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -2922,6 +3736,809 @@ async function saveLog(e) {
 }
 
 // ═══════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
+// PRO TOOLS — NAV HELPER
+// ═══════════════════════════════════════════════════════════════
+function scrollToProTools(e) {
+  e.preventDefault();
+  const section = document.getElementById('proToolsSection');
+  if (section) {
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  // Close mobile menu if open
+  const mm = document.getElementById('mobileMenu');
+  if (mm) mm.classList.remove('open');
+}
+
+function toggleProTool(containerId) {
+  const el = document.getElementById(containerId);
+  if (el) el.classList.toggle('expanded');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PRO TOOLS — GATING & RENDER
+// ═══════════════════════════════════════════════════════════════
+function renderProTools() {
+  const isPro = hasTier('pro');
+  const containers = ['icContainer', 'sbContainer', 'bwContainer'];
+  const lockSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+  const proCheckoutUrl = 'https://dosed.lemonsqueezy.com/checkout/buy/ed0cc2a5-179d-4674-ac9f-86987a789052';
+
+  // Remove any existing lock overlays
+  document.querySelectorAll('.pro-tool-locked-overlay').forEach(el => el.remove());
+
+  if (!isPro) {
+    const descriptions = {
+      icContainer: 'Check interactions between supplements, timing conflicts, and synergistic combos.',
+      sbContainer: 'Answer 10 questions and get a fully personalized supplement stack recommendation.',
+      bwContainer: 'Comprehensive biomarker reference with optimal ranges and European lab finder.'
+    };
+    containers.forEach(id => {
+      const container = document.getElementById(id);
+      if (!container) return;
+      container.classList.remove('expanded');
+      // Prevent expand
+      const header = container.querySelector('.pro-tool-header');
+      if (header) header.onclick = null;
+      // Add lock overlay
+      const overlay = document.createElement('div');
+      overlay.className = 'pro-tool-locked-overlay';
+      overlay.innerHTML = `
+        <div class="lock-badge">${lockSvg}</div>
+        <div class="lock-label">Upgrade to Pro</div>
+        <div class="lock-sub">${descriptions[id]}</div>
+        <a href="${proCheckoutUrl}" class="btn btn-violet" target="_blank" rel="noopener noreferrer">Unlock Pro Tools — €99 →</a>
+      `;
+      container.appendChild(overlay);
+    });
+  } else {
+    // Ensure tools are functional
+    containers.forEach(id => {
+      const container = document.getElementById(id);
+      if (!container) return;
+      const header = container.querySelector('.pro-tool-header');
+      if (header) header.onclick = function() { toggleProTool(id); };
+    });
+    // Init tools
+    initInteractionChecker();
+    initStackBuilder();
+    initBloodWorkDecoder();
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TOOL 1: INTERACTION CHECKER
+// ═══════════════════════════════════════════════════════════════
+const IC_COMPOUNDS = [
+  'Ashwagandha','Alpha-GPC','Apigenin','B-Complex','Bacopa Monnieri','Biotin','Black Pepper','Caffeine','Calcium',
+  'CDP-Choline','CoQ10','Collagen','Creatine','Curcumin','GABA','Glutamine','Glycine',
+  'Iron','L-Theanine','L-Tyrosine','Lion\'s Mane','Magnesium Glycinate','Magnesium L-Threonate',
+  'Melatonin','NMN','Omega-3','Phosphatidylserine','Probiotics','Resveratrol','Rhodiola Rosea',
+  'Saffron','Shilajit','St. John\'s Wort','Tart Cherry Extract','Taurine','Tongkat Ali',
+  'Vitamin D3','Vitamin K2','Zinc','5-HTP'
+].sort();
+
+const IC_DATABASE = {
+  contraindications: [
+    { compounds: ['Ashwagandha','Thyroid medications'], title: 'Ashwagandha + Thyroid Meds', desc: 'Ashwagandha may alter thyroid hormone levels. Consult your doctor before combining.' },
+    { compounds: ['Ashwagandha','Immunosuppressants'], title: 'Ashwagandha + Immunosuppressants', desc: 'Ashwagandha may boost immune activity, potentially counteracting immunosuppressive drugs.' },
+    { compounds: ['Saffron','SSRIs'], title: 'Saffron + SSRIs/MAOIs', desc: 'Risk of serotonin syndrome. Do not combine without medical supervision.' },
+    { compounds: ['Saffron','MAOIs'], title: 'Saffron + MAOIs', desc: 'Risk of serotonin syndrome. Do not combine without medical supervision.' },
+    { compounds: ['L-Tyrosine','MAOIs'], title: 'L-Tyrosine + MAOIs', desc: 'Hypertensive crisis risk. L-Tyrosine is a dopamine/norepinephrine precursor — dangerous with MAOIs.' },
+    { compounds: ['L-Tyrosine','Thyroid medications'], title: 'L-Tyrosine + Thyroid Meds', desc: 'L-Tyrosine is a thyroid hormone precursor and may alter thyroid levels.' },
+    { compounds: ['Iron','Calcium'], title: 'Iron + Calcium', desc: 'Calcium significantly blocks iron absorption. Always separate by at least 2 hours.' },
+    { compounds: ['St. John\'s Wort','SSRIs'], title: 'St. John\'s Wort + SSRIs', desc: 'Serious risk of serotonin syndrome. Never combine these.' },
+    { compounds: ['5-HTP','SSRIs'], title: '5-HTP + SSRIs', desc: 'Both increase serotonin. Combining creates risk of serotonin syndrome.' },
+    { compounds: ['Melatonin','Immunosuppressants'], title: 'Melatonin + Immunosuppressants', desc: 'Melatonin has immunomodulatory effects that may interfere with immunosuppressive therapy.' }
+  ],
+  timing: [
+    { compounds: ['Iron','Caffeine'], title: 'Iron + Caffeine', desc: 'Caffeine blocks iron absorption. Take iron at least 2 hours apart from coffee or caffeine supplements.' },
+    { compounds: ['Iron','Zinc'], title: 'Iron + Zinc', desc: 'Iron and zinc compete for the same absorption pathway. Take at different meals.' },
+    { compounds: ['Iron','Calcium'], title: 'Iron + Calcium', desc: 'Separate by at least 2 hours. Calcium significantly reduces iron absorption.' },
+    { compounds: ['Magnesium Glycinate','Iron'], title: 'Magnesium + Iron', desc: 'Magnesium can interfere with iron absorption. Separate by 2+ hours.' },
+    { compounds: ['Magnesium L-Threonate','Iron'], title: 'Magnesium + Iron', desc: 'Magnesium can interfere with iron absorption. Separate by 2+ hours.' },
+    { compounds: ['Zinc','Copper'], title: 'Zinc + Copper', desc: 'Long-term zinc supplementation depletes copper. Consider a copper supplement or take at different times.' },
+    { compounds: ['Vitamin D3','Vitamin K2'], title: 'Vitamin D3 + Vitamin K2', desc: 'Take together — synergistic. K2 directs calcium to bones and away from arteries.' },
+    { compounds: ['B-Complex'], title: 'B-Complex — Timing Note', desc: 'Take B vitamins in the morning only. Taking them in the evening can disrupt sleep.' },
+    { compounds: ['Rhodiola Rosea'], title: 'Rhodiola — Timing Note', desc: 'Take on an empty stomach in the morning for best absorption and effect.' },
+    { compounds: ['NMN'], title: 'NMN — Timing Note', desc: 'Take in the morning, sublingual for best absorption. Pairs well with morning routines.' },
+    { compounds: ['Creatine','Caffeine'], title: 'Creatine + Caffeine', desc: 'Some research suggests caffeine may blunt creatine uptake, but overall the combination is generally safe and effective.' }
+  ],
+  synergies: [
+    { compounds: ['Caffeine','L-Theanine'], title: 'Caffeine + L-Theanine', desc: 'Gold standard nootropic combo. L-Theanine smooths caffeine jitters while preserving focus and alertness.' },
+    { compounds: ['Vitamin D3','Vitamin K2'], title: 'Vitamin D3 + K2', desc: 'Always pair D3 with K2. K2 directs calcium to bones, preventing arterial calcification.' },
+    { compounds: ['NMN','Resveratrol'], title: 'NMN + Resveratrol', desc: 'Sirtuin activation synergy. Resveratrol activates sirtuins, NMN provides the NAD+ fuel they need.' },
+    { compounds: ['Curcumin','Black Pepper'], title: 'Curcumin + Black Pepper/Piperine', desc: 'Piperine increases curcumin bioavailability by up to 2000%. Always pair them.' },
+    { compounds: ['Omega-3','Curcumin'], title: 'Omega-3 + Curcumin', desc: 'Powerful anti-inflammatory synergy. Both target different inflammatory pathways.' },
+    { compounds: ['CoQ10','NMN'], title: 'CoQ10 + NMN', desc: 'Mitochondrial support synergy. CoQ10 aids electron transport, NMN boosts NAD+ for energy production.' },
+    { compounds: ['Magnesium Glycinate','B-Complex'], title: 'Magnesium + B6 (in B-Complex)', desc: 'B6 enhances magnesium absorption and cellular uptake.' },
+    { compounds: ['Magnesium L-Threonate','B-Complex'], title: 'Magnesium + B6 (in B-Complex)', desc: 'B6 enhances magnesium absorption and cellular uptake.' },
+    { compounds: ['Lion\'s Mane','Caffeine'], title: 'Lion\'s Mane + Nootropics', desc: 'Lion\'s Mane supports neurogenesis via NGF, complementing the acute effects of other nootropics.' },
+    { compounds: ['Lion\'s Mane','L-Theanine'], title: 'Lion\'s Mane + L-Theanine', desc: 'Complementary mechanisms — Lion\'s Mane for long-term neuroplasticity, L-Theanine for calm focus.' },
+    { compounds: ['Lion\'s Mane','Alpha-GPC'], title: 'Lion\'s Mane + Alpha-GPC', desc: 'NGF support plus acetylcholine precursor — strong cognitive stack.' },
+    { compounds: ['Lion\'s Mane','Bacopa Monnieri'], title: 'Lion\'s Mane + Bacopa', desc: 'Complementary neuroplasticity mechanisms. Both support long-term cognitive function.' }
+  ],
+  notes: [
+    { compounds: ['Alpha-GPC'], title: 'Alpha-GPC — Regional Note', desc: 'Alpha-GPC is prescription-only in Italy and France. Use CDP-Choline as a legal alternative in those countries.' },
+    { compounds: ['NMN'], title: 'NMN — EU Status', desc: 'NMN\'s EU novel food status is evolving. Verify current legality in your country before purchasing.' },
+    { compounds: ['Ashwagandha'], title: 'Ashwagandha — Cycling', desc: 'Cycle 8 weeks on, 2 weeks off to prevent receptor downregulation and maintain effectiveness.' },
+    { compounds: ['Rhodiola Rosea'], title: 'Rhodiola — Cycling', desc: 'Cycle 5 days on, 2 days off. Rhodiola is an adaptogen that works best with periodic breaks.' },
+    { compounds: ['Tongkat Ali'], title: 'Tongkat Ali — Cycling', desc: 'Cycle 5 days on, 2 days off for optimal hormonal support without desensitization.' },
+    { compounds: ['Creatine'], title: 'Creatine — Universal Safety', desc: 'Creatine is safe with virtually everything. Most researched supplement in history with an excellent safety profile.' }
+  ]
+};
+
+let icSelectedCompounds = [];
+
+function initInteractionChecker() {
+  const searchInput = document.getElementById('icSearchInput');
+  const dropdown = document.getElementById('icDropdown');
+  if (!searchInput || !dropdown) return;
+
+  searchInput.addEventListener('input', function() {
+    const val = this.value.toLowerCase().trim();
+    if (val.length < 1) { dropdown.classList.remove('open'); return; }
+    const matches = IC_COMPOUNDS.filter(c => c.toLowerCase().includes(val) && !icSelectedCompounds.includes(c));
+    if (matches.length === 0) { dropdown.classList.remove('open'); return; }
+    dropdown.innerHTML = matches.slice(0, 8).map(c => `<div class="ic-dropdown-item" onclick="selectICCompound('${c.replace(/'/g, "\\'")}')">${c}</div>`).join('');
+    dropdown.classList.add('open');
+  });
+
+  searchInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const firstItem = dropdown.querySelector('.ic-dropdown-item');
+      if (firstItem) firstItem.click();
+    }
+  });
+
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.ic-search-wrap')) {
+      dropdown.classList.remove('open');
+    }
+  });
+}
+
+function selectICCompound(name) {
+  if (icSelectedCompounds.includes(name)) return;
+  icSelectedCompounds.push(name);
+  renderICTags();
+  document.getElementById('icSearchInput').value = '';
+  document.getElementById('icDropdown').classList.remove('open');
+  updateICButton();
+}
+
+function removeICCompound(name) {
+  icSelectedCompounds = icSelectedCompounds.filter(c => c !== name);
+  renderICTags();
+  updateICButton();
+  document.getElementById('icResults').innerHTML = '';
+}
+
+function renderICTags() {
+  const container = document.getElementById('icTags');
+  container.innerHTML = icSelectedCompounds.map(c => `<div class="ic-tag">${c}<span class="ic-tag-remove" onclick="removeICCompound('${c.replace(/'/g, "\\'")}')">&times;</span></div>`).join('');
+}
+
+function updateICButton() {
+  const btn = document.getElementById('icCheckBtn');
+  if (icSelectedCompounds.length >= 2) {
+    btn.disabled = false;
+    btn.textContent = 'Check Interactions (' + icSelectedCompounds.length + ' selected)';
+  } else {
+    btn.disabled = true;
+    btn.textContent = 'Check Interactions (select 2+)';
+  }
+}
+
+function normalizeCompound(name) {
+  const n = name.toLowerCase();
+  if (n.includes('magnesium')) return 'magnesium';
+  if (n.includes('lion')) return 'lion\'s mane';
+  return n;
+}
+
+function compoundsMatch(dbCompounds, selected) {
+  // Check if all compounds in the DB entry exist in the selected list
+  if (dbCompounds.length === 1) {
+    return selected.some(s => normalizeCompound(s) === normalizeCompound(dbCompounds[0]) || s.toLowerCase().includes(dbCompounds[0].toLowerCase()) || dbCompounds[0].toLowerCase().includes(s.toLowerCase()));
+  }
+  return dbCompounds.every(dc => selected.some(s => normalizeCompound(s) === normalizeCompound(dc) || s.toLowerCase().includes(dc.toLowerCase()) || dc.toLowerCase().includes(s.toLowerCase())));
+}
+
+function runInteractionCheck() {
+  const results = [];
+  const selected = icSelectedCompounds;
+
+  // Check contraindications
+  IC_DATABASE.contraindications.forEach(item => {
+    if (compoundsMatch(item.compounds, selected)) {
+      results.push({ type: 'red', label: 'Warning', title: item.title, desc: item.desc });
+    }
+  });
+
+  // Check timing
+  IC_DATABASE.timing.forEach(item => {
+    if (compoundsMatch(item.compounds, selected)) {
+      results.push({ type: 'yellow', label: 'Timing Note', title: item.title, desc: item.desc });
+    }
+  });
+
+  // Check synergies
+  IC_DATABASE.synergies.forEach(item => {
+    if (compoundsMatch(item.compounds, selected)) {
+      results.push({ type: 'green', label: 'Synergy', title: item.title, desc: item.desc });
+    }
+  });
+
+  // Check notes
+  IC_DATABASE.notes.forEach(item => {
+    if (compoundsMatch(item.compounds, selected)) {
+      results.push({ type: 'blue', label: 'Info', title: item.title, desc: item.desc });
+    }
+  });
+
+  // If no interactions found
+  if (results.length === 0) {
+    results.push({ type: 'green', label: 'All Clear', title: 'No known interactions', desc: 'No significant interactions found between your selected compounds. Always start new supplements one at a time to monitor individual effects.' });
+  }
+
+  const container = document.getElementById('icResults');
+  container.innerHTML = results.map(r => `
+    <div class="ic-result-card ic-${r.type}">
+      <div class="ic-result-type">${r.label}</div>
+      <div class="ic-result-title">${r.title}</div>
+      <div class="ic-result-desc">${r.desc}</div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TOOL 2: PERSONAL STACK BUILDER
+// ═══════════════════════════════════════════════════════════════
+const SB_COUNTRIES = ["Austria","Belgium","Bulgaria","Croatia","Czech Republic","Denmark","Estonia","Finland","France","Germany","Greece","Hungary","Ireland","Italy","Latvia","Lithuania","Netherlands","Norway","Poland","Portugal","Romania","Slovakia","Slovenia","Spain","Sweden","Switzerland","United Kingdom"];
+
+const SB_CURRENT_SUPPS = ['Magnesium','Zinc','Omega-3','Vitamin D','Creatine','Ashwagandha','Lion\'s Mane','B-Complex','Iron','Probiotics','CoQ10','Caffeine/Coffee','Melatonin','Collagen','L-Theanine'];
+
+const SB_QUESTIONS = [
+  { id: 'goal', question: 'What is your primary goal?', type: 'single', options: [
+    { value: 'focus', label: 'Focus', icon: '🧠' },
+    { value: 'sleep', label: 'Sleep', icon: '🌙' },
+    { value: 'energy', label: 'Energy', icon: '⚡' },
+    { value: 'mood', label: 'Mood', icon: '☀️' },
+    { value: 'longevity', label: 'Longevity', icon: '🧬' }
+  ]},
+  { id: 'goal2', question: 'Any secondary goal?', type: 'single-dynamic' },
+  { id: 'budget', question: 'What is your monthly budget?', type: 'single', options: [
+    { value: 'budget', label: '€15–25/mo', icon: '💰' },
+    { value: 'mid', label: '€30–50/mo', icon: '💎' },
+    { value: 'premium', label: '€60–100/mo', icon: '👑' },
+    { value: 'premium', label: '€100+/mo', icon: '🚀' }
+  ]},
+  { id: 'country', question: 'Which country are you in?', type: 'select', options: SB_COUNTRIES },
+  { id: 'experience', question: 'Your experience level?', type: 'single', options: [
+    { value: 'beginner', label: 'Beginner', icon: '🌱' },
+    { value: 'intermediate', label: 'Intermediate', icon: '📊' },
+    { value: 'advanced', label: 'Advanced', icon: '🔬' }
+  ]},
+  { id: 'currentSupps', question: 'Which supplements do you currently take?', type: 'multi', options: SB_CURRENT_SUPPS },
+  { id: 'sensitivity', question: 'Any sensitivities?', type: 'single', options: [
+    { value: 'none', label: 'None', icon: '✅' },
+    { value: 'caffeine', label: 'Caffeine Sensitive', icon: '☕' },
+    { value: 'stimulant', label: 'Stimulant Sensitive', icon: '⚡' },
+    { value: 'stomach', label: 'Stomach Sensitive', icon: '🫃' }
+  ]},
+  { id: 'sleep', question: 'How is your sleep quality?', type: 'single', options: [
+    { value: 'great', label: 'Great', icon: '😴' },
+    { value: 'ok', label: 'OK', icon: '😐' },
+    { value: 'poor', label: 'Poor', icon: '😫' },
+    { value: 'terrible', label: 'Terrible', icon: '💀' }
+  ]},
+  { id: 'stress', question: 'Your stress level?', type: 'single', options: [
+    { value: 'low', label: 'Low', icon: '🧘' },
+    { value: 'moderate', label: 'Moderate', icon: '😤' },
+    { value: 'high', label: 'High', icon: '🔥' },
+    { value: 'very_high', label: 'Very High', icon: '🌋' }
+  ]},
+  { id: 'age', question: 'Your age range?', type: 'single', options: [
+    { value: '18-25', label: '18–25', icon: '🎓' },
+    { value: '26-35', label: '26–35', icon: '💼' },
+    { value: '36-45', label: '36–45', icon: '🏋️' },
+    { value: '46-55', label: '46–55', icon: '🧭' }
+  ]}
+];
+
+let sbCurrentStep = 0;
+let sbAnswers = {};
+
+// Stacks data embedded from stacks.json
+let sbStacksData = null;
+
+function initStackBuilder() {
+  // Load stacks data
+  fetch('/data/stacks.json')
+    .then(r => r.json())
+    .then(data => { sbStacksData = data; })
+    .catch(() => { sbStacksData = null; });
+
+  sbCurrentStep = 0;
+  sbAnswers = {};
+  renderSBProgress();
+  renderSBStep();
+}
+
+function renderSBProgress() {
+  const container = document.getElementById('sbProgress');
+  let html = '';
+  for (let i = 0; i < 10; i++) {
+    const cls = i < sbCurrentStep ? 'done' : (i === sbCurrentStep ? 'active' : '');
+    html += `<div class="sb-progress-step ${cls}">${i+1}</div>`;
+    if (i < 9) {
+      html += `<div class="sb-progress-line ${i < sbCurrentStep ? 'filled' : ''}"></div>`;
+    }
+  }
+  container.innerHTML = html;
+}
+
+function renderSBStep() {
+  const stepsContainer = document.getElementById('sbSteps');
+  const resultsContainer = document.getElementById('sbResults');
+  resultsContainer.style.display = 'none';
+  stepsContainer.style.display = 'block';
+
+  const q = SB_QUESTIONS[sbCurrentStep];
+  let html = `<div class="sb-step active"><div class="sb-question">${q.question}</div>`;
+
+  if (q.type === 'single') {
+    html += '<div class="sb-options">';
+    q.options.forEach(opt => {
+      const sel = sbAnswers[q.id] === opt.value ? 'selected' : '';
+      html += `<div class="sb-option ${sel}" onclick="sbSelectOption('${q.id}','${opt.value}')">`
+        + `<span class="sb-option-icon">${opt.icon}</span>${opt.label}</div>`;
+    });
+    html += '</div>';
+  } else if (q.type === 'single-dynamic') {
+    // Secondary goal = all goals minus primary
+    const primaryGoal = sbAnswers.goal || '';
+    const allGoals = [
+      { value: 'focus', label: 'Focus', icon: '🧠' },
+      { value: 'sleep', label: 'Sleep', icon: '🌙' },
+      { value: 'energy', label: 'Energy', icon: '⚡' },
+      { value: 'mood', label: 'Mood', icon: '☀️' },
+      { value: 'longevity', label: 'Longevity', icon: '🧬' },
+      { value: 'none', label: 'None', icon: '➖' }
+    ].filter(g => g.value !== primaryGoal);
+    html += '<div class="sb-options">';
+    allGoals.forEach(opt => {
+      const sel = sbAnswers[q.id] === opt.value ? 'selected' : '';
+      html += `<div class="sb-option ${sel}" onclick="sbSelectOption('${q.id}','${opt.value}')">`
+        + `<span class="sb-option-icon">${opt.icon}</span>${opt.label}</div>`;
+    });
+    html += '</div>';
+  } else if (q.type === 'select') {
+    html += '<div class="sb-select-wrap"><select onchange="sbSelectOption(\'' + q.id + '\', this.value)">';
+    html += '<option value="">Select your country...</option>';
+    q.options.forEach(c => {
+      const sel = sbAnswers[q.id] === c ? 'selected' : '';
+      html += `<option value="${c}" ${sel}>${c}</option>`;
+    });
+    html += '</select></div>';
+  } else if (q.type === 'multi') {
+    const current = sbAnswers[q.id] || [];
+    html += '<div class="sb-multi-select">';
+    q.options.forEach(opt => {
+      const sel = current.includes(opt) ? 'selected' : '';
+      html += `<div class="sb-multi-item ${sel}" onclick="sbToggleMulti('${q.id}','${opt.replace(/'/g, "\\'")}')">`
+        + `<span class="sb-multi-dot"></span>${opt}</div>`;
+    });
+    html += '</div>';
+  }
+
+  // Nav buttons
+  html += '<div class="sb-nav">';
+  if (sbCurrentStep > 0) {
+    html += '<button class="btn btn-secondary btn-sm" onclick="sbPrev()">Back</button>';
+  } else {
+    html += '<div></div>';
+  }
+  if (sbCurrentStep < 9) {
+    const canNext = q.type === 'multi' || sbAnswers[q.id];
+    html += `<button class="btn btn-primary btn-sm" onclick="sbNext()" ${canNext ? '' : 'disabled'} id="sbNextBtn">Next</button>`;
+  } else {
+    html += '<button class="btn btn-primary btn-sm" onclick="sbGenerateResult()" id="sbNextBtn">Generate My Stack</button>';
+  }
+  html += '</div></div>';
+
+  stepsContainer.innerHTML = html;
+}
+
+function sbSelectOption(qId, value) {
+  sbAnswers[qId] = value;
+  renderSBStep();
+  // Auto-advance for single selects after brief delay
+  const q = SB_QUESTIONS[sbCurrentStep];
+  if (q.type === 'single' || q.type === 'single-dynamic') {
+    setTimeout(() => { if (sbCurrentStep < 9) sbNext(); }, 300);
+  }
+}
+
+function sbToggleMulti(qId, value) {
+  if (!sbAnswers[qId]) sbAnswers[qId] = [];
+  const idx = sbAnswers[qId].indexOf(value);
+  if (idx >= 0) sbAnswers[qId].splice(idx, 1);
+  else sbAnswers[qId].push(value);
+  renderSBStep();
+}
+
+function sbNext() {
+  if (sbCurrentStep < 9) {
+    sbCurrentStep++;
+    renderSBProgress();
+    renderSBStep();
+  }
+}
+
+function sbPrev() {
+  if (sbCurrentStep > 0) {
+    sbCurrentStep--;
+    renderSBProgress();
+    renderSBStep();
+  }
+}
+
+function sbGenerateResult() {
+  const goal = sbAnswers.goal || 'focus';
+  const budget = sbAnswers.budget || 'mid';
+  const country = sbAnswers.country || '';
+  const sensitivity = sbAnswers.sensitivity || 'none';
+  const sleepQuality = sbAnswers.sleep || 'ok';
+  const stressLevel = sbAnswers.stress || 'moderate';
+  const experience = sbAnswers.experience || 'intermediate';
+  const currentSupps = sbAnswers.currentSupps || [];
+
+  // Find matching stack
+  let stacks = [];
+  if (sbStacksData && sbStacksData.stacks) {
+    stacks = sbStacksData.stacks;
+  }
+
+  let match = stacks.find(s => s.goal === goal && s.budget === budget);
+  if (!match) match = stacks.find(s => s.goal === goal && s.budget === 'mid');
+  if (!match) match = stacks.find(s => s.goal === goal);
+  if (!match) match = stacks[0];
+
+  if (!match) {
+    document.getElementById('sbResults').innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px 0">Unable to generate recommendation. Please try again.</p>';
+    document.getElementById('sbResults').style.display = 'block';
+    document.getElementById('sbSteps').style.display = 'none';
+    return;
+  }
+
+  // Clone compounds for modification
+  let compounds = JSON.parse(JSON.stringify(match.compounds));
+  let warnings = [match.warnings];
+  let cycling = match.cycling;
+
+  // Apply modifications
+  // Caffeine sensitive → remove caffeine compounds
+  if (sensitivity === 'caffeine' || sensitivity === 'stimulant') {
+    compounds = compounds.filter(c => !c.name.toLowerCase().includes('caffeine'));
+    warnings.push('Caffeine has been removed from your stack due to sensitivity.');
+  }
+
+  // Stomach sensitive → add notes
+  if (sensitivity === 'stomach') {
+    compounds.forEach(c => {
+      if (c.timing && c.timing.includes('empty stomach')) {
+        c.timing = c.timing.replace('empty stomach', 'with food');
+        c.notes = (c.notes || '') + ' (Modified: take with food due to stomach sensitivity)';
+      }
+    });
+    warnings.push('Timings adjusted for stomach sensitivity — all compounds set to take with food.');
+  }
+
+  // Italy/France → replace Alpha-GPC with CDP-Choline
+  if (country === 'Italy' || country === 'France') {
+    compounds = compounds.map(c => {
+      if (c.name.toLowerCase().includes('alpha-gpc')) {
+        return { ...c, name: 'CDP-Choline', dose: '250mg', notes: 'Replacement for Alpha-GPC (prescription in ' + country + ')' };
+      }
+      return c;
+    });
+  }
+
+  // Poor/terrible sleep + goal isn't sleep → add magnesium
+  if ((sleepQuality === 'poor' || sleepQuality === 'terrible') && goal !== 'sleep') {
+    const hasMag = compounds.some(c => c.name.toLowerCase().includes('magnesium'));
+    if (!hasMag) {
+      compounds.push({
+        name: 'Magnesium Glycinate',
+        dose: '400mg',
+        timing: '60 min before bed',
+        slot: 'pre-bed',
+        notes: 'Added for sleep support based on your poor sleep quality'
+      });
+    }
+  }
+
+  // High stress → add ashwagandha
+  if ((stressLevel === 'high' || stressLevel === 'very_high') && goal !== 'mood') {
+    const hasAshwa = compounds.some(c => c.name.toLowerCase().includes('ashwagandha'));
+    if (!hasAshwa) {
+      compounds.push({
+        name: 'Ashwagandha (KSM-66)',
+        dose: '300mg',
+        timing: 'evening',
+        slot: 'evening',
+        notes: 'Added for stress management. Cycle 8 weeks on / 2 off.'
+      });
+      cycling += ' Ashwagandha: 8 weeks on / 2 off.';
+    }
+  }
+
+  // Remove duplicates with current supplements
+  const currentLower = currentSupps.map(s => s.toLowerCase());
+  compounds = compounds.filter(c => {
+    const cName = c.name.toLowerCase();
+    return !currentLower.some(cs => cName.includes(cs.toLowerCase()) || cs.toLowerCase().includes(cName.split(' ')[0].toLowerCase()));
+  });
+
+  // Beginner → simplify (max 4 compounds)
+  if (experience === 'beginner' && compounds.length > 4) {
+    compounds = compounds.slice(0, 4);
+    warnings.push('Stack simplified for beginner level. Add more compounds one at a time after 2 weeks each.');
+  }
+
+  // Render results
+  const resultsContainer = document.getElementById('sbResults');
+  const stepsContainer = document.getElementById('sbSteps');
+  stepsContainer.style.display = 'none';
+  resultsContainer.style.display = 'block';
+
+  const slotOrder = { morning: 1, midday: 2, evening: 3, 'pre-bed': 4 };
+  compounds.sort((a, b) => (slotOrder[a.slot] || 5) - (slotOrder[b.slot] || 5));
+
+  let html = '<div class="sb-results">';
+  html += '<div class="sb-result-header">';
+  html += `<h3>${match.name}</h3>`;
+  html += `<p>${match.description}</p>`;
+  html += '</div>';
+
+  html += '<div class="sb-compound-grid">';
+  compounds.forEach(c => {
+    const slotClass = c.slot ? 'timing-' + c.slot.replace('-', '-') : 'timing-morning';
+    const slotLabel = c.slot ? c.slot.replace('-', ' ').replace(/^\w/, l => l.toUpperCase()) : 'Any time';
+    html += `<div class="sb-compound-card">
+      <div class="sb-compound-name">${c.name}</div>
+      <div class="sb-compound-dose">${c.dose}</div>
+      <div class="sb-compound-meta">
+        <span><span class="timing-badge ${slotClass}">${slotLabel}</span> ${c.timing || ''}</span>
+        <span style="margin-top:4px">${c.notes || ''}</span>
+      </div>
+    </div>`;
+  });
+  html += '</div>';
+
+  // Summary
+  html += '<div class="sb-summary-row">';
+  html += `<div class="sb-summary-item"><div class="sb-summary-label">Est. Monthly Cost</div><div class="sb-summary-value">${match.monthlyEstimate}</div></div>`;
+  html += `<div class="sb-summary-item"><div class="sb-summary-label">Compounds</div><div class="sb-summary-value">${compounds.length} total</div></div>`;
+  html += `<div class="sb-summary-item"><div class="sb-summary-label">Cycling</div><div class="sb-summary-value" style="font-size:12px">${cycling}</div></div>`;
+  html += '</div>';
+
+  // Warnings
+  const validWarnings = warnings.filter(w => w && w.trim());
+  if (validWarnings.length > 0) {
+    html += '<div style="margin-top:12px">';
+    validWarnings.forEach(w => {
+      html += `<div class="ic-result-card ic-yellow" style="margin-bottom:8px"><div class="ic-result-type">Note</div><div class="ic-result-desc">${w}</div></div>`;
+    });
+    html += '</div>';
+  }
+
+  html += '<div class="sb-result-actions">';
+  html += '<button class="btn btn-primary btn-sm" onclick="sbDownloadStack()">Download My Stack</button>';
+  html += '<button class="btn btn-secondary btn-sm" onclick="sbStartOver()">Start Over</button>';
+  html += '</div>';
+  html += '</div>';
+
+  resultsContainer.innerHTML = html;
+
+  // Store for download
+  window._sbLastResult = { name: match.name, compounds, cycling, warnings: validWarnings, cost: match.monthlyEstimate };
+}
+
+function sbDownloadStack() {
+  const r = window._sbLastResult;
+  if (!r) return;
+  let text = `DOSED — Personal Stack: ${r.name}\n${'='.repeat(50)}\n\n`;
+  text += `Estimated Monthly Cost: ${r.cost}\n\n`;
+  text += `COMPOUNDS\n${'-'.repeat(30)}\n`;
+  r.compounds.forEach((c, i) => {
+    text += `\n${i+1}. ${c.name}\n   Dose: ${c.dose}\n   Timing: ${c.timing || 'Any time'}\n   Notes: ${c.notes || '—'}\n`;
+  });
+  text += `\nCYCLING: ${r.cycling}\n`;
+  if (r.warnings.length) {
+    text += `\nIMPORTANT NOTES:\n`;
+    r.warnings.forEach(w => { text += `• ${w}\n`; });
+  }
+  text += `\n---\nGenerated by DOSED Pro Tools\nThis is not medical advice. Consult a healthcare professional before starting any supplement regimen.\n`;
+
+  const blob = new Blob([text], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'my-dosed-stack.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function sbStartOver() {
+  sbCurrentStep = 0;
+  sbAnswers = {};
+  renderSBProgress();
+  renderSBStep();
+  document.getElementById('sbResults').style.display = 'none';
+  document.getElementById('sbSteps').style.display = 'block';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TOOL 3: BLOOD WORK DECODER
+// ═══════════════════════════════════════════════════════════════
+const BW_DATA = {
+  essential: [
+    { name: 'Vitamin D (25-OH)', standard: '30–100 ng/mL', optimal: '60–80 ng/mL', why: 'Most Europeans deficient. Critical for energy, mood, immunity, and hormones. Test yearly.' },
+    { name: 'Ferritin', standard: '12–150 ng/mL (F), 12–300 (M)', optimal: '50–100 ng/mL', why: 'Iron storage marker. Below 50 = likely need to supplement. Critical for energy and cognition.' },
+    { name: 'Vitamin B12', standard: '200–900 pg/mL', optimal: '500–800 pg/mL', why: 'Nerve function, energy metabolism, mood regulation. Vegans especially at risk of deficiency.' },
+    { name: 'Folate', standard: '3.9–26.8 ng/mL', optimal: '>15 ng/mL', why: 'Methylation, DNA repair, and mood. Low folate contributes to elevated homocysteine.' },
+    { name: 'Magnesium (RBC)', standard: '1.5–2.5 mg/dL', optimal: '2.0–2.5 mg/dL', why: 'Serum magnesium is useless — it\'s tightly regulated. RBC magnesium shows true cellular status.' },
+    { name: 'Zinc', standard: '0.66–1.10 \u00b5g/mL', optimal: '0.85–1.10 \u00b5g/mL', why: 'Immune function, testosterone production, cognition. Commonly depleted by stress and exercise.' },
+    { name: 'Complete Blood Count', standard: 'Various', optimal: 'Various', why: 'Baseline health screen. Catches anemia, infection, and most common issues early.' }
+  ],
+  hormonal: [
+    { name: 'Total Testosterone', standard: '264–916 ng/dL', optimal: '600–900 ng/dL', why: 'Energy, mood, body composition, drive. Natural decline starts at 30, accelerates at 40.' },
+    { name: 'Free Testosterone', standard: '5–21 ng/dL', optimal: '12–21 ng/dL', why: 'What your body can actually use. More meaningful than total T alone.' },
+    { name: 'SHBG', standard: '10–57 nmol/L', optimal: '25–45 nmol/L', why: 'Too high = low free T (common in lean/active men). Too low = other metabolic issues.' },
+    { name: 'Estradiol (E2)', standard: '10–40 pg/mL (M)', optimal: '20–35 pg/mL', why: 'Balance matters. High E2 causes water retention, mood issues. Low E2 = joint pain, libido issues.' },
+    { name: 'TSH', standard: '0.4–4.0 mIU/L', optimal: '1.0–2.5 mIU/L', why: 'Thyroid function. Above 2.5 warrants a deeper look with Free T3/T4. Fatigue and weight gain link.' },
+    { name: 'Free T3', standard: '2.0–4.4 pg/mL', optimal: '3.0–4.0 pg/mL', why: 'Active thyroid hormone. Directly impacts energy, metabolism, and body temperature.' },
+    { name: 'Free T4', standard: '0.82–1.77 ng/dL', optimal: '1.0–1.5 ng/dL', why: 'Thyroid hormone precursor. Converts to active T3.' },
+    { name: 'Cortisol (morning)', standard: '6–23 \u00b5g/dL', optimal: '10–18 \u00b5g/dL', why: 'Stress hormone. High = chronic inflammation. Low = adrenal fatigue/burnout.' },
+    { name: 'DHEA-S', standard: '80–560 \u00b5g/dL', optimal: '300–500 \u00b5g/dL', why: 'Anti-aging hormone and stress buffer. Declines with age, can be supported with lifestyle.' },
+    { name: 'IGF-1', standard: '101–267 ng/mL', optimal: '180–250 ng/mL', why: 'Growth hormone proxy. Important for recovery, muscle, and longevity markers.' }
+  ],
+  inflammatory: [
+    { name: 'hs-CRP', standard: '<3.0 mg/L', optimal: '<0.5 mg/L', why: '#1 inflammation marker. Above 1.0 = systemic inflammation. Omega-3, curcumin, and exercise lower it.' },
+    { name: 'Homocysteine', standard: '5–15 \u00b5mol/L', optimal: '5–8 \u00b5mol/L', why: 'Cardiovascular risk marker. High = need more B12, folate, and B6. Common deficiency in Europe.' },
+    { name: 'ESR', standard: '0–22 mm/hr (M)', optimal: '<10 mm/hr', why: 'General inflammation marker. Chronically elevated = investigate root cause.' },
+    { name: 'Uric Acid', standard: '3.5–7.2 mg/dL', optimal: '4.0–6.0 mg/dL', why: 'Gout risk, kidney health, cardiovascular risk. Fructose and alcohol drive it up.' }
+  ],
+  metabolic: [
+    { name: 'Fasting Glucose', standard: '70–100 mg/dL', optimal: '75–90 mg/dL', why: 'Metabolic health baseline. Above 90 fasting = prediabetic territory despite "normal" lab range.' },
+    { name: 'HbA1c', standard: '<5.7%', optimal: '4.5–5.2%', why: '3-month blood sugar average. Gold standard for metabolic health. Above 5.5% = take action.' },
+    { name: 'Fasting Insulin', standard: '2.6–24.9 \u00b5IU/mL', optimal: '2–6 \u00b5IU/mL', why: 'Insulin resistance marker. Labs say <25 is "normal" but >10 is a red flag for metabolic dysfunction.' },
+    { name: 'ApoB', standard: '<130 mg/dL', optimal: '<90 mg/dL', why: 'Better than LDL cholesterol for cardiovascular risk assessment. One number that captures all atherogenic particles.' },
+    { name: 'Triglycerides', standard: '<150 mg/dL', optimal: '<80 mg/dL', why: 'Metabolic health marker. High triglycerides = insulin resistance. Lower with omega-3 and reduced sugar.' },
+    { name: 'HDL', standard: '>40 mg/dL (M)', optimal: '>55 mg/dL', why: 'Higher is better. Exercise, omega-3, and moderate alcohol increase it. Cardioprotective.' },
+    { name: 'ALT / AST', standard: '7–56 / 10–40 U/L', optimal: '<25 U/L each', why: 'Liver function. Supplement users should monitor. Elevated = liver stress from alcohol, meds, or overload.' },
+    { name: 'GGT', standard: '0–65 U/L', optimal: '<25 U/L', why: 'Liver function + oxidative stress marker. Sensitive to alcohol. Low = good antioxidant status.' },
+    { name: 'eGFR', standard: '>60 mL/min', optimal: '>90 mL/min', why: 'Kidney function. Important for anyone taking creatine or high-protein diets.' },
+    { name: 'Creatinine', standard: '0.7–1.3 mg/dL', optimal: '0.8–1.1 mg/dL', why: 'Kidney function marker. Note: may be elevated if supplementing creatine — this is normal and not a concern.' }
+  ],
+  advanced: [
+    { name: 'Omega-3 Index', standard: '>4%', optimal: '8–12%', why: 'Measures actual omega-3 in red blood cells. Most people are 4–6%. Target 8%+ with 2–3g EPA+DHA daily.' },
+    { name: 'Vitamin A (Retinol)', standard: '0.30–1.20 mg/L', optimal: '0.60–1.00 mg/L', why: 'Immune function, skin, vision. Don\'t oversupplement — fat-soluble and can accumulate.' },
+    { name: 'Copper:Zinc Ratio', standard: '—', optimal: '0.7–1.0', why: 'Long-term zinc supplementation depletes copper. Monitor if taking zinc > 30mg daily.' },
+    { name: 'Selenium', standard: '70–150 \u00b5g/L', optimal: '100–130 \u00b5g/L', why: 'Thyroid cofactor and antioxidant. 2–3 Brazil nuts daily = sufficient. Don\'t oversupplement.' },
+    { name: 'Iodine (urinary)', standard: '100–199 \u00b5g/L', optimal: '100–199 \u00b5g/L', why: 'Thyroid function. Common deficiency in Europe, especially if not using iodized salt.' }
+  ]
+};
+
+const BW_TABS_ORDER = ['essential','hormonal','inflammatory','metabolic','advanced'];
+const BW_TAB_LABELS = { essential: 'Essential', hormonal: 'Hormonal', inflammatory: 'Inflammatory', metabolic: 'Metabolic', advanced: 'Advanced' };
+
+const BW_LABS = {
+  'Pan-European': [
+    { name: 'Cerascreen', desc: 'Mail-order blood tests, ships EU-wide' },
+    { name: 'Lykon', desc: 'DE/AT/CH/NL — home testing kits' }
+  ],
+  'Germany': [{ name: 'Cerascreen', desc: 'German HQ, comprehensive panels' }, { name: 'Medivere', desc: 'Lab diagnostics, wide range' }],
+  'Poland': [{ name: 'Diagnostyka', desc: 'Largest lab network in Poland' }, { name: 'ALAB Laboratoria', desc: 'Affordable, widespread' }, { name: 'Synevo', desc: 'International quality standards' }],
+  'United Kingdom': [{ name: 'Medichecks', desc: 'Most popular UK blood testing' }, { name: 'Thriva', desc: 'Home finger-prick kits' }, { name: 'Forth', desc: 'Performance-focused panels' }],
+  'Netherlands': [{ name: 'Bloedwaardentest.nl', desc: 'Dutch language, affordable' }, { name: 'Cerascreen', desc: 'Ships to NL' }],
+  'France': [{ name: 'Cerascreen', desc: 'Ships to France' }, { name: 'Local laboratoire', desc: 'Any accredited lab with doctor referral' }],
+  'Spain': [{ name: 'Melio', desc: 'Spanish blood testing service' }, { name: 'Cerascreen', desc: 'Ships to Spain' }],
+  'Italy': [{ name: 'Cerascreen', desc: 'Ships to Italy' }, { name: 'Local laboratorio', desc: 'Accredited lab with doctor referral' }],
+  'Sweden': [{ name: 'Werlabs', desc: 'Sweden\'s leading private blood testing' }, { name: 'Cerascreen', desc: 'Ships to Sweden' }],
+  'Norway': [{ name: 'Cerascreen', desc: 'Ships to Norway' }],
+  'Denmark': [{ name: 'Cerascreen', desc: 'Ships to Denmark' }],
+  'Finland': [{ name: 'Cerascreen', desc: 'Ships to Finland' }],
+  'Ireland': [{ name: 'Let\'s Get Checked', desc: 'Irish-founded, home testing' }, { name: 'Randox Health', desc: 'Comprehensive health checks' }],
+  'Switzerland': [{ name: 'Cerascreen', desc: 'Ships to CH' }, { name: 'Medbase', desc: 'Swiss healthcare provider, blood panels' }]
+};
+
+let bwActiveTab = 'essential';
+
+function initBloodWorkDecoder() {
+  renderBWTabs();
+  renderBWPanels();
+  renderBWLabs();
+}
+
+function renderBWTabs() {
+  const container = document.getElementById('bwTabs');
+  container.innerHTML = BW_TABS_ORDER.map(tab => {
+    const cls = tab === bwActiveTab ? 'active' : '';
+    return `<button class="bw-tab ${cls}" onclick="switchBWTab('${tab}')">${BW_TAB_LABELS[tab]}</button>`;
+  }).join('');
+}
+
+function renderBWPanels() {
+  const container = document.getElementById('bwPanels');
+  let html = '';
+  BW_TABS_ORDER.forEach(tab => {
+    const cls = tab === bwActiveTab ? 'active' : '';
+    html += `<div class="bw-panel ${cls}" id="bwPanel-${tab}">`;
+    html += '<div class="bw-grid">';
+    BW_DATA[tab].forEach(marker => {
+      html += `<div class="bw-card" data-name="${marker.name.toLowerCase()}">
+        <div class="bw-card-name">${marker.name}</div>
+        <div class="bw-card-ranges">
+          <div class="bw-range-box standard">
+            <div class="bw-range-label">Standard</div>
+            <div class="bw-range-value">${marker.standard}</div>
+          </div>
+          <div class="bw-range-box optimal">
+            <div class="bw-range-label">Optimal</div>
+            <div class="bw-range-value">${marker.optimal}</div>
+          </div>
+        </div>
+        <div class="bw-card-why">${marker.why}</div>
+      </div>`;
+    });
+    html += '</div></div>';
+  });
+  container.innerHTML = html;
+}
+
+function switchBWTab(tab) {
+  bwActiveTab = tab;
+  renderBWTabs();
+  // Switch panels
+  document.querySelectorAll('.bw-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById('bwPanel-' + tab);
+  if (panel) panel.classList.add('active');
+  // Clear search
+  document.getElementById('bwSearchInput').value = '';
+  filterBiomarkers();
+}
+
+function filterBiomarkers() {
+  const query = (document.getElementById('bwSearchInput').value || '').toLowerCase().trim();
+  const activePanel = document.querySelector('.bw-panel.active');
+  if (!activePanel) return;
+  activePanel.querySelectorAll('.bw-card').forEach(card => {
+    const name = card.getAttribute('data-name') || '';
+    card.style.display = (!query || name.includes(query)) ? '' : 'none';
+  });
+}
+
+function renderBWLabs() {
+  const container = document.getElementById('bwLabSection');
+  const mapIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+
+  let html = `<div class="bw-lab-title">${mapIcon} Where to Get Tested in Europe</div>`;
+  html += '<div class="bw-lab-grid">';
+  Object.entries(BW_LABS).forEach(([region, labs]) => {
+    labs.forEach(lab => {
+      html += `<div class="bw-lab-item"><div class="bw-lab-name">${lab.name}</div><div class="bw-lab-desc">${region} — ${lab.desc}</div></div>`;
+    });
+  });
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+
 // LIBRARY & UPGRADE CTAs
 // ═══════════════════════════════════════════════════════════════
 function renderLibrary() {
