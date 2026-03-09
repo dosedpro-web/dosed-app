@@ -261,7 +261,7 @@
     const SUPABASE_URL = 'https://iymmuhvoebfkqtwzilkw.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5bW11aHZvZWJma3F0d3ppbGt3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMwNTY0MzQsImV4cCI6MjA4ODYzMjQzNH0.Hn2k3YVrI2XgmUJ64WIH50yHteLJFaJEkOB0i3BZuDc';
 
-    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     // Check if user came from a buy button — store the intended checkout URL
     const params = new URLSearchParams(window.location.search);
@@ -271,7 +271,7 @@
     }
 
     // If already logged in, redirect to dashboard
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    sb.auth.getSession().then(({ data: { session } }) => {
       if (session) {
         window.location.href = '/dashboard.html';
       }
@@ -299,7 +299,7 @@
       btnSpinner.style.display = 'inline-block';
 
       try {
-        const { error } = await supabase.auth.signInWithOtp({
+        const { error } = await sb.auth.signInWithOtp({
           email,
           options: {
             emailRedirectTo: window.location.origin + '/auth-callback.html'
