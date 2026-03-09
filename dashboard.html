@@ -720,14 +720,14 @@
     }
     .day-grid-header-row {
       display: grid;
-      grid-template-columns: repeat(7, 18px);
-      gap: 3px;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
       margin-bottom: 4px;
+      max-width: 540px;
     }
     .day-header {
-      width: 18px;
-      height: 14px;
-      font-size: 9px;
+      height: 18px;
+      font-size: 10px;
       font-weight: 600;
       color: var(--faint);
       text-align: center;
@@ -739,31 +739,33 @@
     }
     .day-grid {
       display: grid;
-      grid-template-columns: repeat(7, 18px);
-      gap: 3px;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      max-width: 540px;
     }
     .day-cell {
-      width: 18px;
-      height: 18px;
-      border-radius: 3px;
-      border: 1px solid rgba(255,255,255,0.04);
-      background: rgba(255,255,255,0.03);
+      aspect-ratio: 1;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.04);
       cursor: pointer;
-      transition: transform .15s cubic-bezier(0.4,0,0.2,1), box-shadow .15s;
+      transition: transform .15s cubic-bezier(0.4,0,0.2,1), box-shadow .15s, background .15s;
       position: relative;
       flex-shrink: 0;
+      min-width: 0;
     }
     .day-cell:hover {
-      transform: scale(1.5);
+      transform: scale(1.35);
       z-index: 10;
       box-shadow: 0 2px 10px rgba(0,0,0,0.6);
+      border-color: var(--primary);
     }
     .day-cell:hover::after {
       content: attr(data-tip);
       position: absolute;
       bottom: calc(100% + 8px);
       left: 50%;
-      transform: translateX(-50%) scale(0.67);
+      transform: translateX(-50%);
       transform-origin: bottom center;
       background: #1C1C22;
       color: var(--text);
@@ -782,8 +784,8 @@
     }
     /* Heatmap intensity classes */
     .day-cell.heat-empty {
-      background: rgba(255,255,255,0.03);
-      border-color: rgba(255,255,255,0.04);
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.08);
     }
     .day-cell.heat-min {
       background: rgba(170,255,0,0.12);
@@ -802,9 +804,9 @@
       border-color: var(--primary) !important;
     }
     .day-cell.future {
-      opacity: 0.08;
+      opacity: 0.25;
       cursor: default;
-      background: rgba(255,255,255,0.03);
+      background: rgba(255,255,255,0.02);
     }
     .day-cell.future:hover {
       transform: none;
@@ -816,10 +818,11 @@
     /* Month markers row */
     .month-markers-row {
       display: grid;
-      grid-template-columns: repeat(7, 18px);
-      gap: 3px;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
       margin-top: 7px;
       min-height: 16px;
+      max-width: 540px;
     }
     .month-marker {
       position: relative;
@@ -1401,11 +1404,9 @@
     @media (max-width: 768px) {
       .nav-links { display: none; }
       .hamburger { display: flex; }
-      .day-grid { gap: 2px; grid-template-columns: repeat(7, 15px); }
-      .day-grid-header-row { gap: 2px; grid-template-columns: repeat(7, 15px); }
-      .month-markers-row { gap: 2px; grid-template-columns: repeat(7, 15px); }
-      .day-cell { width: 15px; height: 15px; }
-      .day-header { width: 15px; }
+      .day-grid { gap: 3px; max-width: 100%; }
+      .day-grid-header-row { gap: 3px; max-width: 100%; }
+      .month-markers-row { gap: 3px; max-width: 100%; }
       .day-cell:hover::after { display: none; }
       .checkbox-grid { gap: 6px; }
       .checkbox-item { padding: 7px 12px; font-size: 12px; }
@@ -1418,11 +1419,10 @@
     }
     @media (max-width: 480px) {
       .container { padding: 0 16px; }
-      .day-grid { gap: 2px; grid-template-columns: repeat(7, 12px); }
-      .day-grid-header-row { gap: 2px; grid-template-columns: repeat(7, 12px); }
-      .month-markers-row { gap: 2px; grid-template-columns: repeat(7, 12px); }
-      .day-cell { width: 12px; height: 12px; }
-      .day-header { width: 12px; font-size: 8px; }
+      .day-grid { gap: 2px; max-width: 100%; }
+      .day-grid-header-row { gap: 2px; max-width: 100%; }
+      .month-markers-row { gap: 2px; max-width: 100%; }
+      .day-header { font-size: 8px; }
       .modal { padding: 20px; }
       .card { padding: 18px; }
       .chart-wrap { height: 160px; }
@@ -2357,7 +2357,7 @@ function renderDayGrid() {
   const remainder = 90 % 7;
   if (remainder > 0) {
     for (let i = 0; i < 7 - remainder; i++) {
-      html += '<div style="width:18px;height:18px;flex-shrink:0"></div>';
+      html += '<div style="aspect-ratio:1"></div>';
     }
   }
   grid.innerHTML = html;
@@ -2449,6 +2449,24 @@ function updateStats() {
 
   // Update insight card
   updateInsight();
+}
+
+function animateCountUp(elementId, target) {
+  const el = document.getElementById(elementId);
+  if (!el || target === 0) return;
+  let current = 0;
+  const duration = 800;
+  const steps = 30;
+  const increment = target / steps;
+  const stepTime = duration / steps;
+  const counter = setInterval(() => {
+    current += increment;
+    if (current >= target) {
+      current = target;
+      clearInterval(counter);
+    }
+    el.textContent = Math.round(current);
+  }, stepTime);
 }
 
 function updateInsight() {
