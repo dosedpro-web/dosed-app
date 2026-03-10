@@ -1,5 +1,5 @@
 {
   "rewrites": [
-    { "source": "/api/webhooks/lemonsqueezy", "destination": "/api/webhooks/lemonsqueezy" }
+    { "source": "/api/webhooks/creem", "destination": "/api/webhooks/creem" }
   ]
 }
