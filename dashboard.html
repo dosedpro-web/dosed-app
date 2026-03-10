@@ -2853,9 +2853,470 @@
       color: var(--text);
     }
 
+
+
+    /* ═══ SIDEBAR LAYOUT OVERRIDES ═══════════════════════════════ */
+    :root {
+      --sidebar-w: 240px;
+      --nav-h: 0px; /* remove old nav height */
+    }
+
+    /* Override old layout */
+    .main-content { padding-top: 0; }
+
+    /* ─── DASHBOARD SHELL ───────────────────────────────────────── */
+    .dashboard-shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) 1fr;
+      grid-template-rows: 1fr;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* ─── SIDEBAR ───────────────────────────────────────────────── */
+    .sidebar {
+      grid-row: 1 / -1;
+      background: var(--surface);
+      border-right: 1px solid var(--divider);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      z-index: 100;
+    }
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 20px 8px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .sidebar-logo:hover { text-decoration: none; }
+    .sidebar-logo span {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -.01em;
+    }
+    .sidebar-nav {
+      flex: 1;
+      padding: 12px 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sidebar-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 16px 12px 6px;
+    }
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .15s;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+      text-decoration: none;
+      position: relative;
+    }
+    .sidebar-item:hover { color: var(--text); background: var(--surface-2); text-decoration: none; }
+    .sidebar-item.active {
+      color: var(--primary);
+      background: var(--primary-dim);
+    }
+    .sidebar-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 6px; bottom: 6px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--primary);
+    }
+    .sidebar-item svg { width: 20px; height: 20px; flex-shrink: 0; opacity: 0.7; }
+    .sidebar-item.active svg { opacity: 1; }
+    .sidebar-item .sidebar-badge {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 100px;
+      text-transform: uppercase;
+    }
+    .sidebar-badge-pro { background: var(--secondary-dim); color: var(--secondary); }
+    .sidebar-badge-core { background: var(--primary-dim); color: var(--primary); }
+    .sidebar-divider {
+      height: 1px;
+      background: var(--divider);
+      margin: 8px 12px;
+    }
+    .sidebar-bottom {
+      padding: 12px 16px 16px;
+      border-top: 1px solid var(--divider);
+      flex-shrink: 0;
+    }
+    .sidebar-user-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .sidebar-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(170,255,0,0.2), rgba(170,255,0,0.05));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; color: var(--primary);
+      flex-shrink: 0;
+      border: 1px solid rgba(170,255,0,0.2);
+    }
+    .sidebar-email {
+      font-size: 12px; color: var(--muted);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      flex: 1; min-width: 0;
+    }
+    .sidebar-logout-btn {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--faint);
+      background: none; border: none; cursor: pointer;
+      transition: color .15s; width: 100%; padding: 4px 0;
+    }
+    .sidebar-logout-btn:hover { color: var(--error); }
+    .sidebar-logout-btn svg { width: 16px; height: 16px; }
+
+    /* ─── MAIN AREA ─────────────────────────────────────────────── */
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      border-bottom: 1px solid var(--divider);
+      background: rgba(12,12,15,0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      flex-shrink: 0;
+      min-height: 56px;
+    }
+    .top-bar-left { display: flex; flex-direction: column; }
+    .top-bar-title {
+      font-family: var(--font-display);
+      font-size: 20px; font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    .top-bar-subtitle {
+      font-size: 13px; color: var(--muted); margin-top: 2px;
+    }
+    .main-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 28px 32px 60px;
+      position: relative;
+    }
+    .main-scroll::before {
+      content: '';
+      position: fixed;
+      top: -40%; left: 20%;
+      width: 50%; height: 50%;
+      background: radial-gradient(ellipse, rgba(170,255,0,0.03) 0%, transparent 70%);
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ─── TAB CONTENT ───────────────────────────────────────────── */
+    .tab-panel { display: none; position: relative; z-index: 1; max-width: 1100px; }
+    .tab-panel.active { display: block; animation: tabFadeIn 0.25s ease-out; }
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── MOBILE BOTTOM NAV ─────────────────────────────────────── */
+    .mobile-top-bar {
+      display: none;
+      align-items: center;
+      padding: 12px 16px;
+      background: rgba(12,12,15,0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--divider);
+      z-index: 200;
+    }
+    .mobile-top-bar .sidebar-logo { padding: 0; flex: 1; }
+    .mobile-hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      background: none; border: none; padding: 8px;
+      margin-left: auto; cursor: pointer;
+    }
+    .mobile-hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--text); border-radius: 2px;
+    }
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--divider);
+      z-index: 200;
+      padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+    }
+    .mobile-bottom-nav-inner { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .mob-tab {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 3px; padding: 6px 4px;
+      background: none; border: none;
+      color: var(--faint); font-size: 10px; font-weight: 600;
+      cursor: pointer; transition: color .15s;
+    }
+    .mob-tab svg { width: 22px; height: 22px; }
+    .mob-tab.active { color: var(--primary); }
+
+    /* ─── PROTOCOL GENERATOR ────────────────────────────────────── */
+    .pg-wizard { max-width: 600px; }
+    .pg-step { display: none; }
+    .pg-step.active { display: block; animation: tabFadeIn 0.25s ease-out; }
+    .pg-question {
+      font-family: var(--font-display);
+      font-size: 18px; font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -.01em;
+    }
+    .pg-step-indicator {
+      display: flex; gap: 6px; margin-bottom: 24px;
+    }
+    .pg-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--surface-off); transition: background .2s;
+    }
+    .pg-dot.filled { background: var(--primary); box-shadow: 0 0 6px rgba(170,255,0,0.4); }
+    .pg-dot.current { background: var(--primary); animation: pulseGlow 2s infinite; }
+    .pg-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+    .pg-option {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface-2); border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      cursor: pointer; transition: all .2s;
+      font-size: 14px; font-weight: 500;
+    }
+    .pg-option:hover { border-color: rgba(170,255,0,0.3); background: rgba(170,255,0,0.04); }
+    .pg-option.selected {
+      background: var(--primary-dim); border-color: rgba(170,255,0,0.4);
+      color: var(--primary);
+    }
+    .pg-option-dot {
+      width: 18px; height: 18px; border-radius: 50%;
+      border: 2px solid var(--faint); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .2s;
+    }
+    .pg-option.selected .pg-option-dot {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+    .pg-option.selected .pg-option-dot::after {
+      content: ''; width: 6px; height: 6px;
+      border-radius: 50%; background: #0C0C0F;
+    }
+    .pg-multi-option {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;
+    }
+    .pg-chip {
+      padding: 8px 16px; border-radius: 100px;
+      background: var(--surface-2); border: 1px solid var(--divider);
+      font-size: 13px; font-weight: 500;
+      cursor: pointer; transition: all .2s;
+    }
+    .pg-chip:hover { border-color: rgba(170,255,0,0.3); }
+    .pg-chip.selected {
+      background: var(--primary-dim); border-color: rgba(170,255,0,0.4);
+      color: var(--primary);
+    }
+    .pg-nav { display: flex; gap: 12px; }
+    .pg-result {
+      background: var(--surface); border: 1px solid var(--divider);
+      border-radius: var(--radius-xl); padding: 28px; margin-top: 20px;
+    }
+    .pg-result-title {
+      font-family: var(--font-display); font-size: 20px;
+      font-weight: 700; margin-bottom: 4px;
+    }
+    .pg-result-sub { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    .pg-time-block { margin-bottom: 24px; }
+    .pg-time-label {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .06em; color: var(--muted); margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .pg-compound-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 14px; background: var(--surface-2);
+      border-radius: var(--radius-md); margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .pg-compound-name { font-weight: 600; flex: 1; }
+    .pg-compound-dose { color: var(--primary); font-weight: 600; }
+    .pg-compound-note { font-size: 11px; color: var(--faint); margin-top: 2px; }
+    .pg-budget-est {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 16px; border-radius: var(--radius-md);
+      background: var(--primary-dim); font-size: 13px; font-weight: 600;
+      color: var(--primary); margin-bottom: 20px;
+    }
+    .pg-why-section { margin-top: 20px; }
+    .pg-why-title {
+      font-family: var(--font-display); font-size: 15px;
+      font-weight: 700; margin-bottom: 12px;
+    }
+    .pg-why-item {
+      font-size: 13px; color: var(--muted); line-height: 1.6;
+      margin-bottom: 8px; padding-left: 12px;
+      border-left: 2px solid rgba(170,255,0,0.2);
+    }
+
+    /* ─── BLOOD TEST ANALYZER ───────────────────────────────────── */
+    .bta-container { max-width: 800px; }
+    .bta-tabs {
+      display: flex; gap: 4px; margin-bottom: 20px;
+      border-bottom: 1px solid var(--divider); padding-bottom: 0;
+    }
+    .bta-tab {
+      padding: 8px 16px; font-size: 13px; font-weight: 600;
+      color: var(--muted); background: none; border: none;
+      cursor: pointer; transition: all .2s;
+      border-bottom: 2px solid transparent; margin-bottom: -1px;
+    }
+    .bta-tab:hover { color: var(--text); }
+    .bta-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .bta-panel { display: none; }
+    .bta-panel.active { display: block; animation: tabFadeIn 0.2s ease-out; }
+    .bta-marker-row {
+      display: grid; grid-template-columns: 180px 100px 1fr 1fr;
+      gap: 12px; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid var(--divider);
+      font-size: 13px;
+    }
+    .bta-marker-row:last-child { border-bottom: none; }
+    .bta-marker-name { font-weight: 600; }
+    .bta-marker-unit { color: var(--faint); font-size: 12px; }
+    .bta-marker-input input {
+      width: 100%; padding: 8px 10px; font-size: 13px;
+    }
+    .bta-marker-range { font-size: 11px; color: var(--faint); }
+    .bta-marker-range .optimal { color: var(--primary); font-weight: 600; }
+    .bta-analyze-btn { margin-top: 20px; }
+    .bta-results { margin-top: 28px; }
+    .bta-result-card {
+      background: var(--surface); border: 1px solid var(--divider);
+      border-radius: var(--radius-lg); padding: 20px; margin-bottom: 12px;
+    }
+    .bta-result-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .bta-result-name { font-weight: 700; font-size: 14px; }
+    .bta-result-value { font-weight: 700; font-size: 14px; }
+    .bta-gauge {
+      height: 8px; background: var(--surface-off);
+      border-radius: 4px; overflow: hidden; position: relative;
+      margin-bottom: 8px;
+    }
+    .bta-gauge-fill {
+      height: 100%; border-radius: 4px;
+      transition: width .5s ease-out;
+    }
+    .bta-gauge-marker {
+      position: absolute; top: -4px; width: 3px; height: 16px;
+      background: var(--text); border-radius: 2px;
+      transform: translateX(-50%);
+    }
+    .bta-result-labels {
+      display: flex; justify-content: space-between;
+      font-size: 10px; color: var(--faint); margin-bottom: 8px;
+    }
+    .bta-result-rec {
+      font-size: 12px; color: var(--muted); line-height: 1.5;
+      padding: 8px 12px; background: var(--surface-2);
+      border-radius: var(--radius-sm);
+    }
+    .bta-score-card {
+      background: linear-gradient(160deg, rgba(170,255,0,0.06), var(--surface));
+      border: 1px solid rgba(170,255,0,0.2);
+      border-radius: var(--radius-xl); padding: 28px;
+      text-align: center; margin-bottom: 20px;
+    }
+    .bta-score-value {
+      font-family: var(--font-display); font-size: 48px;
+      font-weight: 700; color: var(--primary);
+    }
+    .bta-score-label {
+      font-size: 12px; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .06em;
+    }
+    .bta-disclaimer {
+      font-size: 11px; color: var(--faint); font-style: italic;
+      padding: 12px; background: var(--surface-2);
+      border-radius: var(--radius-md); margin-top: 16px;
+    }
+
+    /* ─── RESPONSIVE — MOBILE ───────────────────────────────────── */
+    @media (max-width: 768px) {
+      .dashboard-shell {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+      }
+      .sidebar { display: none; }
+      .mobile-top-bar { display: flex; }
+      .mobile-bottom-nav { display: block; }
+      .main-scroll { padding: 20px 16px 100px; }
+      .top-bar { padding: 12px 16px; }
+      .top-bar-title { font-size: 17px; }
+
+      /* Old responsive overrides */
+      .products-grid { grid-template-columns: 1fr; max-width: 360px; }
+      .charts-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: 1fr 1fr 1fr; }
+      .library-grid { grid-template-columns: 1fr; }
+      .day-grid { gap: 3px; max-width: 100%; }
+      .day-grid-header-row { gap: 3px; max-width: 100%; }
+      .month-markers-row { gap: 3px; max-width: 100%; }
+      .day-cell:hover::after { display: none; }
+
+      /* BTA responsive */
+      .bta-marker-row {
+        grid-template-columns: 1fr;
+        gap: 4px; padding: 14px 0;
+      }
+      .bta-tabs { overflow-x: auto; }
+    }
+    @media (max-width: 480px) {
+      .main-scroll { padding: 16px 12px 100px; }
+      .stats-row { grid-template-columns: 1fr; max-width: 320px; }
+      .chart-wrap { height: 160px; }
+      .modal { padding: 20px; }
+      .rating-btn .r-hint { display: none; }
+    }
   </style>
 </head>
 <body>
+
 
 <!-- ═══ LOADING STATE ═══ -->
 <div class="page-loading" id="pageLoading">
@@ -2867,258 +3328,300 @@
   <span style="font-size:14px;color:var(--muted)">Loading dashboard…</span>
 </div>
 
+
 <!-- ═══ DASHBOARD (hidden until auth) ═══ -->
 <div id="dashboardApp" style="display:none">
 
-  <!-- NAV -->
-  <nav id="nav">
-    <a class="nav-logo" href="/">
+  <!-- MOBILE TOP BAR -->
+  <div class="mobile-top-bar">
+    <a class="sidebar-logo" href="/">
       <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED">
         <rect width="36" height="36" rx="8" fill="#AAFF00"/>
         <path d="M10 8h7c5.523 0 10 4.477 10 10s-4.477 10-10 10h-7V8zm4 4v12h3c3.314 0 6-2.686 6-6s-2.686-6-6-6h-3z" fill="#0C0C0F"/>
       </svg>
       <span>DOSED</span>
     </a>
-    <div class="nav-links">
-      <a href="/dashboard.html" class="active">Dashboard</a>
-      <a href="#proToolsSection" onclick="scrollToProTools(event)">Pro Tools</a>
-      <a href="/">Home</a>
-      <button onclick="handleLogout()" style="color:var(--muted);cursor:pointer">Logout</button>
-    </div>
-    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" onclick="toggleMobileMenu()">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="/dashboard.html" style="color:var(--primary)">Dashboard</a>
-    <a href="#proToolsSection" onclick="scrollToProTools(event)">Pro Tools</a>
-    <a href="/">Home</a>
-    <button onclick="handleLogout()">Logout</button>
   </div>
 
-  <!-- MAIN -->
-  <div class="main-content">
-    <div class="container">
+  <div class="dashboard-shell">
 
-      <!-- Header -->
-      <div class="anim-section">
-        <h1 class="page-title">Your Dashboard</h1>
-        <p class="page-subtitle" id="welcomeMsg">Welcome back.</p>
+    <!-- ═══ SIDEBAR ═══ -->
+    <aside class="sidebar">
+      <a class="sidebar-logo" href="/">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED">
+        <rect width="36" height="36" rx="8" fill="#AAFF00"/>
+        <path d="M10 8h7c5.523 0 10 4.477 10 10s-4.477 10-10 10h-7V8zm4 4v12h3c3.314 0 6-2.686 6-6s-2.686-6-6-6h-3z" fill="#0C0C0F"/>
+      </svg>
+        <span>DOSED</span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Main</div>
+
+        <button class="sidebar-item active" onclick="switchTab('overview')" data-tab="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Overview
+        </button>
+
+        <button class="sidebar-item" onclick="switchTab('tracker')" data-tab="tracker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          90-Day Tracker
+          <span class="sidebar-badge sidebar-badge-core">CORE</span>
+        </button>
+
+        <button class="sidebar-item" onclick="switchTab('tools')" data-tab="tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Tools
+        </button>
+
+        <button class="sidebar-item" onclick="switchTab('library')" data-tab="library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Library
+        </button>
+
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section-label">Links</div>
+
+        <a class="sidebar-item" href="/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Home
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-user-row">
+          <div class="sidebar-avatar" id="sidebarAvatar">D</div>
+          <div class="sidebar-email" id="sidebarEmail">—</div>
+        </div>
+        <button class="sidebar-logout-btn" onclick="handleLogout()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Log out
+        </button>
       </div>
+    </aside>
 
-      <!-- User Bar -->
-      <div class="anim-section">
-        <div class="user-bar">
-          <div class="user-avatar" id="userAvatar">D</div>
-          <div class="user-email" id="userEmail">—</div>
+    <!-- ═══ MAIN AREA ═══ -->
+    <div class="main-area">
+      <div class="top-bar">
+        <div class="top-bar-left">
+          <div class="top-bar-title" id="topBarTitle">Overview</div>
+          <div class="top-bar-subtitle" id="welcomeMsg">Welcome back.</div>
         </div>
       </div>
 
-      <!-- Products -->
-      <div class="anim-section">
-        <div class="section-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-          Your Products
-        </div>
-        <div class="products-grid" id="productsGrid">
-          <div class="product-card" id="productCore">
-            <div class="product-icon core">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-            </div>
-            <div class="product-name">DOSED Core</div>
-            <div class="product-status inactive" id="statusCore">Not purchased</div>
+      <div class="main-scroll">
+
+
+        <!-- ═══ TAB: OVERVIEW ═══ -->
+        <div class="tab-panel active" id="tab-overview">
+
+          <!-- Products -->
+          <div class="section-title" style="margin-top:0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            Your Products
           </div>
-          <div class="product-card" id="productPro">
-            <div class="product-icon pro">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <div class="products-grid" id="productsGrid">
+            <div class="product-card" id="productCore">
+              <div class="product-icon core">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              </div>
+              <div class="product-name">DOSED Core</div>
+              <div class="product-status inactive" id="statusCore">Not purchased</div>
             </div>
-            <div class="product-name">DOSED Pro</div>
-            <div class="product-status inactive" id="statusPro">Not purchased</div>
-          </div>
-          <div class="product-card" id="productSub">
-            <div class="product-icon sub">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <div class="product-card" id="productPro">
+              <div class="product-icon pro">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <div class="product-name">DOSED Pro</div>
+              <div class="product-status inactive" id="statusPro">Not purchased</div>
             </div>
-            <div class="product-name">DOSED Updates</div>
-            <div class="product-status inactive" id="statusSub">Not purchased</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- No Purchase CTA (hidden if has purchases) -->
-      <div class="cta-box anim-section" id="noPurchaseCta" style="display:none">
-        <h3>Get Started with DOSED</h3>
-        <p>Unlock the full protocol library, 90-day tracker, and EU legality database.</p>
-        <a href="https://creem.io/test/product/prod_R20uJwPWRj8NwB7JLIlhf" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">Get DOSED Core — €49 →</a>
-      </div>
-
-      <!-- YOUR LIBRARY -->
-      <div class="anim-section" id="librarySection" style="display:none">
-        <div class="library-section">
-          <div class="section-title">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Your Library
-          </div>
-          <div id="libraryContent"></div>
-        </div>
-      </div>
-
-      <!-- UPGRADE CTAs -->
-      <div id="upgradeCtasContainer"></div>
-
-      <!-- 90-DAY TRACKER (Core+ only) -->
-      <div id="trackerSection" style="display:none">
-
-        <!-- BIOHACKER SCORE -->
-        <div class="anim-section biohacker-score-section" id="biohackerScoreSection">
-          <div class="bh-score-card">
-            <div class="bh-ring-wrap">
-              <svg viewBox="0 0 120 120">
-                <circle class="bh-ring-bg" cx="60" cy="60" r="52"/>
-                <circle class="bh-ring-fill" id="bhRingFill" cx="60" cy="60" r="52" stroke="#aaff00"
-                  stroke-dasharray="326.73" stroke-dashoffset="326.73"
-                  transform="rotate(-90 60 60)"/>
-              </svg>
-              <div class="bh-ring-value" id="bhScoreValue">—</div>
-              <div class="bh-ring-label">BIOHACKER SCORE</div>
+            <div class="product-card" id="productSub">
+              <div class="product-icon sub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              </div>
+              <div class="product-name">DOSED Updates</div>
+              <div class="product-status inactive" id="statusSub">Not purchased</div>
             </div>
-            <div class="bh-details">
-              <div class="bh-title">Biohacker Score™</div>
-              <div class="bh-breakdown">
-                <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarSleep" style="width:0%;background:#8b5cf6"></div></div>Sleep</div>
-                <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarEnergy" style="width:0%;background:#aaff00"></div></div>Energy</div>
-                <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarFocus" style="width:0%;background:#3b82f6"></div></div>Focus</div>
-                <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarCompliance" style="width:0%;background:#f59e0b"></div></div>Compliance</div>
-                <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarStreak" style="width:0%;background:#FF8040"></div></div>Streak</div>
+          </div>
+
+          <!-- No Purchase CTA -->
+          <div class="cta-box" id="noPurchaseCta" style="display:none">
+            <h3>Get Started with DOSED</h3>
+            <p>Unlock the full protocol library, 90-day tracker, and EU legality database.</p>
+            <a href="https://creem.io/test/product/prod_R20uJwPWRj8NwB7JLIlhf" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">Get DOSED Core — €49 →</a>
+          </div>
+
+          <!-- Biohacker Score (Core+) -->
+          <div id="overviewScoreSection" style="display:none">
+            <div class="biohacker-score-section" id="biohackerScoreSection">
+              <div class="bh-score-card">
+                <div class="bh-ring">
+                  <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,0.06)" stroke-width="8" fill="none"/>
+                    <circle class="bh-ring-fill" id="bhRingFill" cx="60" cy="60" r="52" stroke="#aaff00"
+                      stroke-width="8" fill="none" stroke-linecap="round"
+                      stroke-dasharray="326.73" stroke-dashoffset="326.73"
+                      transform="rotate(-90 60 60)"/>
+                  </svg>
+                  <div class="bh-ring-value" id="bhScoreValue">—</div>
+                </div>
+                <div class="bh-meta">
+                  <div class="bh-title">Biohacker Score™</div>
+                  <div class="bh-factors">
+                    <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarSleep" style="width:0%;background:#8b5cf6"></div></div>Sleep</div>
+                    <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarEnergy" style="width:0%;background:#aaff00"></div></div>Energy</div>
+                    <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarFocus" style="width:0%;background:#3b82f6"></div></div>Focus</div>
+                    <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarCompliance" style="width:0%;background:#f59e0b"></div></div>Compliance</div>
+                    <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarStreak" style="width:0%;background:#FF8040"></div></div>Streak</div>
+                  </div>
+                </div>
               </div>
               <div class="bh-actions">
-                <button class="bh-share-btn" onclick="openShareCard()">📤 Share Today</button>
-                <button class="bh-snapshot-btn" onclick="openProgressSnapshot()">📊 Progress Snapshot</button>
+                <button class="btn btn-secondary btn-sm" onclick="openShareCard()">📊 Share Daily Card</button>
+                <button class="btn btn-secondary btn-sm" onclick="openProgressSnapshot()">📈 Progress Snapshot</button>
+              </div>
+            </div>
+
+            <!-- Milestones -->
+            <div id="milestoneSection"></div>
+
+            <!-- Stats Row -->
+            <div class="stats-row">
+              <div class="stat-card stat-card-streak">
+                <div class="stat-icon stat-icon-fire">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 3-1 5.5-3 8 1.5.5 3 .5 4-1 1 3-1 7-5 9 8-1 14-7 12-14-1.5 2-4 3-6 2 1-2.5.5-5-2-6z"/></svg>
+                </div>
+                <div class="stat-value stat-value-streak" id="statStreak">0</div>
+                <div class="stat-label">Day Streak</div>
+                <div class="stat-sublabel" id="streakSubLabel">Start logging daily</div>
+              </div>
+              <div class="stat-card stat-card-completion">
+                <div class="progress-ring-container" id="progressRing">
+                  <svg width="88" height="88" viewBox="0 0 88 88">
+                    <circle class="progress-ring-bg" cx="44" cy="44" r="38"/>
+                    <circle class="progress-ring-fill" id="progressRingFill" cx="44" cy="44" r="38"/>
+                  </svg>
+                  <span class="progress-ring-value" id="progressRingValue">0%</span>
+                </div>
+                <div class="stat-value" style="display:none" id="statCompletion">0%</div>
+                <div class="stat-label">Completion</div>
+                <div class="stat-sublabel" id="completionSubLabel">0 / 90 days</div>
+              </div>
+              <div class="stat-card stat-card-logged">
+                <div class="stat-icon stat-icon-blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <div class="stat-value stat-value-logged" id="statLogged">0</div>
+                <div class="stat-label">Days Logged</div>
+              </div>
+            </div>
+
+            <!-- Insight Card -->
+            <div id="insightSection">
+              <div class="insight-card" id="insightCard">
+                <div class="insight-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                </div>
+                <div class="insight-text" id="insightText">Start logging daily to see patterns emerge</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upgrade CTAs -->
+          <div id="upgradeCtasContainer"></div>
+
+        </div>
+
+
+        <!-- ═══ TAB: TRACKER ═══ -->
+        <div class="tab-panel" id="tab-tracker">
+          <div id="trackerTabContent">
+
+            <div id="trackerGateMessage" style="display:none">
+              <div class="cta-box">
+                <h3>Unlock the 90-Day Tracker</h3>
+                <p>Track your daily stack, sleep, energy, and focus. Watch your Biohacker Score grow over 90 days.</p>
+                <a href="https://creem.io/test/product/prod_R20uJwPWRj8NwB7JLIlhf" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">Get DOSED Core — €49 →</a>
+              </div>
+            </div>
+
+            <div id="trackerSection" style="display:none">
+              <!-- Day Grid -->
+              <div class="tracker-section">
+                <div class="section-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  90-Day Protocol Grid
+                </div>
+                <div class="day-grid-wrapper">
+                  <div class="day-grid-header-row" id="dayGridHeader"></div>
+                  <div class="day-grid" id="dayGrid"></div>
+                  <div class="month-markers-row" id="monthMarkers"></div>
+                  <div class="heatmap-legend" id="heatmapLegend">
+                    <span>Less</span>
+                    <div class="legend-sq" style="background:rgba(255,255,255,0.05)"></div>
+                    <div class="legend-sq" style="background:rgba(170,255,0,0.12)"></div>
+                    <div class="legend-sq" style="background:rgba(170,255,0,0.25)"></div>
+                    <div class="legend-sq" style="background:rgba(170,255,0,0.45)"></div>
+                    <span>More</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Trend Charts -->
+              <div class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Trends
+              </div>
+              <div class="charts-grid">
+                <div class="chart-card">
+                  <div class="chart-title"><div class="chart-title-dot lime"></div>Energy Level</div>
+                  <div class="chart-wrap"><canvas id="energyChart"></canvas></div>
+                </div>
+                <div class="chart-card">
+                  <div class="chart-title"><div class="chart-title-dot violet"></div>Focus Level</div>
+                  <div class="chart-wrap"><canvas id="focusChart"></canvas></div>
+                </div>
+              </div>
+
+              <!-- Daily Supplement Schedule -->
+              <div class="schedule-section" id="scheduleSection">
+                <div class="schedule-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  Daily Supplement Schedule
+                </div>
+                <div class="schedule-timeline" id="scheduleTimeline">
+                  <div class="schedule-empty">Log supplements to generate your personalized schedule</div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- STREAK MILESTONES -->
-        <div id="milestoneSection"></div>
 
+        <!-- ═══ TAB: TOOLS ═══ -->
+        <div class="tab-panel" id="tab-tools">
 
-        <!-- Stats Row -->
-        <div class="anim-section">
-          <div class="stats-row">
-            <!-- Streak -->
-            <div class="stat-card stat-card-streak">
-              <div class="stat-icon stat-icon-fire">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.657 18.657A8 8 0 0 1 6.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0 1 20 13a7.975 7.975 0 0 1-2.343 5.657z"/><path d="M9.879 16.121A3 3 0 1 0 12.015 11L11 14H9c0 .768.293 1.536.879 2.121z"/></svg>
-              </div>
-              <div class="stat-value stat-value-streak" id="statStreak">0</div>
-              <div class="stat-label">Day Streak</div>
-              <div class="stat-sublabel" id="streakSubLabel">Start logging daily</div>
-            </div>
-            <!-- Completion Ring -->
-            <div class="stat-card stat-card-completion">
-              <div class="progress-ring-container" id="progressRing">
-                <svg width="88" height="88" viewBox="0 0 88 88">
-                  <circle class="progress-ring-bg" cx="44" cy="44" r="38"/>
-                  <circle class="progress-ring-fill" id="progressRingFill" cx="44" cy="44" r="38"/>
-                </svg>
-                <span class="progress-ring-value" id="progressRingValue">0%</span>
-              </div>
-              <div class="stat-value" style="display:none" id="statCompletion">0%</div>
-              <div class="stat-label">Completion</div>
-              <div class="stat-sublabel" id="completionSubLabel">0 / 90 days</div>
-            </div>
-            <!-- Days Logged -->
-            <div class="stat-card stat-card-logged">
-              <div class="stat-icon stat-icon-blue">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              </div>
-              <div class="stat-value stat-value-logged" id="statLogged">0</div>
-              <div class="stat-label">Days Logged</div>
-              <div class="stat-sublabel">of 90 total</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Insight Card -->
-        <div class="anim-section" id="insightSection">
-          <div class="insight-card" id="insightCard">
-            <div class="insight-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-            </div>
-            <div class="insight-text" id="insightText">Start logging daily to see patterns emerge</div>
-          </div>
-        </div>
-
-        <!-- Day Grid -->
-        <div class="anim-section">
-          <div class="tracker-section">
-            <div class="section-title">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-              90-Day Tracker
-            </div>
-            <div class="day-grid-wrapper">
-              <div class="day-grid-header-row" id="dayGridHeader"></div>
-              <div class="day-grid" id="dayGrid"></div>
-              <div class="month-markers-row" id="monthMarkers"></div>
-              <div class="heatmap-legend" id="heatmapLegend">
-                <span>Less</span>
-                <span class="legend-sq" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08)"></span>
-                <span class="legend-sq" style="background:rgba(170,255,0,0.12)"></span>
-                <span class="legend-sq" style="background:rgba(170,255,0,0.25)"></span>
-                <span class="legend-sq" style="background:rgba(170,255,0,0.45)"></span>
-                <span>More</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Trend Charts -->
-        <div class="anim-section">
+          <!-- AI Protocol Generator (CORE+) -->
           <div class="section-title">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            Trends (Last 30 Days)
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            AI Protocol Generator
+            <span class="badge badge-core">CORE</span>
           </div>
-          <div class="charts-grid">
-            <div class="chart-card">
-              <div class="chart-title"><span class="chart-title-dot lime"></span>Energy Level</div>
-              <div class="chart-wrap">
-                <canvas id="energyChart"></canvas>
-              </div>
-            </div>
-            <div class="chart-card">
-              <div class="chart-title"><span class="chart-title-dot violet"></span>Focus Level</div>
-              <div class="chart-wrap">
-                <canvas id="focusChart"></canvas>
+          <div class="pro-tool-container" id="pgContainer" style="position:relative">
+            <div class="pro-tool-content" style="padding:24px;border-top:none">
+              <div class="pg-wizard" id="pgWizard">
+                <div class="pg-step-indicator" id="pgDots"></div>
+                <div id="pgStepsContainer"></div>
+                <div id="pgResult" style="display:none"></div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-
-        <!-- DAILY SUPPLEMENT SCHEDULE -->
-        <div class="anim-section">
-          <div class="schedule-section" id="scheduleSection">
-            <div class="schedule-title">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              Daily Supplement Schedule
-            </div>
-            <div class="schedule-timeline" id="scheduleTimeline">
-              <div class="schedule-empty">Log supplements to generate your personalized schedule</div>
-            </div>
-          </div>
-        </div>
-
-      <!-- PRO TOOLS SECTION -->
-      <div class="anim-section" id="proToolsSection">
-        <div class="pro-tools-section">
-          <div class="section-title">
+          <!-- Pro Tools Section -->
+          <div class="section-title" style="margin-top:36px">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             Pro Tools
-            <span class="badge badge-pro" style="margin-left:4px">PRO</span>
+            <span class="badge badge-pro">PRO</span>
           </div>
           <div class="pro-tools-grid" id="proToolsGrid">
 
@@ -3269,18 +3772,84 @@
               </div>
             </div>
 
+            <!-- TOOL 6: BLOOD TEST ANALYZER (NEW — PRO) -->
+            <div class="pro-tool-container" id="btaContainer">
+              <div class="pro-tool-header" onclick="toggleProTool('btaContainer')">
+                <div class="pro-tool-header-left">
+                  <div class="pro-tool-icon" style="background:linear-gradient(135deg, rgba(236,72,153,0.15), rgba(236,72,153,0.05))">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#EC4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>
+                  </div>
+                  <div>
+                    <div class="pro-tool-title">Blood Test Analyzer</div>
+                    <div class="pro-tool-desc">Input your biomarkers → get optimization recommendations</div>
+                  </div>
+                </div>
+                <svg class="pro-tool-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="pro-tool-body">
+                <div class="pro-tool-content" id="btaContent">
+                  <div class="bta-container">
+                    <div class="bta-tabs" id="btaTabs"></div>
+                    <div id="btaPanels"></div>
+                    <button class="btn btn-primary bta-analyze-btn" onclick="analyzeBloods()">Analyze My Results</button>
+                    <div class="bta-results" id="btaResults"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
-      </div>
 
+
+        <!-- ═══ TAB: LIBRARY ═══ -->
+        <div class="tab-panel" id="tab-library">
+          <div id="librarySection">
+            <div class="library-section">
+              <div class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                Your Library
+              </div>
+              <div id="libraryContent"></div>
+            </div>
+          </div>
+        </div>
+
+
+      </div><!-- /main-scroll -->
+    </div><!-- /main-area -->
+
+  </div><!-- /dashboard-shell -->
+
+  <!-- Footer -->
+  <div class="dash-footer" style="position:absolute;bottom:0;left:var(--sidebar-w);right:0;pointer-events:none;opacity:0">
+    <p>© 2026 Globotics sp. z o.o. — DOSED is for informational purposes only. Not medical advice.</p>
+  </div>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <div class="mobile-bottom-nav">
+    <div class="mobile-bottom-nav-inner">
+      <button class="mob-tab active" onclick="switchTab('overview')" data-tab="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Overview
+      </button>
+      <button class="mob-tab" onclick="switchTab('tracker')" data-tab="tracker">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        Tracker
+      </button>
+      <button class="mob-tab" onclick="switchTab('tools')" data-tab="tools">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Tools
+      </button>
+      <button class="mob-tab" onclick="switchTab('library')" data-tab="library">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Library
+      </button>
     </div>
   </div>
 
-  <!-- Footer -->
-  <div class="dash-footer">
-    <p>© 2026 Globotics sp. z o.o. — DOSED is for informational purposes only. Not medical advice.</p>
-  </div>
-</div>
+</div><!-- /dashboardApp -->
+
 
 <!-- ═══ LOG ENTRY MODAL ═══ -->
 <div class="modal-overlay" id="logModal">
@@ -3318,115 +3887,98 @@
     <form id="logForm" onsubmit="saveLog(event)">
       <!-- Supplements -->
       <div class="form-group">
-        <label class="form-label">Supplements Taken</label>
+        <label class="form-label">Supplements taken</label>
         <div class="checkbox-grid" id="supplementCheckboxes">
-          <div class="checkbox-item" data-supp="Magnesium">
-            <input type="checkbox" value="Magnesium"><span class="pill-indicator"></span> Magnesium
-          </div>
-          <div class="checkbox-item" data-supp="Zinc">
-            <input type="checkbox" value="Zinc"><span class="pill-indicator"></span> Zinc
-          </div>
-          <div class="checkbox-item" data-supp="Ashwagandha">
-            <input type="checkbox" value="Ashwagandha"><span class="pill-indicator"></span> Ashwagandha
-          </div>
-          <div class="checkbox-item" data-supp="Creatine">
-            <input type="checkbox" value="Creatine"><span class="pill-indicator"></span> Creatine
-          </div>
-          <div class="checkbox-item" data-supp="Omega-3">
-            <input type="checkbox" value="Omega-3"><span class="pill-indicator"></span> Omega-3
-          </div>
-          <div class="checkbox-item" data-supp="Vitamin D">
-            <input type="checkbox" value="Vitamin D"><span class="pill-indicator"></span> Vitamin D
-          </div>
-          <div class="checkbox-item" data-supp="Lion's Mane">
-            <input type="checkbox" value="Lion's Mane"><span class="pill-indicator"></span> Lion's Mane
-          </div>
-          <div class="checkbox-item" data-supp="Custom">
-            <input type="checkbox" value="Custom"><span class="pill-indicator"></span> Custom
-          </div>
+          <label class="checkbox-item" onclick="this.classList.toggle('checked');updateModalProgress()"><input type="checkbox" name="supps" value="Magnesium"><span class="pill-indicator"></span>Magnesium</label>
+          <label class="checkbox-item" onclick="this.classList.toggle('checked');updateModalProgress()"><input type="checkbox" name="supps" value="Zinc"><span class="pill-indicator"></span>Zinc</label>
+          <label class="checkbox-item" onclick="this.classList.toggle('checked');updateModalProgress()"><input type="checkbox" name="supps" value="Ashwagandha"><span class="pill-indicator"></span>Ashwagandha</label>
+          <label class="checkbox-item" onclick="this.classList.toggle('checked');updateModalProgress()"><input type="checkbox" name="supps" value="Creatine"><span class="pill-indicator"></span>Creatine</label>
+          <label class="checkbox-item" onclick="this.classList.toggle('checked');updateModalProgress()"><input type="checkbox" name="supps" value="Omega-3"><span class="pill-indicator"></span>Omega-3</label>
+          <label class="checkbox-item" onclick="this.classList.toggle('checked');updateModalProgress()"><input type="checkbox" name="supps" value="Vitamin D"><span class="pill-indicator"></span>Vitamin D</label>
+          <label class="checkbox-item" onclick="this.classList.toggle('checked');updateModalProgress()"><input type="checkbox" name="supps" value="Lion's Mane"><span class="pill-indicator"></span>Lion's Mane</label>
+          <label class="checkbox-item" onclick="this.classList.toggle('checked');updateModalProgress()"><input type="checkbox" name="supps" value="Custom"><span class="pill-indicator"></span>Custom</label>
         </div>
       </div>
 
-      <!-- Sleep Hours - Slider + fallback input -->
+      <!-- Sleep Hours -->
       <div class="form-group">
-        <label class="form-label">Sleep Hours</label>
+        <label class="form-label">Sleep hours</label>
         <div class="sleep-slider-wrap">
           <div class="sleep-slider-badge" id="sleepBadge">-- h</div>
           <input type="range" id="sleepSlider" min="0" max="12" step="0.5" value="0" oninput="updateSleepSlider(this.value)">
         </div>
         <div class="sleep-fallback-row">
-          <span class="sleep-fallback-label">Or type:</span>
+          <span class="sleep-fallback-label">or type:</span>
           <input type="number" id="sleepInput" class="sleep-fallback-input" min="0" max="24" step="0.5" placeholder="7.5" oninput="updateSleepFromInput(this.value)">
         </div>
       </div>
 
       <!-- Energy Level -->
       <div class="form-group">
-        <label class="form-label">Energy Level</label>
+        <label class="form-label">Energy level</label>
         <div class="rating-group" id="energyRating">
-          <button type="button" class="rating-btn" data-val="1" onclick="setRating('energy',1)"><span class="r-emoji">&#x1F634;</span><span class="r-num">1</span><span class="r-hint">Low</span></button>
-          <button type="button" class="rating-btn" data-val="2" onclick="setRating('energy',2)"><span class="r-emoji">&#x1F610;</span><span class="r-num">2</span><span class="r-hint">Below</span></button>
-          <button type="button" class="rating-btn" data-val="3" onclick="setRating('energy',3)"><span class="r-emoji">&#x26A1;</span><span class="r-num">3</span><span class="r-hint">Avg</span></button>
-          <button type="button" class="rating-btn" data-val="4" onclick="setRating('energy',4)"><span class="r-emoji">&#x1F525;</span><span class="r-num">4</span><span class="r-hint">Good</span></button>
-          <button type="button" class="rating-btn" data-val="5" onclick="setRating('energy',5)"><span class="r-emoji">&#x1F4AA;</span><span class="r-num">5</span><span class="r-hint">Peak</span></button>
+          <button type="button" class="rating-btn" onclick="setRating('energy',1,this)"><span class="r-emoji">😴</span><span class="r-num">1</span><span class="r-hint">Low</span></button>
+          <button type="button" class="rating-btn" onclick="setRating('energy',2,this)"><span class="r-emoji">🥱</span><span class="r-num">2</span><span class="r-hint">Meh</span></button>
+          <button type="button" class="rating-btn" onclick="setRating('energy',3,this)"><span class="r-emoji">😐</span><span class="r-num">3</span><span class="r-hint">Ok</span></button>
+          <button type="button" class="rating-btn" onclick="setRating('energy',4,this)"><span class="r-emoji">😊</span><span class="r-num">4</span><span class="r-hint">Good</span></button>
+          <button type="button" class="rating-btn" onclick="setRating('energy',5,this)"><span class="r-emoji">🔥</span><span class="r-num">5</span><span class="r-hint">Peak</span></button>
         </div>
       </div>
 
       <!-- Focus Level -->
       <div class="form-group">
-        <label class="form-label">Focus Level</label>
+        <label class="form-label">Focus level</label>
         <div class="rating-group" id="focusRating">
-          <button type="button" class="rating-btn" data-val="1" onclick="setRating('focus',1)"><span class="r-emoji">&#x1F634;</span><span class="r-num">1</span><span class="r-hint">Low</span></button>
-          <button type="button" class="rating-btn" data-val="2" onclick="setRating('focus',2)"><span class="r-emoji">&#x1F610;</span><span class="r-num">2</span><span class="r-hint">Below</span></button>
-          <button type="button" class="rating-btn" data-val="3" onclick="setRating('focus',3)"><span class="r-emoji">&#x26A1;</span><span class="r-num">3</span><span class="r-hint">Avg</span></button>
-          <button type="button" class="rating-btn" data-val="4" onclick="setRating('focus',4)"><span class="r-emoji">&#x1F525;</span><span class="r-num">4</span><span class="r-hint">Good</span></button>
-          <button type="button" class="rating-btn" data-val="5" onclick="setRating('focus',5)"><span class="r-emoji">&#x1F4AA;</span><span class="r-num">5</span><span class="r-hint">Peak</span></button>
+          <button type="button" class="rating-btn" onclick="setRating('focus',1,this)"><span class="r-emoji">🌫</span><span class="r-num">1</span><span class="r-hint">Fog</span></button>
+          <button type="button" class="rating-btn" onclick="setRating('focus',2,this)"><span class="r-emoji">😶</span><span class="r-num">2</span><span class="r-hint">Hazy</span></button>
+          <button type="button" class="rating-btn" onclick="setRating('focus',3,this)"><span class="r-emoji">🎯</span><span class="r-num">3</span><span class="r-hint">Normal</span></button>
+          <button type="button" class="rating-btn" onclick="setRating('focus',4,this)"><span class="r-emoji">🧠</span><span class="r-num">4</span><span class="r-hint">Sharp</span></button>
+          <button type="button" class="rating-btn" onclick="setRating('focus',5,this)"><span class="r-emoji">⚡</span><span class="r-num">5</span><span class="r-hint">Laser</span></button>
         </div>
       </div>
 
-
       <!-- Mood & Cognitive -->
-      <div class="form-group" style="margin-top:8px">
-        <label class="form-label">Mood & Cognition</label>
-        <div class="mood-grid">
+      <div class="form-group">
+        <label class="form-label">Mood & Cognitive</label>
+        <div style="display:flex;flex-direction:column;gap:10px">
           <div class="mood-item">
-            <span class="mood-item-label">Mood</span>
+            <span class="mood-item-label">Overall Mood</span>
             <div class="mood-item-btns" id="moodBtns">
-              <button type="button" class="mood-btn" data-mood="mood" data-val="1" onclick="setMood('mood',1)">1</button>
-              <button type="button" class="mood-btn" data-mood="mood" data-val="2" onclick="setMood('mood',2)">2</button>
-              <button type="button" class="mood-btn" data-mood="mood" data-val="3" onclick="setMood('mood',3)">3</button>
-              <button type="button" class="mood-btn" data-mood="mood" data-val="4" onclick="setMood('mood',4)">4</button>
-              <button type="button" class="mood-btn" data-mood="mood" data-val="5" onclick="setMood('mood',5)">5</button>
+              <button type="button" class="mood-btn" data-mood="mood" data-val="1" onclick="setMood('mood',1)">😞</button>
+              <button type="button" class="mood-btn" data-mood="mood" data-val="2" onclick="setMood('mood',2)">😐</button>
+              <button type="button" class="mood-btn" data-mood="mood" data-val="3" onclick="setMood('mood',3)">🙂</button>
+              <button type="button" class="mood-btn" data-mood="mood" data-val="4" onclick="setMood('mood',4)">😊</button>
+              <button type="button" class="mood-btn" data-mood="mood" data-val="5" onclick="setMood('mood',5)">🤩</button>
             </div>
           </div>
           <div class="mood-item">
             <span class="mood-item-label">Brain Fog</span>
             <div class="mood-item-btns" id="fogBtns">
-              <button type="button" class="mood-btn" data-mood="brain_fog" data-val="1" onclick="setMood('brain_fog',1)">1</button>
-              <button type="button" class="mood-btn" data-mood="brain_fog" data-val="2" onclick="setMood('brain_fog',2)">2</button>
-              <button type="button" class="mood-btn" data-mood="brain_fog" data-val="3" onclick="setMood('brain_fog',3)">3</button>
-              <button type="button" class="mood-btn" data-mood="brain_fog" data-val="4" onclick="setMood('brain_fog',4)">4</button>
-              <button type="button" class="mood-btn" data-mood="brain_fog" data-val="5" onclick="setMood('brain_fog',5)">5</button>
+              <button type="button" class="mood-btn" data-mood="brain_fog" data-val="1" onclick="setMood('brain_fog',1)">🌫️</button>
+              <button type="button" class="mood-btn" data-mood="brain_fog" data-val="2" onclick="setMood('brain_fog',2)">🌥️</button>
+              <button type="button" class="mood-btn" data-mood="brain_fog" data-val="3" onclick="setMood('brain_fog',3)">⛅</button>
+              <button type="button" class="mood-btn" data-mood="brain_fog" data-val="4" onclick="setMood('brain_fog',4)">🌤️</button>
+              <button type="button" class="mood-btn" data-mood="brain_fog" data-val="5" onclick="setMood('brain_fog',5)">☀️</button>
             </div>
           </div>
           <div class="mood-item">
             <span class="mood-item-label">Anxiety</span>
             <div class="mood-item-btns" id="anxBtns">
-              <button type="button" class="mood-btn" data-mood="anxiety" data-val="1" onclick="setMood('anxiety',1)">1</button>
-              <button type="button" class="mood-btn" data-mood="anxiety" data-val="2" onclick="setMood('anxiety',2)">2</button>
-              <button type="button" class="mood-btn" data-mood="anxiety" data-val="3" onclick="setMood('anxiety',3)">3</button>
-              <button type="button" class="mood-btn" data-mood="anxiety" data-val="4" onclick="setMood('anxiety',4)">4</button>
-              <button type="button" class="mood-btn" data-mood="anxiety" data-val="5" onclick="setMood('anxiety',5)">5</button>
+              <button type="button" class="mood-btn" data-mood="anxiety" data-val="1" onclick="setMood('anxiety',1)">😰</button>
+              <button type="button" class="mood-btn" data-mood="anxiety" data-val="2" onclick="setMood('anxiety',2)">😟</button>
+              <button type="button" class="mood-btn" data-mood="anxiety" data-val="3" onclick="setMood('anxiety',3)">😌</button>
+              <button type="button" class="mood-btn" data-mood="anxiety" data-val="4" onclick="setMood('anxiety',4)">😎</button>
+              <button type="button" class="mood-btn" data-mood="anxiety" data-val="5" onclick="setMood('anxiety',5)">🧘</button>
             </div>
           </div>
           <div class="mood-item">
             <span class="mood-item-label">Motivation</span>
             <div class="mood-item-btns" id="motBtns">
-              <button type="button" class="mood-btn" data-mood="motivation" data-val="1" onclick="setMood('motivation',1)">1</button>
-              <button type="button" class="mood-btn" data-mood="motivation" data-val="2" onclick="setMood('motivation',2)">2</button>
-              <button type="button" class="mood-btn" data-mood="motivation" data-val="3" onclick="setMood('motivation',3)">3</button>
-              <button type="button" class="mood-btn" data-mood="motivation" data-val="4" onclick="setMood('motivation',4)">4</button>
-              <button type="button" class="mood-btn" data-mood="motivation" data-val="5" onclick="setMood('motivation',5)">5</button>
+              <button type="button" class="mood-btn" data-mood="motivation" data-val="1" onclick="setMood('motivation',1)">😪</button>
+              <button type="button" class="mood-btn" data-mood="motivation" data-val="2" onclick="setMood('motivation',2)">🤷</button>
+              <button type="button" class="mood-btn" data-mood="motivation" data-val="3" onclick="setMood('motivation',3)">💪</button>
+              <button type="button" class="mood-btn" data-mood="motivation" data-val="4" onclick="setMood('motivation',4)">🔥</button>
+              <button type="button" class="mood-btn" data-mood="motivation" data-val="5" onclick="setMood('motivation',5)">🚀</button>
             </div>
           </div>
         </div>
@@ -3434,7 +3986,7 @@
 
       <!-- Notes -->
       <div class="form-group">
-        <label class="form-label" for="notesInput">Notes</label>
+        <label class="form-label">Notes</label>
         <textarea id="notesInput" placeholder="How did you feel today? Any observations…"></textarea>
       </div>
 
@@ -3444,6 +3996,7 @@
     </form>
   </div>
 </div>
+
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -3485,8 +4038,10 @@ async function init() {
 
   // Set user info
   const email = currentUser.email || '';
-  document.getElementById('userEmail').textContent = email;
-  document.getElementById('userAvatar').textContent = email.charAt(0).toUpperCase();
+  const sidebarEmailEl = document.getElementById('sidebarEmail');
+  const sidebarAvatarEl = document.getElementById('sidebarAvatar');
+  if (sidebarEmailEl) sidebarEmailEl.textContent = email;
+  if (sidebarAvatarEl) sidebarAvatarEl.textContent = email.charAt(0).toUpperCase();
   document.getElementById('welcomeMsg').textContent = 'Welcome back, ' + email.split('@')[0] + '.';
 
   // Load data — tracker logs first, then purchases (which triggers render)
@@ -5595,9 +6150,630 @@ updateModalProgress = function() {
   const mc = document.getElementById('pcon-4'); if (mc) mc.classList.toggle('filled', hasMood);
 };
 
-// INIT
+// INIT — called at end of script after all overrides
+// ═══════════════════════════════════════════════════════════════
+// init() moved to end of script
+
+// ═══════════════════════════════════════════════════════════════
+// TAB SWITCHING
+// ═══════════════════════════════════════════════════════════════
+const TAB_TITLES = {
+  overview: 'Overview',
+  tracker: '90-Day Tracker',
+  tools: 'Tools',
+  library: 'Library'
+};
+
+function switchTab(tabName) {
+  // Update panels
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('tab-' + tabName);
+  if (target) target.classList.add('active');
+
+  // Update sidebar
+  document.querySelectorAll('.sidebar-item[data-tab]').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll(`.sidebar-item[data-tab="${tabName}"]`).forEach(b => b.classList.add('active'));
+
+  // Update mobile bottom nav
+  document.querySelectorAll('.mob-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll(`.mob-tab[data-tab="${tabName}"]`).forEach(b => b.classList.add('active'));
+
+  // Update top bar title
+  document.getElementById('topBarTitle').textContent = TAB_TITLES[tabName] || tabName;
+
+  // Scroll to top
+  document.querySelector('.main-scroll')?.scrollTo(0, 0);
+
+  // Re-render charts if switching to tracker (Chart.js needs visible canvas)
+  if (tabName === 'tracker' && (hasTier('core') || hasTier('pro'))) {
+    setTimeout(() => { renderCharts(); }, 100);
+  }
+}
+
+// Override the old scrollToProTools function
+function scrollToProTools(e) {
+  if (e) e.preventDefault();
+  switchTab('tools');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// OVERRIDE: renderProducts to work with new layout
+// ═══════════════════════════════════════════════════════════════
+const _baseRenderProducts = renderProducts;
+renderProducts = function() {
+  _baseRenderProducts();
+
+  // Show/hide overview score section
+  const scoreSection = document.getElementById('overviewScoreSection');
+  if (scoreSection) {
+    scoreSection.style.display = (hasTier('core') || hasTier('pro')) ? 'block' : 'none';
+  }
+
+  // Show/hide tracker gate
+  const trackerGate = document.getElementById('trackerGateMessage');
+  const trackerContent = document.getElementById('trackerSection');
+  if (hasTier('core') || hasTier('pro')) {
+    if (trackerGate) trackerGate.style.display = 'none';
+    if (trackerContent) trackerContent.style.display = 'block';
+  } else {
+    if (trackerGate) trackerGate.style.display = 'block';
+    if (trackerContent) trackerContent.style.display = 'none';
+  }
+
+  // Render Protocol Generator gate
+  renderProtocolGeneratorGate();
+
+  // Render Blood Test Analyzer gate
+  renderBTAGate();
+};
+
+// ═══════════════════════════════════════════════════════════════
+// OVERRIDE: init to populate sidebar user info
+// ═══════════════════════════════════════════════════════════════
+const _baseInit = init;
+init = async function() {
+  await _baseInit();
+  // Populate sidebar user info
+  if (currentUser) {
+    const email = currentUser.email || '';
+    document.getElementById('sidebarEmail').textContent = email;
+    document.getElementById('sidebarAvatar').textContent = email.charAt(0).toUpperCase();
+  }
+  // Init new features
+  initProtocolGenerator();
+  initBloodTestAnalyzer();
+};
+
+
+
+// ═══════════════════════════════════════════════════════════════
+// AI PROTOCOL GENERATOR (Core+)
+// ═══════════════════════════════════════════════════════════════
+const PG_QUESTIONS = [
+  {
+    q: "What's your primary optimization goal?",
+    options: [
+      { label: 'Sleep optimization', value: 'sleep', icon: '🌙' },
+      { label: 'Cognitive performance', value: 'focus', icon: '🧠' },
+      { label: 'Physical recovery', value: 'energy', icon: '💪' },
+      { label: 'Stress management', value: 'mood', icon: '🧘' },
+      { label: 'Longevity & healthspan', value: 'longevity', icon: '⏳' }
+    ],
+    type: 'single'
+  },
+  {
+    q: "What's your experience with supplementation?",
+    options: [
+      { label: 'Complete beginner', value: 'beginner', icon: '🌱' },
+      { label: 'Some experience', value: 'some', icon: '📚' },
+      { label: 'Intermediate', value: 'intermediate', icon: '⚡' },
+      { label: 'Advanced', value: 'advanced', icon: '🔬' }
+    ],
+    type: 'single'
+  },
+  {
+    q: "What's your monthly budget?",
+    options: [
+      { label: '€20–40/month', value: 'budget', icon: '💰' },
+      { label: '€40–80/month', value: 'mid', icon: '💎' },
+      { label: '€80–150/month', value: 'premium', icon: '👑' }
+    ],
+    type: 'single'
+  },
+  {
+    q: "Any sensitivities? (select all that apply)",
+    options: [
+      { label: 'Caffeine sensitive', value: 'caffeine' },
+      { label: 'Stimulant sensitive', value: 'stimulant' },
+      { label: 'Melatonin intolerant', value: 'melatonin' },
+      { label: 'None', value: 'none' }
+    ],
+    type: 'multi'
+  },
+  {
+    q: "Preferred supplement timing?",
+    options: [
+      { label: 'Morning-focused', value: 'morning', icon: '☀️' },
+      { label: 'Evening-focused', value: 'evening', icon: '🌙' },
+      { label: 'Split AM/PM', value: 'split', icon: '⚖️' }
+    ],
+    type: 'single'
+  }
+];
+
+let pgStep = 0;
+let pgAnswers = {};
+
+function initProtocolGenerator() {
+  renderPGStep();
+}
+
+function renderProtocolGeneratorGate() {
+  const container = document.getElementById('pgContainer');
+  if (!container) return;
+  // Remove existing overlay
+  const existing = container.querySelector('.pro-tool-locked-overlay');
+  if (existing) existing.remove();
+
+  if (!hasTier('core') && !hasTier('pro')) {
+    const overlay = document.createElement('div');
+    overlay.className = 'pro-tool-locked-overlay';
+    overlay.innerHTML = `
+      <div class="lock-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+      <div class="lock-label">AI Protocol Generator</div>
+      <div class="lock-sub">Available with DOSED Core</div>
+      <a href="https://creem.io/test/product/prod_R20uJwPWRj8NwB7JLIlhf" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Get Core — €49 →</a>
+    `;
+    container.appendChild(overlay);
+  }
+}
+
+function renderPGStep() {
+  const dotsEl = document.getElementById('pgDots');
+  const stepsEl = document.getElementById('pgStepsContainer');
+  const resultEl = document.getElementById('pgResult');
+  if (!dotsEl || !stepsEl) return;
+
+  // Dots
+  dotsEl.innerHTML = PG_QUESTIONS.map((_, i) =>
+    `<div class="pg-dot ${i < pgStep ? 'filled' : ''} ${i === pgStep ? 'current' : ''}"></div>`
+  ).join('');
+
+  if (pgStep >= PG_QUESTIONS.length) {
+    stepsEl.style.display = 'none';
+    resultEl.style.display = 'block';
+    generateProtocol();
+    return;
+  }
+
+  stepsEl.style.display = 'block';
+  resultEl.style.display = 'none';
+
+  const q = PG_QUESTIONS[pgStep];
+  let html = `<div class="pg-step active">`;
+  html += `<div class="pg-question">${q.q}</div>`;
+
+  if (q.type === 'single') {
+    html += '<div class="pg-options">';
+    q.options.forEach(opt => {
+      const sel = pgAnswers[pgStep] === opt.value ? 'selected' : '';
+      html += `<div class="pg-option ${sel}" onclick="pgSelectSingle(${pgStep},'${opt.value}')">
+        <div class="pg-option-dot"></div>
+        <span>${opt.icon ? opt.icon + ' ' : ''}${opt.label}</span>
+      </div>`;
+    });
+    html += '</div>';
+  } else {
+    html += '<div class="pg-multi-option">';
+    const selected = pgAnswers[pgStep] || [];
+    q.options.forEach(opt => {
+      const sel = selected.includes(opt.value) ? 'selected' : '';
+      html += `<div class="pg-chip ${sel}" onclick="pgToggleMulti(${pgStep},'${opt.value}')">${opt.label}</div>`;
+    });
+    html += '</div>';
+  }
+
+  html += '<div class="pg-nav">';
+  if (pgStep > 0) html += '<button class="btn btn-secondary btn-sm" onclick="pgBack()">Back</button>';
+  const canNext = q.type === 'single' ? !!pgAnswers[pgStep] : (pgAnswers[pgStep] && pgAnswers[pgStep].length > 0);
+  html += `<button class="btn btn-primary btn-sm" onclick="pgNext()" ${canNext ? '' : 'disabled'}>${pgStep === PG_QUESTIONS.length - 1 ? 'Generate Protocol' : 'Next'}</button>`;
+  html += '</div></div>';
+
+  stepsEl.innerHTML = html;
+}
+
+function pgSelectSingle(step, value) {
+  pgAnswers[step] = value;
+  renderPGStep();
+}
+
+function pgToggleMulti(step, value) {
+  if (!pgAnswers[step]) pgAnswers[step] = [];
+  const idx = pgAnswers[step].indexOf(value);
+  if (value === 'none') {
+    pgAnswers[step] = ['none'];
+  } else {
+    pgAnswers[step] = pgAnswers[step].filter(v => v !== 'none');
+    if (idx >= 0) pgAnswers[step].splice(idx, 1);
+    else pgAnswers[step].push(value);
+  }
+  renderPGStep();
+}
+
+function pgNext() { pgStep++; renderPGStep(); }
+function pgBack() { pgStep--; renderPGStep(); }
+function pgReset() { pgStep = 0; pgAnswers = {}; renderPGStep(); }
+
+function generateProtocol() {
+  const goal = pgAnswers[0] || 'focus';
+  const experience = pgAnswers[1] || 'beginner';
+  const budget = pgAnswers[2] || 'budget';
+  const sensitivities = pgAnswers[3] || ['none'];
+  const timing = pgAnswers[4] || 'split';
+
+  // Protocol database
+  const PROTOCOLS = {
+    sleep: {
+      budget: { name: 'Sleep Foundation', est: '€12–18/mo', compounds: [
+        { name: 'Magnesium Glycinate', dose: '400mg', time: 'evening', note: 'Glycinate form for calming effect + bioavailability', why: 'Magnesium activates the parasympathetic nervous system, promoting muscle relaxation and GABA activity.' },
+        { name: 'L-Theanine', dose: '200mg', time: 'evening', note: 'Alpha wave promotion for calm sleep onset', why: 'L-Theanine increases alpha brain waves, the same pattern seen during meditation — helping you wind down.' }
+      ]},
+      mid: { name: 'Deep Sleep Protocol', est: '€28–42/mo', compounds: [
+        { name: 'Magnesium Glycinate', dose: '400mg', time: 'evening', note: 'Foundation mineral for sleep quality', why: 'Most Europeans are deficient. Magnesium is involved in 300+ enzymatic reactions including melatonin synthesis.' },
+        { name: 'L-Theanine', dose: '200mg', time: 'evening', note: 'Calming without sedation', why: 'Promotes relaxation without drowsiness — you can still function if needed.' },
+        { name: 'Apigenin', dose: '50mg', time: 'evening', note: 'Chamomile extract, mild sedative', why: 'Binds to GABA receptors like benzodiazepines but without dependency risk.' },
+        { name: 'Glycine', dose: '3g', time: 'evening', note: 'Lowers core body temp', why: 'Clinical trials show glycine improves subjective sleep quality and reduces daytime sleepiness.' }
+      ]},
+      premium: { name: 'Sleep Architecture Master', est: '€50–70/mo', compounds: [
+        { name: 'Magnesium L-Threonate', dose: '2g', time: 'evening', note: 'Crosses blood-brain barrier', why: 'The only form clinically shown to increase brain magnesium levels. Superior for sleep and cognition.' },
+        { name: 'L-Theanine', dose: '400mg', time: 'evening', note: 'Higher dose for deep relaxation', why: 'Higher doses amplify alpha wave production for faster sleep onset.' },
+        { name: 'Apigenin', dose: '50mg', time: 'evening', note: 'GABA modulation', why: 'Gentle, non-habit-forming sedative effect.' },
+        { name: 'Glycine', dose: '3g', time: 'evening', note: 'Core temperature regulation', why: 'Triggers vasodilation and heat dissipation — cooling your body for optimal sleep.' },
+        { name: 'Ashwagandha KSM-66', dose: '300mg', time: 'evening', note: 'Cortisol reduction', why: 'Reduces cortisol by up to 30% in clinical trials. Lower cortisol = faster sleep onset.' },
+        { name: 'Taurine', dose: '1g', time: 'evening', note: 'GABA receptor agonist', why: 'Calming amino acid that supports GABA signaling without being sedating.' }
+      ]}
+    },
+    focus: {
+      budget: { name: 'Sharp Mind Starter', est: '€14–22/mo', compounds: [
+        { name: 'L-Theanine', dose: '200mg', time: 'morning', note: 'Pair with your morning coffee', why: 'Smooths caffeine jitters while preserving alertness. The most researched nootropic combo.' },
+        { name: 'Creatine Monohydrate', dose: '5g', time: 'morning', note: 'Brain energy substrate', why: 'Your brain uses 20% of your energy. Creatine provides rapid ATP recycling for sustained cognitive output.' }
+      ]},
+      mid: { name: 'Deep Work Protocol', est: '€38–55/mo', compounds: [
+        { name: "Lion's Mane Extract", dose: '1000mg', time: 'morning', note: 'Dual-extract (fruiting body + mycelium)', why: 'Stimulates Nerve Growth Factor (NGF) and BDNF — promoting neuroplasticity and memory.' },
+        { name: 'Rhodiola Rosea', dose: '200mg', time: 'morning', note: 'Take before demanding work', why: 'Anti-fatigue adaptogen. Reduces perceived effort during cognitive tasks.' },
+        { name: 'L-Theanine', dose: '200mg', time: 'morning', note: 'With caffeine source', why: 'Creates focused calm — alertness without anxiety.' },
+        { name: 'Creatine', dose: '5g', time: 'morning', note: 'Non-negotiable brain fuel', why: 'Shown to improve working memory and processing speed, especially under stress or sleep deprivation.' }
+      ]},
+      premium: { name: 'Limitless Stack', est: '€75–110/mo', compounds: [
+        { name: "Lion's Mane (dual extract)", dose: '1000mg', time: 'morning', note: 'NGF + BDNF support', why: 'Long-term neuroplasticity enhancement. Effects compound over 8-12 weeks.' },
+        { name: 'Alpha-GPC', dose: '300mg', time: 'morning', note: 'Acetylcholine precursor', why: 'Directly fuels the neurotransmitter most associated with learning, memory, and attention.' },
+        { name: 'Rhodiola Rosea', dose: '300mg', time: 'morning', note: 'Mental stamina', why: 'Extends peak cognitive performance by 2-3 hours in clinical trials.' },
+        { name: 'Phosphatidylserine', dose: '100mg', time: 'evening', note: 'Cortisol blunting + memory', why: 'Blunts exercise-induced cortisol and supports memory consolidation during sleep.' },
+        { name: 'Bacopa Monnieri', dose: '300mg', time: 'evening', note: 'Takes 8-12 weeks for full effect', why: 'Gold-standard memory enhancer in Ayurveda. Consistent use improves recall and processing speed.' },
+        { name: 'Creatine', dose: '5g', time: 'morning', note: 'Brain energy', why: 'Foundational. Works synergistically with everything else in this stack.' },
+        { name: 'Omega-3 (high EPA)', dose: '2g', time: 'morning', note: 'With fatty meal', why: 'Structural brain support. EPA reduces neuroinflammation; DHA maintains cell membrane fluidity.' }
+      ]}
+    },
+    energy: {
+      budget: { name: 'Energy Foundation', est: '€15–22/mo', compounds: [
+        { name: 'Creatine Monohydrate', dose: '5g', time: 'morning', note: 'Physical + mental energy', why: 'Rapid ATP recycling means more energy for both your muscles and your brain.' },
+        { name: 'Vitamin D3', dose: '4000 IU', time: 'morning', note: 'With fat source', why: 'Over 50% of Europeans are deficient. Low D = low energy, poor immune function.' },
+        { name: 'Magnesium', dose: '400mg', time: 'evening', note: 'Glycinate or citrate form', why: 'Required for ATP production. Deficiency causes fatigue, cramps, and poor recovery.' }
+      ]},
+      mid: { name: 'Recovery Accelerator', est: '€40–60/mo', compounds: [
+        { name: 'Creatine', dose: '5g', time: 'morning', note: 'Daily, no cycling needed', why: 'The most researched performance supplement in history. Safe, effective, cheap.' },
+        { name: 'Ashwagandha KSM-66', dose: '600mg', time: 'morning', note: 'Adaptogenic recovery', why: 'Clinically shown to improve VO2 max, recovery time, and reduce exercise-induced cortisol.' },
+        { name: 'Omega-3', dose: '2g EPA+DHA', time: 'morning', note: 'With meal', why: 'Anti-inflammatory. Reduces muscle soreness and accelerates recovery between sessions.' },
+        { name: 'Vitamin D3 + K2', dose: '4000 IU + 100mcg', time: 'morning', note: 'Always pair D3 with K2', why: 'K2 directs calcium to bones instead of arteries. D3 alone without K2 is incomplete.' },
+        { name: 'Magnesium', dose: '400mg', time: 'evening', note: 'Glycinate for recovery', why: 'Muscle relaxation, better sleep, reduced cramping.' }
+      ]},
+      premium: { name: 'Elite Recovery Protocol', est: '€85–120/mo', compounds: [
+        { name: 'Creatine', dose: '5g', time: 'morning', note: 'Foundation', why: 'Non-negotiable for performance.' },
+        { name: 'Ashwagandha KSM-66', dose: '600mg', time: 'morning', note: 'Adaptogenic powerhouse', why: 'Reduces cortisol, improves testosterone, enhances endurance.' },
+        { name: 'Tongkat Ali', dose: '400mg', time: 'morning', note: '200:1 extract', why: 'Supports healthy testosterone levels and reduces fatigue in clinical trials.' },
+        { name: 'Omega-3', dose: '3g', time: 'morning', note: 'High EPA formula', why: 'Higher dose for athletes. Anti-inflammatory and neuroprotective.' },
+        { name: 'CoQ10 (Ubiquinol)', dose: '200mg', time: 'morning', note: 'Mitochondrial support', why: 'Directly fuels mitochondrial energy production. Ubiquinol is the active form.' },
+        { name: 'Vitamin D3 + K2', dose: '5000 IU + 200mcg', time: 'morning', note: 'Higher dose for athletes', why: 'Athletes typically need more D3 due to higher metabolic demands.' },
+        { name: 'Magnesium L-Threonate', dose: '2g', time: 'evening', note: 'Brain + muscle recovery', why: 'Superior form for both cognitive and physical recovery during sleep.' }
+      ]}
+    },
+    mood: {
+      budget: { name: 'Mood Foundation', est: '€15–25/mo', compounds: [
+        { name: 'Magnesium Glycinate', dose: '400mg', time: 'evening', note: 'Calming mineral', why: 'Magnesium deficiency is linked to anxiety and irritability. Glycinate is the most calming form.' },
+        { name: 'Omega-3', dose: '2g', time: 'morning', note: 'High EPA for mood', why: 'EPA specifically has been shown to improve mood in multiple meta-analyses.' },
+        { name: 'Vitamin D3', dose: '4000 IU', time: 'morning', note: 'The sunshine vitamin', why: 'Low vitamin D is strongly correlated with depression and seasonal mood changes.' }
+      ]},
+      mid: { name: 'Stress Shield Protocol', est: '€35–55/mo', compounds: [
+        { name: 'Ashwagandha KSM-66', dose: '600mg', time: 'morning', note: 'Gold-standard adaptogen', why: 'Reduces cortisol by up to 30%. Clinically proven for stress and anxiety reduction.' },
+        { name: 'L-Theanine', dose: '200mg', time: 'morning', note: 'Calm focus', why: 'Promotes relaxation without sedation. Great for anxious overachievers.' },
+        { name: 'Magnesium Glycinate', dose: '400mg', time: 'evening', note: 'Nervous system support', why: 'Calms the nervous system and improves sleep quality.' },
+        { name: 'Omega-3', dose: '2g', time: 'morning', note: 'Anti-inflammatory mood support', why: 'Neuroinflammation is increasingly linked to depression and anxiety.' },
+        { name: 'Vitamin D3', dose: '4000 IU', time: 'morning', note: 'Essential baseline', why: 'Mood regulation, immune support, and energy.' }
+      ]},
+      premium: { name: 'Total Resilience Stack', est: '€70–100/mo', compounds: [
+        { name: 'Ashwagandha KSM-66', dose: '600mg', time: 'morning', note: 'Cortisol management', why: 'The most clinically validated adaptogen for stress.' },
+        { name: 'Rhodiola Rosea', dose: '200mg', time: 'morning', note: 'Anti-fatigue', why: 'Combats burnout and mental fatigue. Works synergistically with Ashwagandha.' },
+        { name: 'L-Theanine', dose: '400mg', time: 'split', note: '200mg AM + 200mg PM', why: 'All-day calm alertness.' },
+        { name: "Lion's Mane", dose: '1000mg', time: 'morning', note: 'Neuroprotective', why: 'Supports BDNF — the protein responsible for neuronal health and resilience.' },
+        { name: 'Phosphatidylserine', dose: '100mg', time: 'evening', note: 'Cortisol blunting', why: 'Blunts cortisol spikes, especially from exercise and stress.' },
+        { name: 'Magnesium L-Threonate', dose: '2g', time: 'evening', note: 'Brain-specific magnesium', why: 'Crosses blood-brain barrier for direct nervous system support.' },
+        { name: 'Omega-3', dose: '3g', time: 'morning', note: 'High dose for mood', why: 'Higher EPA doses show stronger antidepressant effects in research.' }
+      ]}
+    },
+    longevity: {
+      budget: { name: 'Longevity Basics', est: '€18–28/mo', compounds: [
+        { name: 'Vitamin D3 + K2', dose: '4000 IU + 100mcg', time: 'morning', note: 'Foundational longevity pair', why: 'D3 supports immune function, bone health, and cardiovascular health. K2 directs calcium properly.' },
+        { name: 'Omega-3', dose: '2g', time: 'morning', note: 'Anti-inflammatory', why: 'Reduces chronic inflammation — the root driver of aging and disease.' },
+        { name: 'Magnesium', dose: '400mg', time: 'evening', note: 'Multi-system support', why: 'Involved in DNA repair, telomere maintenance, and 300+ enzymatic reactions.' }
+      ]},
+      mid: { name: 'Healthspan Protocol', est: '€45–65/mo', compounds: [
+        { name: 'Omega-3', dose: '3g', time: 'morning', note: 'Higher dose for longevity', why: 'Higher omega-3 index is associated with longer telomere length and reduced all-cause mortality.' },
+        { name: 'Vitamin D3 + K2', dose: '5000 IU + 200mcg', time: 'morning', note: 'Optimize levels to 60-80 ng/mL', why: 'Optimal vitamin D levels are associated with reduced risk of virtually every chronic disease.' },
+        { name: 'Creatine', dose: '5g', time: 'morning', note: 'Neuroprotective', why: 'Beyond muscle — creatine is neuroprotective and supports mitochondrial function.' },
+        { name: 'CoQ10 (Ubiquinol)', dose: '100mg', time: 'morning', note: 'Mitochondrial health', why: 'CoQ10 levels decline with age. Ubiquinol supports cellular energy production.' },
+        { name: 'Magnesium L-Threonate', dose: '2g', time: 'evening', note: 'Brain longevity', why: 'Supports brain magnesium levels which decline with age.' }
+      ]},
+      premium: { name: 'Anti-Aging Protocol', est: '€90–130/mo', compounds: [
+        { name: 'Omega-3', dose: '3g', time: 'morning', note: 'High quality triglyceride form', why: 'Foundation of any longevity stack. Anti-inflammatory, cardioprotective, neuroprotective.' },
+        { name: 'Vitamin D3 + K2', dose: '5000 IU + 200mcg', time: 'morning', note: 'Test and optimize levels', why: 'Aim for 60-80 ng/mL blood levels.' },
+        { name: 'CoQ10 (Ubiquinol)', dose: '200mg', time: 'morning', note: 'Active form', why: 'Mitochondrial function declines with age. CoQ10 directly counters this.' },
+        { name: 'NMN (Nicotinamide Mononucleotide)', dose: '500mg', time: 'morning', note: 'NAD+ precursor', why: 'NAD+ levels decline ~50% between ages 40-60. NMN restores cellular energy metabolism.' },
+        { name: 'Creatine', dose: '5g', time: 'morning', note: 'Neuroprotective', why: 'Brain and muscle preservation as you age.' },
+        { name: "Lion's Mane", dose: '1000mg', time: 'morning', note: 'Neurogenesis', why: 'Stimulates nerve growth factor — supporting brain health and cognitive reserve.' },
+        { name: 'Magnesium L-Threonate', dose: '2g', time: 'evening', note: 'Brain-specific', why: 'Maintains brain magnesium levels for long-term cognitive health.' },
+        { name: 'Astaxanthin', dose: '12mg', time: 'morning', note: 'With fat', why: 'Most powerful natural antioxidant. 6000x stronger than vitamin C for singlet oxygen quenching.' }
+      ]}
+    }
+  };
+
+  const protocol = PROTOCOLS[goal]?.[budget] || PROTOCOLS.focus.budget;
+
+  // Filter based on sensitivities
+  let compounds = protocol.compounds.filter(c => {
+    if (sensitivities.includes('caffeine') && c.name.toLowerCase().includes('caffein')) return false;
+    if (sensitivities.includes('stimulant') && (c.name.toLowerCase().includes('rhodiola') || c.name.toLowerCase().includes('caffein'))) return false;
+    return true;
+  });
+
+  // Group by timing
+  const morning = compounds.filter(c => c.time === 'morning' || c.time === 'split');
+  const evening = compounds.filter(c => c.time === 'evening' || c.time === 'split' || c.time === 'pre-bed');
+
+  const resultEl = document.getElementById('pgResult');
+  let html = `<div class="pg-result">`;
+  html += `<div class="pg-result-title">${protocol.name}</div>`;
+  html += `<div class="pg-result-sub">Personalized for ${goal} optimization · ${experience} level</div>`;
+  html += `<div class="pg-budget-est">💰 Estimated: ${protocol.est}</div>`;
+
+  if (morning.length > 0) {
+    html += `<div class="pg-time-block"><div class="pg-time-label">☀️ MORNING</div>`;
+    morning.forEach(c => {
+      html += `<div class="pg-compound-row"><div><div class="pg-compound-name">${c.name}</div><div class="pg-compound-note">${c.note}</div></div><div class="pg-compound-dose">${c.dose}</div></div>`;
+    });
+    html += `</div>`;
+  }
+
+  if (evening.length > 0) {
+    html += `<div class="pg-time-block"><div class="pg-time-label">🌙 EVENING</div>`;
+    evening.forEach(c => {
+      html += `<div class="pg-compound-row"><div><div class="pg-compound-name">${c.name}</div><div class="pg-compound-note">${c.note}</div></div><div class="pg-compound-dose">${c.dose}</div></div>`;
+    });
+    html += `</div>`;
+  }
+
+  html += `<div class="pg-why-section"><div class="pg-why-title">Why this works</div>`;
+  compounds.forEach(c => {
+    html += `<div class="pg-why-item"><strong>${c.name}:</strong> ${c.why}</div>`;
+  });
+  html += `</div>`;
+
+  html += `<div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--divider);font-size:11px;color:var(--faint);font-style:italic">
+    Based on published research and clinical dosing guidelines. This is not medical advice — consult your healthcare provider before starting any supplement protocol.
+  </div>`;
+
+  html += `<div style="margin-top:16px;display:flex;gap:12px">
+    <button class="btn btn-secondary btn-sm" onclick="pgReset()">Start Over</button>
+  </div>`;
+  html += `</div>`;
+
+  resultEl.innerHTML = html;
+}
+
+
+
+// ═══════════════════════════════════════════════════════════════
+// BLOOD TEST ANALYZER (Pro)
+// ═══════════════════════════════════════════════════════════════
+const BTA_MARKERS = {
+  essential: {
+    label: 'Essential',
+    markers: [
+      { name: 'Vitamin D', unit: 'ng/mL', refLow: 30, refHigh: 100, optLow: 50, optHigh: 80, rec: 'Consider Vitamin D3 4000-5000 IU/day with K2. Retest in 90 days.' },
+      { name: 'Vitamin B12', unit: 'pg/mL', refLow: 200, refHigh: 900, optLow: 500, optHigh: 800, rec: 'Methylcobalamin form preferred. 1000mcg/day if below optimal.' },
+      { name: 'Ferritin', unit: 'ng/mL', refLow: 20, refHigh: 300, optLow: 50, optHigh: 150, rec: 'Iron bisglycinate is gentlest on the stomach. Take with vitamin C for absorption.' },
+      { name: 'Magnesium (serum)', unit: 'mg/dL', refLow: 1.7, refHigh: 2.2, optLow: 2.0, optHigh: 2.2, rec: 'Serum magnesium only shows 1% of total body stores. Consider RBC magnesium test. Supplement glycinate or threonate.' },
+      { name: 'Zinc', unit: 'μg/dL', refLow: 60, refHigh: 120, optLow: 80, optHigh: 110, rec: 'Zinc picolinate or bisglycinate 15-30mg/day. Take away from calcium and iron.' },
+      { name: 'Omega-3 Index', unit: '%', refLow: 4, refHigh: 12, optLow: 8, optHigh: 12, rec: 'Target 8%+ with 2-3g EPA+DHA daily. Triglyceride form for better absorption.' }
+    ]
+  },
+  hormonal: {
+    label: 'Hormonal',
+    markers: [
+      { name: 'Testosterone (Total)', unit: 'ng/dL', refLow: 270, refHigh: 1070, optLow: 500, optHigh: 900, rec: 'Optimize via sleep, exercise, Ashwagandha KSM-66, Tongkat Ali, and vitamin D.' },
+      { name: 'Free Testosterone', unit: 'pg/mL', refLow: 5, refHigh: 25, optLow: 10, optHigh: 22, rec: 'SHBG affects free T. Boron 10mg/day may help lower SHBG.' },
+      { name: 'Cortisol (AM)', unit: 'μg/dL', refLow: 6, refHigh: 23, optLow: 10, optHigh: 18, rec: 'High cortisol: Ashwagandha, Phosphatidylserine, and stress management. Low: check adrenal function.' },
+      { name: 'DHEA-S', unit: 'μg/dL', refLow: 80, refHigh: 560, optLow: 200, optHigh: 450, rec: 'DHEA declines with age. Ashwagandha and healthy sleep patterns support levels.' },
+      { name: 'TSH', unit: 'mIU/L', refLow: 0.5, refHigh: 4.5, optLow: 1.0, optHigh: 2.5, rec: 'Optimal thyroid function needs selenium 200mcg, iodine, and adequate zinc.' },
+      { name: 'Free T3', unit: 'pg/mL', refLow: 2.3, refHigh: 4.2, optLow: 3.0, optHigh: 4.0, rec: 'Low T3 often indicates selenium or zinc deficiency. Check reverse T3 ratio.' }
+    ]
+  },
+  metabolic: {
+    label: 'Metabolic',
+    markers: [
+      { name: 'Fasting Glucose', unit: 'mg/dL', refLow: 70, refHigh: 100, optLow: 75, optHigh: 90, rec: 'Berberine, chromium, and magnesium can help optimize. Post-meal walks reduce glucose spikes.' },
+      { name: 'HbA1c', unit: '%', refLow: 4.0, refHigh: 5.6, optLow: 4.5, optHigh: 5.2, rec: 'Reflects 90-day glucose average. Optimize diet, exercise, and sleep.' },
+      { name: 'Fasting Insulin', unit: 'μIU/mL', refLow: 2, refHigh: 25, optLow: 3, optHigh: 8, rec: 'High insulin = insulin resistance. Time-restricted eating and exercise are most effective.' },
+      { name: 'Total Cholesterol', unit: 'mg/dL', refLow: 125, refHigh: 200, optLow: 150, optHigh: 200, rec: 'Context matters. Check particle size (LDL-P) and ratios rather than total alone.' },
+      { name: 'HDL', unit: 'mg/dL', refLow: 40, refHigh: 100, optLow: 55, optHigh: 90, rec: 'Higher is better. Exercise, omega-3, and moderate alcohol raise HDL.' },
+      { name: 'Triglycerides', unit: 'mg/dL', refLow: 50, refHigh: 150, optLow: 50, optHigh: 100, rec: 'Lower is better. Omega-3 (3g+), reduced sugar, and exercise are most effective.' }
+    ]
+  },
+  inflammatory: {
+    label: 'Inflammatory',
+    markers: [
+      { name: 'hs-CRP', unit: 'mg/L', refLow: 0, refHigh: 3, optLow: 0, optHigh: 1.0, rec: 'Systemic inflammation marker. Omega-3, curcumin, and exercise reduce it.' },
+      { name: 'Homocysteine', unit: 'μmol/L', refLow: 5, refHigh: 15, optLow: 6, optHigh: 10, rec: 'High homocysteine = cardiovascular and cognitive risk. B12, B6, folate, and trimethylglycine lower it.' },
+      { name: 'ESR', unit: 'mm/hr', refLow: 0, refHigh: 20, optLow: 0, optHigh: 10, rec: 'Non-specific inflammation marker. Address root cause — diet, sleep, stress.' },
+      { name: 'Uric Acid', unit: 'mg/dL', refLow: 3.5, refHigh: 7.2, optLow: 4.0, optHigh: 6.0, rec: 'Tart cherry extract and adequate hydration help optimize levels.' }
+    ]
+  }
+};
+
+let btaActiveTab = 'essential';
+
+function initBloodTestAnalyzer() {
+  renderBTATabs();
+  renderBTAPanel();
+}
+
+function renderBTAGate() {
+  const container = document.getElementById('btaContainer');
+  if (!container) return;
+  const existing = container.querySelector('.pro-tool-locked-overlay');
+  if (existing) existing.remove();
+
+  if (!hasTier('pro')) {
+    const overlay = document.createElement('div');
+    overlay.className = 'pro-tool-locked-overlay';
+    overlay.innerHTML = `
+      <div class="lock-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+      <div class="lock-label">Blood Test Analyzer</div>
+      <div class="lock-sub">Available with DOSED Pro</div>
+      <a href="https://creem.io/test/product/prod_3TbzUQ6I5hb3mbnUQmxihQ" class="btn btn-violet btn-sm" target="_blank" rel="noopener noreferrer">Get Pro — €99 →</a>
+    `;
+    container.appendChild(overlay);
+  }
+}
+
+function renderBTATabs() {
+  const tabsEl = document.getElementById('btaTabs');
+  if (!tabsEl) return;
+  tabsEl.innerHTML = Object.entries(BTA_MARKERS).map(([key, cat]) =>
+    `<button class="bta-tab ${key === btaActiveTab ? 'active' : ''}" onclick="switchBTATab('${key}')">${cat.label}</button>`
+  ).join('');
+}
+
+function switchBTATab(tab) {
+  btaActiveTab = tab;
+  renderBTATabs();
+  renderBTAPanel();
+}
+
+function renderBTAPanel() {
+  const panelsEl = document.getElementById('btaPanels');
+  if (!panelsEl) return;
+  const cat = BTA_MARKERS[btaActiveTab];
+  if (!cat) return;
+
+  let html = '<div class="bta-panel active">';
+  html += `<div style="display:grid;grid-template-columns:180px 80px 1fr 1fr;gap:8px;padding:8px 0;font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--divider)">
+    <div>Biomarker</div><div>Your Value</div><div>Ref Range</div><div>Optimal</div>
+  </div>`;
+
+  cat.markers.forEach(m => {
+    html += `<div class="bta-marker-row">
+      <div><div class="bta-marker-name">${m.name}</div><div class="bta-marker-unit">${m.unit}</div></div>
+      <div class="bta-marker-input"><input type="number" step="any" placeholder="—" data-marker="${btaActiveTab}-${m.name}" onchange="btaValueChanged()"></div>
+      <div class="bta-marker-range">${m.refLow} – ${m.refHigh}</div>
+      <div class="bta-marker-range"><span class="optimal">${m.optLow} – ${m.optHigh}</span></div>
+    </div>`;
+  });
+  html += '</div>';
+  panelsEl.innerHTML = html;
+}
+
+function btaValueChanged() { /* just allow the analyze button to work */ }
+
+function analyzeBloods() {
+  const resultsEl = document.getElementById('btaResults');
+  if (!resultsEl) return;
+
+  let totalScore = 0;
+  let totalMarkers = 0;
+  let html = '';
+
+  Object.entries(BTA_MARKERS).forEach(([catKey, cat]) => {
+    cat.markers.forEach(m => {
+      const input = document.querySelector(`input[data-marker="${catKey}-${m.name}"]`);
+      if (!input || !input.value) return;
+
+      const val = parseFloat(input.value);
+      totalMarkers++;
+
+      // Calculate position on scale
+      const fullRange = m.refHigh * 1.3; // extend beyond ref for display
+      const pct = Math.min(Math.max((val / fullRange) * 100, 2), 98);
+
+      // Determine status
+      let status, color, markerScore;
+      if (val >= m.optLow && val <= m.optHigh) {
+        status = 'Optimal'; color = '#22C55E'; markerScore = 100;
+      } else if (val >= m.refLow && val <= m.refHigh) {
+        status = 'Suboptimal'; color = '#F59E0B'; markerScore = 60;
+      } else if (val < m.refLow) {
+        status = 'Low'; color = '#EF4444'; markerScore = 20;
+      } else {
+        status = 'High'; color = '#EF4444'; markerScore = 30;
+      }
+      totalScore += markerScore;
+
+      // Optimal zone indicator
+      const optStartPct = (m.optLow / fullRange) * 100;
+      const optWidthPct = ((m.optHigh - m.optLow) / fullRange) * 100;
+
+      html += `<div class="bta-result-card">
+        <div class="bta-result-header">
+          <div class="bta-result-name">${m.name}</div>
+          <div class="bta-result-value" style="color:${color}">${val} ${m.unit} · ${status}</div>
+        </div>
+        <div class="bta-gauge">
+          <div style="position:absolute;left:${optStartPct}%;width:${optWidthPct}%;height:100%;background:rgba(34,197,94,0.15);border-radius:4px"></div>
+          <div class="bta-gauge-marker" style="left:${pct}%;background:${color}"></div>
+        </div>
+        <div class="bta-result-labels">
+          <span>Low</span><span style="color:var(--success)">Optimal: ${m.optLow}–${m.optHigh}</span><span>High</span>
+        </div>
+        <div class="bta-result-rec">💡 ${m.rec}</div>
+      </div>`;
+    });
+  });
+
+  if (totalMarkers === 0) {
+    resultsEl.innerHTML = '<div style="text-align:center;padding:40px;color:var(--muted)">Enter at least one biomarker value across any category, then click Analyze.</div>';
+    return;
+  }
+
+  const avgScore = Math.round(totalScore / totalMarkers);
+  const scoreColor = avgScore >= 80 ? '#22C55E' : avgScore >= 50 ? '#F59E0B' : '#EF4444';
+
+  let finalHtml = `<div class="bta-score-card">
+    <div class="bta-score-value" style="color:${scoreColor}">${avgScore}</div>
+    <div class="bta-score-label">Blood Profile Score (${totalMarkers} markers analyzed)</div>
+  </div>`;
+  finalHtml += html;
+  finalHtml += `<div class="bta-disclaimer">⚕️ This analysis is for informational purposes only and does not constitute medical advice. Always consult a qualified healthcare provider before making changes to your supplementation or health protocol based on blood test results.</div>`;
+
+  resultsEl.innerHTML = finalHtml;
+
+  // Scroll to results
+  resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ═══════════════════════════════════════════════════════════════
+// BOOT — after all overrides are registered
 // ═══════════════════════════════════════════════════════════════
 init();
+
 </script>
 
 <!-- Share Card Modal -->
