@@ -2971,6 +2971,168 @@
       background: transparent;
       color: var(--text);
     }
+    .share-story-btn {
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      font-size: 13px; font-weight: 700;
+      cursor: pointer;
+      border: none;
+      background: linear-gradient(135deg, #833AB4, #FD1D1D, #F77737);
+      color: #fff;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .share-story-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .share-story-btn svg { width: 16px; height: 16px; }
+    .share-divider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0 6px;
+      color: var(--faint);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .share-divider-row::before,
+    .share-divider-row::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--divider);
+    }
+
+    /* ═══ SETTINGS PANEL ═══ */
+    .settings-grid {
+      display: grid;
+      gap: 20px;
+      max-width: 560px;
+    }
+    .settings-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .settings-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .settings-card-title svg { width: 18px; height: 18px; color: var(--primary); }
+    .settings-field {
+      margin-bottom: 16px;
+    }
+    .settings-field:last-child { margin-bottom: 0; }
+    .settings-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .settings-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-family: var(--font-body);
+      transition: border-color 0.2s;
+      box-sizing: border-box;
+    }
+    .settings-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(170,255,0,0.1);
+    }
+    .settings-input::placeholder { color: var(--faint); }
+    .settings-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .settings-select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-family: var(--font-body);
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2388889a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+      box-sizing: border-box;
+    }
+    .settings-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(170,255,0,0.1);
+    }
+    .settings-save-btn {
+      padding: 12px 32px;
+      border-radius: var(--radius);
+      border: none;
+      background: var(--primary);
+      color: #000;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: var(--font-display);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .settings-save-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .settings-save-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .settings-saved-msg {
+      display: none;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      margin-left: 12px;
+    }
+    .settings-hint {
+      font-size: 11px;
+      color: var(--faint);
+      margin-top: 4px;
+    }
+    .settings-unit-toggle {
+      display: flex;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .settings-unit-btn {
+      flex: 1;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: var(--font-display);
+    }
+    .settings-unit-btn.active {
+      background: var(--primary);
+      color: #000;
+    }
 
 
 
@@ -3499,7 +3661,12 @@
         </button>
 
         <div class="sidebar-divider"></div>
-        <div class="sidebar-section-label">Links</div>
+        <div class="sidebar-section-label">Account</div>
+
+        <button class="sidebar-item" onclick="switchTab('settings')" data-tab="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </button>
 
         <a class="sidebar-item" href="/">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -3934,6 +4101,90 @@
           </div>
         </div>
 
+        <!-- ═══ TAB: SETTINGS ═══ -->
+        <div class="tab-panel" id="tab-settings">
+          <div class="settings-grid">
+
+            <!-- Profile Card -->
+            <div class="settings-card">
+              <div class="settings-card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Profile
+              </div>
+
+              <div class="settings-field">
+                <label class="settings-label">Display Name</label>
+                <input type="text" class="settings-input" id="settingsName" placeholder="How should we call you?" maxlength="40">
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-field">
+                  <label class="settings-label">Age</label>
+                  <input type="number" class="settings-input" id="settingsAge" placeholder="e.g. 28" min="13" max="120">
+                </div>
+                <div class="settings-field">
+                  <label class="settings-label">Gender</label>
+                  <select class="settings-select" id="settingsGender">
+                    <option value="">Prefer not to say</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="settings-field">
+                <label class="settings-label">Units</label>
+                <div class="settings-unit-toggle" id="unitsToggle">
+                  <button type="button" class="settings-unit-btn active" data-unit="metric" onclick="setUnits('metric')">Metric (kg / cm)</button>
+                  <button type="button" class="settings-unit-btn" data-unit="imperial" onclick="setUnits('imperial')">Imperial (lbs / in)</button>
+                </div>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-field">
+                  <label class="settings-label" id="weightLabel">Weight (kg)</label>
+                  <input type="number" class="settings-input" id="settingsWeight" placeholder="e.g. 75" step="0.1" min="20" max="660">
+                  <div class="settings-hint">Useful for dosage optimization</div>
+                </div>
+                <div class="settings-field">
+                  <label class="settings-label" id="heightLabel">Height (cm)</label>
+                  <input type="number" class="settings-input" id="settingsHeight" placeholder="e.g. 180" step="0.1" min="30" max="110">
+                  <div class="settings-hint">Helps contextualize your data</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Goals Card -->
+            <div class="settings-card">
+              <div class="settings-card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                Optimization Goal
+              </div>
+              <div class="settings-field">
+                <label class="settings-label">What are you mainly optimizing for?</label>
+                <select class="settings-select" id="settingsGoal">
+                  <option value="">No specific goal</option>
+                  <option value="sleep">🌙 Better Sleep</option>
+                  <option value="focus">🧠 Sharper Focus</option>
+                  <option value="energy">⚡ More Energy</option>
+                  <option value="recovery">💪 Recovery &amp; Performance</option>
+                  <option value="longevity">🧬 Longevity &amp; Healthspan</option>
+                  <option value="general">🎯 General Wellness</option>
+                </select>
+                <div class="settings-hint">This helps personalize your biohacker score context</div>
+              </div>
+            </div>
+
+            <!-- Save -->
+            <div style="display:flex;align-items:center">
+              <button class="settings-save-btn" id="settingsSaveBtn" onclick="saveProfile()">Save Changes</button>
+              <span class="settings-saved-msg" id="settingsSavedMsg">✓ Saved</span>
+            </div>
+
+          </div>
+        </div>
+
 
       </div><!-- /main-scroll -->
     </div><!-- /main-area -->
@@ -3947,7 +4198,7 @@
 
   <!-- MOBILE BOTTOM NAV -->
   <div class="mobile-bottom-nav">
-    <div class="mobile-bottom-nav-inner">
+    <div class="mobile-bottom-nav-inner" style="grid-template-columns:repeat(5,1fr)">
       <button class="mob-tab active" onclick="switchTab('overview')" data-tab="overview">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
         Overview
@@ -3963,6 +4214,10 @@
       <button class="mob-tab" onclick="switchTab('library')" data-tab="library">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         Library
+      </button>
+      <button class="mob-tab" onclick="switchTab('settings')" data-tab="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
       </button>
     </div>
   </div>
@@ -4044,11 +4299,11 @@
       <div class="form-group">
         <label class="form-label">Energy level</label>
         <div class="rating-group" id="energyRating">
-          <button type="button" class="rating-btn" onclick="setRating('energy',1,this)"><span class="r-emoji">😴</span><span class="r-num">1</span><span class="r-hint">Low</span></button>
-          <button type="button" class="rating-btn" onclick="setRating('energy',2,this)"><span class="r-emoji">🥱</span><span class="r-num">2</span><span class="r-hint">Meh</span></button>
-          <button type="button" class="rating-btn" onclick="setRating('energy',3,this)"><span class="r-emoji">😐</span><span class="r-num">3</span><span class="r-hint">Ok</span></button>
-          <button type="button" class="rating-btn" onclick="setRating('energy',4,this)"><span class="r-emoji">😊</span><span class="r-num">4</span><span class="r-hint">Good</span></button>
-          <button type="button" class="rating-btn" onclick="setRating('energy',5,this)"><span class="r-emoji">🔥</span><span class="r-num">5</span><span class="r-hint">Peak</span></button>
+          <button type="button" class="rating-btn" data-val="1" onclick="setRating('energy',1,this)"><span class="r-emoji">😴</span><span class="r-num">1</span><span class="r-hint">Low</span></button>
+          <button type="button" class="rating-btn" data-val="2" onclick="setRating('energy',2,this)"><span class="r-emoji">🥱</span><span class="r-num">2</span><span class="r-hint">Meh</span></button>
+          <button type="button" class="rating-btn" data-val="3" onclick="setRating('energy',3,this)"><span class="r-emoji">😐</span><span class="r-num">3</span><span class="r-hint">Ok</span></button>
+          <button type="button" class="rating-btn" data-val="4" onclick="setRating('energy',4,this)"><span class="r-emoji">😊</span><span class="r-num">4</span><span class="r-hint">Good</span></button>
+          <button type="button" class="rating-btn" data-val="5" onclick="setRating('energy',5,this)"><span class="r-emoji">🔥</span><span class="r-num">5</span><span class="r-hint">Peak</span></button>
         </div>
       </div>
 
@@ -4056,11 +4311,11 @@
       <div class="form-group">
         <label class="form-label">Focus level</label>
         <div class="rating-group" id="focusRating">
-          <button type="button" class="rating-btn" onclick="setRating('focus',1,this)"><span class="r-emoji">🌫</span><span class="r-num">1</span><span class="r-hint">Fog</span></button>
-          <button type="button" class="rating-btn" onclick="setRating('focus',2,this)"><span class="r-emoji">😶</span><span class="r-num">2</span><span class="r-hint">Hazy</span></button>
-          <button type="button" class="rating-btn" onclick="setRating('focus',3,this)"><span class="r-emoji">🎯</span><span class="r-num">3</span><span class="r-hint">Normal</span></button>
-          <button type="button" class="rating-btn" onclick="setRating('focus',4,this)"><span class="r-emoji">🧠</span><span class="r-num">4</span><span class="r-hint">Sharp</span></button>
-          <button type="button" class="rating-btn" onclick="setRating('focus',5,this)"><span class="r-emoji">⚡</span><span class="r-num">5</span><span class="r-hint">Laser</span></button>
+          <button type="button" class="rating-btn" data-val="1" onclick="setRating('focus',1,this)"><span class="r-emoji">🌫</span><span class="r-num">1</span><span class="r-hint">Fog</span></button>
+          <button type="button" class="rating-btn" data-val="2" onclick="setRating('focus',2,this)"><span class="r-emoji">😶</span><span class="r-num">2</span><span class="r-hint">Hazy</span></button>
+          <button type="button" class="rating-btn" data-val="3" onclick="setRating('focus',3,this)"><span class="r-emoji">🎯</span><span class="r-num">3</span><span class="r-hint">Normal</span></button>
+          <button type="button" class="rating-btn" data-val="4" onclick="setRating('focus',4,this)"><span class="r-emoji">🧠</span><span class="r-num">4</span><span class="r-hint">Sharp</span></button>
+          <button type="button" class="rating-btn" data-val="5" onclick="setRating('focus',5,this)"><span class="r-emoji">⚡</span><span class="r-num">5</span><span class="r-hint">Laser</span></button>
         </div>
       </div>
 
@@ -4171,9 +4426,10 @@ async function init() {
   if (sidebarAvatarEl) sidebarAvatarEl.textContent = email.charAt(0).toUpperCase();
   document.getElementById('welcomeMsg').textContent = 'Welcome back, ' + email.split('@')[0] + '.';
 
-  // Load data — tracker logs first, then purchases (which triggers render)
+  // Load data — tracker logs first, then purchases (which triggers render), then profile
   await loadTrackerLogs();
   await loadPurchases();
+  await loadProfile();
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -6223,7 +6479,10 @@ function openShareCard() {
   const recentLog = trackerLogs.length > 0 ? trackerLogs[trackerLogs.length - 1] : null;
   const supps = recentLog?.supplements_taken || [];
   if (supps.length > 0) { y += 10; ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.font = '700 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillText("TODAY'S STACK", 270, y); y += 20; ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = '600 13px sans-serif'; ctx.fillText(supps.join(' · '), 270, y); ctx.textAlign = 'left'; }
-  ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.font = '600 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('dosed.pro', 270, 920); ctx.textAlign = 'left';
+  // User name on card
+  const displayName = getDisplayName();
+  ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.font = '600 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('@' + displayName, 270, 890);
+  ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.font = '600 12px sans-serif'; ctx.fillText('dosed.pro', 270, 920); ctx.textAlign = 'left';
   modal.classList.add('open');
 }
 function downloadShareCard() { const c = document.getElementById('shareCardCanvas'); const a = document.createElement('a'); a.download = 'DOSED-Day-'+getDaysSinceStart()+'.png'; a.href = c.toDataURL('image/png'); a.click(); }
@@ -6269,6 +6528,8 @@ function openProgressSnapshot() {
   const score = computeBiohackerScore(); y += 30;
   ctx.fillStyle = '#fff'; ctx.font = 'bold 48px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(score.total, 270, y);
   ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.font = '700 12px sans-serif'; ctx.fillText('BIOHACKER SCORE™', 270, y+25);
+  const snapName = getDisplayName();
+  ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.font = '600 13px sans-serif'; ctx.fillText('@' + snapName, 270, 890);
   ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.font = '600 12px sans-serif'; ctx.fillText('dosed.pro', 270, 920); ctx.textAlign = 'left';
   modal.classList.add('open');
 }
@@ -6403,13 +6664,187 @@ updateModalProgress = function() {
 // init() moved to end of script
 
 // ═══════════════════════════════════════════════════════════════
+// USER PROFILE
+// ═══════════════════════════════════════════════════════════════
+let userProfile = { display_name: '', age: null, weight_kg: null, height_cm: null, gender: '', goal: '', units: 'metric' };
+
+async function loadProfile() {
+  if (!currentUser) return;
+  try {
+    const { data, error } = await sb
+      .from('profiles')
+      .select('*')
+      .eq('id', currentUser.id)
+      .single();
+    if (error && error.code !== 'PGRST116') throw error; // PGRST116 = no rows
+    if (data) {
+      userProfile = { ...userProfile, ...data };
+    }
+    populateSettingsForm();
+    applyProfileToUI();
+  } catch (e) {
+    console.warn('Profile load:', e.message);
+  }
+}
+
+function populateSettingsForm() {
+  const p = userProfile;
+  document.getElementById('settingsName').value = p.display_name || '';
+  document.getElementById('settingsAge').value = p.age || '';
+  document.getElementById('settingsGender').value = p.gender || '';
+  document.getElementById('settingsGoal').value = p.goal || '';
+  setUnits(p.units || 'metric');
+
+  // Weight/height — convert if imperial
+  if (p.units === 'imperial') {
+    document.getElementById('settingsWeight').value = p.weight_kg ? (p.weight_kg * 2.20462).toFixed(1) : '';
+    document.getElementById('settingsHeight').value = p.height_cm ? (p.height_cm / 2.54).toFixed(1) : '';
+  } else {
+    document.getElementById('settingsWeight').value = p.weight_kg || '';
+    document.getElementById('settingsHeight').value = p.height_cm || '';
+  }
+}
+
+function applyProfileToUI() {
+  const name = userProfile.display_name || (currentUser ? currentUser.email.split('@')[0] : '');
+  document.getElementById('welcomeMsg').textContent = 'Welcome back, ' + name + '.';
+  // Update sidebar avatar with first letter of name
+  const avatarEl = document.getElementById('sidebarAvatar');
+  if (avatarEl && userProfile.display_name) {
+    avatarEl.textContent = userProfile.display_name.charAt(0).toUpperCase();
+  }
+}
+
+function setUnits(unit) {
+  userProfile.units = unit;
+  document.querySelectorAll('#unitsToggle .settings-unit-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-unit') === unit);
+  });
+  if (unit === 'imperial') {
+    document.getElementById('weightLabel').textContent = 'Weight (lbs)';
+    document.getElementById('heightLabel').textContent = 'Height (inches)';
+    document.getElementById('settingsWeight').placeholder = 'e.g. 165';
+    document.getElementById('settingsHeight').placeholder = 'e.g. 71';
+    document.getElementById('settingsWeight').max = '660';
+    document.getElementById('settingsHeight').max = '110';
+  } else {
+    document.getElementById('weightLabel').textContent = 'Weight (kg)';
+    document.getElementById('heightLabel').textContent = 'Height (cm)';
+    document.getElementById('settingsWeight').placeholder = 'e.g. 75';
+    document.getElementById('settingsHeight').placeholder = 'e.g. 180';
+    document.getElementById('settingsWeight').max = '300';
+    document.getElementById('settingsHeight').max = '280';
+  }
+}
+
+async function saveProfile() {
+  if (!currentUser) return;
+  const btn = document.getElementById('settingsSaveBtn');
+  const msg = document.getElementById('settingsSavedMsg');
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+
+  const weightRaw = parseFloat(document.getElementById('settingsWeight').value);
+  const heightRaw = parseFloat(document.getElementById('settingsHeight').value);
+  const units = userProfile.units;
+
+  // Convert to metric for storage
+  const weight_kg = weightRaw ? (units === 'imperial' ? +(weightRaw / 2.20462).toFixed(1) : weightRaw) : null;
+  const height_cm = heightRaw ? (units === 'imperial' ? +(heightRaw * 2.54).toFixed(1) : heightRaw) : null;
+
+  const profileData = {
+    id: currentUser.id,
+    display_name: document.getElementById('settingsName').value.trim(),
+    age: parseInt(document.getElementById('settingsAge').value) || null,
+    gender: document.getElementById('settingsGender').value,
+    goal: document.getElementById('settingsGoal').value,
+    units: units,
+    weight_kg: weight_kg,
+    height_cm: height_cm
+  };
+
+  try {
+    const { error } = await sb
+      .from('profiles')
+      .upsert(profileData, { onConflict: 'id' });
+    if (error) throw error;
+    userProfile = { ...userProfile, ...profileData };
+    applyProfileToUI();
+    msg.style.display = 'inline';
+    setTimeout(() => { msg.style.display = 'none'; }, 2500);
+  } catch (e) {
+    alert('Error saving profile: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Save Changes';
+  }
+}
+
+function getDisplayName() {
+  return userProfile.display_name || (currentUser ? currentUser.email.split('@')[0] : 'biohacker');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// WEB SHARE API — share cards to stories
+// ═══════════════════════════════════════════════════════════════
+async function shareToStory(canvasId, filename) {
+  const canvas = document.getElementById(canvasId);
+  try {
+    // Convert canvas to blob
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    const file = new File([blob], filename + '.png', { type: 'image/png' });
+
+    // Use Web Share API if available (mobile)
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        files: [file],
+        title: 'DOSED — Biohacker Score',
+        text: 'Check out my biohacker score on DOSED 🧬 dosed.pro'
+      });
+      return;
+    }
+
+    // Fallback: download the image + show instructions
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename + '.png';
+    a.click();
+    URL.revokeObjectURL(url);
+
+    // Show a tip
+    showShareTip();
+  } catch (e) {
+    if (e.name !== 'AbortError') {
+      console.warn('Share failed:', e);
+      // Fallback download
+      const a = document.createElement('a');
+      a.download = filename + '.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    }
+  }
+}
+
+function showShareTip() {
+  // Brief toast notification
+  const toast = document.createElement('div');
+  toast.style.cssText = 'position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--primary);color:var(--text);padding:14px 24px;border-radius:12px;font-size:13px;font-weight:600;z-index:99999;text-align:center;max-width:320px;box-shadow:0 8px 32px rgba(0,0,0,0.4);';
+  toast.innerHTML = '📱 Image saved! Open Instagram or Facebook<br><span style="color:var(--muted);font-weight:400;font-size:12px">Create a new Story and select the image from your gallery</span>';
+  document.body.appendChild(toast);
+  setTimeout(() => { toast.style.opacity = '0'; toast.style.transition = 'opacity 0.4s'; }, 3000);
+  setTimeout(() => { toast.remove(); }, 3500);
+}
+
+// ═══════════════════════════════════════════════════════════════
 // TAB SWITCHING
 // ═══════════════════════════════════════════════════════════════
 const TAB_TITLES = {
   overview: 'Overview',
   tracker: '90-Day Tracker',
   tools: 'Tools',
-  library: 'Library'
+  library: 'Library',
+  settings: 'Settings'
 };
 
 function switchTab(tabName) {
@@ -7030,7 +7465,11 @@ init();
     <h3 style="font-size:16px;font-weight:700;margin-bottom:14px">Your Daily Dose Card</h3>
     <canvas id="shareCardCanvas" width="540" height="960"></canvas>
     <div class="share-modal-actions">
-      <button class="share-download-btn" onclick="downloadShareCard()">Download</button>
+      <button class="share-story-btn" onclick="shareToStory('shareCardCanvas','DOSED-Day-'+getDaysSinceStart())">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        Share to Story
+      </button>
+      <button class="share-download-btn" onclick="downloadShareCard()">↓ Download</button>
       <button class="share-close-btn" onclick="closeShareCard()">Close</button>
     </div>
   </div>
@@ -7042,7 +7481,11 @@ init();
     <h3 style="font-size:16px;font-weight:700;margin-bottom:14px">Progress Snapshot</h3>
     <canvas id="snapshotCanvas" width="540" height="960"></canvas>
     <div class="share-modal-actions">
-      <button class="share-download-btn" onclick="downloadSnapshot()">Download</button>
+      <button class="share-story-btn" onclick="shareToStory('snapshotCanvas','DOSED-Progress-Day'+getDaysSinceStart())">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        Share to Story
+      </button>
+      <button class="share-download-btn" onclick="downloadSnapshot()">↓ Download</button>
       <button class="share-close-btn" onclick="closeSnapshot()">Close</button>
     </div>
   </div>
