@@ -2568,34 +2568,37 @@ function injectFooters() {
 function handleBeehiivSubmit(e, variant) {
   e.preventDefault();
   const form = e.target;
-  const email = form.querySelector('input[type="email"]').value;
+  const emailInput = form.querySelector('input[type="email"]');
+  const email = emailInput.value.trim();
   if (!email) return;
 
-  const BEEHIIV_FORM_ID = '8c8d99b2-fa14-4923-be6a-ebc3fabca05f';
+  const btn = form.querySelector('button[type="submit"]');
+  const originalText = btn ? btn.textContent : '';
+  if (btn) { btn.textContent = 'Subscribing...'; btn.disabled = true; }
 
-  // Submit to Beehiiv via fetch
-  const formData = new FormData();
-  formData.append('form[email]', email);
-  formData.append('form[consent]', '1');
-  formData.append('form_id', BEEHIIV_FORM_ID);
-  formData.append('referrer', window.location.href);
-  formData.append('utm_source', 'dosed.pro');
-  formData.append('utm_medium', 'website');
-
-  fetch('https://subscribe-forms.beehiiv.com/api/submit', {
+  // Submit via server-side API (bypasses Cloudflare bot protection)
+  fetch('/api/subscribe', {
     method: 'POST',
-    body: formData,
-    mode: 'no-cors'
-  }).catch(() => {});
-
-  // Show success state
-  if (variant === 'thankyou') {
-    document.getElementById('thankyouEmailForm').style.display = 'none';
-    document.getElementById('thankyouEmailSuccess').style.display = 'block';
-  } else {
-    document.getElementById('emailForm').style.display = 'none';
-    document.getElementById('emailSuccess').style.display = 'block';
-  }
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) {
+      if (variant === 'thankyou') {
+        document.getElementById('thankyouEmailForm').style.display = 'none';
+        document.getElementById('thankyouEmailSuccess').style.display = 'block';
+      } else {
+        document.getElementById('emailForm').style.display = 'none';
+        document.getElementById('emailSuccess').style.display = 'block';
+      }
+    } else {
+      if (btn) { btn.textContent = 'Try again'; btn.disabled = false; }
+    }
+  })
+  .catch(() => {
+    if (btn) { btn.textContent = 'Try again'; btn.disabled = false; }
+  });
 }
 
 function handleContactSubmit(e) {
