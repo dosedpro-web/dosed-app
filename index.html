@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.beehiiv.com; img-src 'self' data: blob:; frame-src https://dosed.lemonsqueezy.com;">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DOSED — Get DOSED. Optimize Everything.</title>
   <!-- Domain: dosed.pro -->
@@ -185,6 +186,31 @@
       background: var(--primary-dim);
     }
 
+
+    /* ─── OWNED BADGE ──────────────────────────────────────────── */
+    .owned-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      background: rgba(170,255,0,0.1);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      width: 100%;
+      justify-content: center;
+    }
+    .legal-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+    .legal-table th, .legal-table td { padding: 10px 12px; border: 1px solid var(--divider); text-align: left; vertical-align: top; }
+    .legal-table th { background: var(--bg); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .legal-table td { color: var(--text); line-height: 1.5; }
+    @media (max-width: 600px) {
+      .legal-table { font-size: 12px; }
+      .legal-table th, .legal-table td { padding: 8px; }
+    }
     /* ─── BUTTONS ───────────────────────────────────────────────── */
     .btn {
       display: inline-flex;
@@ -1355,7 +1381,7 @@
             <li><span class="check">✓</span>Vendor price comparison tool</li>
           </ul>
           <!-- PLACEHOLDER_CHECKOUT_URL_CORE -->
-          <a href="https://dosed.lemonsqueezy.com/checkout/buy/35d8527b-f642-4122-a114-7bc25c5d7d9c" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" onclick="handleBuyClick(event, 'https://dosed.lemonsqueezy.com/checkout/buy/35d8527b-f642-4122-a114-7bc25c5d7d9c')">Buy DOSED Core →</a>
+          <a href="https://dosed.lemonsqueezy.com/checkout/buy/35d8527b-f642-4122-a114-7bc25c5d7d9c" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" onclick="handleBuyClick(event, 'https://dosed.lemonsqueezy.com/checkout/buy/35d8527b-f642-4122-a114-7bc25c5d7d9c')" id="buyBtnCore">Buy DOSED Core →</a>
         </div>
         <!-- DOSED Pro (Featured) -->
         <div class="pricing-card featured">
@@ -1374,7 +1400,7 @@
             <li><span class="check">✓</span>Priority updates + new stacks</li>
           </ul>
           <!-- PLACEHOLDER_CHECKOUT_URL_PRO -->
-          <a href="https://dosed.lemonsqueezy.com/checkout/buy/ed0cc2a5-179d-4674-ac9f-86987a789052" class="btn btn-primary" target="_blank" rel="noopener noreferrer" onclick="handleBuyClick(event, 'https://dosed.lemonsqueezy.com/checkout/buy/ed0cc2a5-179d-4674-ac9f-86987a789052')">Buy DOSED Pro →</a>
+          <a href="https://dosed.lemonsqueezy.com/checkout/buy/ed0cc2a5-179d-4674-ac9f-86987a789052" class="btn btn-primary" target="_blank" rel="noopener noreferrer" onclick="handleBuyClick(event, 'https://dosed.lemonsqueezy.com/checkout/buy/ed0cc2a5-179d-4674-ac9f-86987a789052')" id="buyBtnPro">Buy DOSED Pro →</a>
         </div>
         <!-- DOSED Updates -->
         <div class="pricing-card">
@@ -1392,7 +1418,7 @@
             <li><span class="check">✓</span>Cancel any time</li>
           </ul>
           <!-- PLACEHOLDER_CHECKOUT_URL_SUBSCRIPTION -->
-          <a href="https://dosed.lemonsqueezy.com/checkout/buy/899c67c7-7238-4b0e-af67-99c27b55c8fa" class="btn btn-ghost" target="_blank" rel="noopener noreferrer" onclick="handleBuyClick(event, 'https://dosed.lemonsqueezy.com/checkout/buy/899c67c7-7238-4b0e-af67-99c27b55c8fa')">Subscribe →</a>
+          <a href="https://dosed.lemonsqueezy.com/checkout/buy/899c67c7-7238-4b0e-af67-99c27b55c8fa" class="btn btn-ghost" target="_blank" rel="noopener noreferrer" onclick="handleBuyClick(event, 'https://dosed.lemonsqueezy.com/checkout/buy/899c67c7-7238-4b0e-af67-99c27b55c8fa')" id="buyBtnUpdates">Subscribe →</a>
         </div>
       </div>
     </div>
@@ -1599,6 +1625,14 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- Peptide Calculator CTA -->
+    <div style="text-align:center;margin-top:32px;padding:28px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg)">
+      <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--primary);margin-bottom:8px">NEW TOOL</div>
+      <h3 style="font-size:20px;font-weight:700;margin-bottom:8px;color:var(--text)">Peptide Reconstitution Calculator</h3>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:18px;max-width:420px;margin-left:auto;margin-right:auto">Calculate exact dosing volumes, syringe units, and doses per vial for 14 research peptides.</p>
+      <a href="#peptide-calc" onclick="navigate('peptide-calc')" class="btn btn-primary">Open Peptide Calculator →</a>
     </div>
 
     <div class="disclaimer" style="margin-top:28px">
@@ -1983,59 +2017,154 @@
   <div class="container-narrow">
     <div class="page-header">
       <h1>Terms of Service</h1>
-      <p>Last updated: March 2026</p>
-    </div>
-
-    <div class="legal-banner">
-      📋 This is an editable template for a Polish sp. z o.o. selling digital products via LemonSqueezy to EU consumers. Replace all bracketed placeholders before publishing.
+      <p>Last updated: 10 March 2026</p>
     </div>
 
     <div class="legal-content">
-      <h2>1. Parties</h2>
-      <p>These Terms of Service ("Terms") govern the purchase and use of digital products and services ("Products") offered by <strong>Globotics sp. z o.o.</strong>, KRS: 0001101783, NIP: PL7011202159, registered address: Marszałkowska 58/15, 00-545 Warsaw, Poland ("Seller", "we", "us") to customers ("Buyer", "you").</p>
-      <p>Payment processing is handled by LemonSqueezy (Lemon Squeezy, LLC), our Merchant of Record. When you purchase via LemonSqueezy, you also agree to LemonSqueezy's terms of service.</p>
+      <h2>1. Service Provider</h2>
+      <p>These Terms of Service ("Terms") govern the use of the DOSED web application and the purchase of digital products ("Products") offered by:</p>
+      <p><strong>Globotics sp. z o.o.</strong><br>
+      KRS: 0001101783<br>
+      NIP: PL7011202159<br>
+      REGON: [check your REGON]<br>
+      Registered address: ul. Marszałkowska 58/15, 00-545 Warsaw, Poland<br>
+      Email: <a href="mailto:dosedpro@gmail.com">dosedpro@gmail.com</a><br>
+      Website: <a href="https://dosed.pro">dosed.pro</a></p>
+      <p>Payment processing and merchant-of-record services are provided by Lemon Squeezy, LLC ("LemonSqueezy"). When completing a purchase through LemonSqueezy, the <a href="https://www.lemonsqueezy.com/terms" target="_blank" rel="noopener noreferrer">LemonSqueezy Terms of Service</a> also apply.</p>
+      <p>This agreement is governed by Polish law, including the Act of 30 May 2014 on Consumer Rights (Ustawa o prawach konsumenta), the Act of 18 July 2002 on providing services by electronic means (Ustawa o świadczeniu usług drogą elektroniczną), and the Polish Civil Code (Kodeks cywilny), as well as Regulation (EU) 2016/679 (GDPR) and Directive (EU) 2019/770 on digital content and services.</p>
 
-      <h2>2. Products and Services</h2>
+      <h2>2. Definitions</h2>
+      <ul>
+        <li><strong>"Buyer" / "Consumer" / "you"</strong> — a natural person who enters into a contract with the Seller for purposes not directly related to their business or professional activity, or a sole proprietor for whom the contract is not of a professional nature (Art. 7aa of the Consumer Rights Act).</li>
+        <li><strong>"Digital Content"</strong> — data produced and supplied in digital form, including protocol guides, databases, calculators, and tracker tools accessible via the DOSED web application.</li>
+        <li><strong>"Digital Service"</strong> — the interactive web application at dosed.pro that enables the Consumer to access, store, and process data in digital form, including the 90-day tracker, supplement schedule, and biohacker tools.</li>
+        <li><strong>"Products"</strong> — collectively, the Digital Content and Digital Services offered under the DOSED Core, DOSED Pro, and DOSED Updates packages.</li>
+      </ul>
+
+      <h2>3. Products and Pricing</h2>
       <p>DOSED offers the following digital products:</p>
       <ul>
-        <li><strong>DOSED Core (€49 one-time):</strong> Access to full protocol library, EU source database, legality checker, and 90-day tracker.</li>
-        <li><strong>DOSED Pro (€99 one-time):</strong> DOSED Core plus full peptide database, advanced tools, and priority updates.</li>
-        <li><strong>DOSED Updates (€9/month):</strong> Monthly subscription for legal/status updates, new stacks, and early access.</li>
+        <li><strong>DOSED Core (€49, one-time payment)</strong> — Full protocol library, EU supplement source database, legality checker, 90-day optimization tracker, vendor price comparison tool, biohacker score, daily supplement schedule, streak milestones, mood tracking, shareable progress cards.</li>
+        <li><strong>DOSED Pro (€99, one-time payment)</strong> — Everything in DOSED Core, plus full peptide database (15+ compounds), EMA regulatory pipeline, half-life visualizer, advanced cycle planner, auto-scan interaction checker, peptide reconstitution calculator, and priority access to new features.</li>
+        <li><strong>DOSED Updates (€9.99/month, recurring subscription)</strong> — Monthly regulatory status updates, new protocol stacks, early access to features, EU regulatory alert notifications.</li>
       </ul>
-      <p>All Products are digital information products. No physical goods are shipped.</p>
+      <p>All prices are quoted in Euros (€) and are inclusive of applicable VAT. VAT is calculated by LemonSqueezy based on your billing country in accordance with EU VAT regulations for digital services (Council Implementing Regulation (EU) No 282/2011).</p>
+      <p>No physical goods are shipped. All Products are digital-only.</p>
 
-      <h2>3. Ordering and Payment</h2>
-      <p>Orders are placed through our website via LemonSqueezy's checkout. By placing an order, you confirm you are at least 18 years of age and have the legal capacity to enter into this agreement.</p>
-      <p>All prices are quoted in Euros (€) and inclusive of applicable VAT. VAT is calculated based on your billing country as required by EU digital services regulations.</p>
+      <h2>4. Ordering Process</h2>
+      <p>To place an order:</p>
+      <ol>
+        <li>Create an account on dosed.pro using your email address.</li>
+        <li>Select a Product and proceed to the LemonSqueezy checkout.</li>
+        <li>Provide billing information and complete payment.</li>
+        <li>Upon successful payment, your account is automatically upgraded and all features are unlocked within minutes.</li>
+      </ol>
+      <p>By placing an order, you confirm that:</p>
+      <ul>
+        <li>You are at least 18 years of age.</li>
+        <li>You have the legal capacity to enter into binding agreements.</li>
+        <li>The information provided is accurate and complete.</li>
+      </ul>
+      <p>An order confirmation (receipt) is sent to your email by LemonSqueezy immediately after purchase.</p>
 
-      <h2>4. Digital Delivery</h2>
-      <p>Upon successful payment, access credentials or download links will be sent to the email address provided at checkout within minutes. If you do not receive access within 24 hours, contact us at dosedpro@gmail.com.</p>
-      <p>Digital Products are delivered immediately upon purchase confirmation.</p>
+      <h2>5. Delivery of Digital Content and Services</h2>
+      <p>In accordance with Art. 43c of the Consumer Rights Act, digital content is delivered immediately upon successful payment confirmation. Access is granted via the email address used at checkout.</p>
+      <p>If you do not receive access within 24 hours of purchase, contact us at <a href="mailto:dosedpro@gmail.com">dosedpro@gmail.com</a> with your order ID.</p>
+      <p>The Seller is obligated to deliver digital content that is in conformity with the contract, is up to date at the time of supply, and is free from defects (Art. 43k of the Consumer Rights Act).</p>
 
-      <h2>5. Right of Withdrawal (EU Consumer Right)</h2>
-      <p>Under EU Directive 2011/83/EU, you have the right to withdraw from this contract within <strong>14 calendar days</strong> of purchase without giving a reason.</p>
-      <p><strong>Exception to the right of withdrawal:</strong> You acknowledge and expressly agree that by requesting immediate access to the digital content before the 14-day withdrawal period has expired, you waive your right of withdrawal. By checking the acceptance box at checkout, you confirm this waiver.</p>
-      <p>If you have not accessed the content, you may request a withdrawal by contacting us at dosedpro@gmail.com within 14 days of purchase.</p>
+      <h2>6. Right of Withdrawal (Consumer Right)</h2>
+      <p>Under Art. 27 of the Consumer Rights Act (implementing EU Directive 2011/83/EU), you have the right to withdraw from this contract within <strong>14 calendar days</strong> of purchase without giving any reason.</p>
+      <p><strong>Waiver of the right of withdrawal:</strong> In accordance with Art. 38 point 13 of the Consumer Rights Act, you acknowledge and expressly agree that by requesting immediate access to the digital content before the 14-day withdrawal period has expired, you are informed that by doing so you lose the right of withdrawal. This consent is recorded during the checkout process.</p>
+      <p>If you have <strong>not</strong> accessed the digital content, you may exercise your right of withdrawal by sending an unambiguous statement to <a href="mailto:dosedpro@gmail.com">dosedpro@gmail.com</a> within 14 days of purchase. You may use the following model withdrawal form (but are not obligated to):</p>
+      <div style="background:var(--bg);padding:18px;border-radius:var(--radius);margin:16px 0;font-size:13px;line-height:1.8">
+        <strong>Model Withdrawal Form</strong><br>
+        To: Globotics sp. z o.o., dosedpro@gmail.com<br>
+        I hereby give notice that I withdraw from my contract for the following digital product: [product name]<br>
+        Ordered on: [date]<br>
+        Order ID: [order ID from LemonSqueezy]<br>
+        Consumer name: [your name]<br>
+        Consumer email: [your email]<br>
+        Date: [today's date]<br>
+        Signature (if sent by post): _______________
+      </div>
+      <p>Upon valid withdrawal, LemonSqueezy will refund your payment within 14 days using the same payment method.</p>
 
-      <h2>6. Subscription Terms (DOSED Updates)</h2>
-      <p>The DOSED Updates subscription renews automatically each month. You may cancel at any time via your LemonSqueezy customer portal. Cancellation takes effect at the end of the current billing period. No partial refunds for remaining subscription days.</p>
+      <h2>7. Conformity of Digital Content and Services</h2>
+      <p>In accordance with Chapter 5b of the Consumer Rights Act (implementing Directive (EU) 2019/770):</p>
+      <ul>
+        <li>The digital content/service must conform to the contract, including its description, quantity, quality, and functionality.</li>
+        <li>The Seller will provide necessary updates, including security updates, for a reasonable period after delivery.</li>
+        <li>If the digital content/service is not in conformity with the contract, you may request that it be brought into conformity. If that is not possible or would require disproportionate effort, you may request a proportionate price reduction or withdraw from the contract.</li>
+        <li>The Seller is liable for any lack of conformity that existed at the time of supply and that becomes apparent within 2 years of delivery (Art. 43n of the Consumer Rights Act).</li>
+      </ul>
 
-      <h2>7. Acceptable Use</h2>
-      <p>You may not resell, redistribute, or share access to Products with third parties. Products are licensed for personal use only. Any automated access, scraping, or systematic extraction of content is prohibited.</p>
+      <h2>8. Subscription Terms (DOSED Updates)</h2>
+      <p>The DOSED Updates subscription renews automatically each month on the same calendar date as the initial purchase.</p>
+      <ul>
+        <li>You may cancel at any time via the LemonSqueezy customer portal (link provided in your purchase confirmation email).</li>
+        <li>Cancellation takes effect at the end of the current billing period.</li>
+        <li>No partial refunds are issued for remaining days in the current period.</li>
+        <li>You retain access to subscription features until the end of the paid period.</li>
+      </ul>
 
-      <h2>8. Disclaimers</h2>
-      <p>DOSED Products provide information for educational purposes only. Nothing in DOSED Products constitutes medical, legal, pharmaceutical, or professional advice. Always consult qualified professionals before making health decisions. The Seller makes no warranties regarding outcomes from following any protocol.</p>
+      <h2>9. Acceptable Use</h2>
+      <p>Products are licensed for your personal, non-commercial use only. You may not:</p>
+      <ul>
+        <li>Resell, redistribute, sublicense, or share access with third parties.</li>
+        <li>Use automated tools to extract, scrape, or systematically download content.</li>
+        <li>Reverse-engineer, decompile, or attempt to derive source code from the application.</li>
+        <li>Use the Products for any unlawful purpose.</li>
+      </ul>
+      <p>Violation of these terms may result in suspension or termination of access without refund.</p>
 
-      <h2>9. Complaints and Disputes</h2>
-      <p>To submit a complaint, contact us at dosedpro@gmail.com with subject line "Complaint — [Order ID]". We will respond within 14 days. EU consumers may also use the EU Online Dispute Resolution platform at <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">ec.europa.eu/consumers/odr</a>.</p>
+      <h2>10. Intellectual Property</h2>
+      <p>All content, designs, databases, and code within the DOSED application are the intellectual property of Globotics sp. z o.o. or used under license. Your purchase grants a personal, non-transferable, non-exclusive license to use the Products as intended.</p>
 
-      <h2>10. Governing Law</h2>
-      <p>These Terms are governed by Polish law. For consumers in EU member states, applicable mandatory consumer protection laws of your country of residence also apply.</p>
+      <h2>11. Disclaimer — Not Medical Advice</h2>
+      <p>DOSED Products provide information for <strong>educational and informational purposes only</strong>. Nothing contained in DOSED constitutes medical, pharmaceutical, legal, or professional health advice. The content is based on personal experience and published research references.</p>
+      <p>You should always consult a qualified medical professional before starting any supplement protocol, modifying your diet, or using any peptide compound. The Seller makes no warranties regarding health outcomes.</p>
+      <p>The Seller is not liable for any harm, adverse effects, or damages arising from the use or misuse of information provided in the Products.</p>
 
-      <h2>11. Changes to Terms</h2>
-      <p>We reserve the right to modify these Terms. Material changes will be communicated by email to active subscribers at least 30 days before taking effect.</p>
+      <h2>12. Limitation of Liability</h2>
+      <p>To the maximum extent permitted by applicable law:</p>
+      <ul>
+        <li>The Seller's total liability under these Terms shall not exceed the amount paid by you for the Product giving rise to the claim.</li>
+        <li>The Seller is not liable for indirect, incidental, consequential, or punitive damages.</li>
+        <li>These limitations do not affect mandatory consumer rights under Polish law and EU regulations.</li>
+      </ul>
 
-      <p style="font-size:12px;color:var(--faint);border-top:1px solid var(--divider);padding-top:20px;margin-top:32px">Template version 1.0 — March 2026. This template is provided for informational purposes only and does not constitute legal advice. Consult a qualified lawyer before publishing.</p>
+      <h2>13. Complaint Procedure (Reklamacja)</h2>
+      <p>In accordance with Polish law, you have the right to file a complaint regarding any product or service. To submit a complaint:</p>
+      <ol>
+        <li>Send an email to <a href="mailto:dosedpro@gmail.com">dosedpro@gmail.com</a> with the subject line <strong>"Complaint — [Order ID]"</strong>.</li>
+        <li>Include: your name, email, order ID, description of the issue, and your requested resolution.</li>
+        <li>We will acknowledge receipt within 48 hours and respond with a resolution within <strong>14 calendar days</strong> of receiving the complaint (Art. 7a of the Consumer Rights Act).</li>
+      </ol>
+      <p>If you are not satisfied with our response, you may:</p>
+      <ul>
+        <li>Use the EU Online Dispute Resolution (ODR) platform: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">ec.europa.eu/consumers/odr</a></li>
+        <li>Contact the Polish Trade Inspection (Inspekcja Handlowa) to request mediation.</li>
+        <li>Submit a case to the permanent consumer arbitration court (Stały Polubowny Sąd Konsumencki) at the relevant Provincial Trade Inspection (Wojewódzki Inspektorat Inspekcji Handlowej).</li>
+        <li>Contact your local consumer ombudsman (Powiatowy/Miejski Rzecznik Konsumentów).</li>
+      </ul>
+
+      <h2>14. Governing Law and Jurisdiction</h2>
+      <p>These Terms are governed by and construed in accordance with Polish law. Any disputes shall be resolved by Polish courts of competent jurisdiction.</p>
+      <p>For consumers residing in EU member states, the mandatory consumer protection laws of your country of residence also apply insofar as they provide a higher level of protection (Art. 6(2) of Regulation (EC) No 593/2008 — Rome I).</p>
+
+      <h2>15. Changes to These Terms</h2>
+      <p>We may modify these Terms to reflect changes in the law, our products, or our business practices. Material changes will be:</p>
+      <ul>
+        <li>Published on this page with an updated "Last updated" date.</li>
+        <li>Communicated by email to active subscribers and registered users at least <strong>30 days</strong> before taking effect.</li>
+      </ul>
+      <p>Continued use of the Products after the effective date constitutes acceptance of the updated Terms. If you do not agree, you may stop using the Products and request account deletion.</p>
+
+      <h2>16. Contact</h2>
+      <p>For any questions regarding these Terms, contact:<br>
+      <strong>Globotics sp. z o.o.</strong><br>
+      ul. Marszałkowska 58/15, 00-545 Warsaw, Poland<br>
+      Email: <a href="mailto:dosedpro@gmail.com">dosedpro@gmail.com</a></p>
     </div>
   </div>
   <div id="footer-terms"></div>
@@ -2046,71 +2175,141 @@
   <div class="container-narrow">
     <div class="page-header">
       <h1>Privacy Policy</h1>
-      <p>Last updated: March 2026</p>
-    </div>
-
-    <div class="legal-banner">
-      📋 GDPR-compliant template for Polish sp. z o.o. Replace all bracketed placeholders before publishing.
+      <p>Last updated: 10 March 2026</p>
     </div>
 
     <div class="legal-content">
       <h2>1. Data Controller</h2>
-      <p><strong>Globotics sp. z o.o.</strong>, KRS: 0001101783, NIP: PL7011202159, Marszałkowska 58/15, 00-545 Warsaw, Poland, is the data controller responsible for your personal data. Contact: dosedpro@gmail.com</p>
+      <p>The controller of your personal data is:</p>
+      <p><strong>Globotics sp. z o.o.</strong><br>
+      KRS: 0001101783<br>
+      NIP: PL7011202159<br>
+      ul. Marszałkowska 58/15, 00-545 Warsaw, Poland<br>
+      Email: <a href="mailto:dosedpro@gmail.com">dosedpro@gmail.com</a></p>
+      <p>In accordance with Article 4(7) of Regulation (EU) 2016/679 (GDPR), the Data Controller determines the purposes and means of processing your personal data.</p>
 
-      <h2>2. Data We Collect</h2>
+      <h2>2. Categories of Personal Data Collected</h2>
+      <p>We collect and process the following categories of personal data:</p>
+      <table class="legal-table">
+        <thead><tr><th>Category</th><th>Data</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Account data</strong></td><td>Email address, hashed password (via Supabase Auth)</td><td>Directly from you</td></tr>
+          <tr><td><strong>Transaction data</strong></td><td>Purchase history, order IDs, billing country, payment method type</td><td>LemonSqueezy</td></tr>
+          <tr><td><strong>Usage data</strong></td><td>Supplement logs, sleep/energy/focus ratings, mood ratings, tracker progress</td><td>Directly from you (in-app)</td></tr>
+          <tr><td><strong>Technical data</strong></td><td>IP address, browser type and version, operating system, referral URLs, pages visited, timestamps</td><td>Automatically collected</td></tr>
+          <tr><td><strong>Marketing data</strong></td><td>Newsletter subscription status, email engagement metrics</td><td>Beehiiv</td></tr>
+        </tbody>
+      </table>
+      <p>We do <strong>not</strong> collect special categories of personal data (health data, biometric data, genetic data, racial or ethnic origin, political opinions, religious beliefs, sexual orientation) as defined in Article 9 of the GDPR.</p>
+      <p><strong>Note on health-adjacent data:</strong> The supplement tracking, mood ratings, and sleep/energy scores you log are self-reported lifestyle observations, not medical or health data. They are not used for medical diagnosis or treatment purposes.</p>
+
+      <h2>3. Purposes and Legal Bases for Processing</h2>
+      <p>In accordance with Article 6 of the GDPR, we process your personal data for the following purposes:</p>
+      <table class="legal-table">
+        <thead><tr><th>Purpose</th><th>Legal Basis</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Account creation and service delivery</strong></td><td>Art. 6(1)(b) — Performance of contract</td><td>Creating your account, authenticating login, delivering digital products, providing access to tracker and tools.</td></tr>
+          <tr><td><strong>Purchase processing</strong></td><td>Art. 6(1)(b) — Performance of contract</td><td>Processing orders via LemonSqueezy, delivering purchase confirmations, unlocking paid features.</td></tr>
+          <tr><td><strong>Customer support</strong></td><td>Art. 6(1)(b) — Performance of contract</td><td>Responding to inquiries, resolving technical issues, processing complaints.</td></tr>
+          <tr><td><strong>Newsletter</strong></td><td>Art. 6(1)(a) — Consent</td><td>Sending weekly protocol updates and product news via Beehiiv. You may withdraw consent at any time by clicking "Unsubscribe" in any email.</td></tr>
+          <tr><td><strong>Legal obligations</strong></td><td>Art. 6(1)(c) — Legal obligation</td><td>Tax records, accounting, compliance with Polish commercial law (Ustawa o rachunkowości), responding to lawful data access requests.</td></tr>
+          <tr><td><strong>Security and fraud prevention</strong></td><td>Art. 6(1)(f) — Legitimate interest</td><td>Protecting the service from abuse, unauthorized access, and fraudulent activity. Our legitimate interest is maintaining a secure platform for all users.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>4. Data Recipients and Processors</h2>
+      <p>Your personal data may be shared with the following third-party processors, each bound by Data Processing Agreements (DPA) in accordance with Art. 28 of the GDPR:</p>
+      <table class="legal-table">
+        <thead><tr><th>Processor</th><th>Purpose</th><th>Location</th><th>Safeguards</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Supabase, Inc.</strong></td><td>Authentication, database hosting</td><td>USA / EU</td><td>Standard Contractual Clauses (SCCs), EU-hosted database</td></tr>
+          <tr><td><strong>Lemon Squeezy, LLC</strong></td><td>Payment processing, merchant of record</td><td>USA</td><td>SCCs, <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener noreferrer">LemonSqueezy Privacy Policy</a></td></tr>
+          <tr><td><strong>Beehiiv, Inc.</strong></td><td>Newsletter delivery, subscriber management</td><td>USA</td><td>SCCs, <a href="https://www.beehiiv.com/privacy" target="_blank" rel="noopener noreferrer">Beehiiv Privacy Policy</a></td></tr>
+          <tr><td><strong>Vercel, Inc.</strong></td><td>Web hosting and content delivery</td><td>Global (CDN)</td><td>SCCs, edge network with EU points of presence</td></tr>
+          <tr><td><strong>GitHub, Inc.</strong></td><td>Source code hosting</td><td>USA</td><td>SCCs</td></tr>
+        </tbody>
+      </table>
+      <p>We do not sell, rent, or trade your personal data to any third party.</p>
+
+      <h2>5. International Data Transfers</h2>
+      <p>Some of our processors are located in the United States. In accordance with Chapter V of the GDPR (Articles 44-49), all transfers of personal data outside the European Economic Area (EEA) are protected by:</p>
       <ul>
-        <li><strong>Identity data:</strong> First name, last name (when provided)</li>
-        <li><strong>Contact data:</strong> Email address</li>
-        <li><strong>Transaction data:</strong> Purchase history, order IDs (processed by LemonSqueezy)</li>
-        <li><strong>Technical data:</strong> IP address, browser type, pages visited (standard web analytics)</li>
-        <li><strong>Marketing data:</strong> Newsletter subscription preferences</li>
+        <li><strong>Standard Contractual Clauses (SCCs)</strong> approved by the European Commission (Decision 2021/914), incorporated into our DPAs with each processor.</li>
+        <li>Where applicable, the <strong>EU-US Data Privacy Framework</strong> adequacy decision (for certified companies).</li>
       </ul>
-      <p>We do not collect sensitive personal data (health, financial, biometric data).</p>
+      <p>You may request a copy of the applicable SCCs by contacting us at <a href="mailto:dosedpro@gmail.com">dosedpro@gmail.com</a>.</p>
 
-      <h2>3. Purposes and Legal Bases</h2>
+      <h2>6. Data Retention</h2>
+      <table class="legal-table">
+        <thead><tr><th>Data Category</th><th>Retention Period</th><th>Basis</th></tr></thead>
+        <tbody>
+          <tr><td>Account data</td><td>Until account deletion requested</td><td>Contract performance</td></tr>
+          <tr><td>Transaction/billing data</td><td>5 years after transaction</td><td>Polish accounting law (Ustawa o rachunkowości, Art. 74)</td></tr>
+          <tr><td>Usage data (tracker logs)</td><td>Until account deletion requested</td><td>Contract performance</td></tr>
+          <tr><td>Newsletter subscription</td><td>Until you unsubscribe</td><td>Consent withdrawal</td></tr>
+          <tr><td>Technical/server logs</td><td>90 days</td><td>Legitimate interest (security)</td></tr>
+          <tr><td>Support correspondence</td><td>3 years after resolution</td><td>Legitimate interest (quality)</td></tr>
+        </tbody>
+      </table>
+      <p>After the retention period, data is permanently deleted or irreversibly anonymized.</p>
+
+      <h2>7. Your Rights Under the GDPR</h2>
+      <p>In accordance with Articles 15-22 of the GDPR, you have the following rights:</p>
       <ul>
-        <li><strong>Service delivery (Art. 6(1)(b) GDPR — Contract):</strong> Processing your order, delivering digital products, providing customer support.</li>
-        <li><strong>Communication (Art. 6(1)(b) GDPR — Contract):</strong> Sending purchase confirmations, access credentials, support responses.</li>
-        <li><strong>Newsletter (Art. 6(1)(a) GDPR — Consent):</strong> Sending weekly protocol updates. You may withdraw consent at any time.</li>
-        <li><strong>Legal obligations (Art. 6(1)(c) GDPR):</strong> Tax records, accounting, compliance with Polish and EU law.</li>
+        <li><strong>Right of access (Art. 15)</strong> — Request a copy of your personal data and information about how it is processed.</li>
+        <li><strong>Right to rectification (Art. 16)</strong> — Request correction of inaccurate or incomplete personal data.</li>
+        <li><strong>Right to erasure / "Right to be forgotten" (Art. 17)</strong> — Request deletion of your personal data when it is no longer necessary for the purposes for which it was collected, or when you withdraw consent. Subject to legal retention obligations.</li>
+        <li><strong>Right to restriction of processing (Art. 18)</strong> — Request limited processing of your data in certain circumstances (e.g., while a complaint is being resolved).</li>
+        <li><strong>Right to data portability (Art. 20)</strong> — Receive your personal data in a structured, commonly used, machine-readable format (JSON/CSV) and transmit it to another controller.</li>
+        <li><strong>Right to object (Art. 21)</strong> — Object to processing based on legitimate interest (Art. 6(1)(f)). We will cease processing unless we demonstrate compelling legitimate grounds.</li>
+        <li><strong>Right to withdraw consent (Art. 7(3))</strong> — Withdraw consent for newsletter emails at any time. Withdrawal does not affect the lawfulness of processing performed before withdrawal.</li>
+        <li><strong>Right not to be subject to automated decision-making (Art. 22)</strong> — We do not use automated decision-making or profiling that produces legal or similarly significant effects.</li>
       </ul>
+      <p>To exercise any of these rights, send an email to <a href="mailto:dosedpro@gmail.com">dosedpro@gmail.com</a> with the subject line <strong>"Data Rights Request — [Your Right]"</strong>. We will verify your identity and respond within <strong>30 days</strong> (extendable by 60 days for complex requests, with notification).</p>
 
-      <h2>4. Third-Party Processors</h2>
+      <h2>8. Cookies and Tracking</h2>
+      <p>In accordance with the Polish Telecommunications Law (Prawo telekomunikacyjne, Art. 173) and the ePrivacy Directive:</p>
       <ul>
-        <li><strong>LemonSqueezy (Lemon Squeezy, LLC):</strong> Payment processing and merchant of record. View their <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>.</li>
-        <li><strong>Beehiiv (beehiiv.com):</strong> Newsletter delivery and subscriber management.</li>
-        <li><strong>Hosting provider:</strong> Web hosting and content delivery.</li>
+        <li><strong>Essential cookies only:</strong> We use strictly necessary cookies for authentication (Supabase session tokens) and basic functionality. These do not require consent as they are essential for the service to function.</li>
+        <li><strong>No tracking cookies:</strong> We do not use Google Analytics, Facebook Pixel, or any third-party advertising or behavioral tracking cookies.</li>
+        <li><strong>No cross-site tracking:</strong> We do not share browsing data with advertisers or data brokers.</li>
+        <li><strong>Local storage:</strong> We use browser localStorage for session management and user preferences only.</li>
       </ul>
-      <p>All processors are contractually bound to process data only as instructed and in compliance with GDPR.</p>
 
-      <h2>5. Data Retention</h2>
-      <p>Transaction data: 5 years (Polish accounting law). Email subscribers: Until you unsubscribe. Technical/analytics data: 13 months.</p>
-
-      <h2>6. International Transfers</h2>
-      <p>LemonSqueezy is a US company. Data transfers are protected under Standard Contractual Clauses (SCCs) as approved by the European Commission.</p>
-
-      <h2>7. Your Rights (GDPR)</h2>
-      <p>You have the right to:</p>
+      <h2>9. Security Measures</h2>
+      <p>In accordance with Article 32 of the GDPR, we implement appropriate technical and organizational measures to ensure a level of security appropriate to the risk, including:</p>
       <ul>
-        <li><strong>Access:</strong> Request a copy of your personal data we hold</li>
-        <li><strong>Rectification:</strong> Correct inaccurate personal data</li>
-        <li><strong>Erasure ("right to be forgotten"):</strong> Request deletion of your data (subject to legal retention obligations)</li>
-        <li><strong>Portability:</strong> Receive your data in a machine-readable format</li>
-        <li><strong>Object:</strong> Object to processing based on legitimate interest</li>
-        <li><strong>Withdraw consent:</strong> Unsubscribe from newsletter at any time</li>
+        <li>Encryption of data in transit (TLS/HTTPS on all endpoints).</li>
+        <li>Encryption of data at rest (Supabase database encryption).</li>
+        <li>Row-Level Security (RLS) policies on all database tables — users can only access their own data.</li>
+        <li>Authentication via secure token-based sessions (Supabase Auth with JWT).</li>
+        <li>Regular security updates to all software dependencies.</li>
+        <li>No plaintext storage of passwords (bcrypt hashing via Supabase Auth).</li>
       </ul>
-      <p>To exercise your rights, email dosedpro@gmail.com with subject "Data Rights Request". We will respond within 30 days.</p>
 
-      <h2>8. Supervisory Authority</h2>
-      <p>You have the right to lodge a complaint with the Polish Data Protection Authority (UODO): <a href="https://uodo.gov.pl" target="_blank" rel="noopener noreferrer">uodo.gov.pl</a>. You may also contact your local EU supervisory authority.</p>
+      <h2>10. Data Protection of Minors</h2>
+      <p>DOSED Products are intended for users aged 18 and over. We do not knowingly collect personal data from children under 18. If we become aware that we have collected data from a minor, we will take steps to delete it promptly. If you believe a minor has provided us with personal data, please contact us at <a href="mailto:dosedpro@gmail.com">dosedpro@gmail.com</a>.</p>
 
-      <h2>9. Cookies</h2>
-      <p>This website uses essential cookies only. No tracking or advertising cookies are used without your consent.</p>
+      <h2>11. Supervisory Authority</h2>
+      <p>You have the right to lodge a complaint with the Polish Data Protection Authority:</p>
+      <p><strong>Urząd Ochrony Danych Osobowych (UODO)</strong><br>
+      ul. Stawki 2, 00-193 Warsaw, Poland<br>
+      Website: <a href="https://uodo.gov.pl" target="_blank" rel="noopener noreferrer">uodo.gov.pl</a><br>
+      Phone: +48 22 531 03 00</p>
+      <p>If you reside in another EU member state, you may also contact your local supervisory authority.</p>
 
-      <h2>10. Changes to This Policy</h2>
-      <p>Material changes will be communicated via email to subscribers at least 30 days in advance.</p>
+      <h2>12. Changes to This Privacy Policy</h2>
+      <p>We may update this Privacy Policy to reflect changes in our practices, legal requirements, or the services we offer. When we make material changes:</p>
+      <ul>
+        <li>The updated policy will be published on this page with a new "Last updated" date.</li>
+        <li>Registered users will be notified by email at least <strong>30 days</strong> before changes take effect.</li>
+      </ul>
 
-      <p style="font-size:12px;color:var(--faint);border-top:1px solid var(--divider);padding-top:20px;margin-top:32px">Template version 1.0 — March 2026. This template is provided for informational purposes only and does not constitute legal advice. Consult a qualified lawyer and/or GDPR specialist before publishing.</p>
+      <h2>13. Contact the Data Controller</h2>
+      <p>For any questions about this Privacy Policy or how we handle your personal data:<br>
+      <strong>Globotics sp. z o.o.</strong><br>
+      ul. Marszałkowska 58/15, 00-545 Warsaw, Poland<br>
+      Email: <a href="mailto:dosedpro@gmail.com">dosedpro@gmail.com</a></p>
     </div>
   </div>
   <div id="footer-privacy"></div>
@@ -2624,8 +2823,16 @@ async function initAuth() {
         .select('tier')
         .eq('email', dosedUser.email)
         .eq('active', true);
-      if (data && data.some(p => p.tier === 'pro')) {
+      const tiers = data ? data.map(p => p.tier) : [];
+      if (tiers.includes('pro')) {
         unlockPeptideDatabase();
+        markOwned('buyBtnPro', 'DOSED Pro');
+        markOwned('buyBtnCore', 'DOSED Core'); // Pro includes Core
+      } else if (tiers.includes('core')) {
+        markOwned('buyBtnCore', 'DOSED Core');
+      }
+      if (tiers.includes('updates')) {
+        markOwned('buyBtnUpdates', 'DOSED Updates');
       }
     } catch(e) { /* silent */ }
   }
@@ -2638,6 +2845,15 @@ function unlockPeptideDatabase() {
   // Remove overlay
   const overlay = document.querySelector('.peptide-overlay');
   if (overlay) overlay.remove();
+}
+
+function markOwned(btnId, productName) {
+  const btn = document.getElementById(btnId);
+  if (!btn) return;
+  const badge = document.createElement('div');
+  badge.className = 'owned-badge';
+  badge.innerHTML = '✓ You own ' + productName;
+  btn.parentNode.replaceChild(badge, btn);
 }
 
 function updateAuthUI() {
