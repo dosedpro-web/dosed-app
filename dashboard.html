@@ -2496,6 +2496,353 @@
       .sb-options { grid-template-columns: 1fr 1fr; }
       .sb-option { padding: 14px 10px; font-size: 13px; }
     }
+  
+    /* ═══ BIOHACKER SCORE ═══════════════════════════════════════ */
+    .biohacker-score-section {
+      margin-bottom: 24px;
+    }
+    .bh-score-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .bh-ring-wrap {
+      position: relative;
+      width: 120px; height: 120px;
+      flex-shrink: 0;
+    }
+    .bh-ring-wrap svg { width: 120px; height: 120px; }
+    .bh-ring-bg { fill: none; stroke: rgba(255,255,255,0.06); stroke-width: 8; }
+    .bh-ring-fill { fill: none; stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 1s ease, stroke 0.5s ease; }
+    .bh-ring-value {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      font-size: 32px; font-weight: 800; color: var(--text);
+    }
+    .bh-ring-label {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+    }
+    .bh-details { flex: 1; }
+    .bh-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .bh-breakdown { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .bh-factor {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; color: var(--muted);
+      padding: 6px 10px;
+      background: var(--bg);
+      border-radius: var(--radius);
+    }
+    .bh-factor-bar {
+      width: 40px; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.06);
+      overflow: hidden; flex-shrink: 0;
+    }
+    .bh-factor-bar-fill { height: 100%; border-radius: 2px; transition: width 0.8s ease; }
+    .bh-actions { display: flex; gap: 10px; margin-top: 14px; }
+    .bh-share-btn, .bh-snapshot-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .bh-share-btn:hover, .bh-snapshot-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    @media (max-width: 600px) {
+      .bh-score-card { flex-direction: column; text-align: center; }
+      .bh-breakdown { grid-template-columns: 1fr; }
+      .bh-actions { justify-content: center; }
+    }
+
+    /* ═══ STREAK MILESTONES ═════════════════════════════════════ */
+    .milestone-banner {
+      background: linear-gradient(135deg, rgba(170,255,0,0.08), rgba(170,255,0,0.02));
+      border: 1px solid rgba(170,255,0,0.2);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .milestone-badge {
+      width: 48px; height: 48px;
+      background: rgba(170,255,0,0.1);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .milestone-text { flex: 1; }
+    .milestone-text h4 { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .milestone-text p { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0; }
+    .milestone-progress {
+      display: flex; gap: 6px; margin-top: 10px;
+    }
+    .milestone-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+    .milestone-dot.reached { background: var(--primary); }
+    .milestone-dot.next { background: rgba(170,255,0,0.3); animation: milestonePulse 2s infinite; }
+    @keyframes milestonePulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+    /* ═══ DAILY SUPPLEMENT SCHEDULE ═════════════════════════════ */
+    .schedule-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .schedule-title {
+      font-size: 15px; font-weight: 700; margin-bottom: 16px; color: var(--text);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .schedule-timeline { display: flex; flex-direction: column; gap: 14px; }
+    .schedule-block {
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .schedule-time {
+      width: 80px; flex-shrink: 0;
+      font-size: 12px; font-weight: 700; color: var(--primary);
+      padding-top: 2px;
+    }
+    .schedule-pills { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+    .schedule-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .schedule-pill .sched-note { color: var(--muted); font-size: 10px; margin-left: 4px; }
+    .schedule-empty {
+      text-align: center;
+      padding: 20px;
+      color: var(--faint);
+      font-size: 13px;
+    }
+
+    /* ═══ MOOD / COGNITIVE TAGS (tracker modal) ═════════════════ */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .mood-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .mood-item-label { font-size: 12px; color: var(--text); font-weight: 600; }
+    .mood-item-btns { display: flex; gap: 4px; }
+    .mood-btn {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mood-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .mood-btn.active { background: var(--primary); color: #000; border-color: var(--primary); }
+    @media (max-width: 480px) {
+      .mood-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ═══ HALF-LIFE VISUALIZER (PRO) ═══════════════════════════ */
+    .halflife-section {
+      margin-top: 20px;
+    }
+    .halflife-chart-wrap {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .halflife-legend {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      margin-top: 10px;
+    }
+    .halflife-legend-item {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 11px; color: var(--muted);
+    }
+    .halflife-legend-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+
+    /* ═══ AUTO-SCAN (Interaction Checker upgrade) ═══════════════ */
+    .ic-autoscan-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(170,255,0,0.3);
+      background: rgba(170,255,0,0.06);
+      color: var(--primary);
+      margin-bottom: 12px;
+      transition: all 0.2s;
+    }
+    .ic-autoscan-btn:hover {
+      background: rgba(170,255,0,0.12);
+      border-color: var(--primary);
+    }
+
+    /* ═══ CYCLE PLANNER (PRO) ═══════════════════════════════════ */
+    .cycle-planner-section {
+      margin-top: 20px;
+    }
+    .cycle-compound-selector {
+      margin-bottom: 16px;
+    }
+    .cycle-compound-selector select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      width: 100%;
+      max-width: 300px;
+    }
+    .cycle-calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-top: 12px;
+    }
+    .cycle-day-header {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      padding: 4px;
+    }
+    .cycle-day {
+      aspect-ratio: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border-radius: var(--radius);
+      font-size: 11px; font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      transition: all 0.15s;
+      position: relative;
+    }
+    .cycle-day:hover { border-color: var(--primary); }
+    .cycle-day.on { background: rgba(170,255,0,0.15); border-color: rgba(170,255,0,0.3); color: var(--primary); }
+    .cycle-day.off { background: rgba(255,80,80,0.08); border-color: rgba(255,80,80,0.2); color: #ff5050; }
+    .cycle-day.empty { border: none; background: transparent; cursor: default; }
+    .cycle-controls {
+      display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;
+    }
+    .cycle-ctrl-btn {
+      padding: 6px 14px;
+      border-radius: var(--radius);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .cycle-ctrl-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .cycle-presets {
+      margin-top: 12px;
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .cycle-preset-chip {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 11px; font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .cycle-preset-chip:hover { border-color: var(--primary); color: var(--primary); }
+    .cycle-nav {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+    }
+    .cycle-nav-btn {
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; font-size: 14px;
+      transition: all 0.15s;
+    }
+    .cycle-nav-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .cycle-month-label { font-size: 14px; font-weight: 700; color: var(--text); }
+
+    /* ═══ SHAREABLE CARDS / PROGRESS SNAPSHOT ═══════════════════ */
+    .share-modal-overlay {
+      display: none;
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 10000;
+      align-items: center; justify-content: center;
+    }
+    .share-modal-overlay.open { display: flex; }
+    .share-modal-content {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+    }
+    .share-modal-content canvas {
+      width: 100%;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+    }
+    .share-modal-actions {
+      display: flex; gap: 10px; justify-content: center;
+    }
+    .share-download-btn {
+      padding: 10px 24px;
+      border-radius: var(--radius);
+      font-size: 13px; font-weight: 700;
+      cursor: pointer;
+      border: none;
+      background: var(--primary);
+      color: #000;
+      transition: all 0.2s;
+    }
+    .share-download-btn:hover { filter: brightness(1.1); }
+    .share-close-btn {
+      padding: 10px 24px;
+      border-radius: var(--radius);
+      font-size: 13px; font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+    }
+
   </style>
 </head>
 <body>
@@ -2614,6 +2961,40 @@
       <!-- 90-DAY TRACKER (Core+ only) -->
       <div id="trackerSection" style="display:none">
 
+        <!-- BIOHACKER SCORE -->
+        <div class="anim-section biohacker-score-section" id="biohackerScoreSection">
+          <div class="bh-score-card">
+            <div class="bh-ring-wrap">
+              <svg viewBox="0 0 120 120">
+                <circle class="bh-ring-bg" cx="60" cy="60" r="52"/>
+                <circle class="bh-ring-fill" id="bhRingFill" cx="60" cy="60" r="52" stroke="#aaff00"
+                  stroke-dasharray="326.73" stroke-dashoffset="326.73"
+                  transform="rotate(-90 60 60)"/>
+              </svg>
+              <div class="bh-ring-value" id="bhScoreValue">—</div>
+              <div class="bh-ring-label">BIOHACKER SCORE</div>
+            </div>
+            <div class="bh-details">
+              <div class="bh-title">Biohacker Score™</div>
+              <div class="bh-breakdown">
+                <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarSleep" style="width:0%;background:#8b5cf6"></div></div>Sleep</div>
+                <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarEnergy" style="width:0%;background:#aaff00"></div></div>Energy</div>
+                <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarFocus" style="width:0%;background:#3b82f6"></div></div>Focus</div>
+                <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarCompliance" style="width:0%;background:#f59e0b"></div></div>Compliance</div>
+                <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarStreak" style="width:0%;background:#FF8040"></div></div>Streak</div>
+              </div>
+              <div class="bh-actions">
+                <button class="bh-share-btn" onclick="openShareCard()">📤 Share Today</button>
+                <button class="bh-snapshot-btn" onclick="openProgressSnapshot()">📊 Progress Snapshot</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STREAK MILESTONES -->
+        <div id="milestoneSection"></div>
+
+
         <!-- Stats Row -->
         <div class="anim-section">
           <div class="stats-row">
@@ -2707,6 +3088,20 @@
         </div>
       </div>
 
+
+        <!-- DAILY SUPPLEMENT SCHEDULE -->
+        <div class="anim-section">
+          <div class="schedule-section" id="scheduleSection">
+            <div class="schedule-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Daily Supplement Schedule
+            </div>
+            <div class="schedule-timeline" id="scheduleTimeline">
+              <div class="schedule-empty">Log supplements to generate your personalized schedule</div>
+            </div>
+          </div>
+        </div>
+
       <!-- PRO TOOLS SECTION -->
       <div class="anim-section" id="proToolsSection">
         <div class="pro-tools-section">
@@ -2738,6 +3133,7 @@
                     <input type="text" id="icSearchInput" placeholder="Search compounds (e.g. Ashwagandha, Caffeine)..." autocomplete="off">
                     <div class="ic-dropdown" id="icDropdown"></div>
                   </div>
+                  <button class="ic-autoscan-btn" id="icAutoScanBtn" onclick="autoScanStack()" style="display:none">⚡ Auto-Scan My Stack</button>
                   <div class="ic-tags" id="icTags"></div>
                   <button class="btn btn-primary btn-sm ic-check-btn" id="icCheckBtn" onclick="runInteractionCheck()" disabled>Check Interactions (select 2+)</button>
                   <div class="ic-results" id="icResults"></div>
@@ -2804,6 +3200,65 @@
               </div>
             </div>
 
+            <!-- TOOL 4: HALF-LIFE VISUALIZER -->
+            <div class="pro-tool-container" id="hlContainer">
+              <div class="pro-tool-header" onclick="toggleProTool('hlContainer')">
+                <div class="pro-tool-header-left">
+                  <div class="pro-tool-icon" style="background:rgba(139,92,246,0.12)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                  </div>
+                  <div>
+                    <div class="pro-tool-title">Half-Life Visualizer</div>
+                    <div class="pro-tool-desc">Real-time estimated compound concentration graph</div>
+                  </div>
+                </div>
+                <svg class="pro-tool-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="pro-tool-body">
+                <div class="pro-tool-content" id="hlContent">
+                  <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Based on your logged supplements. Shows estimated blood concentration over 24 hours using published half-life data.</p>
+                  <div class="halflife-chart-wrap">
+                    <canvas id="halflifeChart" height="200"></canvas>
+                  </div>
+                  <div class="halflife-legend" id="halflifeLegend"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TOOL 5: ADVANCED CYCLE PLANNER -->
+            <div class="pro-tool-container" id="cpContainer">
+              <div class="pro-tool-header" onclick="toggleProTool('cpContainer')">
+                <div class="pro-tool-header-left">
+                  <div class="pro-tool-icon" style="background:rgba(245,158,11,0.12)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </div>
+                  <div>
+                    <div class="pro-tool-title">Advanced Cycle Planner</div>
+                    <div class="pro-tool-desc">Visual on/off calendar with cycle presets</div>
+                  </div>
+                </div>
+                <svg class="pro-tool-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="pro-tool-body">
+                <div class="pro-tool-content" id="cpContent">
+                  <div class="cycle-compound-selector">
+                    <select id="cpCompound" onchange="renderCyclePlanner()">
+                      <option value="">Select a compound…</option>
+                      <option value="Ashwagandha" data-on="8" data-off="2">Ashwagandha (8 weeks on / 2 off)</option>
+                      <option value="Creatine" data-on="12" data-off="4">Creatine (12 weeks on / 4 off)</option>
+                      <option value="Caffeine" data-on="6" data-off="1">Caffeine (6 weeks on / 1 off)</option>
+                      <option value="Lion's Mane" data-on="4" data-off="2">Lion's Mane (4 weeks on / 2 off)</option>
+                      <option value="Zinc" data-on="8" data-off="4">Zinc (8 weeks on / 4 off)</option>
+                      <option value="Rhodiola" data-on="3" data-off="1">Rhodiola Rosea (3 weeks on / 1 off)</option>
+                      <option value="Tongkat Ali" data-on="5" data-off="2">Tongkat Ali (5 weeks on / 2 off)</option>
+                      <option value="Custom" data-on="4" data-off="2">Custom compound</option>
+                    </select>
+                  </div>
+                  <div id="cyclePlannerView"></div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
@@ -2842,6 +3297,9 @@
       </div>
       <div class="modal-progress-connector" id="pcon-3"></div>
       <div class="modal-progress-step">
+        <div class="modal-progress-dot" id="pdot-mood"></div>
+        <div class="modal-progress-label" id="plbl-mood">Mood</div>
+        <div class="modal-progress-connector" id="pcon-4"></div>
         <div class="modal-progress-dot" id="pdot-notes"></div>
         <div class="modal-progress-label" id="plbl-notes">Notes</div>
       </div>
@@ -2913,6 +3371,54 @@
           <button type="button" class="rating-btn" data-val="3" onclick="setRating('focus',3)"><span class="r-emoji">&#x26A1;</span><span class="r-num">3</span><span class="r-hint">Avg</span></button>
           <button type="button" class="rating-btn" data-val="4" onclick="setRating('focus',4)"><span class="r-emoji">&#x1F525;</span><span class="r-num">4</span><span class="r-hint">Good</span></button>
           <button type="button" class="rating-btn" data-val="5" onclick="setRating('focus',5)"><span class="r-emoji">&#x1F4AA;</span><span class="r-num">5</span><span class="r-hint">Peak</span></button>
+        </div>
+      </div>
+
+
+      <!-- Mood & Cognitive -->
+      <div class="form-group" style="margin-top:8px">
+        <label class="form-label">Mood & Cognition</label>
+        <div class="mood-grid">
+          <div class="mood-item">
+            <span class="mood-item-label">Mood</span>
+            <div class="mood-item-btns" id="moodBtns">
+              <button type="button" class="mood-btn" data-mood="mood" data-val="1" onclick="setMood('mood',1)">1</button>
+              <button type="button" class="mood-btn" data-mood="mood" data-val="2" onclick="setMood('mood',2)">2</button>
+              <button type="button" class="mood-btn" data-mood="mood" data-val="3" onclick="setMood('mood',3)">3</button>
+              <button type="button" class="mood-btn" data-mood="mood" data-val="4" onclick="setMood('mood',4)">4</button>
+              <button type="button" class="mood-btn" data-mood="mood" data-val="5" onclick="setMood('mood',5)">5</button>
+            </div>
+          </div>
+          <div class="mood-item">
+            <span class="mood-item-label">Brain Fog</span>
+            <div class="mood-item-btns" id="fogBtns">
+              <button type="button" class="mood-btn" data-mood="brain_fog" data-val="1" onclick="setMood('brain_fog',1)">1</button>
+              <button type="button" class="mood-btn" data-mood="brain_fog" data-val="2" onclick="setMood('brain_fog',2)">2</button>
+              <button type="button" class="mood-btn" data-mood="brain_fog" data-val="3" onclick="setMood('brain_fog',3)">3</button>
+              <button type="button" class="mood-btn" data-mood="brain_fog" data-val="4" onclick="setMood('brain_fog',4)">4</button>
+              <button type="button" class="mood-btn" data-mood="brain_fog" data-val="5" onclick="setMood('brain_fog',5)">5</button>
+            </div>
+          </div>
+          <div class="mood-item">
+            <span class="mood-item-label">Anxiety</span>
+            <div class="mood-item-btns" id="anxBtns">
+              <button type="button" class="mood-btn" data-mood="anxiety" data-val="1" onclick="setMood('anxiety',1)">1</button>
+              <button type="button" class="mood-btn" data-mood="anxiety" data-val="2" onclick="setMood('anxiety',2)">2</button>
+              <button type="button" class="mood-btn" data-mood="anxiety" data-val="3" onclick="setMood('anxiety',3)">3</button>
+              <button type="button" class="mood-btn" data-mood="anxiety" data-val="4" onclick="setMood('anxiety',4)">4</button>
+              <button type="button" class="mood-btn" data-mood="anxiety" data-val="5" onclick="setMood('anxiety',5)">5</button>
+            </div>
+          </div>
+          <div class="mood-item">
+            <span class="mood-item-label">Motivation</span>
+            <div class="mood-item-btns" id="motBtns">
+              <button type="button" class="mood-btn" data-mood="motivation" data-val="1" onclick="setMood('motivation',1)">1</button>
+              <button type="button" class="mood-btn" data-mood="motivation" data-val="2" onclick="setMood('motivation',2)">2</button>
+              <button type="button" class="mood-btn" data-mood="motivation" data-val="3" onclick="setMood('motivation',3)">3</button>
+              <button type="button" class="mood-btn" data-mood="motivation" data-val="4" onclick="setMood('motivation',4)">4</button>
+              <button type="button" class="mood-btn" data-mood="motivation" data-val="5" onclick="setMood('motivation',5)">5</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -3511,6 +4017,10 @@ function openModal(dayNum) {
     }
     if (existing.energy_level) setRating('energy', existing.energy_level);
     if (existing.focus_level) setRating('focus', existing.focus_level);
+    if (existing.mood_rating) setMood('mood', existing.mood_rating);
+    if (existing.brain_fog) setMood('brain_fog', existing.brain_fog);
+    if (existing.anxiety_level) setMood('anxiety', existing.anxiety_level);
+    if (existing.motivation_level) setMood('motivation', existing.motivation_level);
     if (existing.notes) document.getElementById('notesInput').value = existing.notes;
   }
 
@@ -3523,6 +4033,8 @@ function closeModal() {
   document.getElementById('logModal').classList.remove('open');
   document.body.style.overflow = '';
   selectedDay = null;
+  moodRatings = { mood: 0, brain_fog: 0, anxiety: 0, motivation: 0 };
+  document.querySelectorAll('.mood-btn').forEach(btn => btn.classList.remove('active'));
 }
 
 // Sleep slider helpers
@@ -3688,7 +4200,11 @@ async function saveLog(e) {
     sleep_hours: sleepVal ? parseFloat(sleepVal) : null,
     energy_level: ratings.energy || null,
     focus_level: ratings.focus || null,
-    notes: notesVal || null
+    notes: notesVal || null,
+    mood_rating: moodRatings.mood || null,
+    brain_fog: moodRatings.brain_fog || null,
+    anxiety_level: moodRatings.anxiety || null,
+    motivation_level: moodRatings.motivation || null
   };
 
   try {
@@ -3760,7 +4276,7 @@ function toggleProTool(containerId) {
 // ═══════════════════════════════════════════════════════════════
 function renderProTools() {
   const isPro = hasTier('pro');
-  const containers = ['icContainer', 'sbContainer', 'bwContainer'];
+  const containers = ['icContainer', 'sbContainer', 'bwContainer', 'hlContainer', 'cpContainer'];
   const lockSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
   const proCheckoutUrl = 'https://dosed.lemonsqueezy.com/checkout/buy/ed0cc2a5-179d-4674-ac9f-86987a789052';
 
@@ -3771,7 +4287,9 @@ function renderProTools() {
     const descriptions = {
       icContainer: 'Check interactions between supplements, timing conflicts, and synergistic combos.',
       sbContainer: 'Answer 10 questions and get a fully personalized supplement stack recommendation.',
-      bwContainer: 'Comprehensive biomarker reference with optimal ranges and European lab finder.'
+      bwContainer: 'Comprehensive biomarker reference with optimal ranges and European lab finder.',
+      hlContainer: 'See real-time estimated blood concentration curves for your entire stack.',
+      cpContainer: 'Plan on/off supplement cycles with visual calendar and smart presets.'
     };
     containers.forEach(id => {
       const container = document.getElementById(id);
@@ -4727,9 +5245,374 @@ document.addEventListener('keydown', function(e) {
 });
 
 // ═══════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
+// MOOD RATINGS STATE
+// ═══════════════════════════════════════════════════════════════
+let moodRatings = { mood: 0, brain_fog: 0, anxiety: 0, motivation: 0 };
+
+function setMood(key, val) {
+  moodRatings[key] = moodRatings[key] === val ? 0 : val;
+  document.querySelectorAll(`[data-mood="${key}"]`).forEach(btn => {
+    btn.classList.toggle('active', parseInt(btn.dataset.val) === moodRatings[key]);
+  });
+  updateModalProgress();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// BIOHACKER SCORE™
+// ═══════════════════════════════════════════════════════════════
+function computeBiohackerScore() {
+  if (trackerLogs.length === 0) return { total: 0, sleep: 0, energy: 0, focus: 0, compliance: 0, streak: 0 };
+  const recent = trackerLogs.slice(-7);
+  // Sleep (0-20)
+  const sleepLogs = recent.filter(l => l.sleep_hours > 0);
+  let sleepScore = 0;
+  if (sleepLogs.length > 0) {
+    const avg = sleepLogs.reduce((s,l) => s + l.sleep_hours, 0) / sleepLogs.length;
+    if (avg >= 7 && avg <= 9) sleepScore = 20;
+    else if (avg >= 6 || avg <= 10) sleepScore = 14;
+    else sleepScore = 6;
+  }
+  // Energy (0-20)
+  const eLogs = recent.filter(l => l.energy_level > 0);
+  let energyScore = eLogs.length > 0 ? Math.round(eLogs.reduce((s,l) => s + l.energy_level, 0) / eLogs.length / 5 * 20) : 0;
+  // Focus (0-20)
+  const fLogs = recent.filter(l => l.focus_level > 0);
+  let focusScore = fLogs.length > 0 ? Math.round(fLogs.reduce((s,l) => s + l.focus_level, 0) / fLogs.length / 5 * 20) : 0;
+  // Compliance (0-20)
+  const suppDays = recent.filter(l => l.supplements_taken && l.supplements_taken.length > 0).length;
+  const complianceScore = Math.round(suppDays / Math.max(recent.length, 1) * 20);
+  // Streak (0-20)
+  const loggedSet = new Set(trackerLogs.map(l => l.day_number));
+  let streak = 0;
+  const today = getDaysSinceStart();
+  for (let d = today; d >= 1; d--) { if (loggedSet.has(d)) streak++; else break; }
+  let streakScore = streak >= 60 ? 20 : streak >= 30 ? 16 : streak >= 14 ? 12 : streak >= 7 ? 8 : streak >= 3 ? 4 : streak >= 1 ? 2 : 0;
+  return { total: sleepScore + energyScore + focusScore + complianceScore + streakScore, sleep: sleepScore, energy: energyScore, focus: focusScore, compliance: complianceScore, streak: streakScore };
+}
+
+function renderBiohackerScore() {
+  const score = computeBiohackerScore();
+  const ring = document.getElementById('bhRingFill');
+  const valueEl = document.getElementById('bhScoreValue');
+  if (!ring || !valueEl) return;
+  const circ = 2 * Math.PI * 52;
+  ring.style.strokeDasharray = circ;
+  ring.style.strokeDashoffset = circ - (score.total / 100) * circ;
+  ring.style.stroke = score.total >= 75 ? '#aaff00' : score.total >= 50 ? '#f59e0b' : score.total >= 25 ? '#FF8040' : '#ef4444';
+  valueEl.textContent = score.total;
+  document.getElementById('bhBarSleep').style.width = (score.sleep / 20 * 100) + '%';
+  document.getElementById('bhBarEnergy').style.width = (score.energy / 20 * 100) + '%';
+  document.getElementById('bhBarFocus').style.width = (score.focus / 20 * 100) + '%';
+  document.getElementById('bhBarCompliance').style.width = (score.compliance / 20 * 100) + '%';
+  document.getElementById('bhBarStreak').style.width = (score.streak / 20 * 100) + '%';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STREAK MILESTONES
+// ═══════════════════════════════════════════════════════════════
+const MILESTONES = [
+  { day: 7, emoji: '🔥', title: 'Week 1 Complete', lesson: 'Your body is beginning to adapt. Water-soluble vitamins (B-complex, C) are already at steady-state levels. Magnesium stores are building — you may notice improved sleep quality starting now.' },
+  { day: 14, emoji: '⚡', title: '2-Week Streak', lesson: 'Adaptogenic herbs like Ashwagandha begin to show measurable cortisol-lowering effects after ~14 days of consistent use. Creatine muscle saturation is reaching its peak.' },
+  { day: 30, emoji: '🧠', title: '30-Day Milestone', lesson: 'Your baseline biomarkers are shifting. Vitamin D levels take ~30 days to meaningfully change. Lion\'s Mane NGF stimulation shows cognitive effects around this mark. This is where most people quit — you didn\'t.' },
+  { day: 60, emoji: '💪', title: '60-Day Veteran', lesson: 'Fat-soluble vitamins (D, K2, E) have reached optimal tissue saturation. Omega-3 fatty acids have remodeled cell membranes enough to measurably reduce inflammation markers. Your data is now rich enough for pattern analysis.' },
+  { day: 90, emoji: '🏆', title: '90-Day Protocol Complete', lesson: 'Full protocol cycle finished. This is the gold standard for supplement intervention research. Blood work comparison against your baseline will show the clearest picture of what worked. Time to optimize your next cycle.' }
+];
+
+function renderMilestones() {
+  const section = document.getElementById('milestoneSection');
+  if (!section) return;
+  const loggedSet = new Set(trackerLogs.map(l => l.day_number));
+  let streak = 0;
+  const today = getDaysSinceStart();
+  for (let d = today; d >= 1; d--) { if (loggedSet.has(d)) streak++; else break; }
+  let currentMilestone = null, nextMilestone = null;
+  for (let i = MILESTONES.length - 1; i >= 0; i--) { if (streak >= MILESTONES[i].day) { currentMilestone = MILESTONES[i]; break; } }
+  for (let i = 0; i < MILESTONES.length; i++) { if (streak < MILESTONES[i].day) { nextMilestone = MILESTONES[i]; break; } }
+  let h = '';
+  if (currentMilestone) {
+    h += `<div class="milestone-banner"><div class="milestone-badge">${currentMilestone.emoji}</div><div class="milestone-text"><h4>${currentMilestone.title}</h4><p>${currentMilestone.lesson}</p><div class="milestone-progress">${MILESTONES.map(m => `<div class="milestone-dot ${streak >= m.day ? 'reached' : (m === nextMilestone ? 'next' : '')}"></div>`).join('')}</div></div></div>`;
+  } else if (nextMilestone) {
+    const left = nextMilestone.day - streak;
+    h += `<div class="milestone-banner" style="border-color:var(--border);background:var(--surface)"><div class="milestone-badge" style="background:var(--bg)">🎯</div><div class="milestone-text"><h4 style="color:var(--text)">${left} day${left!==1?'s':''} to ${nextMilestone.title}</h4><p>Keep your streak going to unlock your first milestone insight.</p><div class="milestone-progress">${MILESTONES.map(m => `<div class="milestone-dot ${streak >= m.day ? 'reached' : (m === nextMilestone ? 'next' : '')}"></div>`).join('')}</div></div></div>`;
+  }
+  section.innerHTML = h;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DAILY SUPPLEMENT SCHEDULE
+// ═══════════════════════════════════════════════════════════════
+const SUPP_SCHEDULE = {
+  'Magnesium': { time: 'evening', note: 'with food' },
+  'Zinc': { time: 'evening', note: 'away from calcium' },
+  'Ashwagandha': { time: 'morning', note: 'with food' },
+  'Creatine': { time: 'anytime', note: '5g daily' },
+  'Omega-3': { time: 'morning', note: 'with fatty meal' },
+  'Vitamin D': { time: 'morning', note: 'with fat + K2' },
+  "Lion's Mane": { time: 'morning', note: 'empty stomach' },
+  'Custom': { time: 'anytime', note: '' }
+};
+
+function renderSchedule() {
+  const timeline = document.getElementById('scheduleTimeline');
+  if (!timeline) return;
+  const recentLog = trackerLogs.length > 0 ? trackerLogs[trackerLogs.length - 1] : null;
+  const supps = recentLog?.supplements_taken || [];
+  if (supps.length === 0) { timeline.innerHTML = '<div class="schedule-empty">Log supplements to generate your personalized schedule</div>'; return; }
+  const sched = { morning: [], afternoon: [], evening: [], anytime: [] };
+  supps.forEach(s => { const info = SUPP_SCHEDULE[s] || { time: 'anytime', note: '' }; sched[info.time].push({ name: s, note: info.note }); });
+  let h = '';
+  [{key:'morning',label:'MORNING',icon:'☀️',time:'7:00 – 9:00'},{key:'afternoon',label:'AFTERNOON',icon:'🌤',time:'12:00 – 14:00'},{key:'evening',label:'EVENING',icon:'🌙',time:'20:00 – 22:00'},{key:'anytime',label:'ANYTIME',icon:'⏰',time:'Flexible'}].forEach(slot => {
+    if (sched[slot.key].length > 0) {
+      h += `<div class="schedule-block"><div class="schedule-time">${slot.icon} ${slot.label}<br><span style="font-weight:400;font-size:10px;color:var(--muted)">${slot.time}</span></div><div class="schedule-pills">${sched[slot.key].map(s => `<div class="schedule-pill">${s.name}${s.note ? `<span class="sched-note">${s.note}</span>` : ''}</div>`).join('')}</div></div>`;
+    }
+  });
+  timeline.innerHTML = h || '<div class="schedule-empty">No schedule data</div>';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SHAREABLE DAILY DOSE CARD
+// ═══════════════════════════════════════════════════════════════
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r); ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h); ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r); ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
+}
+
+function openShareCard() {
+  const modal = document.getElementById('shareCardModal');
+  const canvas = document.getElementById('shareCardCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = 1080; canvas.height = 1920; ctx.scale(2, 2);
+  const score = computeBiohackerScore();
+  const loggedSet = new Set(trackerLogs.map(l => l.day_number));
+  let streak = 0; const today = getDaysSinceStart();
+  for (let d = today; d >= 1; d--) { if (loggedSet.has(d)) streak++; else break; }
+  ctx.fillStyle = '#0C0C0F'; ctx.fillRect(0, 0, 540, 960);
+  const grd = ctx.createLinearGradient(0, 0, 540, 400); grd.addColorStop(0, 'rgba(170,255,0,0.08)'); grd.addColorStop(1, 'rgba(170,255,0,0)'); ctx.fillStyle = grd; ctx.fillRect(0, 0, 540, 400);
+  ctx.fillStyle = '#AAFF00'; roundRect(ctx, 30, 40, 44, 44, 10); ctx.fill();
+  ctx.fillStyle = '#0C0C0F'; ctx.font = 'bold 24px sans-serif'; ctx.fillText('D', 42, 72);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 20px sans-serif'; ctx.fillText('DOSED', 84, 70);
+  ctx.fillStyle = '#AAFF00'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('DAY ' + today, 30, 130);
+  ctx.beginPath(); ctx.arc(270, 320, 110, 0, 2*Math.PI); ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.lineWidth = 10; ctx.stroke();
+  const progress = score.total / 100;
+  ctx.beginPath(); ctx.arc(270, 320, 110, -Math.PI/2, -Math.PI/2 + progress*2*Math.PI); ctx.strokeStyle = score.total >= 75 ? '#aaff00' : score.total >= 50 ? '#f59e0b' : '#ef4444'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 64px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(score.total, 270, 340);
+  ctx.font = '600 14px sans-serif'; ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fillText('BIOHACKER SCORE™', 270, 370); ctx.textAlign = 'left';
+  ctx.fillStyle = '#FF8040'; ctx.font = 'bold 40px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🔥 ' + streak, 270, 520);
+  ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.font = '600 13px sans-serif'; ctx.fillText('DAY STREAK', 270, 545); ctx.textAlign = 'left';
+  const factors = [{name:'Sleep',val:score.sleep,max:20,color:'#8b5cf6'},{name:'Energy',val:score.energy,max:20,color:'#aaff00'},{name:'Focus',val:score.focus,max:20,color:'#3b82f6'},{name:'Compliance',val:score.compliance,max:20,color:'#f59e0b'},{name:'Streak',val:score.streak,max:20,color:'#FF8040'}];
+  let y = 600;
+  factors.forEach(f => {
+    ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.font = '600 12px sans-serif'; ctx.fillText(f.name, 50, y+13);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)'; roundRect(ctx, 150, y, 340, 16, 8); ctx.fill();
+    ctx.fillStyle = f.color; roundRect(ctx, 150, y, Math.max(340*(f.val/f.max),4), 16, 8); ctx.fill();
+    y += 36;
+  });
+  const recentLog = trackerLogs.length > 0 ? trackerLogs[trackerLogs.length - 1] : null;
+  const supps = recentLog?.supplements_taken || [];
+  if (supps.length > 0) { y += 10; ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.font = '700 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillText("TODAY'S STACK", 270, y); y += 20; ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = '600 13px sans-serif'; ctx.fillText(supps.join(' · '), 270, y); ctx.textAlign = 'left'; }
+  ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.font = '600 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('dosed.pro', 270, 920); ctx.textAlign = 'left';
+  modal.classList.add('open');
+}
+function downloadShareCard() { const c = document.getElementById('shareCardCanvas'); const a = document.createElement('a'); a.download = 'DOSED-Day-'+getDaysSinceStart()+'.png'; a.href = c.toDataURL('image/png'); a.click(); }
+function closeShareCard() { document.getElementById('shareCardModal').classList.remove('open'); }
+
+// ═══════════════════════════════════════════════════════════════
+// PROGRESS SNAPSHOT
+// ═══════════════════════════════════════════════════════════════
+function openProgressSnapshot() {
+  const modal = document.getElementById('snapshotModal');
+  const canvas = document.getElementById('snapshotCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = 1080; canvas.height = 1920; ctx.scale(2, 2);
+  ctx.fillStyle = '#0C0C0F'; ctx.fillRect(0, 0, 540, 960);
+  const grd = ctx.createLinearGradient(0, 0, 540, 300); grd.addColorStop(0, 'rgba(170,255,0,0.1)'); grd.addColorStop(1, 'rgba(170,255,0,0)'); ctx.fillStyle = grd; ctx.fillRect(0, 0, 540, 300);
+  ctx.fillStyle = '#AAFF00'; roundRect(ctx, 30, 40, 44, 44, 10); ctx.fill();
+  ctx.fillStyle = '#0C0C0F'; ctx.font = 'bold 24px sans-serif'; ctx.fillText('D', 42, 72);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 20px sans-serif'; ctx.fillText('DOSED', 84, 70);
+  ctx.fillStyle = '#AAFF00'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('PROGRESS SNAPSHOT', 30, 130);
+  const totalDays = trackerLogs.length;
+  if (totalDays < 7) { ctx.fillStyle = '#fff'; ctx.font = '600 16px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Log at least 7 days to see progress', 270, 480); ctx.textAlign = 'left'; modal.classList.add('open'); return; }
+  const firstWeek = trackerLogs.filter(l => l.day_number <= 7);
+  const lastWeek = trackerLogs.slice(-7);
+  function avg(arr, key) { const v = arr.filter(l => l[key] && l[key] > 0); return v.length === 0 ? 0 : v.reduce((s,l) => s+l[key],0)/v.length; }
+  const metrics = [{name:'Energy',first:avg(firstWeek,'energy_level'),last:avg(lastWeek,'energy_level'),max:5,color:'#aaff00'},{name:'Focus',first:avg(firstWeek,'focus_level'),last:avg(lastWeek,'focus_level'),max:5,color:'#3b82f6'},{name:'Sleep',first:avg(firstWeek,'sleep_hours'),last:avg(lastWeek,'sleep_hours'),max:10,color:'#8b5cf6'}];
+  ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.font = '700 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(totalDays + ' DAYS TRACKED', 270, 180); ctx.textAlign = 'left';
+  let y = 230;
+  metrics.forEach(m => {
+    const change = m.first > 0 ? ((m.last - m.first) / m.first * 100).toFixed(0) : 0;
+    const isPositive = change >= 0;
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 18px sans-serif'; ctx.fillText(m.name, 50, y+20);
+    ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.font = '600 11px sans-serif'; ctx.fillText('Week 1', 50, y+50);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)'; roundRect(ctx, 120, y+38, 340, 16, 8); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.2)'; roundRect(ctx, 120, y+38, Math.max(340*(m.first/m.max),4), 16, 8); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.fillText(m.first.toFixed(1), 470, y+52);
+    ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fillText('Current', 50, y+80);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)'; roundRect(ctx, 120, y+68, 340, 16, 8); ctx.fill();
+    ctx.fillStyle = m.color; roundRect(ctx, 120, y+68, Math.max(340*(m.last/m.max),4), 16, 8); ctx.fill();
+    ctx.fillText(m.last.toFixed(1), 470, y+82);
+    if (m.first > 0) { ctx.fillStyle = isPositive ? 'rgba(170,255,0,0.15)' : 'rgba(239,68,68,0.15)'; roundRect(ctx, 420, y+5, 70, 24, 12); ctx.fill(); ctx.fillStyle = isPositive ? '#aaff00' : '#ef4444'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText((isPositive ? '+' : '')+change+'%', 455, y+22); ctx.textAlign = 'left'; }
+    y += 120;
+  });
+  const score = computeBiohackerScore(); y += 30;
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 48px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(score.total, 270, y);
+  ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.font = '700 12px sans-serif'; ctx.fillText('BIOHACKER SCORE™', 270, y+25);
+  ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.font = '600 12px sans-serif'; ctx.fillText('dosed.pro', 270, 920); ctx.textAlign = 'left';
+  modal.classList.add('open');
+}
+function downloadSnapshot() { const c = document.getElementById('snapshotCanvas'); const a = document.createElement('a'); a.download = 'DOSED-Progress-Day'+getDaysSinceStart()+'.png'; a.href = c.toDataURL('image/png'); a.click(); }
+function closeSnapshot() { document.getElementById('snapshotModal').classList.remove('open'); }
+
+// ═══════════════════════════════════════════════════════════════
+// HALF-LIFE VISUALIZER (PRO)
+// ═══════════════════════════════════════════════════════════════
+const HALFLIFE_DATA = {
+  'Magnesium': { halfLife: 12, peakHour: 2, color: '#8b5cf6' },
+  'Zinc': { halfLife: 8, peakHour: 2, color: '#6366f1' },
+  'Ashwagandha': { halfLife: 6, peakHour: 1.5, color: '#22c55e' },
+  'Creatine': { halfLife: 3, peakHour: 1, color: '#f59e0b' },
+  'Omega-3': { halfLife: 48, peakHour: 5, color: '#3b82f6' },
+  'Vitamin D': { halfLife: 360, peakHour: 12, color: '#ef4444' },
+  "Lion's Mane": { halfLife: 5, peakHour: 1, color: '#ec4899' },
+  'Custom': { halfLife: 6, peakHour: 2, color: '#94a3b8' }
+};
+let halflifeChartInstance = null;
+
+function renderHalfLifeChart() {
+  const canvas = document.getElementById('halflifeChart');
+  if (!canvas) return;
+  const recentLog = trackerLogs.length > 0 ? trackerLogs[trackerLogs.length - 1] : null;
+  const supps = recentLog?.supplements_taken || [];
+  if (supps.length === 0) return;
+  const hours = Array.from({length: 25}, (_, i) => i);
+  const datasets = []; let legendHtml = '';
+  supps.forEach(s => {
+    const info = HALFLIFE_DATA[s] || HALFLIFE_DATA['Custom'];
+    const data = hours.map(h => h < info.peakHour ? (h/info.peakHour)*100 : 100*Math.pow(0.5, (h-info.peakHour)/info.halfLife));
+    datasets.push({ label: s, data, borderColor: info.color, backgroundColor: info.color+'15', fill: true, tension: 0.4, borderWidth: 2, pointRadius: 0 });
+    legendHtml += `<div class="halflife-legend-item"><div class="halflife-legend-dot" style="background:${info.color}"></div>${s} (t½: ${info.halfLife}h)</div>`;
+  });
+  document.getElementById('halflifeLegend').innerHTML = legendHtml;
+  if (halflifeChartInstance) halflifeChartInstance.destroy();
+  halflifeChartInstance = new Chart(canvas.getContext('2d'), {
+    type: 'line', data: { labels: hours.map(h => h+'h'), datasets },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: {
+      x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: 'rgba(255,255,255,0.3)', font: { size: 10 } } },
+      y: { min: 0, max: 100, grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: 'rgba(255,255,255,0.3)', font: { size: 10 }, callback: v => v+'%' }, title: { display: true, text: 'Estimated Blood Level', color: 'rgba(255,255,255,0.3)', font: { size: 10 } } }
+    }, interaction: { mode: 'index', intersect: false } }
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════
+// AUTO-SCAN (Interaction Checker upgrade)
+// ═══════════════════════════════════════════════════════════════
+function autoScanStack() {
+  const recentLog = trackerLogs.length > 0 ? trackerLogs[trackerLogs.length - 1] : null;
+  const supps = recentLog?.supplements_taken || [];
+  if (supps.length < 2) { alert('Log at least 2 supplements to auto-scan.'); return; }
+  const tagsEl = document.getElementById('icTags');
+  tagsEl.innerHTML = '';
+  if (typeof icSelected !== 'undefined') {
+    icSelected.length = 0;
+    supps.forEach(s => {
+      icSelected.push(s);
+      const tag = document.createElement('span'); tag.className = 'ic-tag';
+      tag.innerHTML = s + ' <button onclick="removeICTag(\'' + s + '\')">&times;</button>';
+      tagsEl.appendChild(tag);
+    });
+  }
+  const checkBtn = document.getElementById('icCheckBtn');
+  if (checkBtn && supps.length >= 2) { checkBtn.disabled = false; checkBtn.click(); }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CYCLE PLANNER (PRO)
+// ═══════════════════════════════════════════════════════════════
+let cycleMonth = new Date().getMonth();
+let cycleYear = new Date().getFullYear();
+let cycleDays = {};
+
+function renderCyclePlanner() {
+  const sel = document.getElementById('cpCompound');
+  const opt = sel.options[sel.selectedIndex];
+  const view = document.getElementById('cyclePlannerView');
+  if (!opt.value) { view.innerHTML = ''; return; }
+  const onW = parseInt(opt.dataset.on) || 4, offW = parseInt(opt.dataset.off) || 2;
+  let h = `<div class="cycle-presets"><span style="font-size:11px;color:var(--muted);margin-right:4px">Presets:</span><button class="cycle-preset-chip" onclick="applyCyclePreset(${onW},${offW})">${onW} on / ${offW} off</button><button class="cycle-preset-chip" onclick="applyCyclePreset(4,1)">4/1</button><button class="cycle-preset-chip" onclick="applyCyclePreset(5,2)">5/2</button><button class="cycle-preset-chip" onclick="clearCycleDays()">Clear</button></div>`;
+  h += `<div class="cycle-nav" style="margin-top:14px"><button class="cycle-nav-btn" onclick="cycleMonth--;if(cycleMonth<0){cycleMonth=11;cycleYear--;}renderCyclePlanner()">‹</button><span class="cycle-month-label">${new Date(cycleYear,cycleMonth).toLocaleDateString('en',{month:'long',year:'numeric'})}</span><button class="cycle-nav-btn" onclick="cycleMonth++;if(cycleMonth>11){cycleMonth=0;cycleYear++;}renderCyclePlanner()">›</button></div>`;
+  h += '<div class="cycle-calendar">';
+  ['Mo','Tu','We','Th','Fr','Sa','Su'].forEach(d => { h += `<div class="cycle-day-header">${d}</div>`; });
+  let startDay = new Date(cycleYear, cycleMonth, 1).getDay(); startDay = startDay === 0 ? 6 : startDay - 1;
+  for (let i = 0; i < startDay; i++) h += '<div class="cycle-day empty"></div>';
+  const dim = new Date(cycleYear, cycleMonth+1, 0).getDate();
+  for (let d = 1; d <= dim; d++) {
+    const ds = `${cycleYear}-${String(cycleMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    h += `<div class="cycle-day ${cycleDays[ds]||''}" onclick="toggleCycleDay('${ds}')">${d}</div>`;
+  }
+  h += '</div>';
+  const onC = Object.values(cycleDays).filter(v => v==='on').length, offC = Object.values(cycleDays).filter(v => v==='off').length;
+  if (onC+offC > 0) h += `<div style="margin-top:12px;font-size:12px;color:var(--muted)"><span style="color:var(--primary)">● ${onC} days ON</span> &nbsp;<span style="color:#ff5050">● ${offC} days OFF</span></div>`;
+  view.innerHTML = h;
+}
+function toggleCycleDay(ds) { if (!cycleDays[ds]) cycleDays[ds]='on'; else if (cycleDays[ds]==='on') cycleDays[ds]='off'; else delete cycleDays[ds]; renderCyclePlanner(); }
+function applyCyclePreset(onW, offW) {
+  cycleDays = {}; const total = (onW+offW)*7, onD = onW*7, start = new Date(cycleYear, cycleMonth, 1);
+  for (let i = 0; i < 90; i++) { const d = new Date(start); d.setDate(d.getDate()+i); cycleDays[d.toISOString().split('T')[0]] = (i%total)<onD ? 'on' : 'off'; }
+  renderCyclePlanner();
+}
+function clearCycleDays() { cycleDays = {}; renderCyclePlanner(); }
+
+// ═══════════════════════════════════════════════════════════════
+// HOOK NEW FEATURES INTO RENDER PIPELINE
+// ═══════════════════════════════════════════════════════════════
+const _origRenderProducts = renderProducts;
+renderProducts = function() {
+  _origRenderProducts();
+  if (hasTier('core') || hasTier('pro')) { renderBiohackerScore(); renderMilestones(); renderSchedule(); }
+  if (hasTier('pro')) { renderHalfLifeChart(); const btn = document.getElementById('icAutoScanBtn'); if (btn && trackerLogs.length > 0) btn.style.display = 'block'; }
+};
+const _origRenderDayGrid = renderDayGrid;
+renderDayGrid = function() {
+  _origRenderDayGrid();
+  if (hasTier('core') || hasTier('pro')) { renderBiohackerScore(); renderMilestones(); renderSchedule(); }
+  if (hasTier('pro')) renderHalfLifeChart();
+};
+const _origUpdateModal = updateModalProgress;
+updateModalProgress = function() {
+  _origUpdateModal();
+  const hasMood = moodRatings.mood > 0 || moodRatings.brain_fog > 0 || moodRatings.anxiety > 0 || moodRatings.motivation > 0;
+  const md = document.getElementById('pdot-mood'); if (md) md.classList.toggle('filled', hasMood);
+  const ml = document.getElementById('plbl-mood'); if (ml) ml.classList.toggle('filled', hasMood);
+  const mc = document.getElementById('pcon-4'); if (mc) mc.classList.toggle('filled', hasMood);
+};
+
 // INIT
 // ═══════════════════════════════════════════════════════════════
 init();
 </script>
+
+<!-- Share Card Modal -->
+<div class="share-modal-overlay" id="shareCardModal">
+  <div class="share-modal-content">
+    <h3 style="font-size:16px;font-weight:700;margin-bottom:14px">Your Daily Dose Card</h3>
+    <canvas id="shareCardCanvas" width="540" height="960"></canvas>
+    <div class="share-modal-actions">
+      <button class="share-download-btn" onclick="downloadShareCard()">Download</button>
+      <button class="share-close-btn" onclick="closeShareCard()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Progress Snapshot Modal -->
+<div class="share-modal-overlay" id="snapshotModal">
+  <div class="share-modal-content">
+    <h3 style="font-size:16px;font-weight:700;margin-bottom:14px">Progress Snapshot</h3>
+    <canvas id="snapshotCanvas" width="540" height="960"></canvas>
+    <div class="share-modal-actions">
+      <button class="share-download-btn" onclick="downloadSnapshot()">Download</button>
+      <button class="share-close-btn" onclick="closeSnapshot()">Close</button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>

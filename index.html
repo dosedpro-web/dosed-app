@@ -753,6 +753,242 @@
     .peptide-overlay-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
     .peptide-overlay-card p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
 
+    /* ─── PEPTIDE CALCULATOR ────────────────────────────────────── */
+    .section-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #000;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .pcalc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .pcalc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      position: relative;
+    }
+    .pcalc-step {
+      position: absolute;
+      top: -10px;
+      left: 16px;
+      background: var(--primary);
+      color: #000;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pcalc-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+      margin-bottom: 14px;
+    }
+    .pcalc-card select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      font-size: 14px;
+    }
+    .pcalc-row {
+      display: flex;
+      gap: 12px;
+    }
+    .pcalc-field {
+      flex: 1;
+    }
+    .pcalc-field-label {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+    .pcalc-input-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .pcalc-input-wrap input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 14px;
+      width: 100%;
+    }
+    .pcalc-unit {
+      padding: 0 12px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pcalc-result {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: rgba(170,255,0,0.06);
+      border: 1px solid rgba(170,255,0,0.15);
+      border-radius: var(--radius);
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .pcalc-results {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-top: 8px;
+    }
+    .pcalc-results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+    .pcalc-results-header > span:first-child {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .pcalc-results-badge {
+      background: rgba(170,255,0,0.1);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(170,255,0,0.2);
+    }
+    .pcalc-results-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .pcalc-result-item {
+      text-align: center;
+      padding: 16px 10px;
+      background: var(--bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .pcalc-result-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .pcalc-result-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+    /* Syringe Visual */
+    .pcalc-syringe-wrap {
+      margin: 24px 0;
+    }
+    .pcalc-syringe {
+      position: relative;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      height: 40px;
+      overflow: visible;
+    }
+    .pcalc-syringe-fill {
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      background: linear-gradient(90deg, rgba(170,255,0,0.3), rgba(170,255,0,0.15));
+      border-radius: 8px 0 0 8px;
+      transition: width 0.3s ease;
+    }
+    .pcalc-syringe-ticks {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 8px;
+      pointer-events: none;
+    }
+    .pcalc-syringe-ticks span {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .pcalc-syringe-marker {
+      position: absolute;
+      bottom: -18px;
+      color: var(--primary);
+      font-size: 12px;
+      transition: left 0.3s ease;
+      transform: translateX(-50%);
+    }
+    .pcalc-syringe-caption {
+      text-align: center;
+      font-size: 11px;
+      color: var(--faint);
+      margin-top: 22px;
+    }
+    .pcalc-info {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .pcalc-info-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .pcalc-info-range {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .pcalc-info-notes {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .pcalc-grid { grid-template-columns: 1fr; }
+      .pcalc-results-grid { grid-template-columns: 1fr 1fr; }
+      .pcalc-row { flex-direction: column; }
+    }
+
     /* ─── ABOUT PAGE ────────────────────────────────────────────── */
     .about-grid {
       display: grid;
@@ -1372,6 +1608,135 @@
   <div id="footer-peptides"></div>
 </section>
 
+<!-- ═══ PEPTIDE CALCULATOR ════════════════════════════════════════ -->
+<section id="section-peptide-calc" class="section">
+  <div class="container">
+    <div class="section-badge">NEW</div>
+    <h1>Peptide Calculator</h1>
+    <p>Reconstitution and dosing reference based on published research protocols. Not medical advice.</p>
+    <div class="disclaimer" style="margin:18px 0 28px">
+      <strong>⚠ Important:</strong> This calculator is for educational and research reference purposes only. DOSED does not sell, promote, or encourage the use of non-approved peptides for human use. Always consult a licensed medical professional.
+    </div>
+
+    <div class="pcalc-grid">
+      <!-- Step 1: Select Peptide -->
+      <div class="pcalc-card">
+        <div class="pcalc-step">1</div>
+        <label class="pcalc-label">Select Peptide</label>
+        <select id="pcPeptide" onchange="updatePCalc()">
+          <option value="">Choose a peptide…</option>
+          <option value="BPC-157" data-dose-low="200" data-dose-high="500" data-unit="mcg" data-freq="1-2x daily" data-typical="250" data-notes="Subcutaneous near injury site. Common vials: 5mg.">BPC-157</option>
+          <option value="TB-500" data-dose-low="2000" data-dose-high="5000" data-unit="mcg" data-freq="2x per week (loading), 1x per week (maintenance)" data-typical="2500" data-notes="Subcutaneous. Loading phase: 4-6 weeks. Common vials: 5mg.">TB-500</option>
+          <option value="GHK-Cu" data-dose-low="200" data-dose-high="600" data-unit="mcg" data-freq="1x daily" data-typical="400" data-notes="Subcutaneous. Topical also available. Common vials: 50mg.">GHK-Cu</option>
+          <option value="CJC-1295 (no DAC)" data-dose-low="100" data-dose-high="300" data-unit="mcg" data-freq="1-3x daily" data-typical="100" data-notes="Subcutaneous. Often combined with Ipamorelin. Common vials: 2mg or 5mg.">CJC-1295 (no DAC)</option>
+          <option value="Ipamorelin" data-dose-low="100" data-dose-high="300" data-unit="mcg" data-freq="2-3x daily" data-typical="200" data-notes="Subcutaneous. Best on empty stomach. Often stacked with CJC-1295. Common vials: 5mg.">Ipamorelin</option>
+          <option value="Semaglutide" data-dose-low="250" data-dose-high="2500" data-unit="mcg" data-freq="1x per week" data-typical="500" data-notes="Subcutaneous. Titrate up slowly: start 250mcg/wk for 4 weeks, then increase. Common vials: 3mg or 5mg.">Semaglutide</option>
+          <option value="Tirzepatide" data-dose-low="2500" data-dose-high="15000" data-unit="mcg" data-freq="1x per week" data-typical="2500" data-notes="Subcutaneous. Start at 2.5mg/wk for 4 weeks before titrating. Common vials: 5mg, 10mg, 15mg.">Tirzepatide</option>
+          <option value="PT-141" data-dose-low="500" data-dose-high="2000" data-unit="mcg" data-freq="As needed (max 1x per 24h)" data-typical="1000" data-notes="Subcutaneous. Take 45-60 min before desired effect. Common vials: 10mg.">PT-141</option>
+          <option value="DSIP" data-dose-low="100" data-dose-high="400" data-unit="mcg" data-freq="1x daily (before bed)" data-typical="200" data-notes="Subcutaneous or intranasal. Use in cycles of 10-14 days. Common vials: 5mg.">DSIP</option>
+          <option value="Epithalon" data-dose-low="5000" data-dose-high="10000" data-unit="mcg" data-freq="1x daily for 10-20 days" data-typical="5000" data-notes="Subcutaneous. Protocol: 10-day cycle, 2-3x per year. Common vials: 10mg or 50mg.">Epithalon</option>
+          <option value="Selank" data-dose-low="250" data-dose-high="750" data-unit="mcg" data-freq="1-3x daily" data-typical="500" data-notes="Intranasal spray preferred. Anxiolytic/nootropic. Common vials: 5mg.">Selank</option>
+          <option value="Semax" data-dose-low="200" data-dose-high="900" data-unit="mcg" data-freq="2-3x daily" data-typical="600" data-notes="Intranasal spray preferred. Nootropic. Common vials: 3mg.">Semax</option>
+          <option value="AOD-9604" data-dose-low="250" data-dose-high="500" data-unit="mcg" data-freq="1x daily (morning, fasted)" data-typical="300" data-notes="Subcutaneous abdominal. Empty stomach required. Common vials: 5mg.">AOD-9604</option>
+          <option value="MOTS-c" data-dose-low="5000" data-dose-high="10000" data-unit="mcg" data-freq="3-5x per week" data-typical="5000" data-notes="Subcutaneous. Mitochondrial peptide for metabolism. Common vials: 10mg.">MOTS-c</option>
+        </select>
+      </div>
+
+      <!-- Step 2: Reconstitution -->
+      <div class="pcalc-card">
+        <div class="pcalc-step">2</div>
+        <label class="pcalc-label">Reconstitution</label>
+        <div class="pcalc-row">
+          <div class="pcalc-field">
+            <span class="pcalc-field-label">Vial Size</span>
+            <div class="pcalc-input-wrap">
+              <input type="number" id="pcVial" value="5" min="0.5" step="0.5" onchange="updatePCalc()" oninput="updatePCalc()">
+              <span class="pcalc-unit">mg</span>
+            </div>
+          </div>
+          <div class="pcalc-field">
+            <span class="pcalc-field-label">BAC Water Added</span>
+            <div class="pcalc-input-wrap">
+              <input type="number" id="pcWater" value="2" min="0.5" step="0.5" onchange="updatePCalc()" oninput="updatePCalc()">
+              <span class="pcalc-unit">mL</span>
+            </div>
+          </div>
+        </div>
+        <div class="pcalc-result" id="pcConcentration">—</div>
+      </div>
+
+      <!-- Step 3: Dosing -->
+      <div class="pcalc-card">
+        <div class="pcalc-step">3</div>
+        <label class="pcalc-label">Your Dose</label>
+        <div class="pcalc-row">
+          <div class="pcalc-field">
+            <span class="pcalc-field-label">Desired Dose</span>
+            <div class="pcalc-input-wrap">
+              <input type="number" id="pcDose" value="250" min="1" step="1" onchange="updatePCalc()" oninput="updatePCalc()">
+              <span class="pcalc-unit">mcg</span>
+            </div>
+          </div>
+          <div class="pcalc-field">
+            <span class="pcalc-field-label">Body Weight (optional)</span>
+            <div class="pcalc-input-wrap">
+              <input type="number" id="pcWeight" placeholder="75" min="30" step="1" onchange="updatePCalc()" oninput="updatePCalc()">
+              <span class="pcalc-unit">kg</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Panel -->
+    <div class="pcalc-results" id="pcResults" style="display:none">
+      <div class="pcalc-results-header">
+        <span id="pcResultTitle">BPC-157</span>
+        <span class="pcalc-results-badge" id="pcResultFreq">1-2x daily</span>
+      </div>
+
+      <div class="pcalc-results-grid">
+        <div class="pcalc-result-item">
+          <div class="pcalc-result-value" id="pcResVolume">—</div>
+          <div class="pcalc-result-label">Volume to inject</div>
+        </div>
+        <div class="pcalc-result-item">
+          <div class="pcalc-result-value" id="pcResUnits">—</div>
+          <div class="pcalc-result-label">Insulin syringe units</div>
+        </div>
+        <div class="pcalc-result-item">
+          <div class="pcalc-result-value" id="pcResDoses">—</div>
+          <div class="pcalc-result-label">Doses per vial</div>
+        </div>
+        <div class="pcalc-result-item">
+          <div class="pcalc-result-value" id="pcResMcgKg">—</div>
+          <div class="pcalc-result-label">mcg / kg bodyweight</div>
+        </div>
+      </div>
+
+      <!-- Syringe Visual -->
+      <div class="pcalc-syringe-wrap">
+        <div class="pcalc-syringe">
+          <div class="pcalc-syringe-fill" id="pcSyringeFill"></div>
+          <div class="pcalc-syringe-ticks">
+            <span data-u="0">0</span><span data-u="10">10</span><span data-u="20">20</span><span data-u="30">30</span><span data-u="40">40</span><span data-u="50">50</span><span data-u="60">60</span><span data-u="70">70</span><span data-u="80">80</span><span data-u="90">90</span><span data-u="100">100</span>
+          </div>
+          <div class="pcalc-syringe-marker" id="pcSyringeMarker">▲</div>
+        </div>
+        <div class="pcalc-syringe-caption">100-unit insulin syringe (U-100 = 1mL)</div>
+      </div>
+
+      <!-- Dose Range Info -->
+      <div class="pcalc-info" id="pcInfoBox">
+        <div class="pcalc-info-title">Research Dosing Range</div>
+        <div class="pcalc-info-range" id="pcInfoRange">—</div>
+        <div class="pcalc-info-notes" id="pcInfoNotes">—</div>
+      </div>
+    </div>
+  </div>
+  <div id="footer-peptide-calc"></div>
+</section>
+
 <!-- ═══ TOOLS ════════════════════════════════════════════════════ -->
 <section id="section-tools" class="section">
   <div class="container">
@@ -1777,6 +2142,7 @@
           <a href="#stacks" onclick="navigate('stacks')">Stack Builder</a>
           <a href="#legality" onclick="navigate('legality')">Legality Checker</a>
           <a href="#peptides" onclick="navigate('peptides')">Peptide Database</a>
+          <a href="#peptide-calc" onclick="navigate('peptide-calc')">Peptide Calculator</a>
           <a href="#tools" onclick="navigate('tools')">Price Comparison</a>
         </div>
         <div class="footer-col">
@@ -1821,7 +2187,7 @@ const APP = {
 // ═══════════════════════════════════════════════════════════════
 // ROUTING
 // ═══════════════════════════════════════════════════════════════
-const PAGES = ['home','stacks','legality','peptides','tools','about','contact','thankyou','terms','privacy'];
+const PAGES = ['home','stacks','legality','peptides','peptide-calc','tools','about','contact','thankyou','terms','privacy'];
 
 function navigate(page) {
   if (!PAGES.includes(page)) page = 'home';
@@ -2250,6 +2616,28 @@ async function initAuth() {
     dosedUser = null;
   }
   updateAuthUI();
+  // Check purchase tier and unlock gated content
+  if (dosedUser) {
+    try {
+      const { data } = await dosedSupabase
+        .from('customers')
+        .select('tier')
+        .eq('email', dosedUser.email)
+        .eq('active', true);
+      if (data && data.some(p => p.tier === 'pro')) {
+        unlockPeptideDatabase();
+      }
+    } catch(e) { /* silent */ }
+  }
+}
+
+function unlockPeptideDatabase() {
+  // Remove blur from locked rows
+  const blurRows = document.querySelector('.peptide-blur-rows');
+  if (blurRows) blurRows.classList.remove('peptide-blur-rows');
+  // Remove overlay
+  const overlay = document.querySelector('.peptide-overlay');
+  if (overlay) overlay.remove();
 }
 
 function updateAuthUI() {
@@ -2270,6 +2658,63 @@ function updateAuthUI() {
   }
   navBtn.style.display = 'inline-flex';
   mobileBtn.style.display = 'block';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PEPTIDE CALCULATOR
+// ═══════════════════════════════════════════════════════════════
+function updatePCalc() {
+  const sel = document.getElementById('pcPeptide');
+  const opt = sel.options[sel.selectedIndex];
+  const results = document.getElementById('pcResults');
+  if (!opt.value) { results.style.display = 'none'; return; }
+
+  const vialMg = parseFloat(document.getElementById('pcVial').value) || 0;
+  const waterMl = parseFloat(document.getElementById('pcWater').value) || 0;
+  const doseMcg = parseFloat(document.getElementById('pcDose').value) || 0;
+  const weightKg = parseFloat(document.getElementById('pcWeight').value) || 0;
+
+  if (!vialMg || !waterMl || !doseMcg) { results.style.display = 'none'; return; }
+
+  // Concentration: vial_mg * 1000 = total mcg, divided by waterMl
+  const totalMcg = vialMg * 1000;
+  const concMcgPerMl = totalMcg / waterMl;
+  document.getElementById('pcConcentration').textContent =
+    `Concentration: ${concMcgPerMl.toLocaleString()} mcg/mL (${(concMcgPerMl/1000).toFixed(2)} mg/mL)`;
+
+  // Volume to inject
+  const volumeMl = doseMcg / concMcgPerMl;
+  // Insulin syringe units (100 units = 1 mL)
+  const syringeUnits = volumeMl * 100;
+  // Doses per vial
+  const dosesPerVial = Math.floor(totalMcg / doseMcg);
+  // mcg/kg
+  const mcgKg = weightKg > 0 ? (doseMcg / weightKg).toFixed(1) : '—';
+
+  // Populate
+  document.getElementById('pcResultTitle').textContent = opt.value;
+  document.getElementById('pcResultFreq').textContent = opt.dataset.freq || '';
+  document.getElementById('pcResVolume').textContent = volumeMl < 0.01 ? volumeMl.toFixed(4) + ' mL' : volumeMl.toFixed(3) + ' mL';
+  document.getElementById('pcResUnits').textContent = syringeUnits.toFixed(1) + ' IU';
+  document.getElementById('pcResDoses').textContent = dosesPerVial;
+  document.getElementById('pcResMcgKg').textContent = mcgKg;
+
+  // Syringe visual
+  const fillPct = Math.min(syringeUnits / 100 * 100, 100);
+  document.getElementById('pcSyringeFill').style.width = fillPct + '%';
+  const markerLeft = Math.min(fillPct, 98);
+  const marker = document.getElementById('pcSyringeMarker');
+  marker.style.left = Math.max(markerLeft, 2) + '%';
+  marker.textContent = syringeUnits.toFixed(1) + ' IU ▲';
+
+  // Dose range info
+  const low = opt.dataset.doseLow;
+  const high = opt.dataset.doseHigh;
+  document.getElementById('pcInfoRange').textContent = low + ' – ' + high + ' mcg ' + (opt.dataset.freq || '');
+  document.getElementById('pcInfoNotes').textContent = opt.dataset.notes || '';
+
+  // Set typical dose in input on first select
+  results.style.display = 'block';
 }
 
 function handleBuyClick(e, checkoutUrl) {
