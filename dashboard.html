@@ -1158,6 +1158,109 @@
       box-shadow: none;
     }
 
+    /* Custom supplement add row */
+    .custom-supp-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .custom-supp-btn {
+      background: none;
+      border: 1px dashed rgba(255,255,255,0.15);
+      border-radius: 100px;
+      color: var(--muted);
+      padding: 7px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      font-family: var(--font-body);
+    }
+    .custom-supp-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(170,255,0,0.04);
+    }
+    .custom-supp-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .custom-supp-input {
+      background: var(--bg);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 7px 12px;
+      font-size: 13px;
+      font-family: var(--font-body);
+      width: 200px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .custom-supp-input:focus {
+      border-color: var(--primary);
+    }
+    .custom-supp-input::placeholder {
+      color: var(--faint);
+      font-size: 12px;
+    }
+    .custom-supp-add {
+      background: var(--primary);
+      color: #0a0a0c;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: opacity .15s;
+    }
+    .custom-supp-add:hover { opacity: 0.85; }
+    .custom-supp-cancel {
+      background: none;
+      border: none;
+      color: var(--faint);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px 6px;
+      line-height: 1;
+      transition: color .15s;
+    }
+    .custom-supp-cancel:hover { color: var(--text); }
+    /* Custom pills (removable, purple accent) */
+    .checkbox-item.custom-pill {
+      border-color: rgba(139,92,246,0.3);
+      background: rgba(139,92,246,0.08);
+      gap: 4px;
+    }
+    .checkbox-item.custom-pill.checked {
+      background: linear-gradient(135deg, rgba(139,92,246,0.2), rgba(139,92,246,0.08));
+      border-color: rgba(139,92,246,0.4);
+      color: #c4b5fd;
+    }
+    .checkbox-item.custom-pill .pill-indicator {
+      background: rgba(139,92,246,0.5);
+    }
+    .checkbox-item.custom-pill.checked .pill-indicator {
+      background: #a78bfa;
+      box-shadow: 0 0 6px rgba(139,92,246,0.5);
+    }
+    .custom-pill-remove {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.3);
+      font-size: 13px;
+      cursor: pointer;
+      padding: 0 0 0 2px;
+      line-height: 1;
+      transition: color .15s;
+    }
+    .custom-pill-remove:hover { color: #ef4444; }
+
     /* ─── RATING BUTTONS ───────────────────────────────────────── */
     /* Modal progress indicator */
     .modal-progress {
@@ -3912,8 +4015,15 @@
           <label class="checkbox-item"><input type="checkbox" name="supps" value="Omega-3"><span class="pill-indicator"></span>Omega-3</label>
           <label class="checkbox-item"><input type="checkbox" name="supps" value="Vitamin D"><span class="pill-indicator"></span>Vitamin D</label>
           <label class="checkbox-item"><input type="checkbox" name="supps" value="Lion's Mane"><span class="pill-indicator"></span>Lion's Mane</label>
-          <label class="checkbox-item"><input type="checkbox" name="supps" value="Custom"><span class="pill-indicator"></span>Custom</label>
           <label class="checkbox-item checkbox-none"><input type="checkbox" name="supps" value="None"><span class="pill-indicator"></span>None / Rest Day</label>
+        </div>
+        <div class="custom-supp-row" id="customSuppRow">
+          <button type="button" class="custom-supp-btn" id="addCustomBtn" onclick="showCustomInput()">+ Add your own</button>
+          <div class="custom-supp-input-wrap" id="customInputWrap" style="display:none">
+            <input type="text" id="customSuppInput" class="custom-supp-input" placeholder="e.g. Rhodiola, NAC, Berberine…" maxlength="40" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomSupplement()}">
+            <button type="button" class="custom-supp-add" onclick="addCustomSupplement()">Add</button>
+            <button type="button" class="custom-supp-cancel" onclick="hideCustomInput()">✕</button>
+          </div>
         </div>
       </div>
 
@@ -4576,6 +4686,8 @@ function openModal(dayNum) {
   });
 
   // Reset form
+  clearCustomPills();
+  hideCustomInput();
   document.querySelectorAll('#supplementCheckboxes input[type="checkbox"]').forEach(cb => {
     cb.checked = false;
     cb.closest('.checkbox-item').classList.remove('checked');
@@ -4599,10 +4711,19 @@ function openModal(dayNum) {
   if (existing) {
     if (existing.supplements_taken && Array.isArray(existing.supplements_taken)) {
       existing.supplements_taken.forEach(supp => {
-        const cb = document.querySelector(`#supplementCheckboxes input[value="${supp}"]`);
+        const cb = document.querySelector(`#supplementCheckboxes input[value="${CSS.escape(supp)}"]`);
         if (cb) {
+          // Built-in supplement
           cb.checked = true;
           cb.closest('.checkbox-item').classList.add('checked');
+        } else if (supp !== 'None' && !BUILTIN_SUPPS.includes(supp)) {
+          // Custom supplement — create pill
+          const grid = document.getElementById('supplementCheckboxes');
+          const noneItem = grid.querySelector('.checkbox-none');
+          const label = document.createElement('label');
+          label.className = 'checkbox-item custom-pill checked';
+          label.innerHTML = `<input type="checkbox" name="supps" value="${supp.replace(/"/g,'&quot;')}" checked><span class="pill-indicator"></span>${supp.replace(/</g,'&lt;')}<button type="button" class="custom-pill-remove" onclick="removeCustomPill(this, event)">&times;</button>`;
+          grid.insertBefore(label, noneItem);
         }
       });
     }
@@ -4743,21 +4864,91 @@ function setRating(type, val) {
   updateModalProgress();
 }
 
+// ═══════════════════════════════════════════════════════════════
+// CUSTOM SUPPLEMENT — add your own pills
+// ═══════════════════════════════════════════════════════════════
+const BUILTIN_SUPPS = ['Magnesium','Zinc','Ashwagandha','Creatine','Omega-3','Vitamin D',"Lion's Mane",'None'];
+
+function showCustomInput() {
+  document.getElementById('addCustomBtn').style.display = 'none';
+  const wrap = document.getElementById('customInputWrap');
+  wrap.style.display = 'flex';
+  document.getElementById('customSuppInput').focus();
+}
+
+function hideCustomInput() {
+  document.getElementById('customInputWrap').style.display = 'none';
+  document.getElementById('addCustomBtn').style.display = '';
+  document.getElementById('customSuppInput').value = '';
+}
+
+function addCustomSupplement() {
+  const input = document.getElementById('customSuppInput');
+  const name = input.value.trim();
+  if (!name) return;
+
+  // Prevent duplicates
+  const existing = document.querySelector(`#supplementCheckboxes input[value="${CSS.escape(name)}"]`);
+  if (existing) {
+    // Just check it
+    existing.checked = true;
+    existing.closest('.checkbox-item').classList.add('checked');
+    hideCustomInput();
+    uncheckNone();
+    updateModalProgress();
+    return;
+  }
+
+  // Create pill — insert BEFORE the None/Rest Day item
+  const grid = document.getElementById('supplementCheckboxes');
+  const noneItem = grid.querySelector('.checkbox-none');
+  const label = document.createElement('label');
+  label.className = 'checkbox-item custom-pill checked';
+  label.innerHTML = `<input type="checkbox" name="supps" value="${name.replace(/"/g,'&quot;')}" checked><span class="pill-indicator"></span>${name.replace(/</g,'&lt;')}<button type="button" class="custom-pill-remove" onclick="removeCustomPill(this, event)">&times;</button>`;
+  grid.insertBefore(label, noneItem);
+
+  hideCustomInput();
+  uncheckNone();
+  updateModalProgress();
+}
+
+function removeCustomPill(btn, e) {
+  e.stopPropagation();
+  const pill = btn.closest('.checkbox-item');
+  if (pill) pill.remove();
+  updateModalProgress();
+}
+
+function uncheckNone() {
+  const noneItem = document.querySelector('.checkbox-none');
+  if (noneItem) {
+    const noneCb = noneItem.querySelector('input[type="checkbox"]');
+    if (noneCb) { noneCb.checked = false; noneItem.classList.remove('checked'); }
+  }
+}
+
+function clearCustomPills() {
+  document.querySelectorAll('#supplementCheckboxes .custom-pill').forEach(p => p.remove());
+}
+
 // Checkbox toggle — single delegated handler for all supplement checkboxes
 document.addEventListener('click', function(e) {
+  // Skip if click was on the remove button
+  if (e.target.closest('.custom-pill-remove')) return;
+
   const item = e.target.closest('.checkbox-item');
   if (!item || !item.closest('#supplementCheckboxes')) return;
 
   const cb = item.querySelector('input[type="checkbox"]');
   if (!cb) return;
 
-  // <label> auto-toggles the checkbox, but only if click originated from label (not checkbox itself)
-  // Since checkbox is display:none, clicks always come from label text/pill, so browser already toggled.
+  // <label> auto-toggles the checkbox via native behavior.
+  // Since checkbox is display:none, clicks always come from label text/pill.
   // Just sync the visual class:
   item.classList.toggle('checked', cb.checked);
 
   if (item.classList.contains('checkbox-none')) {
-    // "None / Rest Day" selected — uncheck all other supplements
+    // "None / Rest Day" selected — uncheck all other supplements + remove custom pills
     if (cb.checked) {
       document.querySelectorAll('#supplementCheckboxes input[type="checkbox"]').forEach(other => {
         if (other.value !== 'None') {
@@ -4765,6 +4956,7 @@ document.addEventListener('click', function(e) {
           other.closest('.checkbox-item').classList.remove('checked');
         }
       });
+      clearCustomPills();
     }
   } else {
     // Regular supplement selected — uncheck "None"
