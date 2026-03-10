@@ -754,6 +754,7 @@
       position: relative;
       flex-shrink: 0;
       min-width: 0;
+      min-height: 12px;
     }
     .day-cell:hover {
       transform: scale(1.35);
@@ -1140,6 +1141,21 @@
     .checkbox-item.checked .pill-indicator {
       background: var(--primary);
       box-shadow: 0 0 6px rgba(170,255,0,0.4);
+    }
+    .checkbox-none {
+      border-style: dashed;
+      opacity: 0.85;
+    }
+    .checkbox-none.checked {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.2);
+      border-style: solid;
+      color: var(--faint);
+      box-shadow: none;
+    }
+    .checkbox-none.checked .pill-indicator {
+      background: var(--faint);
+      box-shadow: none;
     }
 
     /* ─── RATING BUTTONS ───────────────────────────────────────── */
@@ -3455,7 +3471,7 @@
           <div id="overviewScoreSection" style="display:none">
             <div class="biohacker-score-section" id="biohackerScoreSection">
               <div class="bh-score-card">
-                <div class="bh-ring">
+                <div class="bh-ring-wrap">
                   <svg viewBox="0 0 120 120">
                     <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,0.06)" stroke-width="8" fill="none"/>
                     <circle class="bh-ring-fill" id="bhRingFill" cx="60" cy="60" r="52" stroke="#aaff00"
@@ -3465,9 +3481,9 @@
                   </svg>
                   <div class="bh-ring-value" id="bhScoreValue">—</div>
                 </div>
-                <div class="bh-meta">
+                <div class="bh-details">
                   <div class="bh-title">Biohacker Score™</div>
-                  <div class="bh-factors">
+                  <div class="bh-breakdown">
                     <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarSleep" style="width:0%;background:#8b5cf6"></div></div>Sleep</div>
                     <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarEnergy" style="width:0%;background:#aaff00"></div></div>Energy</div>
                     <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarFocus" style="width:0%;background:#3b82f6"></div></div>Focus</div>
@@ -3889,14 +3905,15 @@
       <div class="form-group">
         <label class="form-label">Supplements taken</label>
         <div class="checkbox-grid" id="supplementCheckboxes">
-          <label class="checkbox-item" onclick="this.classList.toggle('checked');updateModalProgress()"><input type="checkbox" name="supps" value="Magnesium"><span class="pill-indicator"></span>Magnesium</label>
-          <label class="checkbox-item" onclick="this.classList.toggle('checked');updateModalProgress()"><input type="checkbox" name="supps" value="Zinc"><span class="pill-indicator"></span>Zinc</label>
-          <label class="checkbox-item" onclick="this.classList.toggle('checked');updateModalProgress()"><input type="checkbox" name="supps" value="Ashwagandha"><span class="pill-indicator"></span>Ashwagandha</label>
-          <label class="checkbox-item" onclick="this.classList.toggle('checked');updateModalProgress()"><input type="checkbox" name="supps" value="Creatine"><span class="pill-indicator"></span>Creatine</label>
-          <label class="checkbox-item" onclick="this.classList.toggle('checked');updateModalProgress()"><input type="checkbox" name="supps" value="Omega-3"><span class="pill-indicator"></span>Omega-3</label>
-          <label class="checkbox-item" onclick="this.classList.toggle('checked');updateModalProgress()"><input type="checkbox" name="supps" value="Vitamin D"><span class="pill-indicator"></span>Vitamin D</label>
-          <label class="checkbox-item" onclick="this.classList.toggle('checked');updateModalProgress()"><input type="checkbox" name="supps" value="Lion's Mane"><span class="pill-indicator"></span>Lion's Mane</label>
-          <label class="checkbox-item" onclick="this.classList.toggle('checked');updateModalProgress()"><input type="checkbox" name="supps" value="Custom"><span class="pill-indicator"></span>Custom</label>
+          <label class="checkbox-item"><input type="checkbox" name="supps" value="Magnesium"><span class="pill-indicator"></span>Magnesium</label>
+          <label class="checkbox-item"><input type="checkbox" name="supps" value="Zinc"><span class="pill-indicator"></span>Zinc</label>
+          <label class="checkbox-item"><input type="checkbox" name="supps" value="Ashwagandha"><span class="pill-indicator"></span>Ashwagandha</label>
+          <label class="checkbox-item"><input type="checkbox" name="supps" value="Creatine"><span class="pill-indicator"></span>Creatine</label>
+          <label class="checkbox-item"><input type="checkbox" name="supps" value="Omega-3"><span class="pill-indicator"></span>Omega-3</label>
+          <label class="checkbox-item"><input type="checkbox" name="supps" value="Vitamin D"><span class="pill-indicator"></span>Vitamin D</label>
+          <label class="checkbox-item"><input type="checkbox" name="supps" value="Lion's Mane"><span class="pill-indicator"></span>Lion's Mane</label>
+          <label class="checkbox-item"><input type="checkbox" name="supps" value="Custom"><span class="pill-indicator"></span>Custom</label>
+          <label class="checkbox-item checkbox-none"><input type="checkbox" name="supps" value="None"><span class="pill-indicator"></span>None / Rest Day</label>
         </div>
       </div>
 
@@ -4209,9 +4226,11 @@ function renderDayGrid() {
     // Build tooltip
     let tip = `Day ${d}  ·  ${dateStr}`;
     if (log) {
-      const suppCount = (log.supplements_taken && Array.isArray(log.supplements_taken)) ? log.supplements_taken.length : 0;
+      const isNoneDay = log.supplements_taken && Array.isArray(log.supplements_taken) && log.supplements_taken.includes('None');
+      const realSupps = (log.supplements_taken && Array.isArray(log.supplements_taken)) ? log.supplements_taken.filter(s => s !== 'None') : [];
       const parts = [];
-      if (suppCount > 0) parts.push(`✓ ${suppCount} supp${suppCount !== 1 ? 's' : ''}`);
+      if (isNoneDay) { parts.push('💤 Rest Day'); }
+      else if (realSupps.length > 0) { parts.push(`✓ ${realSupps.length} supp${realSupps.length !== 1 ? 's' : ''}`); }
       if (log.sleep_hours != null && log.sleep_hours > 0) parts.push(`${log.sleep_hours}h sleep`);
       if (log.energy_level) parts.push(`Energy ${log.energy_level}/5`);
       if (log.focus_level) parts.push(`Focus ${log.focus_level}/5`);
@@ -4234,8 +4253,7 @@ function renderDayGrid() {
       classes += ' heat-' + ['empty','min','mid','full'][quality];
     }
 
-    const clickHandler = isFuture ? '' : `onclick="openModal(${d})"`;
-    html += `<div class="${classes}" ${clickHandler} data-tip="${tip.replace(/"/g, '&quot;')}"></div>`;
+    html += `<div class="${classes}" data-day="${d}" data-tip="${tip.replace(/"/g, '&quot;')}"></div>`;
   }
 
   // Fill remaining cells to complete last row
@@ -4246,6 +4264,18 @@ function renderDayGrid() {
     }
   }
   grid.innerHTML = html;
+
+  // Event delegation for day grid clicks (more robust than inline onclick)
+  if (!grid._clickBound) {
+    grid.addEventListener('click', function(e) {
+      const cell = e.target.closest('.day-cell');
+      if (!cell) return;
+      if (cell.classList.contains('future')) return;
+      const dayNum = parseInt(cell.getAttribute('data-day'), 10);
+      if (dayNum > 0) openModal(dayNum);
+    });
+    grid._clickBound = true;
+  }
 
   // Month markers row (13 rows x 7 cols = 91 cells, but we only fill 90)
   const totalCells = Math.ceil(90 / 7) * 7; // 91
@@ -4262,6 +4292,8 @@ function renderDayGrid() {
   // Update stats
   updateStats();
 }
+
+
 
 function getDaysSinceStart() {
   if (trackerLogs.length === 0) return 1;
@@ -4711,17 +4743,41 @@ function setRating(type, val) {
   updateModalProgress();
 }
 
-// Checkbox toggle styling
+// Checkbox toggle — single delegated handler for all supplement checkboxes
 document.addEventListener('click', function(e) {
   const item = e.target.closest('.checkbox-item');
-  if (item) {
-    const cb = item.querySelector('input[type="checkbox"]');
-    if (e.target !== cb) {
-      cb.checked = !cb.checked;
+  if (!item || !item.closest('#supplementCheckboxes')) return;
+
+  const cb = item.querySelector('input[type="checkbox"]');
+  if (!cb) return;
+
+  // <label> auto-toggles the checkbox, but only if click originated from label (not checkbox itself)
+  // Since checkbox is display:none, clicks always come from label text/pill, so browser already toggled.
+  // Just sync the visual class:
+  item.classList.toggle('checked', cb.checked);
+
+  if (item.classList.contains('checkbox-none')) {
+    // "None / Rest Day" selected — uncheck all other supplements
+    if (cb.checked) {
+      document.querySelectorAll('#supplementCheckboxes input[type="checkbox"]').forEach(other => {
+        if (other.value !== 'None') {
+          other.checked = false;
+          other.closest('.checkbox-item').classList.remove('checked');
+        }
+      });
     }
-    item.classList.toggle('checked', cb.checked);
-    updateModalProgress();
+  } else {
+    // Regular supplement selected — uncheck "None"
+    if (cb.checked) {
+      const noneItem = document.querySelector('.checkbox-none');
+      if (noneItem) {
+        const noneCb = noneItem.querySelector('input[type="checkbox"]');
+        if (noneCb) { noneCb.checked = false; noneItem.classList.remove('checked'); }
+      }
+    }
   }
+
+  updateModalProgress();
 });
 
 // Notes change triggers progress update
