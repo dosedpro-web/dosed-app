@@ -231,11 +231,11 @@
       <span>DOSED</span>
     </a>
 
-    <h1 class="login-title">Welcome Back</h1>
-    <p class="login-subtitle">Enter your email to receive a magic login link — no password needed.</p>
+    <h1 class="login-title">Access Your Dashboard</h1>
+    <p class="login-subtitle">Enter your email and we'll send you a secure login link. No password needed — works for new and returning users.</p>
 
     <div id="msgSuccess" class="msg msg-success">
-      ✓ Check your inbox. Click the magic link to access your dashboard.
+      ✓ Check your inbox. Click the login link to access your dashboard.
     </div>
     <div id="msgError" class="msg msg-error"></div>
 
@@ -245,7 +245,7 @@
         <input type="email" id="emailInput" placeholder="you@example.com" required autocomplete="email">
       </div>
       <button type="submit" class="btn btn-primary" id="submitBtn">
-        <span id="btnText">Send Magic Link</span>
+        <span id="btnText">Send Login Link</span>
         <span class="btn-spinner" id="btnSpinner"></span>
       </button>
     </form>
@@ -314,7 +314,7 @@
         msgError.textContent = err.message || 'Something went wrong. Please try again.';
         msgError.classList.add('visible');
         submitBtn.disabled = false;
-        btnText.textContent = 'Send Magic Link';
+        btnText.textContent = 'Send Login Link';
         btnSpinner.style.display = 'none';
       }
     }
