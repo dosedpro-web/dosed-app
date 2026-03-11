@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /auth-callback.html
+Disallow: /dashboard-preview.html
+
+Sitemap: https://dosed.pro/sitemap.xml
