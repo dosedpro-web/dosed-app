@@ -3594,10 +3594,287 @@
       .modal { padding: 20px; }
       .rating-btn .r-hint { display: none; }
     }
+    /* ─── ONBOARDING OVERLAY ──────────────────────────────────── */
+    .onboard-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity .35s ease;
+      pointer-events: none;
+    }
+    .onboard-overlay.visible { opacity: 1; pointer-events: auto; }
+    .onboard-box {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-xl);
+      max-width: 440px; width: calc(100% - 32px);
+      padding: 40px 32px 32px;
+      text-align: center;
+      position: relative;
+    }
+    .onboard-step { display: none; }
+    .onboard-step.active { display: block; animation: obFadeIn .35s ease; }
+    @keyframes obFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .onboard-icon {
+      width: 64px; height: 64px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      background: var(--primary-dim);
+    }
+    .onboard-icon svg { width: 32px; height: 32px; }
+    .onboard-box h2 {
+      font-family: var(--font-display);
+      font-size: 22px; font-weight: 700;
+      margin-bottom: 10px; letter-spacing: -.02em;
+    }
+    .onboard-box p {
+      font-size: 14px; color: var(--muted);
+      line-height: 1.7; margin-bottom: 24px;
+      max-width: 340px; margin-left: auto; margin-right: auto;
+    }
+    .onboard-dots {
+      display: flex; gap: 8px; justify-content: center;
+      margin-bottom: 24px;
+    }
+    .onboard-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--surface-off); transition: background .2s;
+    }
+    .onboard-dot.active { background: var(--primary); }
+    .onboard-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 12px 28px; border-radius: var(--radius-md);
+      background: var(--primary); color: #0C0C0F;
+      font-family: var(--font-display);
+      font-size: 14px; font-weight: 700;
+      border: none; cursor: pointer;
+      transition: opacity .2s;
+    }
+    .onboard-btn:hover { opacity: .9; }
+    .onboard-skip {
+      display: block; margin: 14px auto 0;
+      background: none; border: none;
+      color: var(--faint); font-size: 12px;
+      cursor: pointer;
+    }
+    .onboard-skip:hover { color: var(--muted); }
+    .onboard-tools-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px; margin-bottom: 20px; text-align: center;
+    }
+    .onboard-tool-item {
+      background: var(--surface-2); border: 1px solid var(--divider);
+      border-radius: var(--radius-md); padding: 16px 10px;
+    }
+    .onboard-tool-item svg { width: 24px; height: 24px; margin-bottom: 8px; }
+    .onboard-tool-item .ob-tool-name {
+      font-size: 12px; font-weight: 600; color: var(--text);
+      line-height: 1.3;
+    }
+    .onboard-tool-item .ob-tool-desc {
+      font-size: 10px; color: var(--muted); margin-top: 4px;
+      line-height: 1.4;
+    }
+    @media (max-width: 480px) {
+      .onboard-box { padding: 32px 20px 24px; }
+      .onboard-box h2 { font-size: 20px; }
+      .onboard-box p { font-size: 13px; }
+      .onboard-tools-grid { grid-template-columns: 1fr; gap: 8px; }
+      .onboard-tool-item { display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px 14px; }
+      .onboard-tool-item svg { margin-bottom: 0; flex-shrink: 0; }
+    }
+
+    /* ─── COMPACT PRODUCT CARDS (MOBILE) ──────────────────────── */
+    @media (max-width: 768px) {
+      .products-grid {
+        grid-template-columns: 1fr !important;
+        max-width: none !important;
+        gap: 8px !important;
+      }
+      .product-card {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 18px !important;
+        text-align: left;
+        border-radius: var(--radius-lg) !important;
+      }
+      .product-icon {
+        margin: 0 !important;
+        width: 40px !important;
+        height: 40px !important;
+        flex-shrink: 0;
+        border-radius: 10px !important;
+      }
+      .product-icon svg { width: 20px !important; height: 20px !important; }
+      .product-name {
+        font-size: 14px !important;
+        margin-bottom: 0 !important;
+        flex: 1;
+      }
+      .product-status { font-size: 11px; }
+    }
+
+    /* ─── QUICK ACTIONS ───────────────────────────────────────── */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color .2s, transform .15s;
+      border: 1px solid var(--divider);
+    }
+    .qa-card:hover {
+      border-color: rgba(170,255,0,.25);
+      transform: translateY(-1px);
+    }
+    .qa-icon {
+      width: 38px; height: 38px;
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .qa-icon svg { width: 18px; height: 18px; }
+    .qa-label {
+      font-family: var(--font-display);
+      font-size: 13px; font-weight: 600;
+    }
+    .qa-sublabel {
+      font-size: 11px; color: var(--muted); margin-top: 2px;
+    }
+    @media (max-width: 768px) {
+      .quick-actions { grid-template-columns: 1fr; gap: 8px; }
+      .qa-card { padding: 14px 16px; }
+    }
+
+    /* ─── TOOL SHOWCASE CARDS (Tools Tab) ────────────────────── */
+    .tool-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .tool-showcase-card {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      cursor: pointer;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .tool-showcase-card:hover {
+      border-color: rgba(170,255,0,.25);
+      box-shadow: 0 0 20px rgba(170,255,0,.05);
+    }
+    .tool-showcase-card .tsc-top {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
+    }
+    .tool-showcase-card .tsc-icon {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .tool-showcase-card .tsc-icon svg { width: 20px; height: 20px; }
+    .tool-showcase-card .tsc-name {
+      font-family: var(--font-display);
+      font-size: 15px; font-weight: 700;
+    }
+    .tool-showcase-card .tsc-desc {
+      font-size: 13px; color: var(--muted); line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .tsc-badge {
+      display: inline-block;
+      padding: 2px 8px; border-radius: 100px;
+      font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .04em;
+    }
+    .tsc-badge-free { background: var(--primary-dim); color: var(--primary); }
+    .tsc-badge-pro  { background: var(--secondary-dim); color: var(--secondary); }
+    .tsc-badge-core { background: rgba(59,130,246,.12); color: #60A5FA; }
+    @media (max-width: 768px) {
+      .tool-showcase-grid { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
 
+<!-- ═══ ONBOARDING OVERLAY ═══ -->
+<div class="onboard-overlay" id="onboardOverlay">
+  <div class="onboard-box">
+    <div class="onboard-dots">
+      <div class="onboard-dot active" data-ob="0"></div>
+      <div class="onboard-dot" data-ob="1"></div>
+      <div class="onboard-dot" data-ob="2"></div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="onboard-step active" data-ob-step="0">
+      <div class="onboard-icon">
+        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="obG" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#C1FF33"/><stop offset="50%" stop-color="#AAFF00"/><stop offset="100%" stop-color="#7FBF00"/></linearGradient></defs><rect width="400" height="400" rx="72" fill="#0A0A0D"/><path d="M106 76 L186 76 C252 76 306 126 306 190 L306 192 L106 192 Z" fill="url(#obG)"/><path d="M162 132 L186 132 C222 132 252 158 252 190 L252 192 L162 192 Z" fill="#0A0A0D"/><path d="M106 208 L306 208 L306 210 C306 274 252 324 186 324 L106 324 Z" fill="url(#obG)"/><path d="M162 208 L252 208 L252 210 C252 242 222 268 186 268 L162 268 Z" fill="#0A0A0D"/></svg>
+      </div>
+      <h2>Welcome to DOSED</h2>
+      <p>Your supplement intelligence platform. Science-backed protocols, EU legality data, and tracking tools — all in one dashboard.</p>
+      <button class="onboard-btn" onclick="obNext()">Next →</button>
+      <button class="onboard-skip" onclick="obDismiss()">Skip intro</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="onboard-step" data-ob-step="1">
+      <h2>Your Tools</h2>
+      <div class="onboard-tools-grid">
+        <div class="onboard-tool-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <div>
+            <div class="ob-tool-name">Stack Builder</div>
+            <div class="ob-tool-desc">Build goal-based protocols</div>
+          </div>
+        </div>
+        <div class="onboard-tool-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div>
+            <div class="ob-tool-name">Legality Checker</div>
+            <div class="ob-tool-desc">EU legal status for 30+ compounds</div>
+          </div>
+        </div>
+        <div class="onboard-tool-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <div>
+            <div class="ob-tool-name">90-Day Tracker</div>
+            <div class="ob-tool-desc">Log supplements and track results</div>
+          </div>
+        </div>
+      </div>
+      <button class="onboard-btn" onclick="obNext()">Next →</button>
+      <button class="onboard-skip" onclick="obDismiss()">Skip intro</button>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="onboard-step" data-ob-step="2">
+      <div class="onboard-icon" style="background: var(--primary-dim);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <h2>Get Started</h2>
+      <p>Log your first day in the Tracker to start building your biohacking score — or explore the Tools to build your first stack.</p>
+      <button class="onboard-btn" onclick="obDismiss()">Let's Go →</button>
+    </div>
+  </div>
+</div>
 
 <!-- ═══ LOADING STATE ═══ -->
 <div class="page-loading" id="pageLoading">
@@ -3732,6 +4009,37 @@
             <h3>Get Started with DOSED</h3>
             <p>Unlock the full protocol library, 90-day tracker, and EU legality database.</p>
             <a href="https://creem.io/test/product/prod_R20uJwPWRj8NwB7JLIlhf" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">Get DOSED Core — €49 →</a>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="quick-actions">
+            <div class="qa-card" onclick="switchTab('tracker')">
+              <div class="qa-icon" style="background:var(--primary-dim)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <div>
+                <div class="qa-label">Log Today</div>
+                <div class="qa-sublabel">Track your stack</div>
+              </div>
+            </div>
+            <div class="qa-card" onclick="switchTab('tools');setTimeout(()=>{const c=document.getElementById('sbContainer');if(c)toggleProTool('sbContainer')},150)">
+              <div class="qa-icon" style="background:var(--secondary-dim)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              </div>
+              <div>
+                <div class="qa-label">Build a Stack</div>
+                <div class="qa-sublabel">Get a protocol</div>
+              </div>
+            </div>
+            <div class="qa-card" onclick="switchTab('tools');document.querySelector('.main-scroll')?.scrollTo(0,0)">
+              <div class="qa-icon" style="background:rgba(59,130,246,.12)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <div>
+                <div class="qa-label">Check Legality</div>
+                <div class="qa-sublabel">EU compound status</div>
+              </div>
+            </div>
           </div>
 
           <!-- Biohacker Score (Core+) -->
@@ -3883,6 +4191,64 @@
 
         <!-- ═══ TAB: TOOLS ═══ -->
         <div class="tab-panel" id="tab-tools">
+
+          <!-- Tool Showcase -->
+          <div class="section-title" style="margin-top:0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            Your Tools
+          </div>
+          <div class="tool-showcase-grid" id="toolShowcaseGrid">
+            <div class="tool-showcase-card" onclick="document.getElementById('pgContainer')?.scrollIntoView({behavior:'smooth',block:'start'})">
+              <div class="tsc-top">
+                <div class="tsc-icon" style="background:var(--primary-dim)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                </div>
+                <div class="tsc-name">Stack Builder</div>
+              </div>
+              <div class="tsc-desc">Select your goal and get a complete supplement protocol with dosages and timing.</div>
+              <span class="tsc-badge tsc-badge-free">Free</span>
+            </div>
+            <div class="tool-showcase-card" onclick="const c=document.getElementById('icContainer');if(c){toggleProTool('icContainer');c.scrollIntoView({behavior:'smooth',block:'start'})}">
+              <div class="tsc-top">
+                <div class="tsc-icon" style="background:rgba(59,130,246,.12)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                </div>
+                <div class="tsc-name">EU Legality Checker</div>
+              </div>
+              <div class="tsc-desc">Check legal status of 30+ compounds across 21 European countries instantly.</div>
+              <span class="tsc-badge tsc-badge-free">Free</span>
+            </div>
+            <div class="tool-showcase-card" onclick="const c=document.getElementById('bwContainer');if(c){toggleProTool('bwContainer');c.scrollIntoView({behavior:'smooth',block:'start'})}">
+              <div class="tsc-top">
+                <div class="tsc-icon" style="background:var(--secondary-dim)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <div class="tsc-name">Peptide Database</div>
+              </div>
+              <div class="tsc-desc">EMA status, clinical applications, and dosing data for 15+ research peptides.</div>
+              <span class="tsc-badge tsc-badge-pro">Pro</span>
+            </div>
+            <div class="tool-showcase-card" onclick="const c=document.getElementById('hlContainer');if(c){toggleProTool('hlContainer');c.scrollIntoView({behavior:'smooth',block:'start'})}">
+              <div class="tsc-top">
+                <div class="tsc-icon" style="background:var(--secondary-dim)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <div class="tsc-name">Peptide Calculator</div>
+              </div>
+              <div class="tsc-desc">Reconstitution and dosing reference based on published research protocols.</div>
+              <span class="tsc-badge tsc-badge-pro">Pro</span>
+            </div>
+            <div class="tool-showcase-card" onclick="const c=document.getElementById('sbContainer');if(c){toggleProTool('sbContainer');c.scrollIntoView({behavior:'smooth',block:'start'})}">
+              <div class="tsc-top">
+                <div class="tsc-icon" style="background:var(--tertiary-dim)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <div class="tsc-name">Vendor Comparison</div>
+              </div>
+              <div class="tsc-desc">Compare supplement prices across trusted European vendors.</div>
+              <span class="tsc-badge tsc-badge-free">Free</span>
+            </div>
+          </div>
 
           <!-- AI Protocol Generator (CORE+) -->
           <div class="section-title">
@@ -4414,6 +4780,9 @@ async function init() {
   // Show dashboard
   document.getElementById('pageLoading').style.display = 'none';
   document.getElementById('dashboardApp').style.display = 'block';
+
+  // Show onboarding for new users
+  if (typeof obShow === 'function') obShow();
 
   // Set user info
   const email = currentUser.email || '';
@@ -7470,6 +7839,35 @@ function analyzeBloods() {
 }
 
 // ═══════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
+// ONBOARDING
+// ═══════════════════════════════════════════════════════════════
+let obStep = 0;
+function obShow() {
+  if (localStorage.getItem('dosed_onboarded')) return;
+  const overlay = document.getElementById('onboardOverlay');
+  if (!overlay) return;
+  setTimeout(() => overlay.classList.add('visible'), 300);
+}
+function obNext() {
+  obStep++;
+  if (obStep > 2) { obDismiss(); return; }
+  document.querySelectorAll('.onboard-step').forEach(s => s.classList.remove('active'));
+  const next = document.querySelector('[data-ob-step="'+obStep+'"]');
+  if (next) next.classList.add('active');
+  document.querySelectorAll('.onboard-dot').forEach(d => d.classList.remove('active'));
+  const dot = document.querySelector('[data-ob="'+obStep+'"]');
+  if (dot) dot.classList.add('active');
+}
+function obDismiss() {
+  localStorage.setItem('dosed_onboarded', '1');
+  const overlay = document.getElementById('onboardOverlay');
+  if (overlay) {
+    overlay.style.opacity = '0';
+    setTimeout(() => { overlay.style.display = 'none'; }, 350);
+  }
+}
+
 // BOOT — after all overrides are registered
 // ═══════════════════════════════════════════════════════════════
 init();

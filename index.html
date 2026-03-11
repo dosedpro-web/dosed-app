@@ -1296,6 +1296,181 @@
       /* Pricing card */
       .pricing-grid { padding: 0 4px; }
     }
+    /* ─── HOW IT WORKS ──────────────────────────────────────────── */
+    .hiw-section { padding: 80px 0; border-top: 1px solid var(--divider); }
+    .hiw-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+    .hiw-card {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      position: relative;
+      transition: transform .2s;
+    }
+    .hiw-card:hover { transform: translateY(-4px); }
+    .hiw-step-num {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -.02em;
+      margin-bottom: 16px;
+      line-height: 1;
+    }
+    .hiw-icon {
+      width: 48px; height: 48px;
+      background: var(--primary-dim);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .hiw-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hiw-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .hiw-connector {
+      display: none;
+    }
+    @media (min-width: 769px) {
+      .hiw-connector {
+        display: block;
+        position: absolute;
+        top: 50%;
+        right: -16px;
+        transform: translateY(-50%);
+        color: var(--faint);
+        font-size: 18px;
+        z-index: 2;
+      }
+    }
+    @media (max-width: 768px) {
+      .hiw-grid { grid-template-columns: 1fr; }
+      .hiw-card { padding: 28px 24px; }
+    }
+
+    /* ─── TOOL SHOWCASE ───────────────────────────────────────────── */
+    .showcase-section { padding: 80px 0; border-top: 1px solid var(--divider); }
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .showcase-card {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .showcase-card:hover {
+      border-color: rgba(170,255,0,.3);
+      box-shadow: 0 0 24px rgba(170,255,0,.06);
+    }
+    .showcase-card-icon {
+      width: 44px; height: 44px;
+      background: var(--primary-dim);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .showcase-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .showcase-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+    .showcase-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .showcase-badge-free { background: var(--primary-dim); color: var(--primary); }
+    .showcase-badge-pro  { background: var(--secondary-dim); color: var(--secondary); }
+    .showcase-badge-core { background: rgba(59,130,246,.12); color: #60A5FA; }
+    @media (max-width: 768px) {
+      .showcase-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── FAQ ACCORDION ───────────────────────────────────────────── */
+    .faq-section { padding: 80px 0; border-top: 1px solid var(--divider); }
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 20px 24px;
+      min-height: 48px;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      gap: 16px;
+      transition: color .2s;
+    }
+    .faq-question:hover { color: var(--primary); }
+    .faq-toggle {
+      flex-shrink: 0;
+      width: 24px; height: 24px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      color: var(--muted);
+      transition: transform .3s;
+    }
+    .faq-item.open .faq-toggle { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease;
+    }
+    .faq-answer-inner {
+      padding: 0 24px 20px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+    }
+    @media (max-width: 768px) {
+      .faq-question { padding: 18px 20px; font-size: 14px; }
+      .faq-answer-inner { padding: 0 20px 18px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1318,7 +1493,7 @@
     <a href="#contact"  onclick="navigate('contact')"  id="nav-contact">Contact</a>
   </div>
   <div class="nav-cta" style="display:flex;gap:8px;align-items:center">
-    <a href="#home" onclick="navigate('home'); document.getElementById('pricingSection').scrollIntoView({behavior:'smooth'})" class="btn btn-primary btn-sm">Get DOSED</a>
+    <a href="#stacks" onclick="navigate('stacks')" class="btn btn-primary btn-sm">Get Started →</a>
     <a href="/login.html" id="authNavBtn" class="btn btn-secondary btn-sm" style="display:none">Login</a>
   </div>
   <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" onclick="toggleMenu()">
@@ -1347,30 +1522,119 @@
     <div class="container hero-content">
       <div class="hero-eyebrow">
         <svg width="10" height="10" viewBox="0 0 10 10" fill="#AAFF00"><circle cx="5" cy="5" r="5"/></svg>
-        EU Legal-First Biohacking Platform
+        Europe's #1 Supplement Intelligence Platform
       </div>
-      <h1>Get <em>DOSED.</em><br>Optimize Everything.</h1>
-      <p class="lead">Evidence-based supplement stacks, EU legality checker, and peptide database — built for people who want results without the BS.</p>
+      <h1>Your supplements. <em>Optimized.</em></h1>
+      <p class="lead">Science-backed stacks, EU legality data, and peptide intelligence — all in one place.</p>
       <div class="hero-actions">
-        <a href="#stacks" onclick="navigate('stacks')" class="btn btn-primary btn-lg">Build Your Stack →</a>
-        <a href="#legality" onclick="navigate('legality')" class="btn btn-secondary btn-lg">Check Legality</a>
+        <a href="#stacks" onclick="navigate('stacks')" class="btn btn-primary btn-lg">Explore the Tools — Free →</a>
       </div>
+      <p style="font-size:14px;color:var(--muted);margin-top:-36px;margin-bottom:60px">Already a member? <a href="/login.html" style="color:var(--primary)">Log in</a></p>
       <div class="hero-stats">
         <div class="hero-stat-item">
           <div class="stat-num">15+</div>
-          <div class="stat-label">Optimized stacks</div>
+          <div class="stat-label">Protocols</div>
         </div>
         <div class="hero-stat-item">
           <div class="stat-num">30+</div>
-          <div class="stat-label">Compounds mapped</div>
+          <div class="stat-label">Compounds</div>
         </div>
         <div class="hero-stat-item">
-          <div class="stat-num">27+</div>
-          <div class="stat-label">EU countries covered</div>
+          <div class="stat-num">21</div>
+          <div class="stat-label">EU Countries</div>
         </div>
         <div class="hero-stat-item">
           <div class="stat-num">100%</div>
-          <div class="stat-label">No-BS, no filler</div>
+          <div class="stat-label">Evidence-Based</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="hiw-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>How DOSED Works</h2>
+      </div>
+      <div class="hiw-grid">
+        <div class="hiw-card" style="position:relative">
+          <div class="hiw-step-num">01</div>
+          <div class="hiw-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <h3>Choose Your Goal</h3>
+          <p>Sleep, cognition, energy, longevity — pick what you want to optimize and we'll match you with a research-backed protocol.</p>
+          <span class="hiw-connector">→</span>
+        </div>
+        <div class="hiw-card" style="position:relative">
+          <div class="hiw-step-num">02</div>
+          <div class="hiw-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>Check What's Legal</h3>
+          <p>Every compound mapped across 21 European countries. Know exactly what you can buy, what needs a prescription, and what's restricted.</p>
+          <span class="hiw-connector">→</span>
+        </div>
+        <div class="hiw-card">
+          <div class="hiw-step-num">03</div>
+          <div class="hiw-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Track &amp; Optimize</h3>
+          <p>Log your daily stack, track energy, focus, and sleep quality over 90 days. Watch your data prove what works.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOL SHOWCASE -->
+  <div class="showcase-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Built for European Biohackers</h2>
+        <p>Every tool you need to optimize your supplements — legally, safely, and backed by research.</p>
+      </div>
+      <div class="showcase-grid">
+        <div class="showcase-card">
+          <div class="showcase-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          </div>
+          <h3>Stack Builder</h3>
+          <p>Select your goal, budget, and country. Get a complete supplement protocol with dosages, timing, and EU-legal sources.</p>
+          <span class="showcase-badge showcase-badge-free">Free to try</span>
+        </div>
+        <div class="showcase-card">
+          <div class="showcase-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>EU Legality Checker</h3>
+          <p>Filter 30+ compounds by legal status across 21 European countries. Legal, grey-area, prescription-only, or banned — instantly.</p>
+          <span class="showcase-badge showcase-badge-free">Free to try</span>
+        </div>
+        <div class="showcase-card">
+          <div class="showcase-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3>Peptide Database</h3>
+          <p>EMA regulatory status, clinical applications, and dosing data for 15+ research peptides popular in Europe.</p>
+          <span class="showcase-badge showcase-badge-pro">Pro</span>
+        </div>
+        <div class="showcase-card">
+          <div class="showcase-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>90-Day Tracker</h3>
+          <p>Daily logging for supplements, energy, focus, mood, and sleep. Your personal biohacking score, calculated from real data.</p>
+          <span class="showcase-badge showcase-badge-core">Core</span>
+        </div>
+        <div class="showcase-card">
+          <div class="showcase-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>Vendor Comparison</h3>
+          <p>Compare supplement prices across trusted European vendors. Find the best deals without the guesswork.</p>
+          <span class="showcase-badge showcase-badge-core">Core</span>
         </div>
       </div>
     </div>
@@ -1388,7 +1652,7 @@
           <form id="emailForm" onsubmit="handleBeehiivSubmit(event)">
             <div style="display:flex;gap:10px;align-items:stretch">
               <input type="email" placeholder="Enter your email" name="email" id="emailInput" required style="flex:1;padding:14px 16px;background:var(--surface-2);border:1px solid var(--surface-off);border-radius:var(--radius-sm);color:var(--text);font-size:15px;font-family:var(--font-body);outline:none;transition:border-color .2s" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--surface-off)'">
-              <button type="submit" id="emailBtn" class="btn btn-primary" style="white-space:nowrap;padding:14px 28px;border-radius:var(--radius-sm)">Get DOSED →</button>
+              <button type="submit" id="emailBtn" class="btn btn-primary" style="white-space:nowrap;padding:14px 28px;border-radius:var(--radius-sm)">Subscribe — Free →</button>
             </div>
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--muted);margin-top:14px;line-height:1.4">
               <input type="checkbox" required style="-webkit-appearance:none;appearance:none;width:16px;height:16px;min-width:16px;border:2px solid var(--surface-off);border-radius:3px;background:var(--surface-2);cursor:pointer;position:relative;transition:all .15s" onclick="this.style.background=this.checked?'var(--primary)':'var(--surface-2)';this.style.borderColor=this.checked?'var(--primary)':'var(--surface-off)'">
@@ -1468,6 +1732,71 @@
           </ul>
           <!-- PLACEHOLDER_CHECKOUT_URL_SUBSCRIPTION -->
           <a href="https://creem.io/test/product/prod_1rkULufXlKdvvTxQYz1qJR" class="btn btn-ghost" target="_blank" rel="noopener noreferrer" onclick="handleBuyClick(event, 'https://creem.io/test/product/prod_1rkULufXlKdvvTxQYz1qJR')" id="buyBtnUpdates">Subscribe →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Common Questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What is a supplement stack?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">A stack is a combination of supplements taken together to achieve a specific goal — like better sleep, sharper focus, or more energy. Each DOSED protocol tells you exactly what to take, when to take it, and how much.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Is this only for advanced biohackers?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Not at all. DOSED is built for anyone who takes supplements and wants to do it smarter. Whether you're just starting with magnesium and vitamin D, or you're deep into nootropics and peptides — there's something here for you.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How does the EU legality checker work?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">We've mapped the legal status of 30+ compounds across 21 European countries. Select your country and see instantly whether a supplement is legal, requires a prescription, sits in a grey area, or is banned.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Do I need a subscription?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">No. Core and Pro are one-time purchases with lifetime access. The optional Updates subscription (&euro;9/month) gives you monthly legal status updates and new protocols as they're published.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Can I try the tools before buying?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes. The Stack Builder, Legality Checker, and Peptide Database are available on the free landing page. The 90-Day Tracker, Vendor Comparison, and advanced features require Core or Pro.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What countries are covered?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">We cover 21 European countries including all major EU members plus the UK, Switzerland, and Norway. The full list: Austria, Belgium, Czech Republic, Denmark, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Netherlands, Norway, Poland, Portugal, Romania, Spain, Sweden, Switzerland, Turkey, and the UK.</div>
+          </div>
         </div>
       </div>
     </div>
@@ -2038,7 +2367,7 @@
       <form onsubmit="handleBeehiivSubmit(event,'thankyou')" id="thankyouEmailForm">
         <div style="display:flex;gap:10px;align-items:stretch">
           <input type="email" placeholder="Enter your email" name="email" required style="flex:1;padding:14px 16px;background:var(--surface-2);border:1px solid var(--surface-off);border-radius:var(--radius-sm);color:var(--text);font-size:15px;font-family:var(--font-body);outline:none;transition:border-color .2s" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--surface-off)'">
-          <button type="submit" class="btn btn-primary" style="white-space:nowrap;padding:14px 28px;border-radius:var(--radius-sm)">Get DOSED →</button>
+          <button type="submit" class="btn btn-primary" style="white-space:nowrap;padding:14px 28px;border-radius:var(--radius-sm)">Subscribe — Free →</button>
         </div>
         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--muted);margin-top:14px;line-height:1.4">
           <input type="checkbox" required style="-webkit-appearance:none;appearance:none;width:16px;height:16px;min-width:16px;border:2px solid var(--surface-off);border-radius:3px;background:var(--surface-2);cursor:pointer;position:relative;transition:all .15s" onclick="this.style.background=this.checked?'var(--primary)':'var(--surface-2)';this.style.borderColor=this.checked?'var(--primary)':'var(--surface-off)'">
@@ -3097,6 +3426,18 @@ function handleBuyClick(e, checkoutUrl) {
     localStorage.setItem('dosed_pending_checkout', checkoutUrl);
     window.location.href = '/login.html?checkout=' + encodeURIComponent(checkoutUrl);
   }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// FAQ ACCORDION
+// ═══════════════════════════════════════════════════════════════
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+  // Toggle clicked
+  if (!wasOpen) item.classList.add('open');
 }
 
 // ═══════════════════════════════════════════════════════════════
