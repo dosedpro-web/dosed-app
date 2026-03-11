@@ -4193,22 +4193,23 @@
         <div class="tab-panel" id="tab-tools">
 
           <!-- Tool Showcase -->
+          <!-- Free Tools (open on landing page) -->
           <div class="section-title" style="margin-top:0">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-            Your Tools
+            Free Tools
           </div>
-          <div class="tool-showcase-grid" id="toolShowcaseGrid">
-            <div class="tool-showcase-card" onclick="document.getElementById('pgContainer')?.scrollIntoView({behavior:'smooth',block:'start'})">
+          <div class="tool-showcase-grid" id="toolShowcaseFree">
+            <a class="tool-showcase-card" href="/#stacks" style="text-decoration:none;color:inherit">
               <div class="tsc-top">
                 <div class="tsc-icon" style="background:var(--primary-dim)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
                 </div>
                 <div class="tsc-name">Stack Builder</div>
               </div>
-              <div class="tsc-desc">Select your goal and get a complete supplement protocol with dosages and timing.</div>
-              <span class="tsc-badge tsc-badge-free">Free</span>
-            </div>
-            <div class="tool-showcase-card" onclick="const c=document.getElementById('icContainer');if(c){toggleProTool('icContainer');c.scrollIntoView({behavior:'smooth',block:'start'})}">
+              <div class="tsc-desc">Browse 15+ evidence-based supplement protocols by goal. Dosages, timing, and EU-legal sources.</div>
+              <span class="tsc-badge tsc-badge-free">FREE</span>
+            </a>
+            <a class="tool-showcase-card" href="/#legality" style="text-decoration:none;color:inherit">
               <div class="tsc-top">
                 <div class="tsc-icon" style="background:rgba(59,130,246,.12)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
@@ -4216,37 +4217,115 @@
                 <div class="tsc-name">EU Legality Checker</div>
               </div>
               <div class="tsc-desc">Check legal status of 30+ compounds across 21 European countries instantly.</div>
-              <span class="tsc-badge tsc-badge-free">Free</span>
-            </div>
-            <div class="tool-showcase-card" onclick="const c=document.getElementById('bwContainer');if(c){toggleProTool('bwContainer');c.scrollIntoView({behavior:'smooth',block:'start'})}">
+              <span class="tsc-badge tsc-badge-free">FREE</span>
+            </a>
+            <a class="tool-showcase-card" href="/#peptides" style="text-decoration:none;color:inherit">
               <div class="tsc-top">
-                <div class="tsc-icon" style="background:var(--secondary-dim)">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <div class="tsc-icon" style="background:var(--tertiary-dim)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 </div>
                 <div class="tsc-name">Peptide Database</div>
               </div>
-              <div class="tsc-desc">EMA status, clinical applications, and dosing data for 15+ research peptides.</div>
-              <span class="tsc-badge tsc-badge-pro">Pro</span>
-            </div>
-            <div class="tool-showcase-card" onclick="const c=document.getElementById('hlContainer');if(c){toggleProTool('hlContainer');c.scrollIntoView({behavior:'smooth',block:'start'})}">
+              <div class="tsc-desc">EMA regulatory status, clinical applications, and dosing data for 15+ research peptides.</div>
+              <span class="tsc-badge tsc-badge-free">FREE</span>
+            </a>
+            <a class="tool-showcase-card" href="/#peptide-calc" style="text-decoration:none;color:inherit">
               <div class="tsc-top">
-                <div class="tsc-icon" style="background:var(--secondary-dim)">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <div class="tsc-icon" style="background:var(--tertiary-dim)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
                 </div>
                 <div class="tsc-name">Peptide Calculator</div>
               </div>
               <div class="tsc-desc">Reconstitution and dosing reference based on published research protocols.</div>
-              <span class="tsc-badge tsc-badge-pro">Pro</span>
-            </div>
-            <div class="tool-showcase-card" onclick="const c=document.getElementById('sbContainer');if(c){toggleProTool('sbContainer');c.scrollIntoView({behavior:'smooth',block:'start'})}">
+              <span class="tsc-badge tsc-badge-free">FREE</span>
+            </a>
+            <a class="tool-showcase-card" href="/#tools" style="text-decoration:none;color:inherit">
               <div class="tsc-top">
-                <div class="tsc-icon" style="background:var(--tertiary-dim)">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <div class="tsc-icon" style="background:rgba(34,197,94,.12)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                 </div>
                 <div class="tsc-name">Vendor Comparison</div>
               </div>
               <div class="tsc-desc">Compare supplement prices across trusted European vendors.</div>
-              <span class="tsc-badge tsc-badge-free">Free</span>
+              <span class="tsc-badge tsc-badge-free">FREE</span>
+            </a>
+          </div>
+
+          <!-- Dashboard Tools (Core / Pro) -->
+          <div class="section-title" style="margin-top:36px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Dashboard Tools
+          </div>
+          <div class="tool-showcase-grid" id="toolShowcaseDash">
+            <div class="tool-showcase-card" onclick="document.getElementById('pgContainer')?.scrollIntoView({behavior:'smooth',block:'start'})">
+              <div class="tsc-top">
+                <div class="tsc-icon" style="background:var(--primary-dim)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <div class="tsc-name">AI Protocol Generator</div>
+              </div>
+              <div class="tsc-desc">Answer 5 questions and get a personalized supplement protocol tailored to your goals.</div>
+              <span class="tsc-badge tsc-badge-core">CORE</span>
+            </div>
+            <div class="tool-showcase-card" onclick="const c=document.getElementById('icContainer');if(c){toggleProTool('icContainer');c.scrollIntoView({behavior:'smooth',block:'start'})}">
+              <div class="tsc-top">
+                <div class="tsc-icon" style="background:var(--secondary-dim)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <div class="tsc-name">Interaction Checker</div>
+              </div>
+              <div class="tsc-desc">Check supplement interactions, timing conflicts, and synergistic combos.</div>
+              <span class="tsc-badge tsc-badge-pro">PRO</span>
+            </div>
+            <div class="tool-showcase-card" onclick="const c=document.getElementById('sbContainer');if(c){toggleProTool('sbContainer');c.scrollIntoView({behavior:'smooth',block:'start'})}">
+              <div class="tsc-top">
+                <div class="tsc-icon" style="background:var(--secondary-dim)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </div>
+                <div class="tsc-name">Personal Stack Builder</div>
+              </div>
+              <div class="tsc-desc">Answer 10 questions and get a fully personalized supplement stack recommendation.</div>
+              <span class="tsc-badge tsc-badge-pro">PRO</span>
+            </div>
+            <div class="tool-showcase-card" onclick="const c=document.getElementById('bwContainer');if(c){toggleProTool('bwContainer');c.scrollIntoView({behavior:'smooth',block:'start'})}">
+              <div class="tsc-top">
+                <div class="tsc-icon" style="background:var(--secondary-dim)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <div class="tsc-name">Blood Work Decoder</div>
+              </div>
+              <div class="tsc-desc">Comprehensive biomarker reference with optimal ranges and European lab finder.</div>
+              <span class="tsc-badge tsc-badge-pro">PRO</span>
+            </div>
+            <div class="tool-showcase-card" onclick="const c=document.getElementById('hlContainer');if(c){toggleProTool('hlContainer');c.scrollIntoView({behavior:'smooth',block:'start'})}">
+              <div class="tsc-top">
+                <div class="tsc-icon" style="background:var(--secondary-dim)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+                </div>
+                <div class="tsc-name">Half-Life Visualizer</div>
+              </div>
+              <div class="tsc-desc">See real-time estimated blood concentration curves for your entire stack.</div>
+              <span class="tsc-badge tsc-badge-pro">PRO</span>
+            </div>
+            <div class="tool-showcase-card" onclick="const c=document.getElementById('cpContainer');if(c){toggleProTool('cpContainer');c.scrollIntoView({behavior:'smooth',block:'start'})}">
+              <div class="tsc-top">
+                <div class="tsc-icon" style="background:var(--secondary-dim)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <div class="tsc-name">Cycle Planner</div>
+              </div>
+              <div class="tsc-desc">Plan on/off supplement cycles with visual calendar and smart presets.</div>
+              <span class="tsc-badge tsc-badge-pro">PRO</span>
+            </div>
+            <div class="tool-showcase-card" onclick="const c=document.getElementById('btaContainer');if(c){toggleProTool('btaContainer');c.scrollIntoView({behavior:'smooth',block:'start'})}">
+              <div class="tsc-top">
+                <div class="tsc-icon" style="background:var(--secondary-dim)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>
+                </div>
+                <div class="tsc-name">Blood Test Analyzer</div>
+              </div>
+              <div class="tsc-desc">Input your blood work results and get optimization recommendations.</div>
+              <span class="tsc-badge tsc-badge-pro">PRO</span>
             </div>
           </div>
 
