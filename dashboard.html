@@ -4899,6 +4899,10 @@ async function loadPurchases() {
 }
 
 function hasTier(tier) {
+  // Pro includes everything in Core
+  if (tier === 'core') {
+    return purchases.some(p => p.tier === 'core' || p.tier === 'pro');
+  }
   return purchases.some(p => p.tier === tier);
 }
 
