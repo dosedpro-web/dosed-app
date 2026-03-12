@@ -11,7 +11,7 @@
  *   6. On cancellation: updates "paid_status" = "canceled"
  *
  * Environment variables required:
- *   CREEM_WEBHOOK_SECRET — Signing secret from Creem Developers > Webhooks
+ *   CREEM_BEEHIIV_WEBHOOK_SECRET — Signing secret from the Beehiiv Paid Tagging webhook in Creem
  *   BEEHIIV_API_KEY — Beehiiv API key (full access)
  *   BEEHIIV_PUB_ID — Beehiiv publication ID
  *
@@ -200,7 +200,7 @@ module.exports = async function handler(req, res) {
   }
 
   // Check env vars
-  const secret = process.env.CREEM_WEBHOOK_SECRET;
+  const secret = process.env.CREEM_BEEHIIV_WEBHOOK_SECRET || process.env.CREEM_WEBHOOK_SECRET;
   const apiKey = process.env.BEEHIIV_API_KEY;
   const pubId = process.env.BEEHIIV_PUB_ID;
 
