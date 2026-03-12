@@ -3152,10 +3152,10 @@ function getVendorForCountry(compoundName, country) {
     nordic: { name: 'Bulk', search: (q) => `https://www.bulk.com/uk/search?q=${enc(q)}` },
     // Benelux: Holland & Barrett (stores in NL + BE)
     benelux: { name: 'Holland & Barrett', search: (q) => `https://www.hollandandbarrett.nl/search/?query=${enc(q)}` },
-    // Eastern EU: Myprotein (ships EU-wide, localized stores, good prices)
-    eastern: { name: 'Myprotein', search: (q) => `https://www.myprotein.com/search?query=${enc(q)}` },
-    // Southern EU: Myprotein (ships to ES/PT/IT/FR/GR)
-    southern: { name: 'Myprotein', search: (q) => `https://www.myprotein.com/search?query=${enc(q)}` },
+    // Eastern EU: Bulk (ships EU-wide, full nootropic + supplement catalog)
+    eastern: { name: 'Bulk', search: (q) => `https://www.bulk.com/uk/search?q=${enc(q)}` },
+    // Southern EU: Bulk (ships to ES/PT/IT/FR/GR, full catalog)
+    southern: { name: 'Bulk', search: (q) => `https://www.bulk.com/uk/search?q=${enc(q)}` },
     // Fallback: Bulk (pan-EU shipping)
     eu: { name: 'Bulk', search: (q) => `https://www.bulk.com/uk/search?q=${enc(q)}` },
   };
