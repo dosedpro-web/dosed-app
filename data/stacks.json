@@ -1,17 +1,51 @@
 {
-  "goals": ["focus", "sleep", "energy", "mood", "longevity"],
-  "budgets": ["budget", "mid", "premium"],
+  "goals": [
+    "focus",
+    "sleep",
+    "energy",
+    "mood",
+    "longevity"
+  ],
+  "budgets": [
+    "budget",
+    "mid",
+    "premium"
+  ],
   "stacks": [
     {
       "goal": "focus",
       "budget": "budget",
-      "name": "Sharp Mind — Starter",
+      "name": "Sharp Mind \u2014 Starter",
       "description": "Clean cognitive boost on a tight budget. Caffeine + L-Theanine is the most evidence-backed nootropic combo in existence.",
-      "monthlyEstimate": "€12–18",
+      "monthlyEstimate": "\u20ac12\u201318",
       "compounds": [
-        { "name": "Caffeine", "dose": "100mg", "timing": "morning", "slot": "morning", "notes": "From coffee or caps — keep under 200mg before noon", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "L-Theanine", "dose": "200mg", "timing": "morning", "slot": "morning", "notes": "Smooths caffeine jitters, promotes alpha waves", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Creatine Monohydrate", "dose": "5g", "timing": "any time", "slot": "morning", "notes": "Cognitive + physical performance. Dissolve in water.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" }
+        {
+          "name": "Caffeine",
+          "dose": "100mg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "From coffee or caps \u2014 keep under 200mg before noon",
+          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Caffeine",
+          "vendorName": "Bulk"
+        },
+        {
+          "name": "L-Theanine",
+          "dose": "200mg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Smooths caffeine jitters, promotes alpha waves",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=L-Theanine",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Creatine Monohydrate",
+          "dose": "5g",
+          "timing": "any time",
+          "slot": "morning",
+          "notes": "Cognitive + physical performance. Dissolve in water.",
+          "vendorPlaceholder": "https://www.myprotein.com/sports-nutrition/creatine-monohydrate-powder/10852411.html",
+          "vendorName": "Myprotein"
+        }
       ],
       "cycling": "No cycling needed. Safe for continuous daily use.",
       "warnings": "Keep caffeine intake consistent. Don't add more caffeine sources on top."
@@ -21,13 +55,53 @@
       "budget": "mid",
       "name": "Deep Work Protocol",
       "description": "Serious focus stack for knowledge workers. Lion's Mane for neurogenesis, Alpha-GPC for acetylcholine, Rhodiola for mental endurance.",
-      "monthlyEstimate": "€35–50",
+      "monthlyEstimate": "\u20ac35\u201350",
       "compounds": [
-        { "name": "Lion's Mane Extract", "dose": "1000mg", "timing": "morning with food", "slot": "morning", "notes": "NGF support. Use dual-extract (fruiting body + mycelium)", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Alpha-GPC", "dose": "300mg", "timing": "morning", "slot": "morning", "notes": "Acetylcholine precursor. Check legality in IT/FR (prescription there)", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Rhodiola Rosea", "dose": "200mg (3% rosavins)", "timing": "morning, empty stomach", "slot": "morning", "notes": "Anti-fatigue adaptogen. Take before demanding work.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "L-Theanine", "dose": "200mg", "timing": "with caffeine", "slot": "morning", "notes": "Pair with your morning coffee", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Creatine", "dose": "5g", "timing": "any time", "slot": "morning", "notes": "Brain energy substrate", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" }
+        {
+          "name": "Lion's Mane Extract",
+          "dose": "1000mg",
+          "timing": "morning with food",
+          "slot": "morning",
+          "notes": "NGF support. Use dual-extract (fruiting body + mycelium)",
+          "vendorPlaceholder": "https://nootropicsdepot.com/lions-mane-mushroom-capsules/",
+          "vendorName": "Nootropics Depot"
+        },
+        {
+          "name": "Alpha-GPC",
+          "dose": "300mg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Acetylcholine precursor. Check legality in IT/FR (prescription there)",
+          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Alpha-GPC",
+          "vendorName": "Bulk"
+        },
+        {
+          "name": "Rhodiola Rosea",
+          "dose": "200mg (3% rosavins)",
+          "timing": "morning, empty stomach",
+          "slot": "morning",
+          "notes": "Anti-fatigue adaptogen. Take before demanding work.",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Rhodiola+Rosea",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "L-Theanine",
+          "dose": "200mg",
+          "timing": "with caffeine",
+          "slot": "morning",
+          "notes": "Pair with your morning coffee",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=L-Theanine",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Creatine",
+          "dose": "5g",
+          "timing": "any time",
+          "slot": "morning",
+          "notes": "Brain energy substrate",
+          "vendorPlaceholder": "https://www.myprotein.com/sports-nutrition/creatine-monohydrate-powder/10852411.html",
+          "vendorName": "Myprotein"
+        }
       ],
       "cycling": "Rhodiola: 5 days on / 2 off or 3 weeks on / 1 week off. Others continuous.",
       "warnings": "Alpha-GPC is prescription in Italy and France. Use CDP-Choline as alternative in those countries."
@@ -36,16 +110,72 @@
       "goal": "focus",
       "budget": "premium",
       "name": "Limitless Stack",
-      "description": "Maximum cognitive performance stack. Every angle covered — acetylcholine, dopamine, neuroplasticity, brain energy.",
-      "monthlyEstimate": "€70–100",
+      "description": "Maximum cognitive performance stack. Every angle covered \u2014 acetylcholine, dopamine, neuroplasticity, brain energy.",
+      "monthlyEstimate": "\u20ac70\u2013100",
       "compounds": [
-        { "name": "Lion's Mane (dual extract)", "dose": "1000mg", "timing": "morning", "slot": "morning", "notes": "NGF + BDNF support", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Alpha-GPC", "dose": "600mg (split 2x300mg)", "timing": "morning + midday", "slot": "morning", "notes": "Higher dose for serious acetylcholine support", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Bacopa Monnieri", "dose": "300mg (50% bacosides)", "timing": "evening with food", "slot": "evening", "notes": "Memory consolidation. Takes 8–12 weeks. Can cause drowsiness.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Rhodiola Rosea", "dose": "300mg", "timing": "morning", "slot": "morning", "notes": "Mental stamina for long focus sessions", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Phosphatidylserine", "dose": "100mg", "timing": "evening", "slot": "evening", "notes": "Cortisol blunting + memory support", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Creatine", "dose": "5g", "timing": "any", "slot": "morning", "notes": "Non-negotiable. Brain energy.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Omega-3 (high EPA)", "dose": "2g EPA+DHA", "timing": "with meal", "slot": "midday", "notes": "Structural brain support + anti-inflammatory", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" }
+        {
+          "name": "Lion's Mane (dual extract)",
+          "dose": "1000mg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "NGF + BDNF support",
+          "vendorPlaceholder": "https://nootropicsdepot.com/lions-mane-mushroom-capsules/",
+          "vendorName": "Nootropics Depot"
+        },
+        {
+          "name": "Alpha-GPC",
+          "dose": "600mg (split 2x300mg)",
+          "timing": "morning + midday",
+          "slot": "morning",
+          "notes": "Higher dose for serious acetylcholine support",
+          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Alpha-GPC",
+          "vendorName": "Bulk"
+        },
+        {
+          "name": "Bacopa Monnieri",
+          "dose": "300mg (50% bacosides)",
+          "timing": "evening with food",
+          "slot": "evening",
+          "notes": "Memory consolidation. Takes 8\u201312 weeks. Can cause drowsiness.",
+          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Bacopa+Monnieri",
+          "vendorName": "Bulk"
+        },
+        {
+          "name": "Rhodiola Rosea",
+          "dose": "300mg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Mental stamina for long focus sessions",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Rhodiola+Rosea",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Phosphatidylserine",
+          "dose": "100mg",
+          "timing": "evening",
+          "slot": "evening",
+          "notes": "Cortisol blunting + memory support",
+          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Phosphatidylserine",
+          "vendorName": "Bulk"
+        },
+        {
+          "name": "Creatine",
+          "dose": "5g",
+          "timing": "any",
+          "slot": "morning",
+          "notes": "Non-negotiable. Brain energy.",
+          "vendorPlaceholder": "https://www.myprotein.com/sports-nutrition/creatine-monohydrate-powder/10852411.html",
+          "vendorName": "Myprotein"
+        },
+        {
+          "name": "Omega-3 (high EPA)",
+          "dose": "2g EPA+DHA",
+          "timing": "with meal",
+          "slot": "midday",
+          "notes": "Structural brain support + anti-inflammatory",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Omega-3+high+EPA",
+          "vendorName": "Holland & Barrett"
+        }
       ],
       "cycling": "Rhodiola: 5/2 cycle. Bacopa: 3 months on / 1 month off. Others continuous.",
       "warnings": "Start compounds one at a time (1 per week) to identify individual effects."
@@ -55,10 +185,26 @@
       "budget": "budget",
       "name": "Sleep Foundation",
       "description": "The basics done right. Magnesium + L-Theanine covers 80% of sleep optimization for most people.",
-      "monthlyEstimate": "€10–16",
+      "monthlyEstimate": "\u20ac10\u201316",
       "compounds": [
-        { "name": "Magnesium Glycinate", "dose": "400mg", "timing": "60 min before bed", "slot": "pre-bed", "notes": "Glycinate form for bioavailability + calming effect", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "L-Theanine", "dose": "200mg", "timing": "30 min before bed", "slot": "pre-bed", "notes": "Alpha wave promotion for calm transition to sleep", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" }
+        {
+          "name": "Magnesium Glycinate",
+          "dose": "400mg",
+          "timing": "60 min before bed",
+          "slot": "pre-bed",
+          "notes": "Glycinate form for bioavailability + calming effect",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Magnesium+Glycinate",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "L-Theanine",
+          "dose": "200mg",
+          "timing": "30 min before bed",
+          "slot": "pre-bed",
+          "notes": "Alpha wave promotion for calm transition to sleep",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=L-Theanine",
+          "vendorName": "Holland & Barrett"
+        }
       ],
       "cycling": "No cycling needed.",
       "warnings": "Don't combine with prescription sleep medications without consulting a doctor."
@@ -68,31 +214,127 @@
       "budget": "mid",
       "name": "Deep Sleep Protocol",
       "description": "Full sleep architecture optimization. Covers onset, depth, and recovery.",
-      "monthlyEstimate": "€25–38",
+      "monthlyEstimate": "\u20ac25\u201338",
       "compounds": [
-        { "name": "Magnesium Glycinate", "dose": "400mg", "timing": "60 min before bed", "slot": "pre-bed", "notes": "Foundation mineral for sleep", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "L-Theanine", "dose": "200mg", "timing": "30 min before bed", "slot": "pre-bed", "notes": "Calming without sedation", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Apigenin", "dose": "50mg", "timing": "30 min before bed", "slot": "pre-bed", "notes": "Chamomile extract. Mild sedative, safe long-term.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Glycine", "dose": "3g", "timing": "before bed", "slot": "pre-bed", "notes": "Lowers core body temp. Improves sleep quality scores.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Tart Cherry Extract", "dose": "500mg", "timing": "with dinner", "slot": "evening", "notes": "Natural melatonin precursor. Legal everywhere in EU.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" }
+        {
+          "name": "Magnesium Glycinate",
+          "dose": "400mg",
+          "timing": "60 min before bed",
+          "slot": "pre-bed",
+          "notes": "Foundation mineral for sleep",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Magnesium+Glycinate",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "L-Theanine",
+          "dose": "200mg",
+          "timing": "30 min before bed",
+          "slot": "pre-bed",
+          "notes": "Calming without sedation",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=L-Theanine",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Apigenin",
+          "dose": "50mg",
+          "timing": "30 min before bed",
+          "slot": "pre-bed",
+          "notes": "Chamomile extract. Mild sedative, safe long-term.",
+          "vendorPlaceholder": "https://nootropicsdepot.com/apigenin-capsules/",
+          "vendorName": "Nootropics Depot"
+        },
+        {
+          "name": "Glycine",
+          "dose": "3g",
+          "timing": "before bed",
+          "slot": "pre-bed",
+          "notes": "Lowers core body temp. Improves sleep quality scores.",
+          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Glycine",
+          "vendorName": "Bulk"
+        },
+        {
+          "name": "Tart Cherry Extract",
+          "dose": "500mg",
+          "timing": "with dinner",
+          "slot": "evening",
+          "notes": "Natural melatonin precursor. Legal everywhere in EU.",
+          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Tart+Cherry+Extract",
+          "vendorName": "Bulk"
+        }
       ],
       "cycling": "No cycling needed for any of these.",
-      "warnings": "Last meal 3+ hours before bed. Room temp 16–18°C. Blackout curtains mandatory."
+      "warnings": "Last meal 3+ hours before bed. Room temp 16\u201318\u00b0C. Blackout curtains mandatory."
     },
     {
       "goal": "sleep",
       "budget": "premium",
       "name": "Sleep Architecture Master",
       "description": "Complete sleep optimization with HRV tracking and advanced supplementation.",
-      "monthlyEstimate": "€45–65",
+      "monthlyEstimate": "\u20ac45\u201365",
       "compounds": [
-        { "name": "Magnesium L-Threonate", "dose": "2g", "timing": "evening", "slot": "evening", "notes": "Crosses blood-brain barrier. Superior for brain magnesium.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "L-Theanine", "dose": "400mg", "timing": "pre-bed", "slot": "pre-bed", "notes": "Higher dose for deep relaxation", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Apigenin", "dose": "50mg", "timing": "pre-bed", "slot": "pre-bed", "notes": "Gentle GABA modulation", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Glycine", "dose": "3g", "timing": "pre-bed", "slot": "pre-bed", "notes": "Core temperature regulation", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Taurine", "dose": "1g", "timing": "pre-bed", "slot": "pre-bed", "notes": "GABA receptor agonist. Calming.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Ashwagandha (KSM-66)", "dose": "300mg", "timing": "evening", "slot": "evening", "notes": "Cortisol reduction for better sleep onset", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Tart Cherry Extract", "dose": "500mg", "timing": "dinner", "slot": "evening", "notes": "Melatonin precursor", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" }
+        {
+          "name": "Magnesium L-Threonate",
+          "dose": "2g",
+          "timing": "evening",
+          "slot": "evening",
+          "notes": "Crosses blood-brain barrier. Superior for brain magnesium.",
+          "vendorPlaceholder": "https://nootropicsdepot.com/magtein-magnesium-l-threonate-capsules/",
+          "vendorName": "Nootropics Depot"
+        },
+        {
+          "name": "L-Theanine",
+          "dose": "400mg",
+          "timing": "pre-bed",
+          "slot": "pre-bed",
+          "notes": "Higher dose for deep relaxation",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=L-Theanine",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Apigenin",
+          "dose": "50mg",
+          "timing": "pre-bed",
+          "slot": "pre-bed",
+          "notes": "Gentle GABA modulation",
+          "vendorPlaceholder": "https://nootropicsdepot.com/apigenin-capsules/",
+          "vendorName": "Nootropics Depot"
+        },
+        {
+          "name": "Glycine",
+          "dose": "3g",
+          "timing": "pre-bed",
+          "slot": "pre-bed",
+          "notes": "Core temperature regulation",
+          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Glycine",
+          "vendorName": "Bulk"
+        },
+        {
+          "name": "Taurine",
+          "dose": "1g",
+          "timing": "pre-bed",
+          "slot": "pre-bed",
+          "notes": "GABA receptor agonist. Calming.",
+          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Taurine",
+          "vendorName": "Bulk"
+        },
+        {
+          "name": "Ashwagandha (KSM-66)",
+          "dose": "300mg",
+          "timing": "evening",
+          "slot": "evening",
+          "notes": "Cortisol reduction for better sleep onset",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Ashwagandha+KSM-66",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Tart Cherry Extract",
+          "dose": "500mg",
+          "timing": "dinner",
+          "slot": "evening",
+          "notes": "Melatonin precursor",
+          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Tart+Cherry+Extract",
+          "vendorName": "Bulk"
+        }
       ],
       "cycling": "Ashwagandha: 8 weeks on / 2 weeks off. Others continuous.",
       "warnings": "Track with Oura Ring or Whoop for objective sleep data. Don't stack multiple sedatives."
@@ -102,11 +344,35 @@
       "budget": "budget",
       "name": "Clean Energy Base",
       "description": "Sustained energy without crashes. The foundation everyone should be on.",
-      "monthlyEstimate": "€12–20",
+      "monthlyEstimate": "\u20ac12\u201320",
       "compounds": [
-        { "name": "Creatine Monohydrate", "dose": "5g", "timing": "morning", "slot": "morning", "notes": "ATP production. Most researched supplement in history.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Vitamin D3", "dose": "4000 IU", "timing": "morning with fat", "slot": "morning", "notes": "Most Europeans are deficient. Critical for energy.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "B-Complex", "dose": "1 cap", "timing": "morning with food", "slot": "morning", "notes": "Energy metabolism cofactors", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" }
+        {
+          "name": "Creatine Monohydrate",
+          "dose": "5g",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "ATP production. Most researched supplement in history.",
+          "vendorPlaceholder": "https://www.myprotein.com/sports-nutrition/creatine-monohydrate-powder/10852411.html",
+          "vendorName": "Myprotein"
+        },
+        {
+          "name": "Vitamin D3",
+          "dose": "4000 IU",
+          "timing": "morning with fat",
+          "slot": "morning",
+          "notes": "Most Europeans are deficient. Critical for energy.",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Vitamin+D3",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "B-Complex",
+          "dose": "1 cap",
+          "timing": "morning with food",
+          "slot": "morning",
+          "notes": "Energy metabolism cofactors",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=B-Complex",
+          "vendorName": "Holland & Barrett"
+        }
       ],
       "cycling": "No cycling needed.",
       "warnings": "Take D3 with a fat source for absorption. Don't take B vitamins at night (can disrupt sleep)."
@@ -116,13 +382,53 @@
       "budget": "mid",
       "name": "Mitochondria Boost",
       "description": "Cellular energy production optimized. CoQ10 + D3 + adaptogens for all-day sustained power.",
-      "monthlyEstimate": "€40–55",
+      "monthlyEstimate": "\u20ac40\u201355",
       "compounds": [
-        { "name": "CoQ10 (Ubiquinol)", "dose": "200mg", "timing": "morning with fat", "slot": "morning", "notes": "Mitochondrial electron transport chain support", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Creatine", "dose": "5g", "timing": "morning", "slot": "morning", "notes": "ATP recycling", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Rhodiola Rosea", "dose": "200mg", "timing": "morning, empty stomach", "slot": "morning", "notes": "Anti-fatigue. Acute energy within 30 min.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Vitamin D3 + K2", "dose": "4000 IU + 100mcg", "timing": "morning", "slot": "morning", "notes": "Always pair D3 with K2 for calcium routing", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Iron (if deficient)", "dose": "25mg bisglycinate", "timing": "morning, empty stomach", "slot": "morning", "notes": "Test ferritin first. Only supplement if below 50 ng/mL.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" }
+        {
+          "name": "CoQ10 (Ubiquinol)",
+          "dose": "200mg",
+          "timing": "morning with fat",
+          "slot": "morning",
+          "notes": "Mitochondrial electron transport chain support",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=CoQ10+Ubiquinol",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Creatine",
+          "dose": "5g",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "ATP recycling",
+          "vendorPlaceholder": "https://www.myprotein.com/sports-nutrition/creatine-monohydrate-powder/10852411.html",
+          "vendorName": "Myprotein"
+        },
+        {
+          "name": "Rhodiola Rosea",
+          "dose": "200mg",
+          "timing": "morning, empty stomach",
+          "slot": "morning",
+          "notes": "Anti-fatigue. Acute energy within 30 min.",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Rhodiola+Rosea",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Vitamin D3 + K2",
+          "dose": "4000 IU + 100mcg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Always pair D3 with K2 for calcium routing",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Vitamin+D3+K2",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Iron (if deficient)",
+          "dose": "25mg bisglycinate",
+          "timing": "morning, empty stomach",
+          "slot": "morning",
+          "notes": "Test ferritin first. Only supplement if below 50 ng/mL.",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Iron+if+deficient",
+          "vendorName": "Holland & Barrett"
+        }
       ],
       "cycling": "Rhodiola: 5/2 cycle. Others continuous.",
       "warnings": "Never supplement iron without a blood test. Get ferritin + full iron panel first."
@@ -132,29 +438,109 @@
       "budget": "premium",
       "name": "Full Cellular Recharge",
       "description": "Maximum mitochondrial output + hormonal optimization + adaptogen stack.",
-      "monthlyEstimate": "€80–120",
+      "monthlyEstimate": "\u20ac80\u2013120",
       "compounds": [
-        { "name": "NMN", "dose": "500mg", "timing": "morning, sublingual", "slot": "morning", "notes": "NAD+ precursor. Cellular energy currency.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "CoQ10 (Ubiquinol)", "dose": "200mg", "timing": "with breakfast", "slot": "morning", "notes": "Mitochondrial support", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Tongkat Ali", "dose": "400mg (100:1)", "timing": "morning", "slot": "morning", "notes": "Hormonal support + energy. Cycle 5/2.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Rhodiola Rosea", "dose": "300mg", "timing": "morning", "slot": "morning", "notes": "Acute anti-fatigue", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Creatine", "dose": "5g", "timing": "morning", "slot": "morning", "notes": "ATP foundation", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Vitamin D3 + K2", "dose": "5000 IU + 200mcg", "timing": "morning", "slot": "morning", "notes": "Hormonal and energy support", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Shilajit (purified)", "dose": "250mg", "timing": "morning", "slot": "morning", "notes": "Fulvic acid + mineral complex for mitochondria", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" }
+        {
+          "name": "NMN",
+          "dose": "500mg",
+          "timing": "morning, sublingual",
+          "slot": "morning",
+          "notes": "NAD+ precursor. Cellular energy currency.",
+          "vendorPlaceholder": "https://www.prohealth.com/collections/nmn-supplements",
+          "vendorName": "ProHealth"
+        },
+        {
+          "name": "CoQ10 (Ubiquinol)",
+          "dose": "200mg",
+          "timing": "with breakfast",
+          "slot": "morning",
+          "notes": "Mitochondrial support",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=CoQ10+Ubiquinol",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Tongkat Ali",
+          "dose": "400mg (100:1)",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Hormonal support + energy. Cycle 5/2.",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Tongkat+Ali",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Rhodiola Rosea",
+          "dose": "300mg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Acute anti-fatigue",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Rhodiola+Rosea",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Creatine",
+          "dose": "5g",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "ATP foundation",
+          "vendorPlaceholder": "https://www.myprotein.com/sports-nutrition/creatine-monohydrate-powder/10852411.html",
+          "vendorName": "Myprotein"
+        },
+        {
+          "name": "Vitamin D3 + K2",
+          "dose": "5000 IU + 200mcg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Hormonal and energy support",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Vitamin+D3+K2",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Shilajit (purified)",
+          "dose": "250mg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Fulvic acid + mineral complex for mitochondria",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Shilajit+purified",
+          "vendorName": "Holland & Barrett"
+        }
       ],
       "cycling": "Tongkat Ali: 5/2. Rhodiola: 5/2. NMN: continuous (under research). Shilajit: 8 weeks on / 4 off.",
-      "warnings": "NMN EU novel food status is evolving — verify current legality. Get baseline bloodwork before starting."
+      "warnings": "NMN EU novel food status is evolving \u2014 verify current legality. Get baseline bloodwork before starting."
     },
     {
       "goal": "mood",
       "budget": "budget",
       "name": "Mood Foundation",
       "description": "Essential mood support through magnesium and omega-3s. Fixes the most common deficiencies first.",
-      "monthlyEstimate": "€15–22",
+      "monthlyEstimate": "\u20ac15\u201322",
       "compounds": [
-        { "name": "Magnesium Glycinate", "dose": "400mg", "timing": "evening", "slot": "evening", "notes": "Calming. Most people are deficient.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Omega-3 (high EPA)", "dose": "2g EPA+DHA", "timing": "with meal", "slot": "midday", "notes": "EPA specifically linked to mood regulation", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Vitamin D3", "dose": "4000 IU", "timing": "morning", "slot": "morning", "notes": "Low D3 strongly correlated with low mood in Northern Europe", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" }
+        {
+          "name": "Magnesium Glycinate",
+          "dose": "400mg",
+          "timing": "evening",
+          "slot": "evening",
+          "notes": "Calming. Most people are deficient.",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Magnesium+Glycinate",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Omega-3 (high EPA)",
+          "dose": "2g EPA+DHA",
+          "timing": "with meal",
+          "slot": "midday",
+          "notes": "EPA specifically linked to mood regulation",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Omega-3+high+EPA",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Vitamin D3",
+          "dose": "4000 IU",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Low D3 strongly correlated with low mood in Northern Europe",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Vitamin+D3",
+          "vendorName": "Holland & Barrett"
+        }
       ],
       "cycling": "No cycling needed.",
       "warnings": "If you're dealing with serious mood issues, see a professional. Supplements support but don't replace treatment."
@@ -164,13 +550,53 @@
       "budget": "mid",
       "name": "Serotonin & Resilience",
       "description": "Full mood optimization with adaptogens. Stress resilience + serotonin support + anti-inflammatory.",
-      "monthlyEstimate": "€35–50",
+      "monthlyEstimate": "\u20ac35\u201350",
       "compounds": [
-        { "name": "Ashwagandha (KSM-66)", "dose": "600mg", "timing": "morning", "slot": "morning", "notes": "Cortisol reduction. Anxiety and stress resilience.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Omega-3 (high EPA)", "dose": "2g", "timing": "with lunch", "slot": "midday", "notes": "Anti-inflammatory + mood", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Magnesium Glycinate", "dose": "400mg", "timing": "evening", "slot": "evening", "notes": "Relaxation + sleep quality → mood", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Rhodiola Rosea", "dose": "200mg", "timing": "morning", "slot": "morning", "notes": "Mental fatigue resistance", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Curcumin (Longvida)", "dose": "400mg", "timing": "with food", "slot": "midday", "notes": "Neuroinflammation reduction", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" }
+        {
+          "name": "Ashwagandha (KSM-66)",
+          "dose": "600mg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Cortisol reduction. Anxiety and stress resilience.",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Ashwagandha+KSM-66",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Omega-3 (high EPA)",
+          "dose": "2g",
+          "timing": "with lunch",
+          "slot": "midday",
+          "notes": "Anti-inflammatory + mood",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Omega-3+high+EPA",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Magnesium Glycinate",
+          "dose": "400mg",
+          "timing": "evening",
+          "slot": "evening",
+          "notes": "Relaxation + sleep quality \u2192 mood",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Magnesium+Glycinate",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Rhodiola Rosea",
+          "dose": "200mg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Mental fatigue resistance",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Rhodiola+Rosea",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Curcumin (Longvida)",
+          "dose": "400mg",
+          "timing": "with food",
+          "slot": "midday",
+          "notes": "Neuroinflammation reduction",
+          "vendorPlaceholder": "https://nootropicsdepot.com/longvida-curcumin-capsules/",
+          "vendorName": "Nootropics Depot"
+        }
       ],
       "cycling": "Ashwagandha: 8 weeks on / 2 off. Rhodiola: 5/2. Others continuous.",
       "warnings": "Ashwagandha may interact with thyroid meds. Consult a doctor if on medication."
@@ -180,15 +606,71 @@
       "budget": "premium",
       "name": "Neurochemistry Optimizer",
       "description": "Advanced mood stack covering serotonin, dopamine, GABA, and neuroplasticity pathways.",
-      "monthlyEstimate": "€65–90",
+      "monthlyEstimate": "\u20ac65\u201390",
       "compounds": [
-        { "name": "Ashwagandha (KSM-66)", "dose": "600mg", "timing": "morning", "slot": "morning", "notes": "HPA axis regulation", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Lion's Mane", "dose": "1000mg", "timing": "morning", "slot": "morning", "notes": "BDNF + neuroplasticity for mood resilience", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Omega-3 (EPA dominant)", "dose": "3g", "timing": "with meals", "slot": "midday", "notes": "High-dose EPA for mood regulation", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Magnesium L-Threonate", "dose": "2g", "timing": "evening", "slot": "evening", "notes": "Brain-specific magnesium", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Saffron Extract", "dose": "30mg", "timing": "morning", "slot": "morning", "notes": "Research shows comparable to low-dose SSRIs for mild mood support", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "L-Tyrosine", "dose": "500mg", "timing": "morning, empty stomach", "slot": "morning", "notes": "Dopamine precursor. Good for motivation/drive.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Curcumin", "dose": "500mg", "timing": "with food", "slot": "midday", "notes": "Neuroinflammation", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" }
+        {
+          "name": "Ashwagandha (KSM-66)",
+          "dose": "600mg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "HPA axis regulation",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Ashwagandha+KSM-66",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Lion's Mane",
+          "dose": "1000mg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "BDNF + neuroplasticity for mood resilience",
+          "vendorPlaceholder": "https://nootropicsdepot.com/lions-mane-mushroom-capsules/",
+          "vendorName": "Nootropics Depot"
+        },
+        {
+          "name": "Omega-3 (EPA dominant)",
+          "dose": "3g",
+          "timing": "with meals",
+          "slot": "midday",
+          "notes": "High-dose EPA for mood regulation",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Omega-3+EPA+dominant",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Magnesium L-Threonate",
+          "dose": "2g",
+          "timing": "evening",
+          "slot": "evening",
+          "notes": "Brain-specific magnesium",
+          "vendorPlaceholder": "https://nootropicsdepot.com/magtein-magnesium-l-threonate-capsules/",
+          "vendorName": "Nootropics Depot"
+        },
+        {
+          "name": "Saffron Extract",
+          "dose": "30mg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Research shows comparable to low-dose SSRIs for mild mood support",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Saffron+Extract",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "L-Tyrosine",
+          "dose": "500mg",
+          "timing": "morning, empty stomach",
+          "slot": "morning",
+          "notes": "Dopamine precursor. Good for motivation/drive.",
+          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=L-Tyrosine",
+          "vendorName": "Bulk"
+        },
+        {
+          "name": "Curcumin",
+          "dose": "500mg",
+          "timing": "with food",
+          "slot": "midday",
+          "notes": "Neuroinflammation",
+          "vendorPlaceholder": "https://nootropicsdepot.com/longvida-curcumin-capsules/",
+          "vendorName": "Nootropics Depot"
+        }
       ],
       "cycling": "Ashwagandha: 8/2. Saffron: continuous (well-tolerated). L-Tyrosine: as needed, not daily.",
       "warnings": "Do NOT combine saffron or L-Tyrosine with SSRIs/MAOIs without medical supervision. Serotonin syndrome risk."
@@ -198,29 +680,109 @@
       "budget": "budget",
       "name": "Longevity Basics",
       "description": "The non-negotiable foundation for healthspan. Covers the biggest deficiencies and lowest-hanging fruit.",
-      "monthlyEstimate": "€15–25",
+      "monthlyEstimate": "\u20ac15\u201325",
       "compounds": [
-        { "name": "Vitamin D3 + K2", "dose": "4000 IU + 100mcg", "timing": "morning", "slot": "morning", "notes": "Bone, immune, hormonal foundation", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Omega-3", "dose": "2g EPA+DHA", "timing": "with meal", "slot": "midday", "notes": "Cardiovascular + brain longevity", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Magnesium Glycinate", "dose": "400mg", "timing": "evening", "slot": "evening", "notes": "300+ enzymatic reactions. Most people deficient.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Creatine", "dose": "5g", "timing": "daily", "slot": "morning", "notes": "Neuroprotective + muscle preservation as you age", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" }
+        {
+          "name": "Vitamin D3 + K2",
+          "dose": "4000 IU + 100mcg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Bone, immune, hormonal foundation",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Vitamin+D3+K2",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Omega-3",
+          "dose": "2g EPA+DHA",
+          "timing": "with meal",
+          "slot": "midday",
+          "notes": "Cardiovascular + brain longevity",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Omega-3",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Magnesium Glycinate",
+          "dose": "400mg",
+          "timing": "evening",
+          "slot": "evening",
+          "notes": "300+ enzymatic reactions. Most people deficient.",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Magnesium+Glycinate",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Creatine",
+          "dose": "5g",
+          "timing": "daily",
+          "slot": "morning",
+          "notes": "Neuroprotective + muscle preservation as you age",
+          "vendorPlaceholder": "https://www.myprotein.com/sports-nutrition/creatine-monohydrate-powder/10852411.html",
+          "vendorName": "Myprotein"
+        }
       ],
       "cycling": "No cycling needed for any.",
-      "warnings": "Get annual bloodwork. This stack addresses the most common deficiencies in European men 20–35."
+      "warnings": "Get annual bloodwork. This stack addresses the most common deficiencies in European men 20\u201335."
     },
     {
       "goal": "longevity",
       "budget": "mid",
       "name": "Healthspan Protocol",
       "description": "Active longevity stack. Anti-inflammatory, antioxidant, and cellular health optimization.",
-      "monthlyEstimate": "€45–65",
+      "monthlyEstimate": "\u20ac45\u201365",
       "compounds": [
-        { "name": "Vitamin D3 + K2", "dose": "5000 IU + 200mcg", "timing": "morning", "slot": "morning", "notes": "Higher dose for optimization", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Omega-3", "dose": "3g EPA+DHA", "timing": "with meals", "slot": "midday", "notes": "Therapeutic dose", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "CoQ10 (Ubiquinol)", "dose": "200mg", "timing": "morning", "slot": "morning", "notes": "Mitochondrial protection", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Curcumin", "dose": "500mg", "timing": "with food", "slot": "midday", "notes": "Systemic inflammation reduction", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Creatine", "dose": "5g", "timing": "daily", "slot": "morning", "notes": "Neuroprotection + sarcopenia prevention", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Magnesium Glycinate", "dose": "400mg", "timing": "evening", "slot": "evening", "notes": "Foundation", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" }
+        {
+          "name": "Vitamin D3 + K2",
+          "dose": "5000 IU + 200mcg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Higher dose for optimization",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Vitamin+D3+K2",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Omega-3",
+          "dose": "3g EPA+DHA",
+          "timing": "with meals",
+          "slot": "midday",
+          "notes": "Therapeutic dose",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Omega-3",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "CoQ10 (Ubiquinol)",
+          "dose": "200mg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Mitochondrial protection",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=CoQ10+Ubiquinol",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Curcumin",
+          "dose": "500mg",
+          "timing": "with food",
+          "slot": "midday",
+          "notes": "Systemic inflammation reduction",
+          "vendorPlaceholder": "https://nootropicsdepot.com/longvida-curcumin-capsules/",
+          "vendorName": "Nootropics Depot"
+        },
+        {
+          "name": "Creatine",
+          "dose": "5g",
+          "timing": "daily",
+          "slot": "morning",
+          "notes": "Neuroprotection + sarcopenia prevention",
+          "vendorPlaceholder": "https://www.myprotein.com/sports-nutrition/creatine-monohydrate-powder/10852411.html",
+          "vendorName": "Myprotein"
+        },
+        {
+          "name": "Magnesium Glycinate",
+          "dose": "400mg",
+          "timing": "evening",
+          "slot": "evening",
+          "notes": "Foundation",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Magnesium+Glycinate",
+          "vendorName": "Holland & Barrett"
+        }
       ],
       "cycling": "All continuous.",
       "warnings": "Get quarterly bloodwork including inflammatory markers (hs-CRP, homocysteine)."
@@ -230,20 +792,112 @@
       "budget": "premium",
       "name": "Age Deceleration Protocol",
       "description": "Cutting-edge longevity stack. NAD+ support, senolytic-adjacent compounds, full mitochondrial optimization.",
-      "monthlyEstimate": "€100–150",
+      "monthlyEstimate": "\u20ac100\u2013150",
       "compounds": [
-        { "name": "NMN", "dose": "500mg", "timing": "morning, sublingual", "slot": "morning", "notes": "NAD+ precursor. Core longevity compound.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Resveratrol (trans)", "dose": "500mg", "timing": "morning with fat", "slot": "morning", "notes": "Sirtuin activator. Synergistic with NMN.", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "CoQ10 (Ubiquinol)", "dose": "200mg", "timing": "morning", "slot": "morning", "notes": "Mitochondrial electron transport", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Omega-3", "dose": "3g", "timing": "with meals", "slot": "midday", "notes": "Therapeutic anti-inflammatory dose", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Curcumin", "dose": "500mg", "timing": "with food", "slot": "midday", "notes": "Inflammation + amyloid clearance", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Vitamin D3 + K2", "dose": "5000 IU + 200mcg", "timing": "morning", "slot": "morning", "notes": "Optimize 25(OH)D to 60–80 ng/mL", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Magnesium L-Threonate", "dose": "2g", "timing": "evening", "slot": "evening", "notes": "Brain-penetrating magnesium", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" },
-        { "name": "Creatine", "dose": "5g", "timing": "daily", "slot": "morning", "notes": "Neuroprotection", "vendorPlaceholder": "PLACEHOLDER_VENDOR_URL" }
+        {
+          "name": "NMN",
+          "dose": "500mg",
+          "timing": "morning, sublingual",
+          "slot": "morning",
+          "notes": "NAD+ precursor. Core longevity compound.",
+          "vendorPlaceholder": "https://www.prohealth.com/collections/nmn-supplements",
+          "vendorName": "ProHealth"
+        },
+        {
+          "name": "Resveratrol (trans)",
+          "dose": "500mg",
+          "timing": "morning with fat",
+          "slot": "morning",
+          "notes": "Sirtuin activator. Synergistic with NMN.",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Resveratrol+trans",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "CoQ10 (Ubiquinol)",
+          "dose": "200mg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Mitochondrial electron transport",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=CoQ10+Ubiquinol",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Omega-3",
+          "dose": "3g",
+          "timing": "with meals",
+          "slot": "midday",
+          "notes": "Therapeutic anti-inflammatory dose",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Omega-3",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Curcumin",
+          "dose": "500mg",
+          "timing": "with food",
+          "slot": "midday",
+          "notes": "Inflammation + amyloid clearance",
+          "vendorPlaceholder": "https://nootropicsdepot.com/longvida-curcumin-capsules/",
+          "vendorName": "Nootropics Depot"
+        },
+        {
+          "name": "Vitamin D3 + K2",
+          "dose": "5000 IU + 200mcg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Optimize 25(OH)D to 60\u201380 ng/mL",
+          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Vitamin+D3+K2",
+          "vendorName": "Holland & Barrett"
+        },
+        {
+          "name": "Magnesium L-Threonate",
+          "dose": "2g",
+          "timing": "evening",
+          "slot": "evening",
+          "notes": "Brain-penetrating magnesium",
+          "vendorPlaceholder": "https://nootropicsdepot.com/magtein-magnesium-l-threonate-capsules/",
+          "vendorName": "Nootropics Depot"
+        },
+        {
+          "name": "Creatine",
+          "dose": "5g",
+          "timing": "daily",
+          "slot": "morning",
+          "notes": "Neuroprotection",
+          "vendorPlaceholder": "https://www.myprotein.com/sports-nutrition/creatine-monohydrate-powder/10852411.html",
+          "vendorName": "Myprotein"
+        }
       ],
       "cycling": "NMN + Resveratrol: continuous (current research). Others continuous.",
       "warnings": "NMN novel food status in EU is evolving. Get comprehensive bloodwork every 3 months. Consider biological age testing (TruAge, GlycanAge)."
     }
   ],
-  "countries": ["Austria","Belgium","Bulgaria","Croatia","Czech Republic","Denmark","Estonia","Finland","France","Germany","Greece","Hungary","Ireland","Italy","Latvia","Lithuania","Netherlands","Norway","Poland","Portugal","Romania","Slovakia","Slovenia","Spain","Sweden","Switzerland","United Kingdom"]
+  "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "Switzerland",
+    "United Kingdom"
+  ]
 }

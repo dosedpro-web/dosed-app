@@ -3103,6 +3103,72 @@ async function loadStacks() {
   }
 }
 
+// ═══ COUNTRY-AWARE VENDOR ROUTING ═══════════════════════════════
+// Maps compounds to the best vendor based on user's selected country.
+// Priority: regional EU stores > pan-EU stores > specialty stores.
+function getVendorForCountry(compoundName, country) {
+  const name = compoundName.toLowerCase();
+
+  // Country -> region mapping
+  const UK_IE = ['United Kingdom','Ireland'];
+  const DACH = ['Germany','Austria','Switzerland'];
+  const NORDICS = ['Sweden','Norway','Denmark','Finland','Estonia','Latvia','Lithuania'];
+  const BENELUX = ['Netherlands','Belgium'];
+  const EASTERN = ['Poland','Czech Republic','Slovakia','Hungary','Romania','Bulgaria','Croatia','Slovenia'];
+  const SOUTHERN = ['Spain','Portugal','Italy','France','Greece'];
+
+  // Determine user's region
+  let region = 'eu';
+  if (UK_IE.includes(country)) region = 'uk';
+  else if (DACH.includes(country)) region = 'dach';
+  else if (NORDICS.includes(country)) region = 'nordic';
+  else if (BENELUX.includes(country)) region = 'benelux';
+  else if (EASTERN.includes(country)) region = 'eastern';
+  else if (SOUTHERN.includes(country)) region = 'southern';
+
+  // Specialty compounds with verified direct product URLs (work globally)
+  const specialty = {
+    'apigenin': { name: 'Nootropics Depot', url: 'https://nootropicsdepot.com/apigenin-capsules/' },
+    "lion's mane extract": { name: 'Nootropics Depot', url: 'https://nootropicsdepot.com/lions-mane-mushroom-capsules/' },
+    "lion's mane (dual extract)": { name: 'Nootropics Depot', url: 'https://nootropicsdepot.com/lions-mane-mushroom-capsules/' },
+    "lion's mane": { name: 'Nootropics Depot', url: 'https://nootropicsdepot.com/lions-mane-mushroom-capsules/' },
+    'curcumin (longvida)': { name: 'Nootropics Depot', url: 'https://nootropicsdepot.com/longvida-curcumin-capsules/' },
+    'curcumin': { name: 'Nootropics Depot', url: 'https://nootropicsdepot.com/longvida-curcumin-capsules/' },
+    'magnesium l-threonate': { name: 'Nootropics Depot', url: 'https://nootropicsdepot.com/magtein-magnesium-l-threonate-capsules/' },
+    'nmn': { name: 'ProHealth', url: 'https://www.prohealth.com/collections/nmn-supplements' },
+  };
+  if (specialty[name]) return specialty[name];
+
+  // Regional vendor routing
+  // Each region gets vendors that ship there with best pricing/availability
+  const enc = (q) => encodeURIComponent(compoundName.replace(/[()]/g,'').trim());
+
+  const vendors = {
+    // UK & Ireland: Holland & Barrett (high street + online, free UK delivery)
+    uk: { name: 'Holland & Barrett', search: (q) => `https://www.hollandandbarrett.com/search/?query=${enc(q)}` },
+    // DACH: Sunday Natural (German, ships DACH, premium quality)
+    dach: { name: 'Sunday Natural', search: (q) => `https://www.sunday.de/en/catalogsearch/result/?q=${enc(q)}` },
+    // Nordics: Bulk (ships EU-wide, competitive pricing)
+    nordic: { name: 'Bulk', search: (q) => `https://www.bulk.com/uk/search?q=${enc(q)}` },
+    // Benelux: Holland & Barrett (stores in NL + BE)
+    benelux: { name: 'Holland & Barrett', search: (q) => `https://www.hollandandbarrett.nl/search/?query=${enc(q)}` },
+    // Eastern EU: Myprotein (ships EU-wide, localized stores, good prices)
+    eastern: { name: 'Myprotein', search: (q) => `https://www.myprotein.com/search?query=${enc(q)}` },
+    // Southern EU: Myprotein (ships to ES/PT/IT/FR/GR)
+    southern: { name: 'Myprotein', search: (q) => `https://www.myprotein.com/search?query=${enc(q)}` },
+    // Fallback: Bulk (pan-EU shipping)
+    eu: { name: 'Bulk', search: (q) => `https://www.bulk.com/uk/search?q=${enc(q)}` },
+  };
+
+  // Special override: Creatine always goes to Myprotein (best price EU-wide)
+  if (name === 'creatine' || name === 'creatine monohydrate') {
+    return { name: 'Myprotein', url: 'https://www.myprotein.com/sports-nutrition/creatine-monohydrate-powder/10852411.html' };
+  }
+
+  const v = vendors[region] || vendors.eu;
+  return { name: v.name, url: v.search(compoundName) };
+}
+
 function buildStack() {
   const goal    = document.getElementById('stackGoal').value;
   const budget  = document.getElementById('stackBudget').value;
@@ -3150,17 +3216,19 @@ function buildStack() {
   // Warning
   document.getElementById('stackWarning').innerHTML = `<strong>⚠ Note:</strong> ${stack.warnings}`;
 
-  // Compounds table
+  // Compounds table — vendor links matched to selected country
   const tbody = document.getElementById('stackTableBody');
-  tbody.innerHTML = stack.compounds.map(c => `
+  tbody.innerHTML = stack.compounds.map(c => {
+    const v = getVendorForCountry(c.name, country);
+    return `
     <tr>
       <td style="font-weight:600">${c.name}</td>
       <td style="color:var(--primary);font-weight:600">${c.dose}</td>
       <td style="color:var(--muted)">${c.timing}</td>
       <td style="font-size:13px;color:var(--muted)">${c.notes}</td>
-      <td><a href="${c.vendorPlaceholder}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="font-size:11px;padding:4px 10px">Source ↗</a></td>
-    </tr>
-  `).join('');
+      <td><a href="${v.url}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="font-size:11px;padding:4px 10px">${v.name} ↗</a></td>
+    </tr>`;
+  }).join('');
 
   // Timeline
   const slots = ['morning','midday','evening','pre-bed'];
