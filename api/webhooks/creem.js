@@ -14,11 +14,11 @@
 
 const crypto = require('crypto');
 
-// Product ID → tier mapping
+// Product ID → tier mapping (LIVE)
 const PRODUCT_TIER_MAP = {
-  'prod_R20uJwPWRj8NwB7JLIlhf': 'core',
-  'prod_3TbzUQ6I5hb3mbnUQmxihQ': 'pro',
-  'prod_1rkULufXlKdvvTxQYz1qJR': 'subscription',
+  'prod_5OqJEkjri4BgN4Xjl897gj': 'core',
+  'prod_4kBGNiZbjnwfWPhBqpVvNt': 'pro',
+  'prod_79rOOwcZkwiCx3dlEhilXV': 'subscription',
 };
 
 // Disable Vercel's default body parsing so we can read raw body for HMAC
