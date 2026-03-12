@@ -1529,6 +1529,58 @@
 </head>
 <body>
 
+<!-- ═══ AGE VERIFICATION GATE ═══════════════════════════════════ -->
+<div id="ageGate" style="position:fixed;inset:0;z-index:99999;background:#0C0C0F;display:flex;align-items:center;justify-content:center;padding:24px">
+  <div style="max-width:480px;width:100%;text-align:center">
+    <svg width="56" height="56" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED" style="margin-bottom:24px">
+      <defs><linearGradient id="dGate" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#C1FF33"/><stop offset="50%" stop-color="#AAFF00"/><stop offset="100%" stop-color="#7FBF00"/></linearGradient></defs><rect width="400" height="400" rx="72" fill="#0A0A0D"/><path d="M106 76 L186 76 C252 76 306 126 306 190 L306 192 L106 192 Z" fill="url(#dGate)"/><path d="M162 132 L186 132 C222 132 252 158 252 190 L252 192 L162 192 Z" fill="#0A0A0D"/><path d="M106 208 L306 208 L306 210 C306 274 252 324 186 324 L106 324 Z" fill="url(#dGate)"/><path d="M162 208 L252 208 L252 210 C252 242 222 268 186 268 L162 268 Z" fill="#0A0A0D"/><path d="M68 200 L148 200 L176 168 L192 232 L206 180 L216 218 L226 196 L240 200 L340 200" stroke="#AAFF00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+    <h2 style="font-family:'Space Grotesk',sans-serif;color:#EEEEF0;font-size:24px;font-weight:700;margin:0 0 8px">Age Verification Required</h2>
+    <p style="color:#8A8A96;font-size:14px;line-height:1.6;margin:0 0 28px;font-family:'Inter',sans-serif">This website contains information about supplements, nootropics, and peptides intended for adults only. You must be at least 18 years old to access this content.</p>
+    <div style="text-align:left;margin-bottom:20px">
+      <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:14px 16px;border:1px solid rgba(255,255,255,0.08);border-radius:10px;background:#141418;transition:border-color 0.2s" id="ageCheckLabel">
+        <input type="checkbox" id="ageCheck" style="accent-color:#AAFF00;width:18px;height:18px;margin-top:2px;flex-shrink:0;cursor:pointer" onchange="updateAgeGateBtn();document.getElementById('ageCheckLabel').style.borderColor=this.checked?'#AAFF00':'rgba(255,255,255,0.08)'">
+        <span style="color:#EEEEF0;font-size:13px;line-height:1.5;font-family:'Inter',sans-serif">I confirm that I am at least <strong>18 years of age</strong> and I understand that the content on this website is for <strong>educational and informational purposes only</strong> and does not constitute medical advice.</span>
+      </label>
+    </div>
+    <div style="text-align:left;margin-bottom:24px">
+      <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:14px 16px;border:1px solid rgba(255,255,255,0.08);border-radius:10px;background:#141418;transition:border-color 0.2s" id="termsCheckLabel">
+        <input type="checkbox" id="termsCheck" style="accent-color:#AAFF00;width:18px;height:18px;margin-top:2px;flex-shrink:0;cursor:pointer" onchange="updateAgeGateBtn();document.getElementById('termsCheckLabel').style.borderColor=this.checked?'#AAFF00':'rgba(255,255,255,0.08)'">
+        <span style="color:#EEEEF0;font-size:13px;line-height:1.5;font-family:'Inter',sans-serif">I agree to the <a href='#' onclick='event.preventDefault();dismissAgeGate();navigate("terms")' style='color:#AAFF00;text-decoration:none'>Terms of Service</a> and <a href='#' onclick='event.preventDefault();dismissAgeGate();navigate("privacy")' style='color:#AAFF00;text-decoration:none'>Privacy Policy</a>.</span>
+      </label>
+    </div>
+    <button id="ageEnterBtn" disabled onclick="dismissAgeGate()" style="width:100%;padding:14px 24px;background:#AAFF00;color:#0C0C0F;border:none;border-radius:10px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all 0.2s;opacity:0.4" onmouseenter="if(!this.disabled)this.style.background='#C1FF33'" onmouseleave="this.style.background='#AAFF00'">Enter DOSED</button>
+    <p style="color:#55555F;font-size:11px;margin-top:16px;line-height:1.5;font-family:'Inter',sans-serif">By entering, you acknowledge that DOSED provides educational content only and does not sell supplements or provide medical advice. Always consult a healthcare professional before starting any supplement protocol.</p>
+  </div>
+</div>
+<style>
+  #ageGate { animation: ageFadeIn 0.4s ease }
+  @keyframes ageFadeIn { from { opacity: 0 } to { opacity: 1 } }
+  #ageEnterBtn:not(:disabled) { opacity: 1 !important; }
+  #ageEnterBtn:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 0 20px rgba(170,255,0,0.3); }
+  #ageEnterBtn:disabled { cursor: not-allowed; }
+  body.age-verified #ageGate { display: none !important; }
+</style>
+<script>
+function updateAgeGateBtn() {
+  const both = document.getElementById('ageCheck').checked && document.getElementById('termsCheck').checked;
+  document.getElementById('ageEnterBtn').disabled = !both;
+}
+function dismissAgeGate() {
+  const gate = document.getElementById('ageGate');
+  gate.style.transition = 'opacity 0.3s ease';
+  gate.style.opacity = '0';
+  setTimeout(() => { gate.style.display = 'none'; }, 300);
+  document.body.classList.add('age-verified');
+  try { sessionStorage.setItem('dosed_age_verified', '1'); } catch(e) {}
+}
+// Check if already verified this session
+if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('dosed_age_verified') === '1') {
+  document.getElementById('ageGate').style.display = 'none';
+  document.body.classList.add('age-verified');
+}
+</script>
+
 <!-- ═══ NAVIGATION ══════════════════════════════════════════════ -->
 <nav id="nav">
   <a class="nav-logo" href="#home" onclick="navigate('home')">
@@ -3106,7 +3158,7 @@ function buildStack() {
       <td style="color:var(--primary);font-weight:600">${c.dose}</td>
       <td style="color:var(--muted)">${c.timing}</td>
       <td style="font-size:13px;color:var(--muted)">${c.notes}</td>
-      <td><a href="${c.vendorPlaceholder}" class="btn btn-secondary btn-sm" style="font-size:11px;padding:4px 10px">Source ↗</a></td>
+      <td><a href="${c.vendorPlaceholder}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="font-size:11px;padding:4px 10px">Source ↗</a></td>
     </tr>
   `).join('');
 
