@@ -15,18 +15,18 @@
     {
       "goal": "focus",
       "budget": "budget",
-      "name": "Sharp Mind \u2014 Starter",
+      "name": "Sharp Mind — Starter",
       "description": "Clean cognitive boost on a tight budget. Caffeine + L-Theanine is the most evidence-backed nootropic combo in existence.",
-      "monthlyEstimate": "\u20ac12\u201318",
+      "monthlyEstimate": "€12–18",
       "compounds": [
         {
           "name": "Caffeine",
           "dose": "100mg",
           "timing": "morning",
           "slot": "morning",
-          "notes": "From coffee or caps \u2014 keep under 200mg before noon",
-          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Caffeine",
-          "vendorName": "Bulk"
+          "notes": "From coffee or caps — keep under 200mg before noon",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Caffeine",
+          "vendorName": "iHerb"
         },
         {
           "name": "L-Theanine",
@@ -34,8 +34,8 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Smooths caffeine jitters, promotes alpha waves",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=L-Theanine",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=L-Theanine",
+          "vendorName": "iHerb"
         },
         {
           "name": "Creatine Monohydrate",
@@ -55,7 +55,7 @@
       "budget": "mid",
       "name": "Deep Work Protocol",
       "description": "Serious focus stack for knowledge workers. Lion's Mane for neurogenesis, Alpha-GPC for acetylcholine, Rhodiola for mental endurance.",
-      "monthlyEstimate": "\u20ac35\u201350",
+      "monthlyEstimate": "€35–50",
       "compounds": [
         {
           "name": "Lion's Mane Extract",
@@ -72,8 +72,8 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Acetylcholine precursor. Check legality in IT/FR (prescription there)",
-          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Alpha-GPC",
-          "vendorName": "Bulk"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Alpha-GPC",
+          "vendorName": "iHerb"
         },
         {
           "name": "Rhodiola Rosea",
@@ -81,8 +81,8 @@
           "timing": "morning, empty stomach",
           "slot": "morning",
           "notes": "Anti-fatigue adaptogen. Take before demanding work.",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Rhodiola+Rosea",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Rhodiola+Rosea",
+          "vendorName": "iHerb"
         },
         {
           "name": "L-Theanine",
@@ -90,8 +90,8 @@
           "timing": "with caffeine",
           "slot": "morning",
           "notes": "Pair with your morning coffee",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=L-Theanine",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=L-Theanine",
+          "vendorName": "iHerb"
         },
         {
           "name": "Creatine",
@@ -110,8 +110,8 @@
       "goal": "focus",
       "budget": "premium",
       "name": "Limitless Stack",
-      "description": "Maximum cognitive performance stack. Every angle covered \u2014 acetylcholine, dopamine, neuroplasticity, brain energy.",
-      "monthlyEstimate": "\u20ac70\u2013100",
+      "description": "Maximum cognitive performance stack. Every angle covered — acetylcholine, dopamine, neuroplasticity, brain energy.",
+      "monthlyEstimate": "€70–100",
       "compounds": [
         {
           "name": "Lion's Mane (dual extract)",
@@ -128,17 +128,17 @@
           "timing": "morning + midday",
           "slot": "morning",
           "notes": "Higher dose for serious acetylcholine support",
-          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Alpha-GPC",
-          "vendorName": "Bulk"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Alpha-GPC",
+          "vendorName": "iHerb"
         },
         {
           "name": "Bacopa Monnieri",
           "dose": "300mg (50% bacosides)",
           "timing": "evening with food",
           "slot": "evening",
-          "notes": "Memory consolidation. Takes 8\u201312 weeks. Can cause drowsiness.",
-          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Bacopa+Monnieri",
-          "vendorName": "Bulk"
+          "notes": "Memory consolidation. Takes 8–12 weeks. Can cause drowsiness.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Bacopa+Monnieri",
+          "vendorName": "iHerb"
         },
         {
           "name": "Rhodiola Rosea",
@@ -146,8 +146,8 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Mental stamina for long focus sessions",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Rhodiola+Rosea",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Rhodiola+Rosea",
+          "vendorName": "iHerb"
         },
         {
           "name": "Phosphatidylserine",
@@ -155,8 +155,8 @@
           "timing": "evening",
           "slot": "evening",
           "notes": "Cortisol blunting + memory support",
-          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Phosphatidylserine",
-          "vendorName": "Bulk"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Phosphatidylserine",
+          "vendorName": "iHerb"
         },
         {
           "name": "Creatine",
@@ -173,8 +173,8 @@
           "timing": "with meal",
           "slot": "midday",
           "notes": "Structural brain support + anti-inflammatory",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Omega-3+high+EPA",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Omega-3+high+EPA",
+          "vendorName": "iHerb"
         }
       ],
       "cycling": "Rhodiola: 5/2 cycle. Bacopa: 3 months on / 1 month off. Others continuous.",
@@ -185,7 +185,7 @@
       "budget": "budget",
       "name": "Sleep Foundation",
       "description": "The basics done right. Magnesium + L-Theanine covers 80% of sleep optimization for most people.",
-      "monthlyEstimate": "\u20ac10\u201316",
+      "monthlyEstimate": "€10–16",
       "compounds": [
         {
           "name": "Magnesium Glycinate",
@@ -193,8 +193,8 @@
           "timing": "60 min before bed",
           "slot": "pre-bed",
           "notes": "Glycinate form for bioavailability + calming effect",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Magnesium+Glycinate",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Magnesium+Glycinate",
+          "vendorName": "iHerb"
         },
         {
           "name": "L-Theanine",
@@ -202,8 +202,8 @@
           "timing": "30 min before bed",
           "slot": "pre-bed",
           "notes": "Alpha wave promotion for calm transition to sleep",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=L-Theanine",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=L-Theanine",
+          "vendorName": "iHerb"
         }
       ],
       "cycling": "No cycling needed.",
@@ -214,7 +214,7 @@
       "budget": "mid",
       "name": "Deep Sleep Protocol",
       "description": "Full sleep architecture optimization. Covers onset, depth, and recovery.",
-      "monthlyEstimate": "\u20ac25\u201338",
+      "monthlyEstimate": "€25–38",
       "compounds": [
         {
           "name": "Magnesium Glycinate",
@@ -222,8 +222,8 @@
           "timing": "60 min before bed",
           "slot": "pre-bed",
           "notes": "Foundation mineral for sleep",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Magnesium+Glycinate",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Magnesium+Glycinate",
+          "vendorName": "iHerb"
         },
         {
           "name": "L-Theanine",
@@ -231,8 +231,8 @@
           "timing": "30 min before bed",
           "slot": "pre-bed",
           "notes": "Calming without sedation",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=L-Theanine",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=L-Theanine",
+          "vendorName": "iHerb"
         },
         {
           "name": "Apigenin",
@@ -249,8 +249,8 @@
           "timing": "before bed",
           "slot": "pre-bed",
           "notes": "Lowers core body temp. Improves sleep quality scores.",
-          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Glycine",
-          "vendorName": "Bulk"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Glycine",
+          "vendorName": "iHerb"
         },
         {
           "name": "Tart Cherry Extract",
@@ -258,19 +258,19 @@
           "timing": "with dinner",
           "slot": "evening",
           "notes": "Natural melatonin precursor. Legal everywhere in EU.",
-          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Tart+Cherry+Extract",
-          "vendorName": "Bulk"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Tart+Cherry+Extract",
+          "vendorName": "iHerb"
         }
       ],
       "cycling": "No cycling needed for any of these.",
-      "warnings": "Last meal 3+ hours before bed. Room temp 16\u201318\u00b0C. Blackout curtains mandatory."
+      "warnings": "Last meal 3+ hours before bed. Room temp 16–18°C. Blackout curtains mandatory."
     },
     {
       "goal": "sleep",
       "budget": "premium",
       "name": "Sleep Architecture Master",
       "description": "Complete sleep optimization with HRV tracking and advanced supplementation.",
-      "monthlyEstimate": "\u20ac45\u201365",
+      "monthlyEstimate": "€45–65",
       "compounds": [
         {
           "name": "Magnesium L-Threonate",
@@ -287,8 +287,8 @@
           "timing": "pre-bed",
           "slot": "pre-bed",
           "notes": "Higher dose for deep relaxation",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=L-Theanine",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=L-Theanine",
+          "vendorName": "iHerb"
         },
         {
           "name": "Apigenin",
@@ -305,8 +305,8 @@
           "timing": "pre-bed",
           "slot": "pre-bed",
           "notes": "Core temperature regulation",
-          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Glycine",
-          "vendorName": "Bulk"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Glycine",
+          "vendorName": "iHerb"
         },
         {
           "name": "Taurine",
@@ -314,8 +314,8 @@
           "timing": "pre-bed",
           "slot": "pre-bed",
           "notes": "GABA receptor agonist. Calming.",
-          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Taurine",
-          "vendorName": "Bulk"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Taurine",
+          "vendorName": "iHerb"
         },
         {
           "name": "Ashwagandha (KSM-66)",
@@ -323,8 +323,8 @@
           "timing": "evening",
           "slot": "evening",
           "notes": "Cortisol reduction for better sleep onset",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Ashwagandha+KSM-66",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Ashwagandha+KSM-66",
+          "vendorName": "iHerb"
         },
         {
           "name": "Tart Cherry Extract",
@@ -332,8 +332,8 @@
           "timing": "dinner",
           "slot": "evening",
           "notes": "Melatonin precursor",
-          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=Tart+Cherry+Extract",
-          "vendorName": "Bulk"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Tart+Cherry+Extract",
+          "vendorName": "iHerb"
         }
       ],
       "cycling": "Ashwagandha: 8 weeks on / 2 weeks off. Others continuous.",
@@ -344,7 +344,7 @@
       "budget": "budget",
       "name": "Clean Energy Base",
       "description": "Sustained energy without crashes. The foundation everyone should be on.",
-      "monthlyEstimate": "\u20ac12\u201320",
+      "monthlyEstimate": "€12–20",
       "compounds": [
         {
           "name": "Creatine Monohydrate",
@@ -361,8 +361,8 @@
           "timing": "morning with fat",
           "slot": "morning",
           "notes": "Most Europeans are deficient. Critical for energy.",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Vitamin+D3",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3",
+          "vendorName": "iHerb"
         },
         {
           "name": "B-Complex",
@@ -370,8 +370,8 @@
           "timing": "morning with food",
           "slot": "morning",
           "notes": "Energy metabolism cofactors",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=B-Complex",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=B-Complex",
+          "vendorName": "iHerb"
         }
       ],
       "cycling": "No cycling needed.",
@@ -382,7 +382,7 @@
       "budget": "mid",
       "name": "Mitochondria Boost",
       "description": "Cellular energy production optimized. CoQ10 + D3 + adaptogens for all-day sustained power.",
-      "monthlyEstimate": "\u20ac40\u201355",
+      "monthlyEstimate": "€40–55",
       "compounds": [
         {
           "name": "CoQ10 (Ubiquinol)",
@@ -390,8 +390,8 @@
           "timing": "morning with fat",
           "slot": "morning",
           "notes": "Mitochondrial electron transport chain support",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=CoQ10+Ubiquinol",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=CoQ10+Ubiquinol",
+          "vendorName": "iHerb"
         },
         {
           "name": "Creatine",
@@ -408,8 +408,8 @@
           "timing": "morning, empty stomach",
           "slot": "morning",
           "notes": "Anti-fatigue. Acute energy within 30 min.",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Rhodiola+Rosea",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Rhodiola+Rosea",
+          "vendorName": "iHerb"
         },
         {
           "name": "Vitamin D3 + K2",
@@ -417,8 +417,8 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Always pair D3 with K2 for calcium routing",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Vitamin+D3+K2",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3+++K2",
+          "vendorName": "iHerb"
         },
         {
           "name": "Iron (if deficient)",
@@ -426,8 +426,8 @@
           "timing": "morning, empty stomach",
           "slot": "morning",
           "notes": "Test ferritin first. Only supplement if below 50 ng/mL.",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Iron+if+deficient",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Iron+if+deficient",
+          "vendorName": "iHerb"
         }
       ],
       "cycling": "Rhodiola: 5/2 cycle. Others continuous.",
@@ -438,7 +438,7 @@
       "budget": "premium",
       "name": "Full Cellular Recharge",
       "description": "Maximum mitochondrial output + hormonal optimization + adaptogen stack.",
-      "monthlyEstimate": "\u20ac80\u2013120",
+      "monthlyEstimate": "€80–120",
       "compounds": [
         {
           "name": "NMN",
@@ -455,8 +455,8 @@
           "timing": "with breakfast",
           "slot": "morning",
           "notes": "Mitochondrial support",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=CoQ10+Ubiquinol",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=CoQ10+Ubiquinol",
+          "vendorName": "iHerb"
         },
         {
           "name": "Tongkat Ali",
@@ -464,8 +464,8 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Hormonal support + energy. Cycle 5/2.",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Tongkat+Ali",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Tongkat+Ali",
+          "vendorName": "iHerb"
         },
         {
           "name": "Rhodiola Rosea",
@@ -473,8 +473,8 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Acute anti-fatigue",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Rhodiola+Rosea",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Rhodiola+Rosea",
+          "vendorName": "iHerb"
         },
         {
           "name": "Creatine",
@@ -491,8 +491,8 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Hormonal and energy support",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Vitamin+D3+K2",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3+++K2",
+          "vendorName": "iHerb"
         },
         {
           "name": "Shilajit (purified)",
@@ -500,19 +500,19 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Fulvic acid + mineral complex for mitochondria",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Shilajit+purified",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Shilajit+purified",
+          "vendorName": "iHerb"
         }
       ],
       "cycling": "Tongkat Ali: 5/2. Rhodiola: 5/2. NMN: continuous (under research). Shilajit: 8 weeks on / 4 off.",
-      "warnings": "NMN EU novel food status is evolving \u2014 verify current legality. Get baseline bloodwork before starting."
+      "warnings": "NMN EU novel food status is evolving — verify current legality. Get baseline bloodwork before starting."
     },
     {
       "goal": "mood",
       "budget": "budget",
       "name": "Mood Foundation",
       "description": "Essential mood support through magnesium and omega-3s. Fixes the most common deficiencies first.",
-      "monthlyEstimate": "\u20ac15\u201322",
+      "monthlyEstimate": "€15–22",
       "compounds": [
         {
           "name": "Magnesium Glycinate",
@@ -520,8 +520,8 @@
           "timing": "evening",
           "slot": "evening",
           "notes": "Calming. Most people are deficient.",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Magnesium+Glycinate",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Magnesium+Glycinate",
+          "vendorName": "iHerb"
         },
         {
           "name": "Omega-3 (high EPA)",
@@ -529,8 +529,8 @@
           "timing": "with meal",
           "slot": "midday",
           "notes": "EPA specifically linked to mood regulation",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Omega-3+high+EPA",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Omega-3+high+EPA",
+          "vendorName": "iHerb"
         },
         {
           "name": "Vitamin D3",
@@ -538,8 +538,8 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Low D3 strongly correlated with low mood in Northern Europe",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Vitamin+D3",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3",
+          "vendorName": "iHerb"
         }
       ],
       "cycling": "No cycling needed.",
@@ -550,7 +550,7 @@
       "budget": "mid",
       "name": "Serotonin & Resilience",
       "description": "Full mood optimization with adaptogens. Stress resilience + serotonin support + anti-inflammatory.",
-      "monthlyEstimate": "\u20ac35\u201350",
+      "monthlyEstimate": "€35–50",
       "compounds": [
         {
           "name": "Ashwagandha (KSM-66)",
@@ -558,8 +558,8 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Cortisol reduction. Anxiety and stress resilience.",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Ashwagandha+KSM-66",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Ashwagandha+KSM-66",
+          "vendorName": "iHerb"
         },
         {
           "name": "Omega-3 (high EPA)",
@@ -567,17 +567,17 @@
           "timing": "with lunch",
           "slot": "midday",
           "notes": "Anti-inflammatory + mood",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Omega-3+high+EPA",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Omega-3+high+EPA",
+          "vendorName": "iHerb"
         },
         {
           "name": "Magnesium Glycinate",
           "dose": "400mg",
           "timing": "evening",
           "slot": "evening",
-          "notes": "Relaxation + sleep quality \u2192 mood",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Magnesium+Glycinate",
-          "vendorName": "Holland & Barrett"
+          "notes": "Relaxation + sleep quality → mood",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Magnesium+Glycinate",
+          "vendorName": "iHerb"
         },
         {
           "name": "Rhodiola Rosea",
@@ -585,8 +585,8 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Mental fatigue resistance",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Rhodiola+Rosea",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Rhodiola+Rosea",
+          "vendorName": "iHerb"
         },
         {
           "name": "Curcumin (Longvida)",
@@ -606,7 +606,7 @@
       "budget": "premium",
       "name": "Neurochemistry Optimizer",
       "description": "Advanced mood stack covering serotonin, dopamine, GABA, and neuroplasticity pathways.",
-      "monthlyEstimate": "\u20ac65\u201390",
+      "monthlyEstimate": "€65–90",
       "compounds": [
         {
           "name": "Ashwagandha (KSM-66)",
@@ -614,8 +614,8 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "HPA axis regulation",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Ashwagandha+KSM-66",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Ashwagandha+KSM-66",
+          "vendorName": "iHerb"
         },
         {
           "name": "Lion's Mane",
@@ -632,8 +632,8 @@
           "timing": "with meals",
           "slot": "midday",
           "notes": "High-dose EPA for mood regulation",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Omega-3+EPA+dominant",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Omega-3+EPA+dominant",
+          "vendorName": "iHerb"
         },
         {
           "name": "Magnesium L-Threonate",
@@ -650,8 +650,8 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Research shows comparable to low-dose SSRIs for mild mood support",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Saffron+Extract",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Saffron+Extract",
+          "vendorName": "iHerb"
         },
         {
           "name": "L-Tyrosine",
@@ -659,8 +659,8 @@
           "timing": "morning, empty stomach",
           "slot": "morning",
           "notes": "Dopamine precursor. Good for motivation/drive.",
-          "vendorPlaceholder": "https://www.bulk.com/uk/search?q=L-Tyrosine",
-          "vendorName": "Bulk"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=L-Tyrosine",
+          "vendorName": "iHerb"
         },
         {
           "name": "Curcumin",
@@ -680,7 +680,7 @@
       "budget": "budget",
       "name": "Longevity Basics",
       "description": "The non-negotiable foundation for healthspan. Covers the biggest deficiencies and lowest-hanging fruit.",
-      "monthlyEstimate": "\u20ac15\u201325",
+      "monthlyEstimate": "€15–25",
       "compounds": [
         {
           "name": "Vitamin D3 + K2",
@@ -688,8 +688,8 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Bone, immune, hormonal foundation",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Vitamin+D3+K2",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3+++K2",
+          "vendorName": "iHerb"
         },
         {
           "name": "Omega-3",
@@ -697,8 +697,8 @@
           "timing": "with meal",
           "slot": "midday",
           "notes": "Cardiovascular + brain longevity",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Omega-3",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Omega-3",
+          "vendorName": "iHerb"
         },
         {
           "name": "Magnesium Glycinate",
@@ -706,8 +706,8 @@
           "timing": "evening",
           "slot": "evening",
           "notes": "300+ enzymatic reactions. Most people deficient.",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Magnesium+Glycinate",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Magnesium+Glycinate",
+          "vendorName": "iHerb"
         },
         {
           "name": "Creatine",
@@ -720,14 +720,14 @@
         }
       ],
       "cycling": "No cycling needed for any.",
-      "warnings": "Get annual bloodwork. This stack addresses the most common deficiencies in European men 20\u201335."
+      "warnings": "Get annual bloodwork. This stack addresses the most common deficiencies in European men 20–35."
     },
     {
       "goal": "longevity",
       "budget": "mid",
       "name": "Healthspan Protocol",
       "description": "Active longevity stack. Anti-inflammatory, antioxidant, and cellular health optimization.",
-      "monthlyEstimate": "\u20ac45\u201365",
+      "monthlyEstimate": "€45–65",
       "compounds": [
         {
           "name": "Vitamin D3 + K2",
@@ -735,8 +735,8 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Higher dose for optimization",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Vitamin+D3+K2",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3+++K2",
+          "vendorName": "iHerb"
         },
         {
           "name": "Omega-3",
@@ -744,8 +744,8 @@
           "timing": "with meals",
           "slot": "midday",
           "notes": "Therapeutic dose",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Omega-3",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Omega-3",
+          "vendorName": "iHerb"
         },
         {
           "name": "CoQ10 (Ubiquinol)",
@@ -753,8 +753,8 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Mitochondrial protection",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=CoQ10+Ubiquinol",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=CoQ10+Ubiquinol",
+          "vendorName": "iHerb"
         },
         {
           "name": "Curcumin",
@@ -780,8 +780,8 @@
           "timing": "evening",
           "slot": "evening",
           "notes": "Foundation",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Magnesium+Glycinate",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Magnesium+Glycinate",
+          "vendorName": "iHerb"
         }
       ],
       "cycling": "All continuous.",
@@ -792,7 +792,7 @@
       "budget": "premium",
       "name": "Age Deceleration Protocol",
       "description": "Cutting-edge longevity stack. NAD+ support, senolytic-adjacent compounds, full mitochondrial optimization.",
-      "monthlyEstimate": "\u20ac100\u2013150",
+      "monthlyEstimate": "€100–150",
       "compounds": [
         {
           "name": "NMN",
@@ -809,8 +809,8 @@
           "timing": "morning with fat",
           "slot": "morning",
           "notes": "Sirtuin activator. Synergistic with NMN.",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Resveratrol+trans",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Resveratrol+trans",
+          "vendorName": "iHerb"
         },
         {
           "name": "CoQ10 (Ubiquinol)",
@@ -818,8 +818,8 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Mitochondrial electron transport",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=CoQ10+Ubiquinol",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=CoQ10+Ubiquinol",
+          "vendorName": "iHerb"
         },
         {
           "name": "Omega-3",
@@ -827,8 +827,8 @@
           "timing": "with meals",
           "slot": "midday",
           "notes": "Therapeutic anti-inflammatory dose",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Omega-3",
-          "vendorName": "Holland & Barrett"
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Omega-3",
+          "vendorName": "iHerb"
         },
         {
           "name": "Curcumin",
@@ -844,9 +844,9 @@
           "dose": "5000 IU + 200mcg",
           "timing": "morning",
           "slot": "morning",
-          "notes": "Optimize 25(OH)D to 60\u201380 ng/mL",
-          "vendorPlaceholder": "https://www.hollandandbarrett.com/search/?query=Vitamin+D3+K2",
-          "vendorName": "Holland & Barrett"
+          "notes": "Optimize 25(OH)D to 60–80 ng/mL",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3+++K2",
+          "vendorName": "iHerb"
         },
         {
           "name": "Magnesium L-Threonate",
