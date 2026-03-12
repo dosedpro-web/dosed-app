@@ -1572,10 +1572,10 @@ function dismissAgeGate() {
   gate.style.opacity = '0';
   setTimeout(() => { gate.style.display = 'none'; }, 300);
   document.body.classList.add('age-verified');
-  try { sessionStorage.setItem('dosed_age_verified', '1'); } catch(e) {}
+  try { localStorage.setItem('dosed_age_verified', '1'); } catch(e) {}
 }
 // Check if already verified this session
-if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('dosed_age_verified') === '1') {
+if (typeof localStorage !== 'undefined' && localStorage.getItem('dosed_age_verified') === '1') {
   document.getElementById('ageGate').style.display = 'none';
   document.body.classList.add('age-verified');
 }
