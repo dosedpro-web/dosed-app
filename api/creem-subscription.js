@@ -24,6 +24,7 @@ const crypto = require('crypto');
 const UPDATES_PRODUCT_ID = 'prod_79rOOwcZkwiCx3dlEhilXV';
 const PAID_TAG = 'paid_updates';
 const BEEHIIV_BASE = 'https://api.beehiiv.com/v2';
+const PAID_AUTOMATION_ID = process.env.BEEHIIV_PAID_AUTOMATION_ID || 'aut_f53a35e0-7c24-4253-be2f-0cdb0ad7d3cf';
 
 // ─── Disable Vercel body parsing for HMAC verification ───────────
 module.exports.config = {
@@ -173,6 +174,32 @@ async function updateCustomField(subscriptionId, pubId, apiKey, fieldName, field
 }
 
 /**
+ * Enroll a subscriber into the paid automation.
+ * This is required — Beehiiv's "Add by API" trigger only fires
+ * when you explicitly call the automations/journeys endpoint.
+ */
+async function enrollInPaidAutomation(email, pubId, apiKey) {
+  const url = `${BEEHIIV_BASE}/publications/${pubId}/automations/${PAID_AUTOMATION_ID}/journeys`;
+
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: beehiivHeaders(apiKey),
+    body: JSON.stringify({
+      email,
+      double_opt_override: 'off',
+    }),
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    console.error(`Beehiiv automation enrollment failed: ${res.status} ${errText}`);
+    return false;
+  }
+
+  return true;
+}
+
+/**
  * Ensure subscriber exists in Beehiiv and return their subscription object.
  * Creates them if they're not already subscribed.
  */
@@ -269,12 +296,17 @@ module.exports = async function handler(req, res) {
         const fieldUpdated = await updateCustomField(subId, pubId, apiKey, 'paid_status', 'active');
         console.log(`Custom field updated: ${fieldUpdated}`);
 
+        // Enroll into the paid-subscriber automation
+        const enrolled = await enrollInPaidAutomation(email, pubId, apiKey);
+        console.log(`Automation enrollment: ${enrolled}`);
+
         return res.status(200).json({
           message: 'OK',
           email,
           beehiiv_sub: subId,
           tagged,
           field_updated: fieldUpdated,
+          automation_enrolled: enrolled,
         });
       }
 
