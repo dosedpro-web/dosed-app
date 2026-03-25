@@ -4,7 +4,12 @@
     "sleep",
     "energy",
     "mood",
-    "longevity"
+    "longevity",
+    "muscle",
+    "nootropics",
+    "stress",
+    "immunity",
+    "gut"
   ],
   "budgets": [
     "budget",
@@ -417,7 +422,7 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Always pair D3 with K2 for calcium routing",
-          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3+++K2",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3+K2",
           "vendorName": "iHerb"
         },
         {
@@ -426,7 +431,7 @@
           "timing": "morning, empty stomach",
           "slot": "morning",
           "notes": "Test ferritin first. Only supplement if below 50 ng/mL.",
-          "vendorPlaceholder": "https://www.iherb.com/search?kw=Iron+if+deficient",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Iron+Bisglycinate",
           "vendorName": "iHerb"
         }
       ],
@@ -491,7 +496,7 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Hormonal and energy support",
-          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3+++K2",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3+K2",
           "vendorName": "iHerb"
         },
         {
@@ -649,7 +654,7 @@
           "dose": "30mg",
           "timing": "morning",
           "slot": "morning",
-          "notes": "Research shows comparable to low-dose SSRIs for mild mood support",
+          "notes": "Research suggests comparable efficacy to low-dose SSRIs for mild mood support",
           "vendorPlaceholder": "https://www.iherb.com/search?kw=Saffron+Extract",
           "vendorName": "iHerb"
         },
@@ -688,7 +693,7 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Bone, immune, hormonal foundation",
-          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3+++K2",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3+K2",
           "vendorName": "iHerb"
         },
         {
@@ -735,7 +740,7 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Higher dose for optimization",
-          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3+++K2",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3+K2",
           "vendorName": "iHerb"
         },
         {
@@ -845,7 +850,7 @@
           "timing": "morning",
           "slot": "morning",
           "notes": "Optimize 25(OH)D to 60–80 ng/mL",
-          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3+++K2",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3+K2",
           "vendorName": "iHerb"
         },
         {
@@ -869,6 +874,801 @@
       ],
       "cycling": "NMN + Resveratrol: continuous (current research). Others continuous.",
       "warnings": "NMN novel food status in EU is evolving. Get comprehensive bloodwork every 3 months. Consider biological age testing (TruAge, GlycanAge)."
+    },
+    {
+      "goal": "muscle",
+      "budget": "budget",
+      "name": "Muscle Starter Pack",
+      "description": "The only two muscle-building supplements with robust evidence: creatine and protein. Research consistently shows creatine monohydrate increases lean mass and strength when combined with resistance training.",
+      "monthlyEstimate": "€15–22",
+      "compounds": [
+        {
+          "name": "Creatine Monohydrate",
+          "dose": "5g",
+          "timing": "any time daily",
+          "slot": "morning",
+          "notes": "Most researched performance supplement. Consistency matters more than timing.",
+          "vendorPlaceholder": "https://www.myprotein.com/sports-nutrition/creatine-monohydrate-powder/10852411.html",
+          "vendorName": "Myprotein"
+        },
+        {
+          "name": "Whey Protein Concentrate",
+          "dose": "25–30g",
+          "timing": "within 2 hours post-workout",
+          "slot": "afternoon",
+          "notes": "Leucine-rich to trigger muscle protein synthesis. Mix with water or milk.",
+          "vendorPlaceholder": "https://www.myprotein.com/sports-nutrition/impact-whey-protein/10530943.html",
+          "vendorName": "Myprotein"
+        },
+        {
+          "name": "Vitamin D3",
+          "dose": "4000 IU",
+          "timing": "morning with food",
+          "slot": "morning",
+          "notes": "Evidence indicates D3 deficiency impairs muscle function and recovery.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3",
+          "vendorName": "iHerb"
+        }
+      ],
+      "cycling": "No cycling needed. Creatine is safe and effective for continuous use.",
+      "warnings": "Ensure total daily protein intake is 1.6–2.2g per kg bodyweight. Supplements don't replace diet."
+    },
+    {
+      "goal": "muscle",
+      "budget": "mid",
+      "name": "Strength & Hypertrophy Protocol",
+      "description": "Evidence-backed muscle stack combining performance boosters and recovery support. Citrulline malate and beta-alanine target training output; HMB supports muscle preservation during hard training blocks.",
+      "monthlyEstimate": "€35–50",
+      "compounds": [
+        {
+          "name": "Creatine Monohydrate",
+          "dose": "5g",
+          "timing": "any time daily",
+          "slot": "morning",
+          "notes": "Foundation of any muscle stack. Non-negotiable.",
+          "vendorPlaceholder": "https://www.myprotein.com/sports-nutrition/creatine-monohydrate-powder/10852411.html",
+          "vendorName": "Myprotein"
+        },
+        {
+          "name": "Citrulline Malate",
+          "dose": "6–8g",
+          "timing": "30–45 min pre-workout",
+          "slot": "afternoon",
+          "notes": "Research suggests significant improvement in reps performed and reduced soreness.",
+          "vendorPlaceholder": "https://www.bulk.com/uk/citrulline-malate.html",
+          "vendorName": "Bulk"
+        },
+        {
+          "name": "Beta-Alanine",
+          "dose": "3.2g",
+          "timing": "pre-workout",
+          "slot": "afternoon",
+          "notes": "Buffers lactic acid. Tingling (paresthesia) is normal and harmless.",
+          "vendorPlaceholder": "https://www.bulk.com/uk/beta-alanine.html",
+          "vendorName": "Bulk"
+        },
+        {
+          "name": "Whey Protein Isolate",
+          "dose": "25–30g",
+          "timing": "post-workout",
+          "slot": "afternoon",
+          "notes": "Faster absorption than concentrate. Ideal for post-training window.",
+          "vendorPlaceholder": "https://www.myprotein.com/sports-nutrition/impact-whey-isolate/10530959.html",
+          "vendorName": "Myprotein"
+        },
+        {
+          "name": "Magnesium Glycinate",
+          "dose": "400mg",
+          "timing": "evening",
+          "slot": "evening",
+          "notes": "Muscle relaxation, recovery, and sleep quality — all critical for hypertrophy.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Magnesium+Glycinate",
+          "vendorName": "iHerb"
+        }
+      ],
+      "cycling": "Beta-Alanine: load continuously for 4 weeks minimum to saturate muscle carnosine. Others continuous.",
+      "warnings": "Beta-alanine paresthesia (skin tingling) is harmless but can be reduced by splitting doses. Stay well hydrated."
+    },
+    {
+      "goal": "muscle",
+      "budget": "premium",
+      "name": "Elite Muscle & Recovery Stack",
+      "description": "Full-spectrum muscle building and recovery protocol. HMB protects lean mass during high-intensity phases, phosphatidic acid supports mTOR signalling, and a comprehensive amino profile ensures no anabolic gaps.",
+      "monthlyEstimate": "€65–90",
+      "compounds": [
+        {
+          "name": "Creatine Monohydrate",
+          "dose": "5g",
+          "timing": "any time daily",
+          "slot": "morning",
+          "notes": "Non-negotiable foundation.",
+          "vendorPlaceholder": "https://www.myprotein.com/sports-nutrition/creatine-monohydrate-powder/10852411.html",
+          "vendorName": "Myprotein"
+        },
+        {
+          "name": "Citrulline Malate",
+          "dose": "8g",
+          "timing": "30 min pre-workout",
+          "slot": "afternoon",
+          "notes": "Max dose for pump and endurance output.",
+          "vendorPlaceholder": "https://www.bulk.com/uk/citrulline-malate.html",
+          "vendorName": "Bulk"
+        },
+        {
+          "name": "HMB (Calcium β-Hydroxy β-Methylbutyrate)",
+          "dose": "3g",
+          "timing": "split 3x1g with meals",
+          "slot": "any time",
+          "notes": "Evidence indicates reduced muscle breakdown and faster recovery, especially during caloric deficit or high volume training.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=HMB+supplement",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Whey Protein Isolate",
+          "dose": "30g",
+          "timing": "post-workout",
+          "slot": "afternoon",
+          "notes": "High leucine content for maximal MPS trigger.",
+          "vendorPlaceholder": "https://www.myprotein.com/sports-nutrition/impact-whey-isolate/10530959.html",
+          "vendorName": "Myprotein"
+        },
+        {
+          "name": "Omega-3 (high EPA+DHA)",
+          "dose": "2–3g",
+          "timing": "with meals",
+          "slot": "midday",
+          "notes": "Research suggests omega-3s enhance muscle protein synthesis and reduce DOMS.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Omega-3+high+EPA",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Magnesium Glycinate",
+          "dose": "400mg",
+          "timing": "evening",
+          "slot": "evening",
+          "notes": "Recovery, testosterone support, sleep depth.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Magnesium+Glycinate",
+          "vendorName": "iHerb"
+        }
+      ],
+      "cycling": "HMB: continuous. All others continuous. Reassess every 12 weeks with body composition measurements.",
+      "warnings": "Total daily protein remains the primary driver of hypertrophy. Ensure 1.8–2.2g/kg/day from food + supplements combined."
+    },
+    {
+      "goal": "nootropics",
+      "budget": "budget",
+      "name": "Cognitive Foundation",
+      "description": "The two most accessible and evidence-supported cognitive enhancers available OTC in the EU. Lion's Mane supports NGF production and neuroplasticity, while bacopa monnieri has decades of research behind memory and learning.",
+      "monthlyEstimate": "€18–25",
+      "compounds": [
+        {
+          "name": "Lion's Mane Extract",
+          "dose": "1000mg",
+          "timing": "morning with food",
+          "slot": "morning",
+          "notes": "Use a dual-extract (fruiting body). Effects build over 4–8 weeks of consistent use.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Lions+Mane+Extract",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Bacopa Monnieri",
+          "dose": "300mg (50% bacosides)",
+          "timing": "evening with food",
+          "slot": "evening",
+          "notes": "Memory and learning support. Takes 8–12 weeks to show full effect. Take with a fat-containing meal.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Bacopa+Monnieri",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Omega-3 (high DHA)",
+          "dose": "1g DHA",
+          "timing": "with meal",
+          "slot": "midday",
+          "notes": "DHA is a structural component of neurons. Evidence indicates benefits for cognitive processing speed.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Omega-3+DHA",
+          "vendorName": "iHerb"
+        }
+      ],
+      "cycling": "Bacopa: 3 months on / 1 month off. Lion's Mane and Omega-3: continuous.",
+      "warnings": "Bacopa can cause GI upset if taken on an empty stomach. Always take with food. Effects are cumulative — don't expect immediate results."
+    },
+    {
+      "goal": "nootropics",
+      "budget": "mid",
+      "name": "EU-Legal Nootropic Stack",
+      "description": "A powerful cognitive enhancement protocol using only EU-legal OTC compounds. Phosphatidylserine supports cortisol regulation and memory, Lion's Mane drives neuroplasticity, and N-Acetyl L-Tyrosine provides dopaminergic focus under stress.",
+      "monthlyEstimate": "€38–55",
+      "compounds": [
+        {
+          "name": "Lion's Mane (dual extract)",
+          "dose": "1000mg",
+          "timing": "morning with food",
+          "slot": "morning",
+          "notes": "Prioritise 30%+ beta-glucan content. Consistent daily use is key.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Lions+Mane+dual+extract",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Phosphatidylserine",
+          "dose": "300mg",
+          "timing": "morning or before cognitively demanding work",
+          "slot": "morning",
+          "notes": "Research indicates reduced cortisol response and improved memory retrieval. Soy-free versions available.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Phosphatidylserine",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Bacopa Monnieri",
+          "dose": "300mg (50% bacosides)",
+          "timing": "evening with food",
+          "slot": "evening",
+          "notes": "Long-term memory consolidation and anxiety reduction.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Bacopa+Monnieri",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "N-Acetyl L-Tyrosine (NALT)",
+          "dose": "300–500mg",
+          "timing": "morning, empty stomach",
+          "slot": "morning",
+          "notes": "More bioavailable than plain L-Tyrosine. Supports dopamine and noradrenaline under stress or sleep deprivation.",
+          "vendorPlaceholder": "https://www.bulk.com/uk/n-acetyl-l-tyrosine.html",
+          "vendorName": "Bulk"
+        },
+        {
+          "name": "Creatine Monohydrate",
+          "dose": "5g",
+          "timing": "any time",
+          "slot": "morning",
+          "notes": "Brain energy substrate. Evidence shows cognitive benefits independent of physical training.",
+          "vendorPlaceholder": "https://www.myprotein.com/sports-nutrition/creatine-monohydrate-powder/10852411.html",
+          "vendorName": "Myprotein"
+        }
+      ],
+      "cycling": "Bacopa: 3 months on / 1 month off. NALT: cycle 5 days on / 2 off or use as needed. Others continuous.",
+      "warnings": "NALT should not be taken daily long-term without breaks. Avoid if on MAOIs or thyroid medication."
+    },
+    {
+      "goal": "nootropics",
+      "budget": "premium",
+      "name": "Neuroplasticity & Performance Stack",
+      "description": "Comprehensive cognitive enhancement combining neuroplasticity support, cholinergic optimisation, and stress-resilience. CDP-Choline is the EU-legal alternative to Alpha-GPC in countries where Alpha-GPC is restricted, providing clean acetylcholine support without regulatory risk.",
+      "monthlyEstimate": "€65–95",
+      "compounds": [
+        {
+          "name": "Lion's Mane (dual extract, high potency)",
+          "dose": "2000mg",
+          "timing": "morning with food",
+          "slot": "morning",
+          "notes": "Higher dose for accelerated NGF support. Split into two 1000mg doses if preferred.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Lions+Mane+high+potency",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "CDP-Choline (Citicoline)",
+          "dose": "300mg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "EU-legal choline source. Converts to both choline and uridine, supporting acetylcholine and neuronal membrane synthesis.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=CDP-Choline+Citicoline",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Bacopa Monnieri",
+          "dose": "450mg (55% bacosides)",
+          "timing": "evening with food",
+          "slot": "evening",
+          "notes": "Higher bacoside standardisation for stronger memory effects.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Bacopa+Monnieri+bacosides",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Phosphatidylserine",
+          "dose": "300mg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Cortisol regulation and cell membrane fluidity. Research suggests improved executive function.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Phosphatidylserine",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Rhodiola Rosea",
+          "dose": "200mg (3% rosavins)",
+          "timing": "morning, empty stomach",
+          "slot": "morning",
+          "notes": "Anti-fatigue adaptogen that prevents cognitive decline under stress.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Rhodiola+Rosea",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Omega-3 (high DHA)",
+          "dose": "2g DHA+EPA",
+          "timing": "with meal",
+          "slot": "midday",
+          "notes": "Structural support for synaptic membranes and neuronal communication.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Omega-3+high+DHA",
+          "vendorName": "iHerb"
+        }
+      ],
+      "cycling": "Bacopa: 3 months on / 1 month off. Rhodiola: 5 days on / 2 off. Others continuous.",
+      "warnings": "CDP-Choline is well-tolerated but may cause headaches at high doses — stay at 300mg unless tolerating well. Start one compound at a time."
+    },
+    {
+      "goal": "stress",
+      "budget": "budget",
+      "name": "Calm Baseline",
+      "description": "Two powerhouse stress modulators that address the most common physiological roots of anxiety. Magnesium deficiency is widespread in Europe and directly linked to heightened stress response; L-theanine promotes relaxed alertness without sedation.",
+      "monthlyEstimate": "€12–18",
+      "compounds": [
+        {
+          "name": "Magnesium Glycinate",
+          "dose": "400mg",
+          "timing": "evening",
+          "slot": "evening",
+          "notes": "Glycinate form is calming and gentle on the gut. Consistent use shows HPA axis regulation over weeks.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Magnesium+Glycinate",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "L-Theanine",
+          "dose": "200mg",
+          "timing": "as needed for acute stress, or morning",
+          "slot": "morning",
+          "notes": "Promotes alpha brain waves. Works within 30–45 minutes. Can be taken up to 3x daily.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=L-Theanine",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Vitamin D3",
+          "dose": "4000 IU",
+          "timing": "morning with food",
+          "slot": "morning",
+          "notes": "D3 deficiency exacerbates anxiety and mood disorders, particularly in Northern European winters.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3",
+          "vendorName": "iHerb"
+        }
+      ],
+      "cycling": "No cycling needed. All three are safe for continuous daily use.",
+      "warnings": "If stress is significantly impacting daily function, consult a healthcare professional. These supplements support but do not replace therapy."
+    },
+    {
+      "goal": "stress",
+      "budget": "mid",
+      "name": "Adaptogen Stress Shield",
+      "description": "A full adaptogen protocol targeting the HPA axis. Ashwagandha and Rhodiola are among the most studied adaptogens, with evidence indicating significant reductions in cortisol and perceived stress scores. Lemon balm adds GABA modulation for acute anxiety relief.",
+      "monthlyEstimate": "€32–48",
+      "compounds": [
+        {
+          "name": "Ashwagandha (KSM-66)",
+          "dose": "600mg",
+          "timing": "morning with food",
+          "slot": "morning",
+          "notes": "KSM-66 is the most clinically studied extract. Research shows 20–30% cortisol reduction with consistent use.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Ashwagandha+KSM-66",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Rhodiola Rosea",
+          "dose": "200mg (3% rosavins)",
+          "timing": "morning, empty stomach",
+          "slot": "morning",
+          "notes": "Reduces burnout and mental fatigue. Best taken before stressful periods.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Rhodiola+Rosea",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Lemon Balm Extract",
+          "dose": "300–600mg",
+          "timing": "afternoon or as needed",
+          "slot": "afternoon",
+          "notes": "GABA transaminase inhibition produces mild anxiolytic effect without sedation.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Lemon+Balm+Extract",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Magnesium Glycinate",
+          "dose": "400mg",
+          "timing": "evening",
+          "slot": "evening",
+          "notes": "Critical co-factor for nervous system regulation.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Magnesium+Glycinate",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "L-Theanine",
+          "dose": "200mg",
+          "timing": "with morning caffeine or as needed",
+          "slot": "morning",
+          "notes": "Smooths cortisol spikes from caffeine and acute stressors.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=L-Theanine",
+          "vendorName": "iHerb"
+        }
+      ],
+      "cycling": "Ashwagandha: 8 weeks on / 2 weeks off. Rhodiola: 5 days on / 2 off. Lemon Balm: as needed or continuous. Others continuous.",
+      "warnings": "Ashwagandha may interact with thyroid and immunosuppressant medications. Avoid if pregnant."
+    },
+    {
+      "goal": "stress",
+      "budget": "premium",
+      "name": "HPA Axis Optimiser",
+      "description": "Advanced stress resilience stack covering every major pathway: cortisol regulation, GABA, glutamate balance, and neuroplasticity. Phosphatidylserine blunts cortisol spikes directly; the combination with KSM-66 ashwagandha produces synergistic HPA axis modulation.",
+      "monthlyEstimate": "€60–85",
+      "compounds": [
+        {
+          "name": "Ashwagandha (KSM-66)",
+          "dose": "600mg",
+          "timing": "morning with food",
+          "slot": "morning",
+          "notes": "Evidence indicates significant reduction in stress scores and cortisol with 8-week use.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Ashwagandha+KSM-66",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Phosphatidylserine",
+          "dose": "400mg",
+          "timing": "before cognitively stressful activities",
+          "slot": "morning",
+          "notes": "Directly blunts cortisol and ACTH response to acute stress. Research-backed at this dose.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Phosphatidylserine",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Rhodiola Rosea",
+          "dose": "300mg (3% rosavins)",
+          "timing": "morning, empty stomach",
+          "slot": "morning",
+          "notes": "Adaptogenic fatigue resistance. Particularly effective against burnout and mental exhaustion.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Rhodiola+Rosea",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Lemon Balm Extract",
+          "dose": "600mg",
+          "timing": "afternoon",
+          "slot": "afternoon",
+          "notes": "Full anxiolytic dose. Can be doubled for acute high-stress periods.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Lemon+Balm+Extract",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Magnesium L-Threonate",
+          "dose": "2g",
+          "timing": "evening",
+          "slot": "evening",
+          "notes": "Brain-penetrating magnesium for superior nervous system recovery overnight.",
+          "vendorPlaceholder": "https://nootropicsdepot.com/magtein-magnesium-l-threonate-capsules/",
+          "vendorName": "Nootropics Depot"
+        },
+        {
+          "name": "L-Theanine",
+          "dose": "400mg",
+          "timing": "evening",
+          "slot": "evening",
+          "notes": "Higher dose promotes relaxation and supports sleep onset under high-stress conditions.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=L-Theanine",
+          "vendorName": "iHerb"
+        }
+      ],
+      "cycling": "Ashwagandha: 8 weeks on / 2 weeks off. Rhodiola: 5/2. Phosphatidylserine and others: continuous.",
+      "warnings": "Do not combine with benzodiazepines or prescription anxiolytics without medical supervision. Monitor for excessive sedation."
+    },
+    {
+      "goal": "immunity",
+      "budget": "budget",
+      "name": "Immune Baseline",
+      "description": "Fix the deficiencies most likely to compromise immune function. Vitamin D3 deficiency is endemic in Europe; zinc is the most critical trace mineral for immune cell development. Evidence consistently supports these as the highest ROI immune supplements.",
+      "monthlyEstimate": "€10–18",
+      "compounds": [
+        {
+          "name": "Vitamin D3 + K2",
+          "dose": "4000 IU + 100mcg",
+          "timing": "morning with fat",
+          "slot": "morning",
+          "notes": "K2 (MK-7) ensures proper calcium routing. Take with olive oil or a meal containing fat.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3+K2",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Zinc Bisglycinate",
+          "dose": "15mg",
+          "timing": "evening with food",
+          "slot": "evening",
+          "notes": "Bisglycinate form reduces nausea. Don't take on empty stomach. Avoid long-term doses above 25mg.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Zinc+Bisglycinate",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Vitamin C",
+          "dose": "500–1000mg",
+          "timing": "morning with food",
+          "slot": "morning",
+          "notes": "Split into 2 doses for better retention. Research supports role in immune cell function and oxidative stress.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+C",
+          "vendorName": "iHerb"
+        }
+      ],
+      "cycling": "No cycling needed. Zinc: keep at or below 25mg/day long-term to avoid copper depletion.",
+      "warnings": "High-dose zinc (>40mg/day) depletes copper. At 15mg maintenance dose this is not a concern. Get D3 levels tested annually."
+    },
+    {
+      "goal": "immunity",
+      "budget": "mid",
+      "name": "Immune Fortress Protocol",
+      "description": "Comprehensive immune support stack combining foundational micronutrients with targeted immune modulators. NAC replenishes glutathione — the body's master antioxidant — while quercetin has demonstrated antiviral and anti-inflammatory properties in research.",
+      "monthlyEstimate": "€30–45",
+      "compounds": [
+        {
+          "name": "Vitamin D3 + K2",
+          "dose": "5000 IU + 200mcg",
+          "timing": "morning with fat",
+          "slot": "morning",
+          "notes": "Optimisation dose. Get bloodwork to target 40–60 ng/mL serum level.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3+K2",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Zinc Bisglycinate",
+          "dose": "15–25mg",
+          "timing": "evening with food",
+          "slot": "evening",
+          "notes": "Critical for T-cell and NK cell function.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Zinc+Bisglycinate",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Vitamin C (buffered)",
+          "dose": "1000mg",
+          "timing": "morning and afternoon",
+          "slot": "morning",
+          "notes": "Buffered (sodium ascorbate) is gentler on the stomach at higher doses.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+C+buffered",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "NAC (N-Acetyl Cysteine)",
+          "dose": "600mg",
+          "timing": "morning, away from meals",
+          "slot": "morning",
+          "notes": "Glutathione precursor. Research supports mucosal and respiratory immune support.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=NAC+N-Acetyl+Cysteine",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Quercetin",
+          "dose": "500mg",
+          "timing": "with a meal containing fat",
+          "slot": "midday",
+          "notes": "Take with vitamin C to enhance absorption. Antihistamine and antiviral evidence is promising.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Quercetin",
+          "vendorName": "iHerb"
+        }
+      ],
+      "cycling": "NAC: 5 days on / 2 off (or continuous if tolerated). Quercetin: continuous. D3/Zinc/Vitamin C: continuous.",
+      "warnings": "NAC has mild blood-thinning properties — consult a doctor if on anticoagulants. Quercetin may interact with some antibiotics and cyclosporine."
+    },
+    {
+      "goal": "immunity",
+      "budget": "premium",
+      "name": "Advanced Immune Optimiser",
+      "description": "Comprehensive immune stack deploying foundational micronutrients alongside elderberry, NAC, and quercetin for multi-layered support. Elderberry extract has demonstrated reduction in cold duration and severity in controlled trials; this stack ensures the full immune cascade is supported.",
+      "monthlyEstimate": "€60–85",
+      "compounds": [
+        {
+          "name": "Vitamin D3 + K2",
+          "dose": "5000 IU + 200mcg",
+          "timing": "morning with fat",
+          "slot": "morning",
+          "notes": "Full optimisation dose. Test 25(OH)D quarterly.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3+K2",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Vitamin C (liposomal)",
+          "dose": "1000mg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Liposomal form has superior bioavailability for higher effective plasma levels.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Liposomal+Vitamin+C",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Zinc Bisglycinate",
+          "dose": "25mg",
+          "timing": "evening with food",
+          "slot": "evening",
+          "notes": "Optimisation dose. Pair with copper 1–2mg to prevent depletion at this level.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Zinc+Bisglycinate",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "NAC (N-Acetyl Cysteine)",
+          "dose": "600mg",
+          "timing": "morning",
+          "slot": "morning",
+          "notes": "Master antioxidant support via glutathione replenishment.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=NAC+N-Acetyl+Cysteine",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Quercetin Phytosome",
+          "dose": "500mg",
+          "timing": "with meal",
+          "slot": "midday",
+          "notes": "Phytosome form has significantly better bioavailability. Synergistic with Vitamin C and Zinc.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Quercetin+Phytosome",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Elderberry Extract (Sambucol)",
+          "dose": "600mg",
+          "timing": "with food",
+          "slot": "morning",
+          "notes": "Evidence indicates reduced cold/flu duration and severity. Use at onset of illness or seasonally.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Elderberry+Extract",
+          "vendorName": "iHerb"
+        }
+      ],
+      "cycling": "Elderberry: daily during cold season (Oct–Apr) or at illness onset. NAC: 5 days on / 2 off. Others continuous.",
+      "warnings": "Elderberry has mild immunostimulant properties — use with caution in autoimmune conditions. Include copper 1–2mg with long-term zinc supplementation at 25mg."
+    },
+    {
+      "goal": "gut",
+      "budget": "budget",
+      "name": "Gut Reset Starter",
+      "description": "The fundamentals of gut health: a multi-strain probiotic to repopulate microbiome diversity, and psyllium husk as a prebiotic fibre that research consistently supports for bowel regularity and metabolic health.",
+      "monthlyEstimate": "€12–20",
+      "compounds": [
+        {
+          "name": "Probiotic (multi-strain)",
+          "dose": "10–20 billion CFU",
+          "timing": "morning, 30 min before breakfast",
+          "slot": "morning",
+          "notes": "Look for strains: L. acidophilus, L. rhamnosus, B. longum, B. lactis. Refrigerated preferred.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Probiotic+multi-strain",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Psyllium Husk",
+          "dose": "5g",
+          "timing": "with a large glass of water before meals",
+          "slot": "morning",
+          "notes": "Start with 5g/day and titrate up. Drink at least 250ml water with each dose. Acts as prebiotic fibre.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Psyllium+Husk",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Vitamin D3",
+          "dose": "4000 IU",
+          "timing": "morning with food",
+          "slot": "morning",
+          "notes": "Evidence links D3 deficiency to gut microbiome dysbiosis and intestinal permeability.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Vitamin+D3",
+          "vendorName": "iHerb"
+        }
+      ],
+      "cycling": "Probiotics: 3 months on, 1 month off or continuous. Psyllium Husk: continuous. D3: continuous.",
+      "warnings": "Introduce psyllium husk gradually to avoid bloating. Always take with adequate water — insufficient hydration can worsen constipation."
+    },
+    {
+      "goal": "gut",
+      "budget": "mid",
+      "name": "Microbiome & Gut Lining Protocol",
+      "description": "A targeted gut health stack that addresses the intestinal lining, microbiome balance, and digestion simultaneously. L-Glutamine is the primary fuel for enterocytes (intestinal lining cells); research suggests it supports mucosal integrity under stress.",
+      "monthlyEstimate": "€32–48",
+      "compounds": [
+        {
+          "name": "Probiotic (high-CFU, multi-strain)",
+          "dose": "50 billion CFU",
+          "timing": "morning, before breakfast",
+          "slot": "morning",
+          "notes": "Diverse strain count matters more than raw CFU. Look for 8+ strains including Lactobacillus and Bifidobacterium families.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Probiotic+50+billion",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "L-Glutamine",
+          "dose": "5g",
+          "timing": "morning on empty stomach",
+          "slot": "morning",
+          "notes": "Primary fuel for intestinal cells. Evidence supports role in maintaining tight junction integrity.",
+          "vendorPlaceholder": "https://www.bulk.com/uk/l-glutamine-powder.html",
+          "vendorName": "Bulk"
+        },
+        {
+          "name": "Psyllium Husk",
+          "dose": "5–10g",
+          "timing": "with water before meals",
+          "slot": "morning",
+          "notes": "Prebiotic fibre supporting butyrate production and microbiome diversity.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Psyllium+Husk",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Digestive Enzymes",
+          "dose": "1–2 caps",
+          "timing": "at the start of main meals",
+          "slot": "midday",
+          "notes": "Broad-spectrum (amylase, protease, lipase, lactase). Reduces bloating and improves nutrient absorption.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Digestive+Enzymes",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Magnesium Glycinate",
+          "dose": "400mg",
+          "timing": "evening",
+          "slot": "evening",
+          "notes": "Supports gut motility and reduces gut-associated anxiety (gut-brain axis).",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Magnesium+Glycinate",
+          "vendorName": "iHerb"
+        }
+      ],
+      "cycling": "Probiotics: rotate strains every 3 months. L-Glutamine and others: continuous.",
+      "warnings": "Digestive enzymes are not recommended for active pancreatitis or ulcers without medical advice. Start probiotics at a lower dose if you experience bloating."
+    },
+    {
+      "goal": "gut",
+      "budget": "premium",
+      "name": "Advanced Gut Optimization Stack",
+      "description": "A comprehensive gut health protocol addressing microbiome diversity, mucosal integrity, motility, and metabolic function. Berberine supports gut microbiome composition and blood glucose regulation; evidence indicates it acts favourably on AMPK pathways similar to metformin.",
+      "monthlyEstimate": "€60–90",
+      "compounds": [
+        {
+          "name": "Probiotic (high-CFU, multi-strain)",
+          "dose": "50–100 billion CFU",
+          "timing": "morning, before breakfast",
+          "slot": "morning",
+          "notes": "Seek clinically studied strains: L. rhamnosus GG, B. longum BB536. Store refrigerated.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Probiotic+multi-strain+high+CFU",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "L-Glutamine",
+          "dose": "10g",
+          "timing": "morning on empty stomach",
+          "slot": "morning",
+          "notes": "Higher dose for compromised gut lining. Can be split AM/PM.",
+          "vendorPlaceholder": "https://www.bulk.com/uk/l-glutamine-powder.html",
+          "vendorName": "Bulk"
+        },
+        {
+          "name": "Digestive Enzymes (comprehensive)",
+          "dose": "2 caps",
+          "timing": "at the start of each main meal",
+          "slot": "any time",
+          "notes": "Full-spectrum formula including betaine HCl for stomach acid support. Critical if bloating occurs after protein-heavy meals.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Digestive+Enzymes+comprehensive",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Berberine HCl",
+          "dose": "500mg",
+          "timing": "with meals, twice daily",
+          "slot": "midday",
+          "notes": "Take with food to reduce GI discomfort. Research suggests benefits for microbiome composition, blood glucose, and lipid metabolism.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Berberine+HCl",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Psyllium Husk",
+          "dose": "10g",
+          "timing": "before meals with large glass of water",
+          "slot": "morning",
+          "notes": "Maximum prebiotic effect at this dose. Essential to drink 300ml+ water with it.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Psyllium+Husk",
+          "vendorName": "iHerb"
+        },
+        {
+          "name": "Zinc Carnosine",
+          "dose": "75mg",
+          "timing": "evening with food",
+          "slot": "evening",
+          "notes": "Specifically studied for gastric mucosal protection. Different from standard zinc — targets gut lining directly.",
+          "vendorPlaceholder": "https://www.iherb.com/search?kw=Zinc+Carnosine",
+          "vendorName": "iHerb"
+        }
+      ],
+      "cycling": "Berberine: 8 weeks on / 4 weeks off (prevents adaptation). Probiotics: rotate strains quarterly. Others continuous.",
+      "warnings": "Berberine can interact with diabetes medications and may lower blood pressure. Consult a doctor if on any medications. Do not use berberine during pregnancy."
     }
   ],
   "countries": [
