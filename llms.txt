@@ -1,0 +1,33 @@
+# DOSED — Evidence-Based Supplement Protocols for Europe
+
+> DOSED is a supplement optimization platform built for European markets. It provides evidence-based stack building, EU legality checking across 21 countries, a peptide database, and vendor price comparison — all backed by published clinical research.
+
+## Core Features
+- Stack Builder: 30 protocols across 10 health goals (focus, sleep, energy, mood, longevity, muscle, nootropics, stress, immunity, gut health) at 3 budget tiers
+- EU Legality Checker: Compound-by-compound regulatory status across 21 European countries
+- Peptide Database: 25 research peptides with EMA regulatory status and clinical data
+- Vendor Comparison: EU supplement vendor pricing and availability
+- Blog: Evidence-based supplement guides for European buyers
+
+## Coverage
+- 21 European countries (EU + UK + Switzerland + Norway)
+- 50+ compounds analyzed
+- 30 supplement protocols
+- 25 peptides tracked
+
+## Pricing
+- Explorer: Free (stack builder, legality checker, peptide calculator, blog)
+- Core: EUR 29 one-time (all protocols, tracker, vendor comparison)
+- Pro: EUR 59 one-time (everything + peptide database, EMA pipeline)
+- Updates: EUR 4.99/month (regulatory updates, new protocols)
+
+## Links
+- Website: https://dosed.pro
+- Blog: https://dosed.pro/blog/
+- Stack Builder: https://dosed.pro/#stacks
+- Legality Checker: https://dosed.pro/#legality
+
+## Legal
+- Operator: Globotics sp. z o.o., Warsaw, Poland
+- DOSED provides educational information only, not medical advice
+- All protocols reference peer-reviewed published research

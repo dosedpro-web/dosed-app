@@ -5,3 +5,6 @@ Disallow: /auth-callback.html
 Disallow: /dashboard-preview.html
 
 Sitemap: https://dosed.pro/sitemap.xml
+
+# AI crawler guidance
+# See https://dosed.pro/llms.txt
