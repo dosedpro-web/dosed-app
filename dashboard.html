@@ -6124,6 +6124,15 @@ async function init() {
     renderTodayProtocol();
   } catch (e) { console.error('Dash stacks load error:', e); }
   try {
+    await renderPeptideTab();
+  } catch (e) { console.error('Peptide tab error:', e); }
+  try {
+    await loadDashLegality();
+  } catch (e) { console.error('Legality load error:', e); }
+  try {
+    await loadDashVendors();
+  } catch (e) { console.error('Vendor load error:', e); }
+  try {
     if (typeof loadProfile === 'function') await loadProfile();
   } catch (e) { console.error('Profile load error:', e); }
 }
