@@ -26,8 +26,8 @@
       --faint:        #55555F;
       --primary:      #DCC08C;
       --primary-dim:  rgba(220,192,140,0.12);
-      --secondary:    #8B5CF6;
-      --secondary-dim:rgba(139,92,246,0.12);
+      --secondary:    #AA82FF;
+      --secondary-dim:rgba(170,130,255,0.12);
       --tertiary:     #F59E0B;
       --tertiary-dim: rgba(245,158,11,0.12);
       --error:        #EF4444;
@@ -3136,16 +3136,23 @@
 
 
 
-    /* ═══ SIDEBAR LAYOUT OVERRIDES ═══════════════════════════════ */
-    :root {
-      --sidebar-w: 240px;
-      --nav-h: 0px; /* remove old nav height */
-    }
 
-    /* Override old layout */
+    /* ═══════════════════════════════════════════════════════════════
+       DASHBOARD V3 — SIDEBAR, LAYOUT, NEW TABS, MOBILE NAV
+       ═══════════════════════════════════════════════════════════════ */
+    :root {
+      --sidebar-w: 248px;
+      --nav-h: 0px;
+      --bottom-nav-h: 56px;
+      --cat-sleep:     #78A5FF;
+      --cat-focus:     #F5BE5A;
+      --cat-muscle:    #F0826E;
+      --cat-longevity: #AA82FF;
+      --cat-gut:       #82C8A0;
+    }
     .main-content { padding-top: 0; }
 
-    /* ─── DASHBOARD SHELL ───────────────────────────────────────── */
+    /* ─── DASHBOARD SHELL ─────────────────────────────────────────── */
     .dashboard-shell {
       display: grid;
       grid-template-columns: var(--sidebar-w) 1fr;
@@ -3154,7 +3161,7 @@
       overflow: hidden;
     }
 
-    /* ─── SIDEBAR ───────────────────────────────────────────────── */
+    /* ─── SIDEBAR ─────────────────────────────────────────────────── */
     .sidebar {
       grid-row: 1 / -1;
       background: var(--surface);
@@ -3164,650 +3171,521 @@
       overflow-y: auto;
       overscroll-behavior: contain;
       z-index: 100;
+      scrollbar-width: none;
     }
+    .sidebar::-webkit-scrollbar { display: none; }
     .sidebar-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 20px 20px 8px;
-      text-decoration: none;
-      flex-shrink: 0;
+      display: flex; align-items: center; gap: 10px;
+      padding: 18px 16px 10px;
+      text-decoration: none; flex-shrink: 0;
     }
     .sidebar-logo:hover { text-decoration: none; }
     .sidebar-logo span {
-      font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -.01em;
+      font-family: var(--font-display); font-size: 18px;
+      font-weight: 700; color: var(--text); letter-spacing: -.01em;
     }
     .sidebar-nav {
-      flex: 1;
-      padding: 12px 12px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
+      flex: 1; padding: 6px 10px 0;
+      display: flex; flex-direction: column; gap: 1px;
     }
-    .sidebar-section-label {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--faint);
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      padding: 16px 12px 6px;
+
+    /* Zone labels */
+    .sidebar-zone {
+      font-size: 9px; font-weight: 700;
+      color: var(--faint); text-transform: uppercase;
+      letter-spacing: .1em; padding: 13px 10px 4px;
+      display: flex; align-items: center; gap: 8px;
     }
+    .sidebar-zone::after {
+      content: ''; flex: 1; height: 1px; background: var(--divider);
+    }
+
+    /* Nav items */
     .sidebar-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all .15s;
-      background: none;
-      border: none;
-      width: 100%;
-      text-align: left;
-      text-decoration: none;
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 10px; border-radius: var(--radius-md);
+      font-size: 13px; font-weight: 500; color: var(--muted);
+      cursor: pointer; transition: all .15s;
+      background: none; border: none;
+      width: 100%; text-align: left; text-decoration: none;
       position: relative;
     }
     .sidebar-item:hover { color: var(--text); background: var(--surface-2); text-decoration: none; }
-    .sidebar-item.active {
-      color: var(--primary);
-      background: var(--primary-dim);
-    }
+    .sidebar-item.active { color: var(--primary); background: var(--primary-dim); }
     .sidebar-item.active::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 6px; bottom: 6px;
-      width: 3px;
-      border-radius: 0 3px 3px 0;
-      background: var(--primary);
+      content: ''; position: absolute; left: 0; top: 6px; bottom: 6px;
+      width: 3px; border-radius: 0 3px 3px 0; background: var(--primary);
     }
-    .sidebar-item svg { width: 20px; height: 20px; flex-shrink: 0; opacity: 0.7; }
+    .sidebar-item svg { width: 15px; height: 15px; flex-shrink: 0; opacity: 0.65; }
     .sidebar-item.active svg { opacity: 1; }
     .sidebar-item .sidebar-badge {
-      margin-left: auto;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 100px;
-      text-transform: uppercase;
+      margin-left: auto; font-size: 9px; font-weight: 700;
+      padding: 2px 6px; border-radius: 100px;
+      text-transform: uppercase; letter-spacing: .04em;
     }
-    .sidebar-badge-pro { background: var(--secondary-dim); color: var(--secondary); }
+    .sidebar-badge-pro  { background: var(--secondary-dim); color: var(--secondary); }
     .sidebar-badge-core { background: var(--primary-dim); color: var(--primary); }
-    .sidebar-divider {
-      height: 1px;
-      background: var(--divider);
-      margin: 8px 12px;
-    }
-    .sidebar-bottom {
-      padding: 12px 16px 16px;
-      border-top: 1px solid var(--divider);
-      flex-shrink: 0;
-    }
-    .sidebar-user-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    .sidebar-badge-free { background: rgba(130,200,160,0.12); color: #82C8A0; }
+
+    .sidebar-divider { height: 1px; background: var(--divider); margin: 6px 10px; }
+    .sidebar-bottom { padding: 10px 14px 14px; border-top: 1px solid var(--divider); flex-shrink: 0; }
+    .sidebar-user-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
     .sidebar-avatar {
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+      width: 30px; height: 30px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(220,192,140,0.25), rgba(220,192,140,0.05));
       display: flex; align-items: center; justify-content: center;
-      font-size: 13px; font-weight: 700; color: var(--primary);
-      flex-shrink: 0;
-      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 12px; font-weight: 700; color: var(--primary); flex-shrink: 0;
+      border: 1px solid rgba(220,192,140,0.2);
     }
-    .sidebar-email {
-      font-size: 12px; color: var(--muted);
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-      flex: 1; min-width: 0;
-    }
+    .sidebar-email { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
     .sidebar-logout-btn {
       display: flex; align-items: center; gap: 8px;
-      font-size: 13px; color: var(--faint);
+      font-size: 12px; color: var(--faint);
       background: none; border: none; cursor: pointer;
-      transition: color .15s; width: 100%; padding: 4px 0;
+      transition: color .15s; width: 100%; padding: 4px 0; font-family: var(--font-body);
     }
     .sidebar-logout-btn:hover { color: var(--error); }
-    .sidebar-logout-btn svg { width: 16px; height: 16px; }
+    .sidebar-logout-btn svg { width: 14px; height: 14px; }
 
-    /* ─── MAIN AREA ─────────────────────────────────────────────── */
-    .main-area {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
+    /* ─── MAIN AREA ──────────────────────────────────────────────── */
+    .main-area { display: flex; flex-direction: column; overflow: hidden; }
     .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 32px;
-      border-bottom: 1px solid var(--divider);
-      background: rgba(12,12,15,0.8);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      flex-shrink: 0;
-      min-height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 28px; border-bottom: 1px solid var(--divider);
+      background: rgba(12,12,15,0.85); backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px); flex-shrink: 0; min-height: 54px;
     }
     .top-bar-left { display: flex; flex-direction: column; }
-    .top-bar-title {
-      font-family: var(--font-display);
-      font-size: 20px; font-weight: 700;
-      letter-spacing: -.02em;
-    }
-    .top-bar-subtitle {
-      font-size: 13px; color: var(--muted); margin-top: 2px;
-    }
-    .main-scroll {
-      flex: 1;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      padding: 28px 32px 60px;
-      position: relative;
-    }
-    .main-scroll::before {
-      content: '';
-      position: fixed;
-      top: -40%; left: 20%;
-      width: 50%; height: 50%;
-      background: radial-gradient(ellipse, rgba(255,255,255,0.03) 0%, transparent 70%);
-      pointer-events: none; z-index: 0;
-    }
+    .top-bar-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+    .top-bar-subtitle { font-size: 12px; color: var(--muted); margin-top: 1px; }
+    .main-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 24px 28px 60px; position: relative; }
 
-    /* ─── TAB CONTENT ───────────────────────────────────────────── */
+    /* ─── TAB PANELS ─────────────────────────────────────────────── */
     .tab-panel { display: none; position: relative; z-index: 1; max-width: 1100px; }
-    .tab-panel.active { display: block; animation: tabFadeIn 0.25s ease-out; }
-    @keyframes tabFadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .tab-panel.active { display: block; animation: tabFadeIn 0.22s ease-out; }
+    @keyframes tabFadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* ─── MOBILE BOTTOM NAV ─────────────────────────────────────── */
+    /* ─── MOBILE TOP BAR ─────────────────────────────────────────── */
     .mobile-top-bar {
-      display: none;
-      align-items: center;
-      padding: 12px 16px;
-      background: rgba(12,12,15,0.95);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--divider);
-      z-index: 200;
+      display: none; align-items: center; padding: 10px 16px;
+      background: rgba(12,12,15,0.95); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--divider); z-index: 200;
     }
     .mobile-top-bar .sidebar-logo { padding: 0; flex: 1; }
-    .mobile-hamburger {
-      display: none;
-      flex-direction: column; gap: 5px;
-      background: none; border: none; padding: 8px;
-      margin-left: auto; cursor: pointer;
-    }
-    .mobile-hamburger span {
-      display: block; width: 22px; height: 2px;
-      background: var(--text); border-radius: 2px;
-    }
-    .mobile-bottom-nav {
-      display: none;
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--divider);
-      z-index: 200;
-      padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
-    }
-    .mobile-bottom-nav-inner { display: grid; grid-template-columns: repeat(4, 1fr); }
-    .mob-tab {
-      display: flex; flex-direction: column; align-items: center;
-      gap: 3px; padding: 6px 4px;
-      background: none; border: none;
-      color: var(--faint); font-size: 10px; font-weight: 600;
-      cursor: pointer; transition: color .15s;
-    }
-    .mob-tab svg { width: 22px; height: 22px; }
-    .mob-tab.active { color: var(--primary); }
 
-    /* ─── PROTOCOL GENERATOR ────────────────────────────────────── */
+    /* ─── MOBILE BOTTOM NAV (5 tabs) ─────────────────────────────── */
+    .mobile-bottom-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(20,20,24,0.93);
+      backdrop-filter: blur(20px) saturate(1.5);
+      -webkit-backdrop-filter: blur(20px) saturate(1.5);
+      border-top: 1px solid var(--divider); z-index: 300;
+      height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .mobile-bottom-nav-inner { display: grid; grid-template-columns: repeat(5, 1fr); height: var(--bottom-nav-h); }
+    .mob-tab {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; padding: 4px 2px; background: none; border: none;
+      color: var(--faint); font-size: 9px; font-weight: 600;
+      letter-spacing: .03em; text-transform: uppercase; cursor: pointer; transition: color .15s;
+    }
+    .mob-tab svg { width: 20px; height: 20px; }
+    .mob-tab.active { color: var(--primary); }
+    .mob-tab.active svg { filter: drop-shadow(0 0 4px rgba(220,192,140,0.35)); }
+
+    /* ─── FLOATING ACTION BUTTON (mobile only) ───────────────────── */
+    .fab-log {
+      display: none; position: fixed;
+      bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 14px);
+      right: 18px; width: 52px; height: 52px; border-radius: 50%;
+      background: var(--primary); color: #0C0C0F; border: none; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(220,192,140,0.4); z-index: 299;
+      align-items: center; justify-content: center;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .fab-log svg { width: 22px; height: 22px; }
+    .fab-log:hover { transform: scale(1.07); box-shadow: 0 6px 28px rgba(220,192,140,0.55); }
+    .fab-log:active { transform: scale(0.96); }
+
+    /* ─── TODAY TAB (V3) ─────────────────────────────────────────── */
+    .today-protocol-card {
+      background: linear-gradient(160deg, rgba(220,192,140,0.06) 0%, var(--surface) 60%);
+      border: 1px solid rgba(220,192,140,0.15); border-radius: var(--radius-xl);
+      padding: 20px 22px; margin-bottom: 18px;
+    }
+    .today-protocol-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .today-protocol-title { font-family: var(--font-display); font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .today-protocol-title svg { width: 15px; height: 15px; color: var(--primary); }
+    .today-date-badge { font-size: 11px; color: var(--muted); background: var(--surface-2); padding: 4px 10px; border-radius: 100px; border: 1px solid var(--divider); }
+    .today-supp-list { display: flex; flex-direction: column; gap: 7px; }
+    .today-supp-item {
+      display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+      background: var(--surface-2); border: 1px solid var(--divider);
+      border-radius: var(--radius-md); cursor: pointer; transition: border-color .15s;
+    }
+    .today-supp-item:hover { border-color: rgba(220,192,140,0.3); }
+    .today-supp-item.taken { border-color: rgba(34,197,94,0.25); background: rgba(34,197,94,0.04); }
+    .today-supp-check {
+      width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--faint);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all .2s;
+    }
+    .today-supp-item.taken .today-supp-check { background: var(--success); border-color: var(--success); }
+    .today-supp-check svg { width: 11px; height: 11px; color: #fff; display: none; }
+    .today-supp-item.taken .today-supp-check svg { display: block; }
+    .today-supp-name { font-size: 13px; font-weight: 500; flex: 1; }
+    .today-supp-time { font-size: 10px; color: var(--muted); background: var(--surface-off); padding: 2px 7px; border-radius: 100px; }
+    .today-empty-state { text-align: center; padding: 28px 16px; }
+    .today-empty-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--primary-dim); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+    .today-empty-icon svg { width: 20px; height: 20px; color: var(--primary); }
+    .today-empty-text { font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+    .today-empty-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
+
+    /* Quick stats 4-up */
+    .today-stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    .today-stat { background: var(--surface); border: 1px solid var(--divider); border-radius: var(--radius-lg); padding: 14px; text-align: center; }
+    .today-stat-val { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--primary); line-height: 1; margin-bottom: 4px; }
+    .today-stat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+
+    /* Sparkline */
+    .today-sparkline-card { background: var(--surface); border: 1px solid var(--divider); border-radius: var(--radius-xl); padding: 16px 18px; margin-bottom: 18px; }
+    .today-spark-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .today-spark-title { font-family: var(--font-display); font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .today-spark-wrap { height: 56px; }
+
+    /* Quick actions */
+    .quick-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+    .qa-card { background: var(--surface); border: 1px solid var(--divider); border-radius: var(--radius-lg); padding: 14px 16px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: border-color .2s, transform .15s; }
+    .qa-card:hover { border-color: rgba(255,255,255,.2); transform: translateY(-1px); }
+    .qa-icon { width: 36px; height: 36px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .qa-icon svg { width: 16px; height: 16px; }
+    .qa-label { font-family: var(--font-display); font-size: 13px; font-weight: 600; }
+    .qa-sublabel { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+    /* ─── PROGRESS TAB ───────────────────────────────────────────── */
+    .progress-charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
+
+    /* ─── INTERACTION CHECKER (new full tab) ─────────────────────── */
+    .ic-tab-container { max-width: 680px; }
+    .ic-select-wrap { background: var(--surface); border: 1px solid var(--divider); border-radius: var(--radius-xl); padding: 22px; margin-bottom: 18px; }
+    .ic-section-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .ic-section-title svg { width: 15px; height: 15px; color: var(--primary); }
+    .ic-compound-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; min-height: 34px; }
+    .ic-compound-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+      background: var(--surface-2); border: 1px solid var(--divider); border-radius: 100px;
+      font-size: 12px; font-weight: 500; cursor: pointer; transition: all .15s; user-select: none;
+    }
+    .ic-compound-chip:hover { border-color: rgba(255,255,255,0.25); }
+    .ic-compound-chip.selected { background: var(--primary-dim); border-color: rgba(220,192,140,0.4); color: var(--primary); }
+    .ic-compound-chip.selected .ic-chip-x { display: inline; }
+    .ic-chip-x { display: none; font-size: 13px; font-weight: 700; margin-left: 2px; }
+    .ic-check-btn { width: 100%; padding: 12px; background: var(--primary); color: #0C0C0F; border: none; border-radius: var(--radius-md); font-size: 14px; font-weight: 700; font-family: var(--font-body); cursor: pointer; transition: opacity .2s; }
+    .ic-check-btn:hover { opacity: 0.88; }
+    .ic-check-btn:disabled { opacity: 0.4; cursor: default; }
+
+    .ic-tab-results { margin-top: 4px; }
+    .ic-pair-card { background: var(--surface); border: 1px solid var(--divider); border-radius: var(--radius-lg); padding: 16px 18px; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 14px; }
+    .ic-pair-badge { flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    .ic-pair-badge svg { width: 15px; height: 15px; }
+    .ic-badge-synergy { background: rgba(34,197,94,0.12); }
+    .ic-badge-synergy svg { color: #22C55E; }
+    .ic-badge-conflict { background: rgba(239,68,68,0.12); }
+    .ic-badge-conflict svg { color: #EF4444; }
+    .ic-badge-caution  { background: rgba(245,158,11,0.12); }
+    .ic-badge-caution svg { color: #F59E0B; }
+    .ic-badge-neutral  { background: rgba(255,255,255,0.06); }
+    .ic-badge-neutral svg { color: var(--faint); }
+    .ic-pair-content { flex: 1; min-width: 0; }
+    .ic-pair-names { font-family: var(--font-display); font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .ic-pair-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 2px 7px; border-radius: 100px; margin-bottom: 6px; }
+    .ic-pill-synergy { background: rgba(34,197,94,0.12); color: #22C55E; }
+    .ic-pill-conflict { background: rgba(239,68,68,0.12); color: #EF4444; }
+    .ic-pill-caution  { background: rgba(245,158,11,0.12); color: #F59E0B; }
+    .ic-pill-neutral  { background: rgba(255,255,255,0.06); color: var(--faint); }
+    .ic-pair-note { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    /* ─── DEFICIENCY QUIZ (new tab) ──────────────────────────────── */
+    .quiz-container { max-width: 600px; }
+    .quiz-progress-bar { height: 4px; background: var(--surface-off); border-radius: 2px; margin-bottom: 28px; overflow: hidden; }
+    .quiz-progress-fill { height: 100%; background: var(--primary); border-radius: 2px; transition: width .4s cubic-bezier(0.4,0,0.2,1); }
+    .quiz-step { display: none; }
+    .quiz-step.active { display: block; animation: tabFadeIn 0.25s ease-out; }
+    .quiz-question { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 6px; }
+    .quiz-hint { font-size: 13px; color: var(--muted); margin-bottom: 22px; line-height: 1.5; }
+    .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+    .quiz-option { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-lg); cursor: pointer; transition: all .2s; font-size: 14px; font-weight: 500; }
+    .quiz-option:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.03); }
+    .quiz-option.selected { background: var(--primary-dim); border-color: rgba(220,192,140,0.4); color: var(--primary); }
+    .quiz-option-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--faint); flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all .2s; }
+    .quiz-option.selected .quiz-option-dot { border-color: var(--primary); background: var(--primary); }
+    .quiz-option.selected .quiz-option-dot::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #0C0C0F; }
+    .quiz-nav { display: flex; gap: 10px; align-items: center; }
+    .quiz-step-count { font-size: 12px; color: var(--muted); margin-left: auto; }
+    .quiz-results { display: none; }
+    .quiz-results.active { display: block; animation: tabFadeIn 0.25s ease-out; }
+    .quiz-result-header { background: linear-gradient(160deg, rgba(220,192,140,0.08) 0%, var(--surface) 60%); border: 1px solid rgba(220,192,140,0.15); border-radius: var(--radius-xl); padding: 24px; margin-bottom: 18px; text-align: center; }
+    .quiz-result-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .quiz-result-sub { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .quiz-def-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--divider); border-radius: var(--radius-lg); margin-bottom: 8px; }
+    .quiz-def-risk { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex-shrink: 0; }
+    .risk-high { background: rgba(239,68,68,0.12); color: #EF4444; }
+    .risk-med  { background: rgba(245,158,11,0.12); color: #F59E0B; }
+    .risk-low  { background: rgba(34,197,94,0.12); color: #22C55E; }
+    .quiz-def-name { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+    .quiz-def-note { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .quiz-protocol-section { background: var(--surface); border: 1px solid var(--divider); border-radius: var(--radius-xl); padding: 20px 22px; margin-bottom: 18px; }
+    .quiz-protocol-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .quiz-protocol-title svg { width: 15px; height: 15px; color: var(--primary); }
+    .quiz-protocol-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--surface-2); border-radius: var(--radius-md); margin-bottom: 8px; font-size: 13px; }
+    .quiz-protocol-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); flex-shrink: 0; }
+    .quiz-protocol-name { font-weight: 600; flex: 1; }
+    .quiz-protocol-dose { color: var(--primary); font-weight: 600; font-size: 12px; }
+
+    /* ─── ENCYCLOPEDIA TAB ───────────────────────────────────────── */
+    .encyc-search-row { display: flex; gap: 10px; margin-bottom: 18px; }
+    .encyc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .encyc-card { background: var(--surface); border: 1px solid var(--divider); border-radius: var(--radius-lg); padding: 18px; cursor: pointer; transition: border-color .2s, transform .15s; }
+    .encyc-card:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-1px); }
+    .encyc-card-name { font-family: var(--font-display); font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .encyc-card-cat { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+    .encyc-card-summary { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    /* ─── EMA PIPELINE TAB ───────────────────────────────────────── */
+    .pipeline-table { width: 100%; border-collapse: collapse; }
+    .pipeline-table th { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); padding: 8px 14px; border-bottom: 1px solid var(--divider); text-align: left; }
+    .pipeline-table td { padding: 12px 14px; font-size: 13px; border-bottom: 1px solid var(--divider); }
+    .pipeline-table tr:last-child td { border-bottom: none; }
+    .pipeline-phase { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 100px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    .phase-1 { background: rgba(59,130,246,.12); color: #60A5FA; }
+    .phase-2 { background: rgba(139,92,246,.12); color: #A78BFA; }
+    .phase-3 { background: rgba(245,158,11,.12); color: #FBBF24; }
+    .phase-approved { background: rgba(34,197,94,.12); color: #4ADE80; }
+
+    /* ─── EMPTY STATE ───────────────────────────────────────────── */
+    .empty-state { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 48px 24px; }
+    .empty-icon { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+    .empty-icon svg { width: 24px; height: 24px; }
+    .empty-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .empty-desc { font-size: 14px; color: var(--muted); max-width: 360px; line-height: 1.6; margin-bottom: 20px; }
+
+    /* ─── KEEP: pro tools, biohacker, milestone, schedule ────────── */
+    .biohacker-score-section { background: var(--surface); border: 1px solid var(--divider); border-radius: var(--radius-xl); padding: 22px; margin-bottom: 18px; }
+    .bh-score-card { display: flex; align-items: flex-start; gap: 22px; }
+    .bh-ring-wrap { position: relative; width: 120px; height: 120px; flex-shrink: 0; }
+    .bh-ring-wrap svg { width: 120px; height: 120px; }
+    .bh-ring-bg { fill: none; stroke: rgba(255,255,255,0.06); stroke-width: 8; }
+    .bh-ring-fill { fill: none; stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 1s ease, stroke 0.5s ease; }
+    .bh-ring-value { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--primary); }
+    .bh-ring-label { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); white-space: nowrap; }
+    .bh-details { flex: 1; }
+    .bh-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+    .bh-breakdown { display: flex; flex-direction: column; gap: 6px; }
+    .bh-factor { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); padding: 4px 0; }
+    .bh-factor-bar { flex: 1; height: 4px; background: var(--surface-off); border-radius: 2px; overflow: hidden; }
+    .bh-factor-bar-fill { height: 100%; border-radius: 2px; transition: width 0.8s ease; }
+    .bh-actions { display: flex; gap: 10px; margin-top: 12px; }
+    @media (max-width: 600px) {
+      .bh-score-card { flex-direction: column; text-align: center; gap: 16px; }
+      .bh-ring-wrap { width: 100px; height: 100px; margin: 0 auto; }
+      .bh-ring-wrap svg { width: 100px; height: 100px; }
+      .bh-actions { justify-content: center; flex-wrap: wrap; }
+    }
+
+    .milestone-banner { background: linear-gradient(160deg, rgba(220,192,140,0.07) 0%, var(--surface) 70%); border: 1px solid rgba(220,192,140,0.15); border-radius: var(--radius-xl); padding: 18px 20px; margin-bottom: 16px; display: flex; align-items: flex-start; gap: 14px; }
+    .milestone-badge { width: 38px; height: 38px; border-radius: 12px; background: var(--primary-dim); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .milestone-badge svg { width: 18px; height: 18px; color: var(--primary); }
+    .milestone-text { flex: 1; }
+    .milestone-text h4 { font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 3px; }
+    .milestone-text p { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 0; }
+    .milestone-progress { display: flex; gap: 6px; margin-top: 8px; }
+    .milestone-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--surface-off); }
+    .milestone-dot.reached { background: var(--primary); }
+    .milestone-dot.next { background: rgba(255,255,255,0.3); animation: milestonePulse 2s infinite; }
+    @keyframes milestonePulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+    .schedule-section { background: var(--surface); border: 1px solid var(--divider); border-radius: var(--radius-xl); padding: 20px 22px; margin-bottom: 22px; }
+    .schedule-title { font-family: var(--font-display); font-size: 13px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .schedule-title svg { width: 15px; height: 15px; color: var(--primary); opacity: 0.7; }
+    .schedule-timeline { display: flex; flex-direction: column; gap: 14px; }
+    .schedule-block { display: flex; align-items: flex-start; gap: 14px; }
+    .schedule-time { font-family: var(--font-display); font-size: 12px; font-weight: 700; color: var(--muted); min-width: 70px; padding-top: 2px; }
+    .schedule-pills { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+    .schedule-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; background: var(--surface-2); border: 1px solid var(--divider); border-radius: 100px; font-size: 12px; font-weight: 500; }
+    .schedule-pill .sched-note { color: var(--muted); font-size: 10px; margin-left: 4px; }
+    .schedule-empty { font-size: 13px; color: var(--faint); font-style: italic; padding: 8px 0; }
+
+    /* Tool showcase */
+    .tool-showcase-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 30px; }
+    .tool-showcase-card { background: var(--surface); border: 1px solid var(--divider); border-radius: var(--radius-lg); padding: 20px 18px; cursor: pointer; transition: border-color .25s, box-shadow .25s; text-decoration: none; color: inherit; display: block; }
+    .tool-showcase-card:hover { border-color: rgba(255,255,255,.25); box-shadow: 0 0 20px rgba(255,255,255,.05); text-decoration: none; }
+    .tool-showcase-card .tsc-top { display: flex; align-items: center; gap: 12px; margin-bottom: 7px; }
+    .tool-showcase-card .tsc-icon { width: 38px; height: 38px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .tool-showcase-card .tsc-icon svg { width: 19px; height: 19px; }
+    .tool-showcase-card .tsc-name { font-family: var(--font-display); font-size: 14px; font-weight: 700; }
+    .tool-showcase-card .tsc-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+    .tsc-badge { display: inline-block; padding: 2px 8px; border-radius: 100px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .tsc-badge-free { background: var(--primary-dim); color: var(--primary); }
+    .tsc-badge-pro  { background: var(--secondary-dim); color: var(--secondary); }
+    .tsc-badge-core { background: rgba(59,130,246,.12); color: #60A5FA; }
+
+    /* Pro tools */
+    .pro-tools-section { margin-bottom: 40px; }
+    .pro-tools-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .pro-tool-container { background: rgba(20,20,24,0.6); border: 1px solid var(--divider); border-radius: var(--radius-xl); overflow: hidden; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); position: relative; transition: border-color .3s; }
+    .pro-tool-container:hover { border-color: rgba(255,255,255,0.1); }
+    .pro-tool-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; cursor: pointer; user-select: none; transition: background .2s; }
+    .pro-tool-header:hover { background: rgba(255,255,255,0.02); }
+    .pro-tool-header-left { display: flex; align-items: center; gap: 14px; }
+    .pro-tool-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .pro-tool-icon svg { width: 21px; height: 21px; }
+    .pro-tool-icon.icon-checker { background: linear-gradient(135deg, rgba(34,197,94,0.15), rgba(34,197,94,0.05)); }
+    .pro-tool-icon.icon-checker svg { color: #22C55E; }
+    .pro-tool-icon.icon-builder { background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(139,92,246,0.05)); }
+    .pro-tool-icon.icon-builder svg { color: #8B5CF6; }
+    .pro-tool-icon.icon-blood { background: linear-gradient(135deg, rgba(239,68,68,0.15), rgba(239,68,68,0.05)); }
+    .pro-tool-icon.icon-blood svg { color: #EF4444; }
+    .pro-tool-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .pro-tool-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .pro-tool-chevron { width: 20px; height: 20px; color: var(--faint); transition: transform .3s cubic-bezier(0.4,0,0.2,1); flex-shrink: 0; }
+    .pro-tool-container.expanded .pro-tool-chevron { transform: rotate(180deg); }
+    .pro-tool-body { max-height: 0; overflow: hidden; transition: max-height .4s cubic-bezier(0.4,0,0.2,1); }
+    .pro-tool-container.expanded .pro-tool-body { max-height: 4000px; }
+    .pro-tool-content { padding: 0 22px 22px; border-top: 1px solid var(--divider); }
+
+    /* Pro tool locked overlay */
+    .pro-tool-locked-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; z-index: 10; background: rgba(12,12,15,0.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-radius: inherit; }
+    .pro-tool-locked-overlay .lock-badge { width: 52px; height: 52px; border-radius: 14px; background: rgba(139,92,246,0.12); display: flex; align-items: center; justify-content: center; }
+    .pro-tool-locked-overlay .lock-badge svg { width: 24px; height: 24px; color: var(--secondary); }
+    .pro-tool-locked-overlay .lock-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+    .pro-tool-locked-overlay .lock-desc { font-size: 13px; color: var(--muted); text-align: center; max-width: 260px; line-height: 1.5; }
+
+    /* Protocol generator */
     .pg-wizard { max-width: 600px; }
     .pg-step { display: none; }
     .pg-step.active { display: block; animation: tabFadeIn 0.25s ease-out; }
-    .pg-question {
-      font-family: var(--font-display);
-      font-size: 18px; font-weight: 700;
-      margin-bottom: 16px;
-      letter-spacing: -.01em;
-    }
-    .pg-step-indicator {
-      display: flex; gap: 6px; margin-bottom: 24px;
-    }
-    .pg-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--surface-off); transition: background .2s;
-    }
-    .pg-dot.filled { background: var(--primary); box-shadow: 0 0 6px rgba(255,255,255,0.4); }
+    .pg-question { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-bottom: 16px; letter-spacing: -.01em; }
+    .pg-step-indicator { display: flex; gap: 6px; margin-bottom: 24px; }
+    .pg-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--surface-off); transition: background .2s; }
+    .pg-dot.filled { background: var(--primary); box-shadow: 0 0 6px rgba(220,192,140,0.4); }
     .pg-dot.current { background: var(--primary); animation: pulseGlow 2s infinite; }
     .pg-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
-    .pg-option {
-      display: flex; align-items: center; gap: 12px;
-      padding: 14px 18px;
-      background: var(--surface-2); border: 1px solid var(--divider);
-      border-radius: var(--radius-lg);
-      cursor: pointer; transition: all .2s;
-      font-size: 14px; font-weight: 500;
-    }
+    .pg-option { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-lg); cursor: pointer; transition: all .2s; font-size: 14px; font-weight: 500; }
     .pg-option:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.04); }
-    .pg-option.selected {
-      background: var(--primary-dim); border-color: rgba(255,255,255,0.4);
-      color: var(--primary);
-    }
-    .pg-option-dot {
-      width: 18px; height: 18px; border-radius: 50%;
-      border: 2px solid var(--faint); flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      transition: all .2s;
-    }
-    .pg-option.selected .pg-option-dot {
-      border-color: var(--primary);
-      background: var(--primary);
-    }
-    .pg-option.selected .pg-option-dot::after {
-      content: ''; width: 6px; height: 6px;
-      border-radius: 50%; background: #0C0C0F;
-    }
-    .pg-multi-option {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;
-    }
-    .pg-chip {
-      padding: 8px 16px; border-radius: 100px;
-      background: var(--surface-2); border: 1px solid var(--divider);
-      font-size: 13px; font-weight: 500;
-      cursor: pointer; transition: all .2s;
-    }
+    .pg-option.selected { background: var(--primary-dim); border-color: rgba(220,192,140,0.4); color: var(--primary); }
+    .pg-option-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--faint); flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all .2s; }
+    .pg-option.selected .pg-option-dot { border-color: var(--primary); background: var(--primary); }
+    .pg-option.selected .pg-option-dot::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #0C0C0F; }
+    .pg-multi-option { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .pg-chip { padding: 8px 16px; border-radius: 100px; background: var(--surface-2); border: 1px solid var(--divider); font-size: 13px; font-weight: 500; cursor: pointer; transition: all .2s; }
     .pg-chip:hover { border-color: rgba(255,255,255,0.3); }
-    .pg-chip.selected {
-      background: var(--primary-dim); border-color: rgba(255,255,255,0.4);
-      color: var(--primary);
-    }
+    .pg-chip.selected { background: var(--primary-dim); border-color: rgba(220,192,140,0.4); color: var(--primary); }
     .pg-nav { display: flex; gap: 12px; }
-    .pg-result {
-      background: var(--surface); border: 1px solid var(--divider);
-      border-radius: var(--radius-xl); padding: 28px; margin-top: 20px;
-    }
-    .pg-result-title {
-      font-family: var(--font-display); font-size: 20px;
-      font-weight: 700; margin-bottom: 4px;
-    }
+    .pg-result { background: var(--surface); border: 1px solid var(--divider); border-radius: var(--radius-xl); padding: 28px; margin-top: 20px; }
+    .pg-result-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 4px; }
     .pg-result-sub { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
     .pg-time-block { margin-bottom: 24px; }
-    .pg-time-label {
-      font-size: 11px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: .06em; color: var(--muted); margin-bottom: 10px;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .pg-compound-row {
-      display: flex; align-items: center; gap: 12px;
-      padding: 10px 14px; background: var(--surface-2);
-      border-radius: var(--radius-md); margin-bottom: 6px;
-      font-size: 13px;
-    }
+    .pg-time-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .pg-compound-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--surface-2); border-radius: var(--radius-md); margin-bottom: 6px; font-size: 13px; }
     .pg-compound-name { font-weight: 600; flex: 1; }
     .pg-compound-dose { color: var(--primary); font-weight: 600; }
     .pg-compound-note { font-size: 11px; color: var(--faint); margin-top: 2px; }
-    .pg-budget-est {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 16px; border-radius: var(--radius-md);
-      background: var(--primary-dim); font-size: 13px; font-weight: 600;
-      color: var(--primary); margin-bottom: 20px;
-    }
+    .pg-budget-est { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: var(--radius-md); background: var(--primary-dim); font-size: 13px; font-weight: 600; color: var(--primary); margin-bottom: 20px; }
     .pg-why-section { margin-top: 20px; }
-    .pg-why-title {
-      font-family: var(--font-display); font-size: 15px;
-      font-weight: 700; margin-bottom: 12px;
-    }
-    .pg-why-item {
-      font-size: 13px; color: var(--muted); line-height: 1.6;
-      margin-bottom: 8px; padding-left: 12px;
-      border-left: 2px solid rgba(255,255,255,0.2);
-    }
+    .pg-why-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+    .pg-why-item { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 8px; padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.2); }
 
-    /* ─── BLOOD TEST ANALYZER ───────────────────────────────────── */
+    /* Blood test analyzer */
     .bta-container { max-width: 800px; }
-    .bta-tabs {
-      display: flex; gap: 4px; margin-bottom: 20px;
-      border-bottom: 1px solid var(--divider); padding-bottom: 0;
-    }
-    .bta-tab {
-      padding: 8px 16px; font-size: 13px; font-weight: 600;
-      color: var(--muted); background: none; border: none;
-      cursor: pointer; transition: all .2s;
-      border-bottom: 2px solid transparent; margin-bottom: -1px;
-    }
+    .bta-tabs { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 1px solid var(--divider); padding-bottom: 0; }
+    .bta-tab { padding: 8px 16px; font-size: 13px; font-weight: 600; color: var(--muted); background: none; border: none; cursor: pointer; transition: all .2s; border-bottom: 2px solid transparent; margin-bottom: -1px; }
     .bta-tab:hover { color: var(--text); }
     .bta-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
     .bta-panel { display: none; }
     .bta-panel.active { display: block; animation: tabFadeIn 0.2s ease-out; }
-    .bta-marker-row {
-      display: grid; grid-template-columns: 180px 100px 1fr 1fr;
-      gap: 12px; align-items: center;
-      padding: 12px 0; border-bottom: 1px solid var(--divider);
-      font-size: 13px;
-    }
+    .bta-marker-row { display: grid; grid-template-columns: 180px 100px 1fr 1fr; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--divider); font-size: 13px; }
     .bta-marker-row:last-child { border-bottom: none; }
     .bta-marker-name { font-weight: 600; }
     .bta-marker-unit { color: var(--faint); font-size: 12px; }
-    .bta-marker-input input {
-      width: 100%; padding: 8px 10px; font-size: 13px;
-    }
+    .bta-marker-input input { width: 100%; padding: 8px 10px; font-size: 13px; }
     .bta-marker-range { font-size: 11px; color: var(--faint); }
     .bta-marker-range .optimal { color: var(--primary); font-weight: 600; }
     .bta-analyze-btn { margin-top: 20px; }
     .bta-results { margin-top: 28px; }
-    .bta-result-card {
-      background: var(--surface); border: 1px solid var(--divider);
-      border-radius: var(--radius-lg); padding: 20px; margin-bottom: 12px;
-    }
-    .bta-result-header {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 12px;
-    }
+    .bta-result-card { background: var(--surface); border: 1px solid var(--divider); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 12px; }
+    .bta-result-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .bta-result-name { font-weight: 700; font-size: 14px; }
     .bta-result-value { font-weight: 700; font-size: 14px; }
-    .bta-gauge {
-      height: 8px; background: var(--surface-off);
-      border-radius: 4px; overflow: hidden; position: relative;
-      margin-bottom: 8px;
-    }
-    .bta-gauge-fill {
-      height: 100%; border-radius: 4px;
-      transition: width .5s ease-out;
-    }
-    .bta-gauge-marker {
-      position: absolute; top: -4px; width: 3px; height: 16px;
-      background: var(--text); border-radius: 2px;
-      transform: translateX(-50%);
-    }
-    .bta-result-labels {
-      display: flex; justify-content: space-between;
-      font-size: 10px; color: var(--faint); margin-bottom: 8px;
-    }
-    .bta-result-rec {
-      font-size: 12px; color: var(--muted); line-height: 1.5;
-      padding: 8px 12px; background: var(--surface-2);
-      border-radius: var(--radius-sm);
-    }
-    .bta-score-card {
-      background: linear-gradient(160deg, rgba(255,255,255,0.06), var(--surface));
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: var(--radius-xl); padding: 28px;
-      text-align: center; margin-bottom: 20px;
-    }
-    .bta-score-value {
-      font-family: var(--font-display); font-size: 48px;
-      font-weight: 700; color: var(--primary);
-    }
-    .bta-score-label {
-      font-size: 12px; color: var(--muted);
-      text-transform: uppercase; letter-spacing: .06em;
-    }
-    .bta-disclaimer {
-      font-size: 11px; color: var(--faint); font-style: italic;
-      padding: 12px; background: var(--surface-2);
-      border-radius: var(--radius-md); margin-top: 16px;
-    }
+    .bta-gauge { height: 8px; background: var(--surface-off); border-radius: 4px; overflow: hidden; position: relative; margin-bottom: 8px; }
+    .bta-gauge-fill { height: 100%; border-radius: 4px; transition: width .5s ease-out; }
+    .bta-gauge-marker { position: absolute; top: -4px; width: 3px; height: 16px; background: var(--text); border-radius: 2px; transform: translateX(-50%); }
+    .bta-result-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--faint); margin-bottom: 8px; }
+    .bta-result-rec { font-size: 12px; color: var(--muted); line-height: 1.5; padding: 8px 12px; background: var(--surface-2); border-radius: var(--radius-sm); }
+    .bta-score-card { background: linear-gradient(160deg, rgba(255,255,255,0.06), var(--surface)); border: 1px solid rgba(255,255,255,0.2); border-radius: var(--radius-xl); padding: 28px; text-align: center; margin-bottom: 20px; }
+    .bta-score-value { font-family: var(--font-display); font-size: 48px; font-weight: 700; color: var(--primary); }
+    .bta-score-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .bta-disclaimer { font-size: 11px; color: var(--faint); font-style: italic; padding: 12px; background: var(--surface-2); border-radius: var(--radius-md); margin-top: 16px; }
 
-    /* ─── RESPONSIVE — MOBILE ───────────────────────────────────── */
-    @media (max-width: 768px) {
-      .dashboard-shell {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto 1fr auto;
-      }
-      .sidebar { display: none; }
-      .mobile-top-bar { display: flex; }
-      .mobile-bottom-nav { display: block; }
-      .main-scroll { padding: 20px 16px 100px; }
-      .top-bar { padding: 12px 16px; }
-      .top-bar-title { font-size: 17px; }
-
-      /* Old responsive overrides */
-      .products-grid { grid-template-columns: 1fr; max-width: 360px; }
-      .charts-grid { grid-template-columns: 1fr; }
-      .stats-row { grid-template-columns: 1fr 1fr 1fr; }
-      .library-grid { grid-template-columns: 1fr; }
-      .day-grid { gap: 3px; max-width: 100%; }
-      .day-grid-header-row { gap: 3px; max-width: 100%; }
-      .month-markers-row { gap: 3px; max-width: 100%; }
-      .day-cell:hover::after { display: none; }
-
-      /* BTA responsive */
-      .bta-marker-row {
-        grid-template-columns: 1fr;
-        gap: 4px; padding: 14px 0;
-      }
-      .bta-tabs { overflow-x: auto; }
-    }
-    @media (max-width: 480px) {
-      .main-scroll { padding: 16px 12px 100px; }
-      .stats-row { grid-template-columns: 1fr; max-width: 320px; }
-      .chart-wrap { height: 160px; }
-      .modal { padding: 20px; }
-      .rating-btn .r-hint { display: none; }
-    }
-    /* ─── ONBOARDING OVERLAY ──────────────────────────────────── */
-    .onboard-overlay {
-      position: fixed; inset: 0; z-index: 9999;
-      background: rgba(0,0,0,0.75);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0; transition: opacity .35s ease;
-      pointer-events: none;
-    }
+    /* Onboarding */
+    .onboard-overlay { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.75); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
     .onboard-overlay.visible { opacity: 1; pointer-events: auto; }
-    .onboard-box {
-      background: var(--surface);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-xl);
-      max-width: 440px; width: calc(100% - 32px);
-      padding: 40px 32px 32px;
-      text-align: center;
-      position: relative;
-    }
+    .onboard-box { background: var(--surface); border: 1px solid var(--divider); border-radius: var(--radius-xl); max-width: 440px; width: calc(100% - 32px); padding: 40px 32px 32px; text-align: center; position: relative; }
     .onboard-step { display: none; }
     .onboard-step.active { display: block; animation: obFadeIn .35s ease; }
     @keyframes obFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .onboard-icon {
-      width: 64px; height: 64px; border-radius: 16px;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 20px;
-      background: var(--primary-dim);
-    }
+    .onboard-icon { width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; background: var(--primary-dim); }
     .onboard-icon svg { width: 32px; height: 32px; }
-    .onboard-box h2 {
-      font-family: var(--font-display);
-      font-size: 22px; font-weight: 700;
-      margin-bottom: 10px; letter-spacing: -.02em;
-    }
-    .onboard-box p {
-      font-size: 14px; color: var(--muted);
-      line-height: 1.7; margin-bottom: 24px;
-      max-width: 340px; margin-left: auto; margin-right: auto;
-    }
-    .onboard-dots {
-      display: flex; gap: 8px; justify-content: center;
-      margin-bottom: 24px;
-    }
-    .onboard-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--surface-off); transition: background .2s;
-    }
+    .onboard-box h2 { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin-bottom: 10px; letter-spacing: -.02em; }
+    .onboard-box p { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 24px; max-width: 340px; margin-left: auto; margin-right: auto; }
+    .onboard-dots { display: flex; gap: 8px; justify-content: center; margin-bottom: 24px; }
+    .onboard-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--surface-off); transition: background .2s; }
     .onboard-dot.active { background: var(--primary); }
-    .onboard-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 12px 28px; border-radius: var(--radius-md);
-      background: var(--primary); color: #0C0C0F;
-      font-family: var(--font-display);
-      font-size: 14px; font-weight: 700;
-      border: none; cursor: pointer;
-      transition: opacity .2s;
-    }
+    .onboard-btn { display: inline-flex; align-items: center; gap: 6px; padding: 12px 28px; border-radius: var(--radius-md); background: var(--primary); color: #0C0C0F; font-family: var(--font-display); font-size: 14px; font-weight: 700; border: none; cursor: pointer; transition: opacity .2s; }
     .onboard-btn:hover { opacity: .9; }
-    .onboard-skip {
-      display: block; margin: 14px auto 0;
-      background: none; border: none;
-      color: var(--faint); font-size: 12px;
-      cursor: pointer;
-    }
+    .onboard-skip { display: block; margin: 14px auto 0; background: none; border: none; color: var(--faint); font-size: 12px; cursor: pointer; }
     .onboard-skip:hover { color: var(--muted); }
-    .onboard-tools-grid {
-      display: grid; grid-template-columns: 1fr 1fr 1fr;
-      gap: 10px; margin-bottom: 20px; text-align: center;
-    }
-    .onboard-tool-item {
-      background: var(--surface-2); border: 1px solid var(--divider);
-      border-radius: var(--radius-md); padding: 16px 10px;
-    }
+    .onboard-tools-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px; text-align: center; }
+    .onboard-tool-item { background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-md); padding: 16px 10px; }
     .onboard-tool-item svg { width: 24px; height: 24px; margin-bottom: 8px; }
-    .onboard-tool-item .ob-tool-name {
-      font-size: 12px; font-weight: 600; color: var(--text);
-      line-height: 1.3;
-    }
-    .onboard-tool-item .ob-tool-desc {
-      font-size: 10px; color: var(--muted); margin-top: 4px;
-      line-height: 1.4;
-    }
+    .onboard-tool-item .ob-tool-name { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .onboard-tool-item .ob-tool-desc { font-size: 10px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
     @media (max-width: 480px) {
       .onboard-box { padding: 32px 20px 24px; }
       .onboard-box h2 { font-size: 20px; }
-      .onboard-box p { font-size: 13px; }
       .onboard-tools-grid { grid-template-columns: 1fr; gap: 8px; }
       .onboard-tool-item { display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px 14px; }
       .onboard-tool-item svg { margin-bottom: 0; flex-shrink: 0; }
     }
 
-    /* ─── COMPACT PRODUCT CARDS (MOBILE) ──────────────────────── */
+    /* ─── RESPONSIVE ─────────────────────────────────────────────── */
     @media (max-width: 768px) {
-      .products-grid {
-        grid-template-columns: 1fr !important;
-        max-width: none !important;
-        gap: 8px !important;
-      }
-      .product-card {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 14px;
-        padding: 14px 18px !important;
-        text-align: left;
-        border-radius: var(--radius-lg) !important;
-      }
-      .product-icon {
-        margin: 0 !important;
-        width: 40px !important;
-        height: 40px !important;
-        flex-shrink: 0;
-        border-radius: 10px !important;
-      }
-      .product-icon svg { width: 20px !important; height: 20px !important; }
-      .product-name {
-        font-size: 14px !important;
-        margin-bottom: 0 !important;
-        flex: 1;
-      }
-      .product-status { font-size: 11px; }
-    }
-
-    /* ─── QUICK ACTIONS ───────────────────────────────────────── */
-    .quick-actions {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-    .qa-card {
-      background: var(--surface);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      transition: border-color .2s, transform .15s;
-      border: 1px solid var(--divider);
-    }
-    .qa-card:hover {
-      border-color: rgba(255,255,255,.25);
-      transform: translateY(-1px);
-    }
-    .qa-icon {
-      width: 38px; height: 38px;
-      border-radius: var(--radius-md);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .qa-icon svg { width: 18px; height: 18px; }
-    .qa-label {
-      font-family: var(--font-display);
-      font-size: 13px; font-weight: 600;
-    }
-    .qa-sublabel {
-      font-size: 11px; color: var(--muted); margin-top: 2px;
-    }
-    @media (max-width: 768px) {
+      .dashboard-shell { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: 100dvh; }
+      .sidebar { display: none; }
+      .mobile-top-bar { display: flex; }
+      .mobile-bottom-nav { display: block; }
+      .fab-log { display: flex; }
+      .main-scroll { padding: 18px 16px calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 18px); }
+      .top-bar { padding: 10px 16px; }
+      .top-bar-title { font-size: 16px; }
+      .today-stats-row { grid-template-columns: repeat(2, 1fr); }
       .quick-actions { grid-template-columns: 1fr; gap: 8px; }
-      .qa-card { padding: 14px 16px; }
-    }
-
-    /* ─── TOOL SHOWCASE CARDS (Tools Tab) ────────────────────── */
-    .tool-showcase-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-bottom: 32px;
-    }
-    .tool-showcase-card {
-      background: var(--surface);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-lg);
-      padding: 22px 20px;
-      cursor: pointer;
-      transition: border-color .25s, box-shadow .25s;
-    }
-    .tool-showcase-card:hover {
-      border-color: rgba(255,255,255,.25);
-      box-shadow: 0 0 20px rgba(255,255,255,.05);
-    }
-    .tool-showcase-card .tsc-top {
-      display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
-    }
-    .tool-showcase-card .tsc-icon {
-      width: 40px; height: 40px;
-      border-radius: var(--radius-md);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .tool-showcase-card .tsc-icon svg { width: 20px; height: 20px; }
-    .tool-showcase-card .tsc-name {
-      font-family: var(--font-display);
-      font-size: 15px; font-weight: 700;
-    }
-    .tool-showcase-card .tsc-desc {
-      font-size: 13px; color: var(--muted); line-height: 1.6;
-      margin-bottom: 10px;
-    }
-    .tsc-badge {
-      display: inline-block;
-      padding: 2px 8px; border-radius: 100px;
-      font-size: 10px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: .04em;
-    }
-    .tsc-badge-free { background: var(--primary-dim); color: var(--primary); }
-    .tsc-badge-pro  { background: var(--secondary-dim); color: var(--secondary); }
-    .tsc-badge-core { background: rgba(59,130,246,.12); color: #60A5FA; }
-    @media (max-width: 768px) {
+      .qa-card { padding: 12px 14px; }
+      .progress-charts-grid { grid-template-columns: 1fr; }
+      .encyc-grid { grid-template-columns: 1fr 1fr; }
       .tool-showcase-grid { grid-template-columns: 1fr; }
+      .charts-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr !important; max-width: none !important; gap: 8px !important; }
+      .product-card { display: flex; flex-direction: row; align-items: center; gap: 14px; padding: 14px 18px !important; text-align: left; border-radius: var(--radius-lg) !important; }
+      .product-icon { margin: 0 !important; width: 40px !important; height: 40px !important; flex-shrink: 0; border-radius: 10px !important; }
+      .product-icon svg { width: 20px !important; height: 20px !important; }
+      .product-name { font-size: 14px !important; margin-bottom: 0 !important; flex: 1; }
+      .bta-marker-row { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
+      .bta-tabs { overflow-x: auto; }
+    }
+    @media (max-width: 480px) {
+      .main-scroll { padding: 14px 12px calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 14px); }
+      .today-stats-row { grid-template-columns: repeat(2, 1fr); }
+      .encyc-grid { grid-template-columns: 1fr; }
     }
 
   </style>
@@ -3824,8 +3702,6 @@
       <div class="onboard-dot" data-ob="1"></div>
       <div class="onboard-dot" data-ob="2"></div>
     </div>
-
-    <!-- Step 1 -->
     <div class="onboard-step active" data-ob-step="0">
       <div class="onboard-icon">
         <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="obG" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#E8D8B8"/><stop offset="50%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#C4A870"/></linearGradient></defs><rect width="400" height="400" rx="64" fill="#0A0A0D"/><path d="M110 80 L190 80 C260 80 310 125 310 190 L310 195 L110 195 Z" fill="url(#obG)"/><path d="M155 125 L190 125 C232 125 262 150 262 190 L262 195 L155 195 Z" fill="#0A0A0D"/><path d="M110 205 L310 205 L310 210 C310 275 260 320 190 320 L110 320 Z" fill="url(#obG)"/><path d="M155 205 L262 205 L262 210 C262 250 232 275 190 275 L155 275 Z" fill="#0A0A0D"/></svg>
@@ -3835,38 +3711,25 @@
       <button class="onboard-btn" onclick="obNext()">Next →</button>
       <button class="onboard-skip" onclick="obDismiss()">Skip intro</button>
     </div>
-
-    <!-- Step 2 -->
     <div class="onboard-step" data-ob-step="1">
       <h2>Your Tools</h2>
       <div class="onboard-tools-grid">
         <div class="onboard-tool-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-          <div>
-            <div class="ob-tool-name">Stack Builder</div>
-            <div class="ob-tool-desc">Build goal-based protocols</div>
-          </div>
+          <div><div class="ob-tool-name">Stack Builder</div><div class="ob-tool-desc">Build goal-based protocols</div></div>
         </div>
         <div class="onboard-tool-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <div>
-            <div class="ob-tool-name">Legality Checker</div>
-            <div class="ob-tool-desc">EU legal status for 30+ compounds</div>
-          </div>
+          <div><div class="ob-tool-name">Legality Checker</div><div class="ob-tool-desc">EU legal status for 30+ compounds</div></div>
         </div>
         <div class="onboard-tool-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          <div>
-            <div class="ob-tool-name">90-Day Tracker</div>
-            <div class="ob-tool-desc">Log supplements and track results</div>
-          </div>
+          <div><div class="ob-tool-name">90-Day Tracker</div><div class="ob-tool-desc">Log supplements and track results</div></div>
         </div>
       </div>
       <button class="onboard-btn" onclick="obNext()">Next →</button>
       <button class="onboard-skip" onclick="obDismiss()">Skip intro</button>
     </div>
-
-    <!-- Step 3 -->
     <div class="onboard-step" data-ob-step="2">
       <div class="onboard-icon" style="background: var(--primary-dim);">
         <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
@@ -3886,62 +3749,100 @@
 </div>
 
 
-<!-- ═══ DASHBOARD (hidden until auth) ═══ -->
+<!-- ═══ DASHBOARD APP ═══ -->
 <div id="dashboardApp" style="display:none">
 
   <!-- MOBILE TOP BAR -->
   <div class="mobile-top-bar">
     <a class="sidebar-logo" href="/">
-      <svg width="34" height="34" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED"><rect width="400" height="400" rx="56" fill="#0A0A0D"/><path d="M108 72 L196 72 C270 72 320 122 320 196 L320 200 L108 200 Z" fill="#F0EEEB"/><path d="M158 122 L196 122 C240 122 270 148 270 196 L270 200 L158 200 Z" fill="#0A0A0D"/><path d="M108 200 L320 200 L320 204 C320 278 270 328 196 328 L108 328 Z" fill="#F0EEEB"/><path d="M158 200 L270 200 L270 204 C270 252 240 278 196 278 L158 278 Z" fill="#0A0A0D"/><line x1="52" y1="200" x2="348" y2="200" stroke="#DCC08C" stroke-width="3.5" stroke-linecap="round"/><line x1="132" y1="188" x2="132" y2="212" stroke="#DCC08C" stroke-width="2.5"/><line x1="192" y1="185" x2="192" y2="215" stroke="#DCC08C" stroke-width="3"/><line x1="252" y1="188" x2="252" y2="212" stroke="#DCC08C" stroke-width="2.5"/><line x1="312" y1="188" x2="312" y2="212" stroke="#DCC08C" stroke-width="2.5"/><line x1="72" y1="188" x2="72" y2="212" stroke="#DCC08C" stroke-width="2.5"/><path d="M192 178 L198 185 L192 192 L186 185 Z" fill="#DCC08C"/></svg>
+      <svg width="30" height="30" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED"><rect width="400" height="400" rx="56" fill="#0A0A0D"/><path d="M108 72 L196 72 C270 72 320 122 320 196 L320 200 L108 200 Z" fill="#F0EEEB"/><path d="M158 122 L196 122 C240 122 270 148 270 196 L270 200 L158 200 Z" fill="#0A0A0D"/><path d="M108 200 L320 200 L320 204 C320 278 270 328 196 328 L108 328 Z" fill="#F0EEEB"/><path d="M158 200 L270 200 L270 204 C270 252 240 278 196 278 L158 278 Z" fill="#0A0A0D"/><line x1="52" y1="200" x2="348" y2="200" stroke="#DCC08C" stroke-width="3.5" stroke-linecap="round"/><line x1="192" y1="185" x2="192" y2="215" stroke="#DCC08C" stroke-width="3"/><path d="M192 178 L198 185 L192 192 L186 185 Z" fill="#DCC08C"/></svg>
       <span>DOSED</span>
     </a>
   </div>
 
   <div class="dashboard-shell">
 
-    <!-- ═══ SIDEBAR ═══ -->
+    <!-- ═══ SIDEBAR V3 — 3-ZONE ARCHITECTURE ═══ -->
     <aside class="sidebar">
       <a class="sidebar-logo" href="/">
-        <svg width="34" height="34" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED"><rect width="400" height="400" rx="56" fill="#0A0A0D"/><path d="M108 72 L196 72 C270 72 320 122 320 196 L320 200 L108 200 Z" fill="#F0EEEB"/><path d="M158 122 L196 122 C240 122 270 148 270 196 L270 200 L158 200 Z" fill="#0A0A0D"/><path d="M108 200 L320 200 L320 204 C320 278 270 328 196 328 L108 328 Z" fill="#F0EEEB"/><path d="M158 200 L270 200 L270 204 C270 252 240 278 196 278 L158 278 Z" fill="#0A0A0D"/><line x1="52" y1="200" x2="348" y2="200" stroke="#DCC08C" stroke-width="3.5" stroke-linecap="round"/><line x1="132" y1="188" x2="132" y2="212" stroke="#DCC08C" stroke-width="2.5"/><line x1="192" y1="185" x2="192" y2="215" stroke="#DCC08C" stroke-width="3"/><line x1="252" y1="188" x2="252" y2="212" stroke="#DCC08C" stroke-width="2.5"/><line x1="312" y1="188" x2="312" y2="212" stroke="#DCC08C" stroke-width="2.5"/><line x1="72" y1="188" x2="72" y2="212" stroke="#DCC08C" stroke-width="2.5"/><path d="M192 178 L198 185 L192 192 L186 185 Z" fill="#DCC08C"/></svg>
+        <svg width="30" height="30" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED"><rect width="400" height="400" rx="56" fill="#0A0A0D"/><path d="M108 72 L196 72 C270 72 320 122 320 196 L320 200 L108 200 Z" fill="#F0EEEB"/><path d="M158 122 L196 122 C240 122 270 148 270 196 L270 200 L158 200 Z" fill="#0A0A0D"/><path d="M108 200 L320 200 L320 204 C320 278 270 328 196 328 L108 328 Z" fill="#F0EEEB"/><path d="M158 200 L270 200 L270 204 C270 252 240 278 196 278 L158 278 Z" fill="#0A0A0D"/><line x1="52" y1="200" x2="348" y2="200" stroke="#DCC08C" stroke-width="3.5" stroke-linecap="round"/><line x1="192" y1="185" x2="192" y2="215" stroke="#DCC08C" stroke-width="3"/><path d="M192 178 L198 185 L192 192 L186 185 Z" fill="#DCC08C"/></svg>
         <span>DOSED</span>
       </a>
 
       <nav class="sidebar-nav">
-        <div class="sidebar-section-label">Main</div>
+
+        <!-- Zone: EXPLORE -->
+        <div class="sidebar-zone">Explore</div>
+
+        <button class="sidebar-item" onclick="switchTab('tools')" data-tab="tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Stack Builder
+          <span class="sidebar-badge sidebar-badge-free">Free</span>
+        </button>
+
+        <a class="sidebar-item" href="/#legality" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          Legality Checker
+          <span class="sidebar-badge sidebar-badge-free">Free</span>
+        </a>
+
+        <button class="sidebar-item" onclick="switchTab('interactions')" data-tab="interactions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          Interaction Checker
+          <span class="sidebar-badge sidebar-badge-free">Free</span>
+        </button>
+
+        <button class="sidebar-item" onclick="switchTab('quiz')" data-tab="quiz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Deficiency Quiz
+          <span class="sidebar-badge sidebar-badge-free">Free</span>
+        </button>
+
+        <!-- Zone: MY PROTOCOL -->
+        <div class="sidebar-zone">My Protocol</div>
 
         <button class="sidebar-item active" onclick="switchTab('overview')" data-tab="overview">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          Overview
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Today
         </button>
 
         <button class="sidebar-item" onclick="switchTab('tracker')" data-tab="tracker">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           90-Day Tracker
-          <span class="sidebar-badge sidebar-badge-core">CORE</span>
+          <span class="sidebar-badge sidebar-badge-core">Core</span>
         </button>
 
-        <button class="sidebar-item" onclick="switchTab('tools')" data-tab="tools">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          Tools
+        <button class="sidebar-item" onclick="switchTab('progress')" data-tab="progress">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Progress
+          <span class="sidebar-badge sidebar-badge-core">Core</span>
+        </button>
+
+        <!-- Zone: RESEARCH -->
+        <div class="sidebar-zone">Research</div>
+
+        <button class="sidebar-item" onclick="switchTab('encyclopedia')" data-tab="encyclopedia">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Compound Encyclopedia
         </button>
 
         <button class="sidebar-item" onclick="switchTab('library')" data-tab="library">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          Library
+          Peptide Database
+        </button>
+
+        <button class="sidebar-item" onclick="switchTab('pipeline')" data-tab="pipeline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+          EMA Pipeline
+          <span class="sidebar-badge sidebar-badge-pro">Pro</span>
         </button>
 
         <div class="sidebar-divider"></div>
-        <div class="sidebar-section-label">Account</div>
 
         <button class="sidebar-item" onclick="switchTab('settings')" data-tab="settings">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           Settings
         </button>
-
-        <a class="sidebar-item" href="/">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          Home
-        </a>
       </nav>
 
       <div class="sidebar-bottom">
@@ -3960,23 +3861,18 @@
     <div class="main-area">
       <div class="top-bar">
         <div class="top-bar-left">
-          <div class="top-bar-title" id="topBarTitle">Overview</div>
+          <div class="top-bar-title" id="topBarTitle">Today</div>
           <div class="top-bar-subtitle" id="welcomeMsg">Welcome back.</div>
         </div>
       </div>
 
       <div class="main-scroll">
 
-
-        <!-- ═══ TAB: OVERVIEW ═══ -->
+        <!-- ═══ TAB: TODAY (overview, V3 redesign) ═══ -->
         <div class="tab-panel active" id="tab-overview">
 
-          <!-- Products -->
-          <div class="section-title" style="margin-top:0">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-            Your Products
-          </div>
-          <div class="products-grid" id="productsGrid">
+          <!-- Products row -->
+          <div class="products-grid" id="productsGrid" style="margin-bottom:18px">
             <div class="product-card" id="productCore">
               <div class="product-icon core">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
@@ -4007,38 +3903,89 @@
             <a href="https://creem.io/product/prod_5OqJEkjri4BgN4Xjl897gj" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">Get DOSED Core — €49 →</a>
           </div>
 
-          <!-- Quick Actions -->
+          <!-- TODAY'S PROTOCOL CARD -->
+          <div class="today-protocol-card" id="todayProtocolCard">
+            <div class="today-protocol-header">
+              <div class="today-protocol-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Today's Protocol
+              </div>
+              <div class="today-date-badge" id="todayDateBadge">—</div>
+            </div>
+            <div id="todayProtocolContent">
+              <div class="today-empty-state">
+                <div class="today-empty-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                </div>
+                <div class="today-empty-text">No protocol loaded yet</div>
+                <div class="today-empty-sub">Build your first stack to see your daily supplement schedule here.</div>
+                <button class="btn btn-primary btn-sm" onclick="switchTab('tools')">Build a Stack</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUICK STATS ROW (4 cards) -->
+          <div class="today-stats-row">
+            <div class="today-stat">
+              <div class="today-stat-val" id="tsStreak">0</div>
+              <div class="today-stat-lbl">Day Streak</div>
+            </div>
+            <div class="today-stat">
+              <div class="today-stat-val" id="tsBHScore">—</div>
+              <div class="today-stat-lbl">BH Score</div>
+            </div>
+            <div class="today-stat">
+              <div class="today-stat-val" id="tsAdherence">—</div>
+              <div class="today-stat-lbl">Adherence</div>
+            </div>
+            <div class="today-stat">
+              <div class="today-stat-val" id="tsDaysLogged">0</div>
+              <div class="today-stat-lbl">Days Logged</div>
+            </div>
+          </div>
+
+          <!-- MOOD SPARKLINE (7-day) -->
+          <div class="today-sparkline-card">
+            <div class="today-spark-header">
+              <div class="today-spark-title">7-Day Mood Trend</div>
+            </div>
+            <div class="today-spark-wrap">
+              <canvas id="moodSparkCanvas"></canvas>
+            </div>
+          </div>
+
+          <!-- QUICK ACTIONS -->
           <div class="quick-actions">
-            <div class="qa-card" onclick="switchTab('tracker')">
+            <div class="qa-card" onclick="openModal(getDaysSinceStart())">
               <div class="qa-icon" style="background:var(--primary-dim)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#DCC08C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </div>
               <div>
                 <div class="qa-label">Log Today</div>
                 <div class="qa-sublabel">Track your stack</div>
               </div>
             </div>
-            <div class="qa-card" onclick="switchTab('tools');setTimeout(()=>{const c=document.getElementById('sbContainer');if(c)toggleProTool('sbContainer')},150)">
-              <div class="qa-icon" style="background:var(--secondary-dim)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            <div class="qa-card" onclick="switchTab('interactions')">
+              <div class="qa-icon" style="background:rgba(34,197,94,0.1)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
               </div>
               <div>
-                <div class="qa-label">Build a Stack</div>
-                <div class="qa-sublabel">Get a protocol</div>
+                <div class="qa-label">Check Interactions</div>
+                <div class="qa-sublabel">Safety checker</div>
               </div>
             </div>
-            <div class="qa-card" onclick="switchTab('tools');document.querySelector('.main-scroll')?.scrollTo(0,0)">
-              <div class="qa-icon" style="background:rgba(59,130,246,.12)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            <div class="qa-card" onclick="switchTab('progress')">
+              <div class="qa-icon" style="background:var(--secondary-dim)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#AA82FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
               </div>
               <div>
-                <div class="qa-label">Check Legality</div>
-                <div class="qa-sublabel">EU compound status</div>
+                <div class="qa-label">View Progress</div>
+                <div class="qa-sublabel">Trends and insights</div>
               </div>
             </div>
           </div>
 
-          <!-- Biohacker Score (Core+) -->
+          <!-- Biohacker Score (Core+) — hidden until purchased -->
           <div id="overviewScoreSection" style="display:none">
             <div class="biohacker-score-section" id="biohackerScoreSection">
               <div class="bh-score-card">
@@ -4064,20 +4011,15 @@
                 </div>
               </div>
               <div class="bh-actions">
-                <button class="btn btn-secondary btn-sm" onclick="openShareCard()">📊 Share Daily Card</button>
-                <button class="btn btn-secondary btn-sm" onclick="openProgressSnapshot()">📈 Progress Snapshot</button>
+                <button class="btn btn-secondary btn-sm" onclick="openShareCard()">Share Daily Card</button>
+                <button class="btn btn-secondary btn-sm" onclick="openProgressSnapshot()">Progress Snapshot</button>
               </div>
             </div>
-
-            <!-- Milestones -->
             <div id="milestoneSection"></div>
-
-            <!-- Stats Row -->
-            <div class="stats-row">
+            <!-- Hidden stat elements required by JS -->
+            <div class="stats-row" style="display:none">
               <div class="stat-card stat-card-streak">
-                <div class="stat-icon stat-icon-fire">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 3-1 5.5-3 8 1.5.5 3 .5 4-1 1 3-1 7-5 9 8-1 14-7 12-14-1.5 2-4 3-6 2 1-2.5.5-5-2-6z"/></svg>
-                </div>
+                <div class="stat-icon stat-icon-fire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 3-1 5.5-3 8 1.5.5 3 .5 4-1 1 3-1 7-5 9 8-1 14-7 12-14-1.5 2-4 3-6 2 1-2.5.5-5-2-6z"/></svg></div>
                 <div class="stat-value stat-value-streak" id="statStreak">0</div>
                 <div class="stat-label">Day Streak</div>
                 <div class="stat-sublabel" id="streakSubLabel">Start logging daily</div>
@@ -4095,35 +4037,26 @@
                 <div class="stat-sublabel" id="completionSubLabel">0 / 90 days</div>
               </div>
               <div class="stat-card stat-card-logged">
-                <div class="stat-icon stat-icon-blue">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                </div>
+                <div class="stat-icon stat-icon-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
                 <div class="stat-value stat-value-logged" id="statLogged">0</div>
                 <div class="stat-label">Days Logged</div>
               </div>
             </div>
-
-            <!-- Insight Card -->
             <div id="insightSection">
               <div class="insight-card" id="insightCard">
-                <div class="insight-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                </div>
+                <div class="insight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
                 <div class="insight-text" id="insightText">Start logging daily to see patterns emerge</div>
               </div>
             </div>
           </div>
 
-          <!-- Upgrade CTAs -->
           <div id="upgradeCtasContainer"></div>
+        </div><!-- /tab-overview -->
 
-        </div>
 
-
-        <!-- ═══ TAB: TRACKER ═══ -->
+        <!-- ═══ TAB: 90-DAY TRACKER ═══ -->
         <div class="tab-panel" id="tab-tracker">
           <div id="trackerTabContent">
-
             <div id="trackerGateMessage" style="display:none">
               <div class="cta-box">
                 <h3>Unlock the 90-Day Tracker</h3>
@@ -4131,9 +4064,7 @@
                 <a href="https://creem.io/product/prod_5OqJEkjri4BgN4Xjl897gj" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">Get DOSED Core — €49 →</a>
               </div>
             </div>
-
             <div id="trackerSection" style="display:none">
-              <!-- Day Grid -->
               <div class="tracker-section">
                 <div class="section-title">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -4153,8 +4084,6 @@
                   </div>
                 </div>
               </div>
-
-              <!-- Trend Charts -->
               <div class="section-title">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
                 Trends
@@ -4169,8 +4098,6 @@
                   <div class="chart-wrap"><canvas id="focusChart"></canvas></div>
                 </div>
               </div>
-
-              <!-- Daily Supplement Schedule -->
               <div class="schedule-section" id="scheduleSection">
                 <div class="schedule-title">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -4185,11 +4112,346 @@
         </div>
 
 
-        <!-- ═══ TAB: TOOLS ═══ -->
-        <div class="tab-panel" id="tab-tools">
+        <!-- ═══ TAB: PROGRESS ANALYTICS (NEW) ═══ -->
+        <div class="tab-panel" id="tab-progress">
+          <div id="progressGateMsg" style="display:none">
+            <div class="cta-box">
+              <h3>Unlock Progress Analytics</h3>
+              <p>See your mood, energy, and focus trends over time. Biohacker Score history and adherence charts require DOSED Core.</p>
+              <a href="https://creem.io/product/prod_5OqJEkjri4BgN4Xjl897gj" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">Get DOSED Core — €49 →</a>
+            </div>
+          </div>
+          <div id="progressContent">
+            <div class="section-title" style="margin-top:0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Progress Overview
+            </div>
+            <div class="progress-charts-grid">
+              <div class="chart-card">
+                <div class="chart-title"><div class="chart-title-dot lime"></div>Energy Trend</div>
+                <div class="chart-wrap"><canvas id="progressEnergyChart"></canvas></div>
+              </div>
+              <div class="chart-card">
+                <div class="chart-title"><div class="chart-title-dot violet"></div>Focus Trend</div>
+                <div class="chart-wrap"><canvas id="progressFocusChart"></canvas></div>
+              </div>
+              <div class="chart-card">
+                <div class="chart-title"><div class="chart-title-dot" style="background:#78A5FF;box-shadow:0 0 6px rgba(120,165,255,0.4)"></div>Mood Trend</div>
+                <div class="chart-wrap"><canvas id="progressMoodChart"></canvas></div>
+              </div>
+              <div class="chart-card">
+                <div class="chart-title"><div class="chart-title-dot" style="background:#F59E0B;box-shadow:0 0 6px rgba(245,158,11,0.4)"></div>Adherence Rate</div>
+                <div class="chart-wrap"><canvas id="progressAdherenceChart"></canvas></div>
+              </div>
+            </div>
+            <div class="empty-state" id="progressEmptyState" style="display:none">
+              <div class="empty-icon" style="background:var(--primary-dim)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#DCC08C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <div class="empty-title">No data yet</div>
+              <div class="empty-desc">Start logging daily entries to see your trends here. Progress charts appear after 3+ days of data.</div>
+              <button class="btn btn-primary" onclick="openModal(getDaysSinceStart())">Log Today</button>
+            </div>
+          </div>
+        </div>
 
-          <!-- Tool Showcase -->
-          <!-- Free Tools (open on landing page) -->
+
+        <!-- ═══ TAB: INTERACTION CHECKER (NEW, FREE) ═══ -->
+        <div class="tab-panel" id="tab-interactions">
+          <div class="ic-tab-container">
+            <div class="section-title" style="margin-top:0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+              Interaction Checker
+              <span class="badge badge-free" style="background:rgba(130,200,160,0.12);color:#82C8A0;font-size:10px;padding:2px 8px;border-radius:100px;font-weight:700">FREE</span>
+            </div>
+
+            <div class="ic-select-wrap">
+              <div class="ic-section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Select compounds to check (2-8)
+              </div>
+              <div class="ic-compound-tags" id="icTabTags"></div>
+              <button class="ic-check-btn" id="icTabCheckBtn" onclick="runICTabCheck()" disabled>Select at least 2 compounds</button>
+            </div>
+
+            <div class="ic-tab-results" id="icTabResults"></div>
+          </div>
+        </div>
+
+
+        <!-- ═══ TAB: DEFICIENCY QUIZ (NEW, FREE) ═══ -->
+        <div class="tab-panel" id="tab-quiz">
+          <div class="quiz-container">
+            <div class="section-title" style="margin-top:0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Deficiency Risk Quiz
+              <span class="badge badge-free" style="background:rgba(130,200,160,0.12);color:#82C8A0;font-size:10px;padding:2px 8px;border-radius:100px;font-weight:700">FREE</span>
+            </div>
+
+            <div class="quiz-progress-bar">
+              <div class="quiz-progress-fill" id="quizProgressFill" style="width:10%"></div>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="quiz-step active" id="qStep0">
+              <div class="quiz-question">Where do you live?</div>
+              <div class="quiz-hint">Latitude affects vitamin D synthesis from sunlight.</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="quizSelect(0, 'tropical', this)"><div class="quiz-option-dot"></div>Tropical / subtropical (below 35°N)</div>
+                <div class="quiz-option" onclick="quizSelect(0, 'temperate', this)"><div class="quiz-option-dot"></div>Temperate zone (35–55°N)</div>
+                <div class="quiz-option" onclick="quizSelect(0, 'northern', this)"><div class="quiz-option-dot"></div>Northern Europe / Canada (above 55°N)</div>
+              </div>
+              <div class="quiz-nav">
+                <button class="btn btn-primary btn-sm" onclick="quizNext(0)">Next</button>
+                <span class="quiz-step-count">1 of 10</span>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="quiz-step" id="qStep1">
+              <div class="quiz-question">What is your diet type?</div>
+              <div class="quiz-hint">Diet significantly impacts micronutrient intake and absorption.</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="quizSelect(1, 'omnivore', this)"><div class="quiz-option-dot"></div>Omnivore (meat, fish, dairy, eggs)</div>
+                <div class="quiz-option" onclick="quizSelect(1, 'vegetarian', this)"><div class="quiz-option-dot"></div>Vegetarian (dairy and eggs included)</div>
+                <div class="quiz-option" onclick="quizSelect(1, 'vegan', this)"><div class="quiz-option-dot"></div>Vegan (plant-based only)</div>
+                <div class="quiz-option" onclick="quizSelect(1, 'carnivore', this)"><div class="quiz-option-dot"></div>Carnivore / low-carb</div>
+              </div>
+              <div class="quiz-nav">
+                <button class="btn btn-secondary btn-sm" onclick="quizPrev(1)">Back</button>
+                <button class="btn btn-primary btn-sm" onclick="quizNext(1)">Next</button>
+                <span class="quiz-step-count">2 of 10</span>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="quiz-step" id="qStep2">
+              <div class="quiz-question">Your age range?</div>
+              <div class="quiz-hint">Nutrient needs change significantly across life stages.</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="quizSelect(2, 'under25', this)"><div class="quiz-option-dot"></div>Under 25</div>
+                <div class="quiz-option" onclick="quizSelect(2, '25-40', this)"><div class="quiz-option-dot"></div>25 – 40</div>
+                <div class="quiz-option" onclick="quizSelect(2, '40-55', this)"><div class="quiz-option-dot"></div>40 – 55</div>
+                <div class="quiz-option" onclick="quizSelect(2, 'over55', this)"><div class="quiz-option-dot"></div>Over 55</div>
+              </div>
+              <div class="quiz-nav">
+                <button class="btn btn-secondary btn-sm" onclick="quizPrev(2)">Back</button>
+                <button class="btn btn-primary btn-sm" onclick="quizNext(2)">Next</button>
+                <span class="quiz-step-count">3 of 10</span>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="quiz-step" id="qStep3">
+              <div class="quiz-question">Your biological sex?</div>
+              <div class="quiz-hint">Iron and hormone-related nutrient needs differ by sex.</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="quizSelect(3, 'male', this)"><div class="quiz-option-dot"></div>Male</div>
+                <div class="quiz-option" onclick="quizSelect(3, 'female', this)"><div class="quiz-option-dot"></div>Female</div>
+                <div class="quiz-option" onclick="quizSelect(3, 'other', this)"><div class="quiz-option-dot"></div>Other / Prefer not to say</div>
+              </div>
+              <div class="quiz-nav">
+                <button class="btn btn-secondary btn-sm" onclick="quizPrev(3)">Back</button>
+                <button class="btn btn-primary btn-sm" onclick="quizNext(3)">Next</button>
+                <span class="quiz-step-count">4 of 10</span>
+              </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="quiz-step" id="qStep4">
+              <div class="quiz-question">How often do you exercise?</div>
+              <div class="quiz-hint">Training frequency affects electrolyte and protein needs.</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="quizSelect(4, 'sedentary', this)"><div class="quiz-option-dot"></div>Rarely or never</div>
+                <div class="quiz-option" onclick="quizSelect(4, 'light', this)"><div class="quiz-option-dot"></div>1–2 times per week</div>
+                <div class="quiz-option" onclick="quizSelect(4, 'moderate', this)"><div class="quiz-option-dot"></div>3–4 times per week</div>
+                <div class="quiz-option" onclick="quizSelect(4, 'heavy', this)"><div class="quiz-option-dot"></div>5+ times per week / athlete</div>
+              </div>
+              <div class="quiz-nav">
+                <button class="btn btn-secondary btn-sm" onclick="quizPrev(4)">Back</button>
+                <button class="btn btn-primary btn-sm" onclick="quizNext(4)">Next</button>
+                <span class="quiz-step-count">5 of 10</span>
+              </div>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="quiz-step" id="qStep5">
+              <div class="quiz-question">How is your sleep quality?</div>
+              <div class="quiz-hint">Poor sleep can indicate magnesium or glycine deficiency.</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="quizSelect(5, 'poor', this)"><div class="quiz-option-dot"></div>Poor — trouble falling or staying asleep</div>
+                <div class="quiz-option" onclick="quizSelect(5, 'fair', this)"><div class="quiz-option-dot"></div>Fair — some nights are rough</div>
+                <div class="quiz-option" onclick="quizSelect(5, 'good', this)"><div class="quiz-option-dot"></div>Good — generally sleep well</div>
+                <div class="quiz-option" onclick="quizSelect(5, 'excellent', this)"><div class="quiz-option-dot"></div>Excellent — wake up refreshed</div>
+              </div>
+              <div class="quiz-nav">
+                <button class="btn btn-secondary btn-sm" onclick="quizPrev(5)">Back</button>
+                <button class="btn btn-primary btn-sm" onclick="quizNext(5)">Next</button>
+                <span class="quiz-step-count">6 of 10</span>
+              </div>
+            </div>
+
+            <!-- Step 7 -->
+            <div class="quiz-step" id="qStep6">
+              <div class="quiz-question">How stressed are you typically?</div>
+              <div class="quiz-hint">Chronic stress depletes B vitamins, magnesium, and zinc.</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="quizSelect(6, 'low', this)"><div class="quiz-option-dot"></div>Low — generally calm</div>
+                <div class="quiz-option" onclick="quizSelect(6, 'moderate', this)"><div class="quiz-option-dot"></div>Moderate — some life pressures</div>
+                <div class="quiz-option" onclick="quizSelect(6, 'high', this)"><div class="quiz-option-dot"></div>High — regularly stressed</div>
+                <div class="quiz-option" onclick="quizSelect(6, 'extreme', this)"><div class="quiz-option-dot"></div>Extreme — burnout territory</div>
+              </div>
+              <div class="quiz-nav">
+                <button class="btn btn-secondary btn-sm" onclick="quizPrev(6)">Back</button>
+                <button class="btn btn-primary btn-sm" onclick="quizNext(6)">Next</button>
+                <span class="quiz-step-count">7 of 10</span>
+              </div>
+            </div>
+
+            <!-- Step 8 -->
+            <div class="quiz-step" id="qStep7">
+              <div class="quiz-question">Daily sun exposure?</div>
+              <div class="quiz-hint">Sun is the primary source of vitamin D for most people.</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="quizSelect(7, 'minimal', this)"><div class="quiz-option-dot"></div>Minimal — mostly indoors</div>
+                <div class="quiz-option" onclick="quizSelect(7, 'some', this)"><div class="quiz-option-dot"></div>Some — 15–30 min/day</div>
+                <div class="quiz-option" onclick="quizSelect(7, 'moderate', this)"><div class="quiz-option-dot"></div>Moderate — 30–60 min/day</div>
+                <div class="quiz-option" onclick="quizSelect(7, 'high', this)"><div class="quiz-option-dot"></div>High — outdoor worker/lifestyle</div>
+              </div>
+              <div class="quiz-nav">
+                <button class="btn btn-secondary btn-sm" onclick="quizPrev(7)">Back</button>
+                <button class="btn btn-primary btn-sm" onclick="quizNext(7)">Next</button>
+                <span class="quiz-step-count">8 of 10</span>
+              </div>
+            </div>
+
+            <!-- Step 9 -->
+            <div class="quiz-step" id="qStep8">
+              <div class="quiz-question">Do you currently take any supplements?</div>
+              <div class="quiz-hint">Helps identify gaps in your current routine.</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="quizSelect(8, 'none', this)"><div class="quiz-option-dot"></div>None at all</div>
+                <div class="quiz-option" onclick="quizSelect(8, 'basic', this)"><div class="quiz-option-dot"></div>Basic (multivitamin or single vitamin)</div>
+                <div class="quiz-option" onclick="quizSelect(8, 'some', this)"><div class="quiz-option-dot"></div>Some (2–4 targeted supplements)</div>
+                <div class="quiz-option" onclick="quizSelect(8, 'many', this)"><div class="quiz-option-dot"></div>Many (5+ supplements regularly)</div>
+              </div>
+              <div class="quiz-nav">
+                <button class="btn btn-secondary btn-sm" onclick="quizPrev(8)">Back</button>
+                <button class="btn btn-primary btn-sm" onclick="quizNext(8)">Next</button>
+                <span class="quiz-step-count">9 of 10</span>
+              </div>
+            </div>
+
+            <!-- Step 10 -->
+            <div class="quiz-step" id="qStep9">
+              <div class="quiz-question">Primary health goal?</div>
+              <div class="quiz-hint">This shapes your personalized protocol recommendations.</div>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="quizSelect(9, 'energy', this)"><div class="quiz-option-dot"></div>More energy and less fatigue</div>
+                <div class="quiz-option" onclick="quizSelect(9, 'sleep', this)"><div class="quiz-option-dot"></div>Better sleep quality</div>
+                <div class="quiz-option" onclick="quizSelect(9, 'focus', this)"><div class="quiz-option-dot"></div>Sharper focus and cognition</div>
+                <div class="quiz-option" onclick="quizSelect(9, 'immunity', this)"><div class="quiz-option-dot"></div>Immune system support</div>
+                <div class="quiz-option" onclick="quizSelect(9, 'longevity', this)"><div class="quiz-option-dot"></div>Longevity and healthspan</div>
+              </div>
+              <div class="quiz-nav">
+                <button class="btn btn-secondary btn-sm" onclick="quizPrev(9)">Back</button>
+                <button class="btn btn-primary btn-sm" onclick="quizFinish()">See My Results</button>
+                <span class="quiz-step-count">10 of 10</span>
+              </div>
+            </div>
+
+            <!-- RESULTS -->
+            <div class="quiz-results" id="quizResults">
+              <div class="quiz-result-header">
+                <div class="quiz-result-title" id="quizResultTitle">Your Deficiency Profile</div>
+                <div class="quiz-result-sub" id="quizResultSub">Based on your answers, here are your likely nutritional gaps and a suggested starting protocol.</div>
+              </div>
+
+              <div class="section-title" style="font-size:14px;margin-bottom:12px">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+                Deficiency Risk Assessment
+              </div>
+              <div id="quizDefList"></div>
+
+              <div class="quiz-protocol-section">
+                <div class="quiz-protocol-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                  Recommended Starting Protocol
+                </div>
+                <div id="quizProtocolList"></div>
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn btn-primary" onclick="switchTab('tools')">Build Full Stack</button>
+                <button class="btn btn-secondary" onclick="quizReset()">Retake Quiz</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ═══ TAB: COMPOUND ENCYCLOPEDIA (NEW) ═══ -->
+        <div class="tab-panel" id="tab-encyclopedia">
+          <div class="section-title" style="margin-top:0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Compound Encyclopedia
+          </div>
+          <div class="encyc-search-row">
+            <input type="text" class="settings-input" id="encycSearch" placeholder="Search compounds..." oninput="filterEncyclopedia()" style="max-width:360px">
+          </div>
+          <div class="encyc-grid" id="encycGrid"></div>
+        </div>
+
+
+        <!-- ═══ TAB: EMA PIPELINE (NEW, PRO) ═══ -->
+        <div class="tab-panel" id="tab-pipeline">
+          <div class="section-title" style="margin-top:0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+            EMA Regulatory Pipeline
+            <span class="badge badge-pro" style="background:var(--secondary-dim);color:var(--secondary);font-size:10px;padding:2px 8px;border-radius:100px;font-weight:700">PRO</span>
+          </div>
+          <div id="pipelineGateMsg" style="display:none">
+            <div class="cta-box">
+              <h3>EMA Pipeline — Pro Feature</h3>
+              <p>Track compounds moving through EU regulatory approval. Know what's coming before it's available.</p>
+              <a href="https://creem.io/product/prod_4kBGNiZbjnwfWPhBqpVvNt" class="btn btn-violet btn-lg" target="_blank" rel="noopener noreferrer">Get DOSED Pro →</a>
+            </div>
+          </div>
+          <div id="pipelineContent">
+            <p style="font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6">Compounds currently under EMA review or recently approved for use within the EU. Updated quarterly. Data sourced from public EMA assessment reports.</p>
+            <div style="overflow-x:auto">
+              <table class="pipeline-table">
+                <thead>
+                  <tr>
+                    <th>Compound</th>
+                    <th>Category</th>
+                    <th>Phase</th>
+                    <th>Indication</th>
+                    <th>Est. Decision</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Tirzepatide</strong></td><td>Metabolic</td><td><span class="pipeline-phase phase-approved">Approved</span></td><td>T2 Diabetes, Obesity</td><td>2023</td></tr>
+                  <tr><td><strong>Semaglutide (oral)</strong></td><td>Metabolic</td><td><span class="pipeline-phase phase-approved">Approved</span></td><td>T2 Diabetes</td><td>2023</td></tr>
+                  <tr><td><strong>NMN (novel food)</strong></td><td>Longevity</td><td><span class="pipeline-phase phase-3">Phase 3</span></td><td>NAD+ precursor</td><td>2025</td></tr>
+                  <tr><td><strong>Urolithin A</strong></td><td>Mitochondrial</td><td><span class="pipeline-phase phase-approved">Approved (Novel Food)</span></td><td>Mitophagy support</td><td>2022</td></tr>
+                  <tr><td><strong>Spermidine</strong></td><td>Autophagy</td><td><span class="pipeline-phase phase-2">Phase 2</span></td><td>Longevity / brain health</td><td>2026</td></tr>
+                  <tr><td><strong>Astaxanthin</strong></td><td>Antioxidant</td><td><span class="pipeline-phase phase-approved">Approved (Novel Food)</span></td><td>Oxidative stress</td><td>2021</td></tr>
+                  <tr><td><strong>Pterostilbene</strong></td><td>Longevity</td><td><span class="pipeline-phase phase-2">Phase 2</span></td><td>Cardiovascular, cognition</td><td>2026</td></tr>
+                  <tr><td><strong>Fisetin</strong></td><td>Senolytic</td><td><span class="pipeline-phase phase-1">Phase 1</span></td><td>Senescent cell clearance</td><td>2027</td></tr>
+                  <tr><td><strong>Alpha-ketoglutarate</strong></td><td>Longevity</td><td><span class="pipeline-phase phase-2">Phase 2</span></td><td>TCA cycle support, aging</td><td>2026</td></tr>
+                  <tr><td><strong>Nicotinamide Riboside</strong></td><td>Longevity</td><td><span class="pipeline-phase phase-approved">Approved (Novel Food)</span></td><td>NAD+ precursor</td><td>2021</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size:11px;color:var(--faint);margin-top:14px;font-style:italic">Data is for informational purposes only. Not regulatory or medical advice. Verify with official EMA sources before making decisions.</p>
+          </div>
+        </div>
+
+
+        <!-- ═══ TAB: TOOLS (Stack Builder, Pro Tools) ═══ -->
+        <div class="tab-panel" id="tab-tools">
+          <!-- Free Tools showcase -->
           <div class="section-title" style="margin-top:0">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
             Free Tools
@@ -4198,7 +4460,7 @@
             <a class="tool-showcase-card" href="/#stacks" style="text-decoration:none;color:inherit">
               <div class="tsc-top">
                 <div class="tsc-icon" style="background:var(--primary-dim)">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#DCC08C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
                 </div>
                 <div class="tsc-name">Stack Builder</div>
               </div>
@@ -4215,13 +4477,37 @@
               <div class="tsc-desc">Check legal status of 30+ compounds across 21 European countries instantly.</div>
               <span class="tsc-badge tsc-badge-free">FREE</span>
             </a>
+            <div class="tool-showcase-card" onclick="switchTab('interactions')">
+              <div class="tsc-top">
+                <div class="tsc-icon" style="background:rgba(34,197,94,0.1)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                </div>
+                <div class="tsc-name">Interaction Checker</div>
+              </div>
+              <div class="tsc-desc">Check synergies, conflicts, and timing between 2–8 compounds.</div>
+              <span class="tsc-badge tsc-badge-free">FREE</span>
+            </div>
+            <div class="tool-showcase-card" onclick="switchTab('quiz')">
+              <div class="tsc-top">
+                <div class="tsc-icon" style="background:rgba(120,165,255,0.1)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#78A5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <div class="tsc-name">Deficiency Quiz</div>
+              </div>
+              <div class="tsc-desc">10-question assessment to identify your likely nutritional gaps.</div>
+              <span class="tsc-badge tsc-badge-free">FREE</span>
+            </div>
             <a class="tool-showcase-card" href="/#peptides" style="text-decoration:none;color:inherit">
               <div class="tsc-top">
                 <div class="tsc-icon" style="background:var(--tertiary-dim)">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                 </div>
                 <div class="tsc-name">Peptide Database</div>
               </div>
+              <div class="tsc-desc">EMA regulatory status, clinical applications, and dosing data for 15+ research peptides.</div>
+              <span class="tsc-badge tsc-badge-free">FREE</span>
+            </a>
+          </div>
               <div class="tsc-desc">EMA regulatory status, clinical applications, and dosing data for 15+ research peptides.</div>
               <span class="tsc-badge tsc-badge-free">FREE</span>
             </a>
@@ -4527,6 +4813,8 @@
 
 
         <!-- ═══ TAB: LIBRARY ═══ -->
+
+        <!-- ═══ TAB: LIBRARY ═══ -->
         <div class="tab-panel" id="tab-library">
           <div id="librarySection">
             <div class="library-section">
@@ -4538,7 +4826,6 @@
             </div>
           </div>
         </div>
-
         <!-- ═══ TAB: SETTINGS ═══ -->
         <div class="tab-panel" id="tab-settings">
           <div class="settings-grid">
@@ -4632,32 +4919,44 @@
   <!-- Footer -->
   <div class="dash-footer" style="position:absolute;bottom:0;left:var(--sidebar-w);right:0;pointer-events:none;opacity:0">
     <p>© 2026 Globotics sp. z o.o. — DOSED is for informational purposes only. Not medical advice.</p>
-  </div>
 
-  <!-- MOBILE BOTTOM NAV -->
+      </div><!-- /main-scroll -->
+    </div><!-- /main-area -->
+
+  </div><!-- /dashboard-shell -->
+
+  <!-- MOBILE BOTTOM NAV — 5 tabs -->
   <div class="mobile-bottom-nav">
-    <div class="mobile-bottom-nav-inner" style="grid-template-columns:repeat(5,1fr)">
+    <div class="mobile-bottom-nav-inner">
       <button class="mob-tab active" onclick="switchTab('overview')" data-tab="overview">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        Overview
-      </button>
-      <button class="mob-tab" onclick="switchTab('tracker')" data-tab="tracker">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-        Tracker
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Today
       </button>
       <button class="mob-tab" onclick="switchTab('tools')" data-tab="tools">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        Tools
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Explore
       </button>
       <button class="mob-tab" onclick="switchTab('library')" data-tab="library">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        Library
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Research
+      </button>
+      <button class="mob-tab" onclick="switchTab('tracker')" data-tab="tracker">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Track
       </button>
       <button class="mob-tab" onclick="switchTab('settings')" data-tab="settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        Settings
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Profile
       </button>
     </div>
+  </div>
+
+  <!-- FLOATING ACTION BUTTON (mobile, Today + Track tabs) -->
+  <button class="fab-log" id="fabLog" onclick="openModal(getDaysSinceStart())" title="Log Today">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  </button>
+
+</div><!-- /dashboardApp -->
   </div>
 
 </div><!-- /dashboardApp -->
@@ -4818,8 +5117,463 @@
 </div>
 
 
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+// ═══════════════════════════════════════════════════════════════
+// V3 — INTERACTION CHECKER (tab-interactions)
+// ═══════════════════════════════════════════════════════════════
+
+const IC_COMPOUNDS = [
+  'Ashwagandha','Caffeine','Creatine','Magnesium','Zinc','Vitamin D',
+  "Lion's Mane",'Omega-3','Rhodiola','NAC','Berberine','Melatonin',
+  'CoQ10','Alpha-GPC','L-Theanine','EGCG','Quercetin','Resveratrol',
+  'Tongkat Ali','Shilajit','Turkesterone','NMN','NR','Apigenin',
+  'Fisetin','Spermidine','Glycine','TMG','TUDCA','Taurine',
+  'B12','Folate','Iron','Iodine','Selenium','Chromium','Boron'
+];
+
+const IC_PAIRS_DB = {
+  'Ashwagandha+Caffeine':    { type: 'caution',  note: 'Ashwagandha may blunt caffeine's anxiogenic effects. Generally well-tolerated, but monitor energy levels. Take caffeine AM, ashwagandha PM for best results.' },
+  'Ashwagandha+Melatonin':   { type: 'synergy',  note: 'Both support sleep and cortisol reduction. Excellent combination taken 60–90 min before bed. Additive sedating effect — start low.' },
+  'Caffeine+L-Theanine':     { type: 'synergy',  note: 'Classic stack. L-Theanine (200mg) smooths caffeine jitters while preserving alertness. Ratio 1:2 (caffeine:theanine) is optimal.' },
+  'Caffeine+Magnesium':      { type: 'synergy',  note: 'Caffeine depletes magnesium. Supplementing magnesium alongside caffeine can reduce associated anxiety and muscle tension.' },
+  'Caffeine+Melatonin':      { type: 'conflict', note: 'Caffeine directly antagonizes adenosine — the same pathway melatonin relies on. Avoid caffeine within 6–8 hours of melatonin use.' },
+  'Caffeine+Ashwagandha':    { type: 'caution',  note: 'See Ashwagandha+Caffeine.' },
+  'Zinc+Copper':             { type: 'conflict', note: 'High zinc supplementation (>40mg/day) can deplete copper by competing for absorption. Use zinc:copper ratio of ~10:1 if supplementing both.' },
+  'Zinc+Iron':               { type: 'conflict', note: 'Zinc and iron compete for intestinal absorption. Take at different times, ideally 2+ hours apart.' },
+  'Iron+Caffeine':           { type: 'conflict', note: 'Caffeine and tannins reduce non-heme iron absorption. Take iron supplements away from coffee and tea.' },
+  'Zinc+Magnesium':          { type: 'synergy',  note: 'ZMA (Zinc-Magnesium-B6) is a well-researched combination that supports testosterone levels, sleep quality, and recovery.' },
+  "Lion's Mane+Caffeine":    { type: 'synergy',  note: "Lion's Mane supports neuroplasticity and BDNF. Combined with caffeine for a clean focus stack. Take AM." },
+  'Omega-3+Vitamin D':       { type: 'synergy',  note: 'Fat-soluble vitamin D absorption is enhanced when taken with omega-3 fatty acids. Take together with a meal.' },
+  'Vitamin D+Magnesium':     { type: 'synergy',  note: 'Magnesium is essential for vitamin D metabolism. Deficiency in magnesium can reduce vitamin D effectiveness significantly.' },
+  'Vitamin D+Zinc':          { type: 'synergy',  note: 'Both support immune function via complementary pathways. Zinc enhances vitamin D receptor activity.' },
+  'Rhodiola+Caffeine':       { type: 'synergy',  note: 'Rhodiola reduces caffeine-induced anxiety and tolerance buildup while maintaining alertness. Stack for demanding cognitive tasks.' },
+  'Rhodiola+Ashwagandha':    { type: 'caution',  note: 'Both are adaptogenic but with different mechanisms. Together may be too sedating for some individuals. Consider alternating.' },
+  'NAC+Glycine':             { type: 'synergy',  note: 'GlyNAC (Glycine + N-Acetylcysteine) is a researched combination that precursors glutathione more effectively than NAC alone.' },
+  'Berberine+Caffeine':      { type: 'caution',  note: 'Both affect AMPK and energy metabolism. May interact with blood sugar regulation. Monitor if diabetic or pre-diabetic.' },
+  'Melatonin+Magnesium':     { type: 'synergy',  note: 'Both support GABA activity and sleep quality. A highly effective sleep stack when taken 60 min before bed.' },
+  'CoQ10+Omega-3':           { type: 'synergy',  note: 'Both support cardiovascular and mitochondrial health via complementary pathways. Take with a fatty meal for optimal absorption.' },
+  'Alpha-GPC+Caffeine':      { type: 'synergy',  note: 'Alpha-GPC boosts acetylcholine; caffeine enhances alertness. Together, a potent focus stack with lower anxiety than caffeine alone.' },
+  'EGCG+Iron':               { type: 'conflict', note: 'EGCG chelates non-heme iron, significantly reducing absorption. Avoid green tea extract around iron supplementation.' },
+  'Quercetin+Zinc':          { type: 'synergy',  note: 'Quercetin is a zinc ionophore, helping zinc enter cells more effectively. Take together for enhanced immune support.' },
+  'Resveratrol+NMN':         { type: 'synergy',  note: 'Resveratrol activates SIRT1; NMN provides NAD+ to fuel SIRT1 activity. A cornerstone longevity combination.' },
+  'Resveratrol+NR':          { type: 'synergy',  note: 'Similar to NMN+Resveratrol. NR is a NAD+ precursor that pairs well with sirtuin activators like resveratrol.' },
+  'Tongkat Ali+Zinc':        { type: 'synergy',  note: 'Both support testosterone production via complementary mechanisms. Zinc provides the raw material; Tongkat Ali modulates LH.' },
+  'Shilajit+Zinc':           { type: 'synergy',  note: 'Shilajit enhances CoQ10 effectiveness and testosterone; zinc is a co-factor. Commonly stacked in men's health protocols.' },
+  'Apigenin+Melatonin':      { type: 'synergy',  note: 'Apigenin inhibits CD38, preserving NAD+. Also has mild sedative effects that complement melatonin for sleep.' },
+  'Glycine+Melatonin':       { type: 'synergy',  note: 'Glycine lowers core body temperature and improves sleep quality. Stacks well with melatonin for deep sleep protocols.' },
+  'TMG+NMN':                 { type: 'synergy',  note: 'TMG (trimethylglycine) donates methyl groups used in NAD+ metabolism, preventing methyl depletion when taking NMN long-term.' },
+  'TUDCA+NAC':               { type: 'synergy',  note: 'Both are hepatoprotective. TUDCA supports bile acid homeostasis; NAC boosts glutathione. Useful alongside other supplements for liver support.' },
+  'Taurine+Magnesium':       { type: 'synergy',  note: 'Both support cardiovascular function and electrolyte balance. Often combined in pre-workout and relaxation formulas.' },
+  'B12+Folate':              { type: 'synergy',  note: 'B12 and folate work in concert for methylation, homocysteine metabolism, and DNA synthesis. Always supplement together.' },
+  'Selenium+Iodine':         { type: 'synergy',  note: 'Both are essential for thyroid hormone synthesis and conversion. Selenium protects the thyroid from oxidative damage caused by iodine metabolism.' },
+  'Boron+Vitamin D':         { type: 'synergy',  note: 'Boron reduces renal excretion of vitamin D and magnesium. Can significantly extend the half-life of vitamin D.' },
+  'Creatine+Caffeine':       { type: 'neutral',  note: 'Once thought to conflict, research shows minimal negative interaction when both are well-hydrated. Both are ergogenic — effective for performance.' },
+  'Creatine+Taurine':        { type: 'synergy',  note: 'Both are osmolytes that draw water into muscle cells. Useful post-workout for hydration and muscle fullness.' },
+  'Magnesium+Taurine':       { type: 'synergy',  note: 'Magnesium taurate is a well-absorbed chelate. Both compounds support cardiovascular and neurological health.' },
+};
+
+function lookupPair(a, b) {
+  const keys = [a+'+'+b, b+'+'+a];
+  for (const k of keys) { if (IC_PAIRS_DB[k]) return { compounds: [a,b], ...IC_PAIRS_DB[k] }; }
+  return { compounds: [a,b], type: 'neutral', note: 'No known significant interaction. Generally safe to combine, but always start with individual compounds to assess personal tolerance.' };
+}
+
+let icTabSelected = [];
+
+function initICTab() {
+  const container = document.getElementById('icTabTags');
+  if (!container) return;
+  container.innerHTML = IC_COMPOUNDS.map(c => 
+    `<div class="ic-compound-chip" onclick="icTabToggle('${c}', this)">${c}<span class="ic-chip-x">×</span></div>`
+  ).join('');
+}
+
+function icTabToggle(compound, el) {
+  const idx = icTabSelected.indexOf(compound);
+  if (idx > -1) { icTabSelected.splice(idx, 1); el.classList.remove('selected'); }
+  else if (icTabSelected.length < 8) { icTabSelected.push(compound); el.classList.add('selected'); }
+  const btn = document.getElementById('icTabCheckBtn');
+  if (btn) {
+    btn.disabled = icTabSelected.length < 2;
+    btn.textContent = icTabSelected.length < 2 ? 'Select at least 2 compounds' : `Check ${icTabSelected.length} Compounds`;
+  }
+}
+
+function runICTabCheck() {
+  const results = document.getElementById('icTabResults');
+  if (!results || icTabSelected.length < 2) return;
+  const pairs = [];
+  for (let i = 0; i < icTabSelected.length; i++) {
+    for (let j = i+1; j < icTabSelected.length; j++) {
+      pairs.push(lookupPair(icTabSelected[i], icTabSelected[j]));
+    }
+  }
+  const typeOrder = { conflict:0, caution:1, synergy:2, neutral:3 };
+  pairs.sort((a,b) => (typeOrder[a.type]||3) - (typeOrder[b.type]||3));
+  
+  const icons = {
+    synergy: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+    conflict: '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',
+    caution: '<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+    neutral: '<circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/>'
+  };
+  
+  results.innerHTML = `<div class="section-title" style="font-size:13px;margin-bottom:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>${pairs.length} pair${pairs.length!==1?'s':''} analyzed</div>` +
+    pairs.map(p => `
+      <div class="ic-pair-card">
+        <div class="ic-pair-badge ic-badge-${p.type}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[p.type]}</svg></div>
+        <div class="ic-pair-content">
+          <div class="ic-pair-names">${p.compounds[0]} + ${p.compounds[1]}</div>
+          <div class="ic-pair-pill ic-pill-${p.type}">${p.type.charAt(0).toUpperCase()+p.type.slice(1)}</div>
+          <div class="ic-pair-note">${p.note}</div>
+        </div>
+      </div>
+    `).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// V3 — DEFICIENCY QUIZ
+// ═══════════════════════════════════════════════════════════════
+
+let quizAnswers = {};
+
+function quizSelect(stepIdx, value, el) {
+  quizAnswers[stepIdx] = value;
+  const step = el.closest('.quiz-step');
+  step.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function quizNext(currentIdx) {
+  const total = 10;
+  const nextIdx = currentIdx + 1;
+  document.getElementById('qStep' + currentIdx)?.classList.remove('active');
+  if (nextIdx < total) {
+    document.getElementById('qStep' + nextIdx)?.classList.add('active');
+    document.getElementById('quizProgressFill').style.width = ((nextIdx + 1) / total * 100) + '%';
+  }
+}
+
+function quizPrev(currentIdx) {
+  const prevIdx = currentIdx - 1;
+  document.getElementById('qStep' + currentIdx)?.classList.remove('active');
+  if (prevIdx >= 0) {
+    document.getElementById('qStep' + prevIdx)?.classList.add('active');
+    document.getElementById('quizProgressFill').style.width = ((prevIdx + 1) / 10 * 100) + '%';
+  }
+}
+
+function quizFinish() {
+  document.getElementById('qStep9')?.classList.remove('active');
+  document.getElementById('quizProgressFill').style.width = '100%';
+  
+  const a = quizAnswers;
+  const deficiencies = [];
+  const protocol = [];
+
+  // Vitamin D
+  const dRisk = (a[0]==='northern' ? 3 : a[0]==='temperate' ? 2 : 1) + (a[7]==='minimal' ? 2 : a[7]==='some' ? 1 : 0);
+  if (dRisk >= 3) deficiencies.push({ name: 'Vitamin D', risk: dRisk >= 4 ? 'HIGH' : 'MED', note: 'Limited sun exposure in northern latitudes significantly increases deficiency risk. Low vitamin D affects immunity, mood, and bone density.' });
+  if (dRisk >= 2) protocol.push({ name: 'Vitamin D3', dose: '2000–5000 IU/day', note: 'Take with vitamin K2 and fat' });
+
+  // B12
+  if (a[1]==='vegan' || a[1]==='vegetarian') {
+    deficiencies.push({ name: 'Vitamin B12', risk: a[1]==='vegan' ? 'HIGH' : 'MED', note: 'B12 is found almost exclusively in animal products. Deficiency causes fatigue, neurological issues, and anemia.' });
+    protocol.push({ name: 'Vitamin B12 (methylcobalamin)', dose: '500–1000 mcg/day', note: 'Sublingual form has best absorption' });
+  }
+
+  // Omega-3
+  if (a[1]==='vegan' || a[1]==='vegetarian') {
+    deficiencies.push({ name: 'Omega-3 (DHA/EPA)', risk: 'MED', note: 'Plant sources only provide ALA, which converts poorly to DHA/EPA. Critical for brain and cardiovascular health.' });
+    protocol.push({ name: 'Algal Omega-3', dose: '500–1000 mg DHA/EPA daily', note: 'Vegan alternative to fish oil' });
+  }
+
+  // Magnesium
+  const mgRisk = (a[5]==='poor' ? 2 : a[5]==='fair' ? 1 : 0) + (a[6]==='high'||a[6]==='extreme' ? 2 : a[6]==='moderate' ? 1 : 0);
+  if (mgRisk >= 2) {
+    deficiencies.push({ name: 'Magnesium', risk: mgRisk >= 3 ? 'HIGH' : 'MED', note: 'Stress and poor sleep are strongly linked to magnesium deficiency. Over 300 enzymatic reactions require magnesium.' });
+    protocol.push({ name: 'Magnesium Glycinate', dose: '300–400 mg/day', note: 'Take at night for sleep benefits' });
+  }
+
+  // Zinc
+  if (a[4]==='heavy' || a[1]==='vegan') {
+    deficiencies.push({ name: 'Zinc', risk: 'MED', note: 'Athletes lose zinc through sweat; plant-based diets have lower zinc bioavailability due to phytates.' });
+    protocol.push({ name: 'Zinc bisglycinate', dose: '15–30 mg/day', note: 'Take with food to avoid nausea' });
+  }
+
+  // Iron (females)
+  if (a[3]==='female' && (a[1]==='vegan'||a[1]==='vegetarian')) {
+    deficiencies.push({ name: 'Iron', risk: 'HIGH', note: 'Premenopausal women on plant-based diets have the highest iron deficiency risk. Non-heme iron absorption is 5–15% vs 25–35% for heme iron.' });
+    protocol.push({ name: 'Iron bisglycinate', dose: 'As directed — test first', note: 'Get bloodwork before supplementing' });
+  }
+
+  // Iodine (vegans)
+  if (a[1]==='vegan') {
+    deficiencies.push({ name: 'Iodine', risk: 'MED', note: 'Iodine is concentrated in seafood and dairy. Vegans avoiding these sources often become deficient, affecting thyroid function.' });
+    protocol.push({ name: 'Potassium iodide', dose: '150–220 mcg/day', note: 'Do not exceed — excess iodine is also harmful' });
+  }
+
+  // Creatine (vegans/vegetarians)
+  if (a[1]==='vegan'||a[1]==='vegetarian') {
+    protocol.push({ name: 'Creatine monohydrate', dose: '3–5 g/day', note: 'Plant-based diets have zero dietary creatine' });
+  }
+
+  // Goal-based additions
+  if (a[9]==='sleep') protocol.push({ name: 'L-Theanine', dose: '200 mg before bed', note: 'Promotes relaxation without sedation' });
+  if (a[9]==='focus') protocol.push({ name: "Lion's Mane extract", dose: '500–1000 mg/day', note: 'Supports BDNF and neuroplasticity' });
+  if (a[9]==='energy') protocol.push({ name: 'Coenzyme Q10', dose: '100–200 mg/day', note: 'Mitochondrial energy support' });
+  if (a[9]==='immunity') protocol.push({ name: 'Vitamin C', dose: '500–1000 mg/day', note: 'Split dose for better absorption' });
+  if (a[9]==='longevity') protocol.push({ name: 'NMN or NR', dose: '250–500 mg/day', note: 'NAD+ precursor for cellular energy' });
+
+  // If no deficiencies detected
+  if (deficiencies.length === 0) {
+    deficiencies.push({ name: 'No major deficiencies detected', risk: 'LOW', note: 'Your lifestyle suggests relatively low risk for common deficiencies. Consider a comprehensive blood panel for confirmation.' });
+    protocol.push({ name: 'Omega-3', dose: '1–2 g EPA/DHA daily', note: 'Universal baseline recommendation' });
+    protocol.push({ name: 'Magnesium glycinate', dose: '300 mg/day', note: 'Most people benefit from magnesium' });
+  }
+
+  const riskColors = { HIGH:'risk-high', MED:'risk-med', LOW:'risk-low' };
+  document.getElementById('quizDefList').innerHTML = deficiencies.map(d => `
+    <div class="quiz-def-item">
+      <div class="quiz-def-risk ${riskColors[d.risk]||'risk-low'}">${d.risk}</div>
+      <div><div class="quiz-def-name">${d.name}</div><div class="quiz-def-note">${d.note}</div></div>
+    </div>
+  `).join('');
+
+  document.getElementById('quizProtocolList').innerHTML = protocol.map(p => `
+    <div class="quiz-protocol-item">
+      <div class="quiz-protocol-dot"></div>
+      <div class="quiz-protocol-name">${p.name}</div>
+      <div class="quiz-protocol-dose">${p.dose}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('quizResults')?.classList.add('active');
+  document.querySelector('.quiz-progress-bar')?.style.setProperty('display','none');
+}
+
+function quizReset() {
+  quizAnswers = {};
+  document.getElementById('quizResults')?.classList.remove('active');
+  document.querySelector('.quiz-progress-bar')?.style.removeProperty('display');
+  document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+  document.getElementById('qStep0')?.classList.add('active');
+  document.getElementById('quizProgressFill').style.width = '10%';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// V3 — COMPOUND ENCYCLOPEDIA
+// ═══════════════════════════════════════════════════════════════
+
+const ENCYC_DATA = [
+  { name:'Ashwagandha', cat:'Adaptogen', color:'#AA82FF', summary:'KSM-66/Sensoril extract. Reduces cortisol, supports testosterone, improves sleep quality. 300–600mg ashwagandha root extract daily.' },
+  { name:'Magnesium Glycinate', cat:'Essential Mineral', color:'#78A5FF', summary:'Most bioavailable magnesium form. Supports 300+ enzymes, GABA activity, sleep, and muscle relaxation. 300–400mg/night.' },
+  { name:'Vitamin D3', cat:'Vitamin', color:'#F5BE5A', summary:'Hormone-like vitamin. Immune function, testosterone support, bone density, mood. 2000–5000 IU/day with K2 and fat.' },
+  { name:'Omega-3', cat:'Essential Fatty Acid', color:'#82C8A0', summary:'EPA and DHA from fish or algae. Anti-inflammatory, cardiovascular, neurological. 1–3g EPA/DHA daily with meals.' },
+  { name:'Creatine Monohydrate', cat:'Performance', color:'#F0826E', summary:'Most-researched ergogenic supplement. ATP replenishment, muscle growth, cognitive function. 3–5g/day, no loading phase needed.' },
+  { name:'Zinc Bisglycinate', cat:'Essential Mineral', color:'#F5BE5A', summary:'Highly bioavailable chelate. Testosterone support, immune function, wound healing. 15–30mg/day with food.' },
+  { name:"Lion's Mane", cat:'Nootropic', color:'#78A5FF', summary:'NGF stimulator. Neuroplasticity, BDNF upregulation, cognitive support. 500–1000mg extract (30% polysaccharides) daily.' },
+  { name:'Rhodiola Rosea', cat:'Adaptogen', color:'#AA82FF', summary:'Siberian adaptogen. Reduces mental fatigue, cortisol, burnout. 200–400mg (3% rosavins, 1% salidroside). 5 days on, 2 off.' },
+  { name:'Berberine', cat:'Metabolic', color:'#82C8A0', summary:'AMPK activator. Blood glucose regulation, lipid profile, gut microbiome. 500mg 2-3x/day with meals. Cycle: 8 weeks on, 4 off.' },
+  { name:'NAC', cat:'Antioxidant', color:'#78A5FF', summary:'Glutathione precursor. Liver protection, lung health, OCD/addiction support. 600–1800mg/day. Most potent with glycine (GlyNAC).' },
+  { name:'CoQ10 (Ubiquinol)', cat:'Mitochondrial', color:'#F5BE5A', summary:'Mitochondrial electron transport chain co-factor. Energy production, heart health, especially important for statin users. 100–300mg/day.' },
+  { name:'Alpha-GPC', cat:'Nootropic', color:'#78A5FF', summary:'Acetylcholine precursor. Focus, memory, growth hormone release. 300–600mg/day. Stack with caffeine and huperzine A.' },
+  { name:'NMN', cat:'Longevity', color:'#AA82FF', summary:'NAD+ precursor. Mitochondrial function, DNA repair, sirtuin activation. 250–1000mg/day AM. Stack with TMG to prevent methyl depletion.' },
+  { name:'Resveratrol', cat:'Longevity', color:'#AA82FF', summary:'SIRT1 activator, polyphenol. Cardiovascular health, anti-inflammatory, autophagy support. 150–500mg/day with fat. Stack with NMN.' },
+  { name:'Apigenin', cat:'Longevity', color:'#F5BE5A', summary:'CD38 inhibitor — preserves intracellular NAD+. Mild sedative, anti-inflammatory. 50mg/night. Found in chamomile.' },
+  { name:'Spermidine', cat:'Autophagy', color:'#AA82FF', summary:'Polyamine found in wheat germ and aged foods. Induces autophagy, supports longevity pathways. 1–5mg/day or via food.' },
+  { name:'TUDCA', cat:'Hepatoprotective', color:'#82C8A0', summary:'Bile acid with exceptional liver-protective properties. Reduces ER stress, supports cholestasis. 250–500mg 2x/day with meals.' },
+  { name:'Tongkat Ali', cat:'Hormonal', color:'#F0826E', summary:'Malaysian root extract. LH stimulation, testosterone and free testosterone support. 200–400mg (2% eurycomanone) daily, cycle 5:2.' },
+  { name:'Ashwagandha+Shilajit', cat:'Hormonal Stack', color:'#AA82FF', summary:'Synergistic testosterone and energy stack. Shilajit enhances mitochondrial function and fulvic acid minerals; Ashwagandha modulates cortisol.' },
+  { name:'Glycine', cat:'Amino Acid', color:'#78A5FF', summary:'Conditionally essential amino. Sleep quality, collagen synthesis, glutathione precursor (with NAC). 3–5g before bed.' },
+  { name:'TMG', cat:'Methylation', color:'#82C8A0', summary:'Trimethylglycine/betaine. Methyl donor for homocysteine metabolism. Essential when using NMN/NR long-term. 500–1000mg/day.' },
+];
+
+let encycFiltered = [...ENCYC_DATA];
+
+function renderEncyclopedia() {
+  const grid = document.getElementById('encycGrid');
+  if (!grid) return;
+  grid.innerHTML = encycFiltered.map(c => `
+    <div class="encyc-card">
+      <div class="encyc-card-name">${c.name}</div>
+      <div class="encyc-card-cat" style="color:${c.color}">${c.cat}</div>
+      <div class="encyc-card-summary">${c.summary}</div>
+    </div>
+  `).join('') || '<div style="color:var(--faint);font-size:13px;padding:20px">No compounds match your search.</div>';
+}
+
+function filterEncyclopedia() {
+  const q = document.getElementById('encycSearch')?.value?.toLowerCase() || '';
+  encycFiltered = ENCYC_DATA.filter(c => c.name.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q) || c.summary.toLowerCase().includes(q));
+  renderEncyclopedia();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// V3 — TODAY TAB HELPERS
+// ═══════════════════════════════════════════════════════════════
+
+function initTodayTab() {
+  // Set today's date badge
+  const badge = document.getElementById('todayDateBadge');
+  if (badge) {
+    const d = new Date();
+    badge.textContent = d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' });
+  }
+}
+
+function updateTodayStats(logs) {
+  if (!logs || !logs.length) return;
+  
+  // Day streak
+  const sorted = [...logs].sort((a,b) => new Date(b.log_date) - new Date(a.log_date));
+  let streak = 0;
+  let checkDate = new Date();
+  checkDate.setHours(0,0,0,0);
+  for (const log of sorted) {
+    const logDate = new Date(log.log_date);
+    logDate.setHours(0,0,0,0);
+    const diff = Math.round((checkDate - logDate) / 86400000);
+    if (diff === 0 || diff === streak) { streak++; checkDate = new Date(logDate - 86400000); }
+    else break;
+  }
+  const tsStreak = document.getElementById('tsStreak');
+  if (tsStreak) tsStreak.textContent = streak;
+  
+  // Days logged
+  const tsDaysLogged = document.getElementById('tsDaysLogged');
+  if (tsDaysLogged) tsDaysLogged.textContent = logs.length;
+  
+  // Adherence (supplements taken / total logged days)
+  const logsWithSupps = logs.filter(l => l.supplements && l.supplements.length > 0 && !l.supplements.includes('None'));
+  const adherencePct = logs.length > 0 ? Math.round(logsWithSupps.length / logs.length * 100) : 0;
+  const tsAdherence = document.getElementById('tsAdherence');
+  if (tsAdherence) tsAdherence.textContent = adherencePct + '%';
+  
+  // Render mood sparkline (last 7 days)
+  renderMoodSparkline(logs.slice(0, 7));
+}
+
+function renderMoodSparkline(logs) {
+  const canvas = document.getElementById('moodSparkCanvas');
+  if (!canvas || !window.Chart) return;
+  
+  // Destroy old instance if exists
+  if (canvas._sparkChart) { canvas._sparkChart.destroy(); canvas._sparkChart = null; }
+  
+  const labels = [];
+  const data = [];
+  const sorted = [...logs].sort((a,b) => new Date(a.log_date)-new Date(b.log_date));
+  for (const l of sorted) {
+    labels.push(new Date(l.log_date).toLocaleDateString('en-GB', { weekday:'short' }));
+    const moodVal = (l.mood?.mood || l.energy || 3);
+    data.push(moodVal);
+  }
+  
+  if (data.length === 0) {
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = 'rgba(255,255,255,0.1)';
+    ctx.font = '12px Inter, sans-serif';
+    ctx.fillText('Log daily entries to see your mood trend', 20, 30);
+    return;
+  }
+  
+  canvas._sparkChart = new Chart(canvas, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{ data, borderColor: '#DCC08C', backgroundColor: 'rgba(220,192,140,0.08)', borderWidth: 2, pointRadius: 3, pointBackgroundColor: '#DCC08C', tension: 0.4, fill: true }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => 'Score: ' + ctx.parsed.y } } },
+      scales: {
+        x: { display: false },
+        y: { display: false, min: 0, max: 5 }
+      }
+    }
+  });
+}
+
+function renderProgressCharts(logs) {
+  const canvases = ['progressEnergyChart','progressFocusChart','progressMoodChart','progressAdherenceChart'];
+  canvases.forEach(id => {
+    const c = document.getElementById(id);
+    if (c && c._chart) { c._chart.destroy(); c._chart = null; }
+  });
+  
+  const emptyState = document.getElementById('progressEmptyState');
+  
+  if (!logs || logs.length < 3) {
+    if (emptyState) emptyState.style.display = 'flex';
+    return;
+  }
+  if (emptyState) emptyState.style.display = 'none';
+  
+  const sorted = [...logs].sort((a,b) => new Date(a.log_date)-new Date(b.log_date)).slice(-30);
+  const labels = sorted.map(l => new Date(l.log_date).toLocaleDateString('en-GB', { day:'numeric', month:'short' }));
+  
+  const chartOpts = (color) => ({
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color:'#55555F', font:{size:10}, maxTicksLimit:8 }, grid: { color:'rgba(255,255,255,0.04)' }, border:{color:'transparent'} },
+      y: { ticks: { color:'#55555F', font:{size:10} }, grid: { color:'rgba(255,255,255,0.04)' }, min:0, max:5, border:{color:'transparent'} }
+    }
+  });
+  
+  const mkChart = (id, data, color, label) => {
+    const c = document.getElementById(id);
+    if (!c) return;
+    c._chart = new Chart(c, {
+      type:'line', data:{
+        labels, datasets:[{ label, data, borderColor:color, backgroundColor: color.replace(')',',0.08)').replace('rgb','rgba'), borderWidth:2, pointRadius:2, tension:0.4, fill:true }]
+      }, options: chartOpts(color)
+    });
+  };
+  
+  mkChart('progressEnergyChart', sorted.map(l=>l.energy||0), '#DCC08C', 'Energy');
+  mkChart('progressFocusChart', sorted.map(l=>l.focus||0), '#AA82FF', 'Focus');
+  mkChart('progressMoodChart', sorted.map(l=>l.mood?.mood||0), '#78A5FF', 'Mood');
+  
+  // Adherence: 1 if supplements logged (not None), 0 otherwise
+  const adherenceData = sorted.map(l => (l.supplements && l.supplements.length > 0 && !l.supplements.includes('None')) ? 1 : 0);
+  const adherenceCanvas = document.getElementById('progressAdherenceChart');
+  if (adherenceCanvas) {
+    adherenceCanvas._chart = new Chart(adherenceCanvas, {
+      type:'bar', data:{
+        labels, datasets:[{ label:'Adherence', data: adherenceData, backgroundColor: sorted.map(d => d ? 'rgba(220,192,140,0.6)' : 'rgba(255,255,255,0.08)'), borderRadius:3 }]
+      }, options:{
+        responsive:true, maintainAspectRatio:false,
+        plugins:{legend:{display:false}},
+        scales:{
+          x:{ticks:{color:'#55555F',font:{size:10},maxTicksLimit:8},grid:{color:'rgba(255,255,255,0.04)'},border:{color:'transparent'}},
+          y:{ticks:{display:false},grid:{display:false},min:0,max:1,border:{color:'transparent'}}
+        }
+      }
+    });
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// V3 — FAB VISIBILITY
+// ═══════════════════════════════════════════════════════════════
+function updateFABVisibility(tabName) {
+  const fab = document.getElementById('fabLog');
+  if (!fab) return;
+  fab.style.display = (tabName === 'overview' || tabName === 'tracker') ? 'flex' : 'none';
+}
+
+// Initialize on load
+document.addEventListener('DOMContentLoaded', function() {
+  initICTab();
+  renderEncyclopedia();
+  initTodayTab();
+});
+
 // ═══════════════════════════════════════════════════════════════
 // CONFIG
 // ═══════════════════════════════════════════════════════════════
@@ -7305,11 +8059,16 @@ function showShareTip() {
 // TAB SWITCHING
 // ═══════════════════════════════════════════════════════════════
 const TAB_TITLES = {
-  overview: 'Overview',
+  overview: 'Today',
   tracker: '90-Day Tracker',
-  tools: 'Tools',
-  library: 'Library',
-  settings: 'Settings'
+  tools: 'Stack Builder',
+  library: 'Peptide Database',
+  settings: 'Settings',
+  interactions: 'Interaction Checker',
+  quiz: 'Deficiency Quiz',
+  progress: 'Progress Analytics',
+  encyclopedia: 'Compound Encyclopedia',
+  pipeline: 'EMA Pipeline'
 };
 
 function switchTab(tabName) {
@@ -7336,6 +8095,41 @@ function switchTab(tabName) {
   if (tabName === 'tracker' && (hasTier('core') || hasTier('pro'))) {
     setTimeout(() => { renderCharts(); }, 100);
   }
+
+  // Progress tab: render progress charts
+  if (tabName === 'progress') {
+    const gate = document.getElementById('progressGateMsg');
+    const content = document.getElementById('progressContent');
+    if (hasTier('core') || hasTier('pro')) {
+      if (gate) gate.style.display = 'none';
+      if (content) content.style.display = 'block';
+      setTimeout(() => renderProgressCharts(trackerLogs), 100);
+    } else {
+      if (gate) gate.style.display = 'block';
+      if (content) content.style.display = 'none';
+    }
+  }
+
+  // Encyclopedia: render on first visit
+  if (tabName === 'encyclopedia') {
+    setTimeout(() => renderEncyclopedia(), 50);
+  }
+
+  // Pipeline: gate for Pro
+  if (tabName === 'pipeline') {
+    const gate = document.getElementById('pipelineGateMsg');
+    const content = document.getElementById('pipelineContent');
+    if (hasTier('pro')) {
+      if (gate) gate.style.display = 'none';
+      if (content) content.style.display = 'block';
+    } else {
+      if (gate) gate.style.display = 'block';
+      if (content) content.style.display = 'none';
+    }
+  }
+
+  // FAB visibility
+  updateFABVisibility(tabName);
 }
 
 // Override the old scrollToProTools function
@@ -7384,12 +8178,35 @@ init = async function() {
   // Populate sidebar user info
   if (currentUser) {
     const email = currentUser.email || '';
-    document.getElementById('sidebarEmail').textContent = email;
-    document.getElementById('sidebarAvatar').textContent = email.charAt(0).toUpperCase();
+    const sidebarEmailEl = document.getElementById('sidebarEmail');
+    const sidebarAvatarEl = document.getElementById('sidebarAvatar');
+    if (sidebarEmailEl) sidebarEmailEl.textContent = email;
+    if (sidebarAvatarEl) sidebarAvatarEl.textContent = email.charAt(0).toUpperCase();
   }
-  // Init new features
+  // Init new V3 features
   initProtocolGenerator();
   initBloodTestAnalyzer();
+  initICTab();
+  renderEncyclopedia();
+  initTodayTab();
+  // Update Today stats once logs are loaded
+  setTimeout(() => {
+    if (trackerLogs && trackerLogs.length > 0) {
+      updateTodayStats(trackerLogs);
+    }
+    // Update quick stats displayed on today tab
+    const tsStreak = document.getElementById('tsStreak');
+    const statStreakEl = document.getElementById('statStreak');
+    if (tsStreak && statStreakEl) tsStreak.textContent = statStreakEl.textContent;
+    const tsDaysLogged = document.getElementById('tsDaysLogged');
+    const statLoggedEl = document.getElementById('statLogged');
+    if (tsDaysLogged && statLoggedEl) tsDaysLogged.textContent = statLoggedEl.textContent;
+    const tsBHScore = document.getElementById('tsBHScore');
+    const bhScoreEl = document.getElementById('bhScoreValue');
+    if (tsBHScore && bhScoreEl) tsBHScore.textContent = bhScoreEl.textContent;
+    // Show FAB on overview by default
+    updateFABVisibility('overview');
+  }, 800);
 };
 
 
