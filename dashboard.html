@@ -1888,7 +1888,7 @@
       grid-template-columns: 1fr;
       gap: 20px;
     }
-    .pro-tool-container {
+    .pro-tool-container { position: relative; overflow: hidden;
       background: rgba(20,20,24,0.6);
       border: 1px solid var(--divider);
       border-radius: var(--radius-xl);
@@ -3532,7 +3532,7 @@
     /* Pro tools */
     .pro-tools-section { margin-bottom: 40px; }
     .pro-tools-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
-    .pro-tool-container { background: rgba(20,20,24,0.6); border: 1px solid var(--divider); border-radius: var(--radius-xl); overflow: hidden; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); position: relative; transition: border-color .3s; }
+    .pro-tool-container { position: relative; overflow: hidden; background: rgba(20,20,24,0.6); border: 1px solid var(--divider); border-radius: var(--radius-xl); overflow: hidden; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); position: relative; transition: border-color .3s; }
     .pro-tool-container:hover { border-color: rgba(255,255,255,0.1); }
     .pro-tool-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; cursor: pointer; user-select: none; transition: background .2s; }
     .pro-tool-header:hover { background: rgba(255,255,255,0.02); }
@@ -5933,14 +5933,14 @@ function dashRenderLegality() {
   const country = document.getElementById('dashLegalCountry')?.value || '';
   
   let filtered = dashLegalData;
-  if (search) filtered = filtered.filter(c => c.name.toLowerCase().includes(search));
+  if (search) filtered = filtered.filter(c => (c.compound || c.name || '').toLowerCase().includes(search));
   
   const statusColor = (s) => {
     if (!s) return '#8A8A96';
     s = s.toLowerCase();
-    if (s.includes('legal') || s.includes('otc') || s.includes('approved')) return '#22C55E';
-    if (s.includes('grey') || s.includes('restrict') || s.includes('novel')) return '#F5BE5A';
-    if (s.includes('ban') || s.includes('prohib') || s.includes('prescription')) return '#EF4444';
+    if (s.includes('legal') || s.includes('otc') || s.includes('approved') || s === 'legal') return '#22C55E';
+    if (s.includes('grey') || s.includes('restrict') || s.includes('novel') || s.includes('varies')) return '#F5BE5A';
+    if (s.includes('ban') || s.includes('prohib') || s.includes('prescription') || s.includes('illegal')) return '#EF4444';
     return '#8A8A96';
   };
   
@@ -5951,21 +5951,31 @@ function dashRenderLegality() {
   
   let html = '<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="background:var(--surface-2)">';
   html += '<th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">Compound</th>';
-  
-  if (country) {
-    html += '<th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">Status</th>';
-  } else {
-    html += '<th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">General EU Status</th>';
-  }
-  html += '<th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">Notes</th></tr></thead><tbody>';
+  html += '<th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">Category</th>';
+  html += '<th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">' + (country ? country + ' Status' : 'EU Status') + '</th>';
+  html += '<th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">Notes</th>';
+  html += '</tr></thead><tbody>';
   
   filtered.forEach(c => {
-    let status = country && c.countries ? (c.countries[country] || c.status || 'Unknown') : (c.status || 'Unknown');
-    html += `<tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
-      <td style="padding:10px 12px;font-weight:600;color:var(--text)">${c.name}</td>
-      <td style="padding:10px 12px"><span style="color:${statusColor(status)};font-weight:600;font-size:12px">${status}</span></td>
-      <td style="padding:10px 12px;color:var(--faint);font-size:12px;max-width:300px">${c.notes || ''}</td>
-    </tr>`;
+    const name = c.compound || c.name || 'Unknown';
+    const cat = c.category || '';
+    const countries = c.countries || {};
+    let status, notes;
+    
+    if (country && countries[country]) {
+      status = countries[country];
+      notes = '';
+    } else {
+      status = countries.default || countries.status || c.status || 'Check locally';
+      notes = countries.notes || c.notes || '';
+    }
+    
+    html += '<tr style="border-bottom:1px solid rgba(255,255,255,0.04)">';
+    html += '<td style="padding:10px 12px;font-weight:600;color:var(--text)">' + name + '</td>';
+    html += '<td style="padding:10px 12px;color:var(--muted);font-size:12px">' + cat + '</td>';
+    html += '<td style="padding:10px 12px"><span style="color:' + statusColor(status) + ';font-weight:600;font-size:12px">' + status + '</span></td>';
+    html += '<td style="padding:10px 12px;color:var(--faint);font-size:12px;max-width:300px">' + notes + '</td>';
+    html += '</tr>';
   });
   html += '</tbody></table>';
   container.innerHTML = html;
@@ -6036,7 +6046,11 @@ function dashRenderVendors() {
   if (!container || !dashVendorData) return;
   const search = (document.getElementById('dashVendorSearch')?.value || '').toLowerCase();
   
-  let vendors = dashVendorData.vendors || dashVendorData;
+  let vendors = [];
+  if (Array.isArray(dashVendorData)) vendors = dashVendorData;
+  else if (dashVendorData.vendors) vendors = dashVendorData.vendors;
+  else if (dashVendorData.products) vendors = dashVendorData.products;
+  else vendors = Object.values(dashVendorData);
   if (!Array.isArray(vendors)) vendors = Object.values(vendors);
   
   if (search) {
