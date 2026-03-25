@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | DOSED &mdash; Evidence-Based Supplement Guides for Europe</title>
+  <meta name="description" content="Science-backed supplement guides for European buyers. Deep dives on magnesium forms, sleep stacks, NAD+ precursors — with studies, EU legality, and vendor picks.">
+  <link rel="canonical" href="https://dosed.pro/blog/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blog | DOSED">
+  <meta property="og:description" content="Science-backed supplement guides for European buyers. Deep dives on magnesium, sleep stacks, NAD+ precursors.">
+  <meta property="og:url" content="https://dosed.pro/blog/">
+  <meta property="og:site_name" content="DOSED">
+  <meta property="og:image" content="https://dosed.pro/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog | DOSED">
+  <meta name="twitter:description" content="Science-backed supplement guides for European buyers.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0C0C0F">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "DOSED Blog",
+    "description": "Evidence-based supplement guides for European buyers.",
+    "url": "https://dosed.pro/blog/",
+    "publisher": {"@type": "Organization", "name": "DOSED", "url": "https://dosed.pro"}
+  }
+  </script>
+  <style>
+    
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0C0C0F;
+      --surface: #111115;
+      --surface-2: #18181D;
+      --surface-3: #1F1F26;
+      --text: #EEEEF0;
+      --text-body: #C8C8CE;
+      --muted: #8A8A96;
+      --faint: #55555F;
+      --primary: #AAFF00;
+      --primary-dim: rgba(170,255,0,0.08);
+      --primary-glow: rgba(170,255,0,0.15);
+      --border: rgba(255,255,255,0.06);
+      --border-hover: rgba(255,255,255,0.12);
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --radius: 12px;
+      --max-w: 720px;
+      --max-w-wide: 1080px;
+    }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    a { color: var(--primary); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { text-decoration: underline; }
+    ::selection { background: rgba(170,255,0,0.2); color: var(--text); }
+
+    /* ── NAV ── */
+    .blog-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(12,12,15,0.88);
+      backdrop-filter: blur(20px) saturate(1.2);
+      -webkit-backdrop-filter: blur(20px) saturate(1.2);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+    .blog-nav-inner {
+      max-width: var(--max-w-wide); margin: 0 auto;
+      display: flex; align-items: center; gap: 16px; height: 56px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-display); font-weight: 700; font-size: 17px;
+      color: var(--text); text-decoration: none; flex-shrink: 0;
+    }
+    .nav-logo:hover { text-decoration: none; opacity: 0.85; }
+    .nav-logo svg { display: block; }
+    .nav-sep { color: var(--faint); font-size: 16px; font-weight: 300; }
+    .nav-label { font-family: var(--font-display); font-size: 14px; font-weight: 500; color: var(--muted); }
+    .nav-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+    .nav-link {
+      font-size: 13px; color: var(--muted); text-decoration: none;
+      transition: color 0.2s; font-weight: 500;
+    }
+    .nav-link:hover { color: var(--text); text-decoration: none; }
+    .nav-btn {
+      font-size: 12px; font-weight: 600; color: var(--bg);
+      background: var(--primary); padding: 6px 14px; border-radius: 6px;
+      text-decoration: none; transition: opacity 0.2s; letter-spacing: 0.01em;
+    }
+    .nav-btn:hover { opacity: 0.88; text-decoration: none; }
+
+    /* ── READING PROGRESS ── */
+    .reading-progress {
+      position: fixed; top: 56px; left: 0; height: 2px; z-index: 99;
+      background: var(--primary); width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    /* ── FOOTER ── */
+    .blog-footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 24px;
+      margin-top: 80px;
+    }
+    .blog-footer-inner {
+      max-width: var(--max-w-wide); margin: 0 auto;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .footer-row {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-logo {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-display); font-weight: 700; font-size: 15px;
+      color: var(--text); text-decoration: none;
+    }
+    .footer-logo:hover { text-decoration: none; opacity: 0.85; }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .footer-links a {
+      font-size: 13px; color: var(--muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text); text-decoration: none; }
+    .footer-legal {
+      font-size: 12px; color: var(--faint); line-height: 1.7;
+    }
+
+    @media (max-width: 640px) {
+      .nav-link { display: none; }
+      .blog-nav-inner { gap: 10px; }
+    }
+
+
+    /* ── INDEX LAYOUT ── */
+    .index-wrap { max-width: var(--max-w-wide); margin: 0 auto; padding: 56px 24px 0; }
+
+    /* ── HEADER ── */
+    .index-header {
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
+    }
+    .index-eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--primary);
+      margin-bottom: 16px;
+    }
+    .index-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700; line-height: 1.1;
+      color: var(--text); margin-bottom: 16px;
+    }
+    .index-desc {
+      font-size: 17px; color: var(--muted);
+      max-width: 540px; line-height: 1.65;
+    }
+
+    /* ── FEATURED POST (hero) ── */
+    .featured {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+      align-items: center;
+      margin-bottom: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--border);
+    }
+    .featured-visual {
+      aspect-ratio: 4/3;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .featured-visual-inner {
+      padding: 40px;
+      text-align: center;
+    }
+    .featured-visual-number {
+      font-family: var(--font-display);
+      font-size: 80px; font-weight: 700;
+      color: var(--primary); opacity: 0.15;
+      line-height: 1;
+    }
+    .featured-visual-label {
+      font-family: var(--font-display);
+      font-size: 18px; font-weight: 600;
+      color: var(--muted); margin-top: 8px;
+    }
+    .featured-badge {
+      position: absolute; top: 16px; left: 16px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--bg);
+      background: var(--primary); padding: 4px 10px; border-radius: 4px;
+    }
+    .featured-content { display: flex; flex-direction: column; gap: 16px; }
+    .featured-cat {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--primary);
+    }
+    .featured-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 700; line-height: 1.2;
+      color: var(--text);
+    }
+    .featured-title a { color: inherit; text-decoration: none; }
+    .featured-title a:hover { text-decoration: underline; text-decoration-color: var(--primary); text-underline-offset: 4px; }
+    .featured-excerpt { font-size: 15px; color: var(--muted); line-height: 1.65; }
+    .featured-meta {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 13px; color: var(--faint);
+    }
+    .featured-read {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 600; color: var(--primary);
+      margin-top: 4px;
+    }
+    .featured-read:hover { text-decoration: none; opacity: 0.8; }
+
+    /* ── POST GRID ── */
+    .grid-header {
+      font-family: var(--font-display);
+      font-size: 13px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--muted); margin-bottom: 24px;
+    }
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .post-card {
+      display: flex; flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-decoration: none;
+      transition: border-color 0.3s, transform 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s;
+    }
+    .post-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      text-decoration: none;
+    }
+    .post-card-visual {
+      height: 180px;
+      background: var(--surface-2);
+      display: flex; align-items: center; justify-content: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .post-card-visual-number {
+      font-family: var(--font-display);
+      font-size: 64px; font-weight: 700;
+      color: var(--primary); opacity: 0.1;
+    }
+    .post-card-body {
+      padding: 24px; flex: 1;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .post-card-cat {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--primary);
+    }
+    .post-card-title {
+      font-family: var(--font-display);
+      font-size: 18px; font-weight: 700;
+      color: var(--text); line-height: 1.3;
+    }
+    .post-card:hover .post-card-title { color: var(--primary); }
+    .post-card-excerpt {
+      font-size: 14px; color: var(--muted); line-height: 1.6;
+      flex: 1;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .post-card-meta {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 12px; color: var(--faint);
+      padding-top: 16px; border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+    .post-card-arrow {
+      margin-left: auto; font-size: 14px; color: var(--faint);
+      transition: color 0.2s, transform 0.2s;
+    }
+    .post-card:hover .post-card-arrow { color: var(--primary); transform: translateX(4px); }
+
+    /* ── NEWSLETTER CTA ── */
+    .newsletter-cta {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 48px 40px;
+      text-align: center;
+      margin-top: 48px;
+    }
+    .newsletter-cta h3 {
+      font-family: var(--font-display);
+      font-size: 24px; font-weight: 700;
+      color: var(--text); margin-bottom: 8px;
+    }
+    .newsletter-cta p {
+      font-size: 15px; color: var(--muted);
+      max-width: 420px; margin: 0 auto 24px; line-height: 1.6;
+    }
+    .newsletter-form {
+      display: flex; gap: 10px;
+      max-width: 400px; margin: 0 auto;
+    }
+    .newsletter-input {
+      flex: 1; padding: 10px 16px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text);
+      font-family: var(--font-body); font-size: 14px;
+      outline: none; transition: border-color 0.2s;
+    }
+    .newsletter-input:focus { border-color: var(--primary); }
+    .newsletter-input::placeholder { color: var(--faint); }
+    .newsletter-submit {
+      padding: 10px 20px; background: var(--primary);
+      color: var(--bg); border: none; border-radius: 8px;
+      font-family: var(--font-body); font-size: 14px;
+      font-weight: 600; cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .newsletter-submit:hover { opacity: 0.88; }
+
+    @media (max-width: 768px) {
+      .featured { grid-template-columns: 1fr; gap: 24px; }
+      .featured-visual { aspect-ratio: 16/9; }
+      .posts-grid { grid-template-columns: 1fr; }
+      .index-wrap { padding: 40px 16px 0; }
+      .newsletter-cta { padding: 32px 20px; }
+      .newsletter-form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+
+<nav class="blog-nav">
+  <div class="blog-nav-inner">
+    <a href="/" class="nav-logo"><svg width="24" height="24" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED">
+  <defs><linearGradient id="dG" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#C1FF33"/><stop offset="50%" stop-color="#AAFF00"/><stop offset="100%" stop-color="#7FBF00"/></linearGradient></defs>
+  <rect width="400" height="400" rx="72" fill="#0A0A0D"/>
+  <path d="M106 76 L186 76 C252 76 306 126 306 190 L306 192 L106 192 Z" fill="url(#dG)"/>
+  <path d="M162 132 L186 132 C222 132 252 158 252 190 L252 192 L162 192 Z" fill="#0A0A0D"/>
+  <path d="M106 208 L306 208 L306 210 C306 274 252 324 186 324 L106 324 Z" fill="url(#dG)"/>
+  <path d="M162 208 L252 208 L252 210 C252 242 222 268 186 268 L162 268 Z" fill="#0A0A0D"/>
+  <path d="M68 200 L148 200 L176 168 L192 232 L206 180 L216 218 L226 196 L240 200 L340 200" stroke="#AAFF00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg> DOSED</a>
+    <span class="nav-sep">/</span>
+    <span class="nav-label">Blog</span>
+    <div class="nav-right">
+      
+      <a href="/" class="nav-link">Home</a>
+      <a href="/#stacks" class="nav-btn">Explore Stacks</a>
+    </div>
+  </div>
+</nav>
+
+<main class="index-wrap">
+
+  <header class="index-header">
+    <div class="index-eyebrow">Evidence-Based Guides</div>
+    <h1 class="index-title">The DOSED Blog</h1>
+    <p class="index-desc">Deep dives on supplements for European buyers &mdash; studies, EU legality, and real vendor picks. No hype.</p>
+  </header>
+
+  <!-- FEATURED POST -->
+  <section class="featured">
+    <div class="featured-visual">
+      <div class="featured-badge">Latest</div>
+      <div class="featured-visual-inner">
+        <div class="featured-visual-number">Mg</div>
+        <div class="featured-visual-label">Magnesium Deep Dive</div>
+      </div>
+    </div>
+    <div class="featured-content">
+      <div class="featured-cat">Nutrition &middot; Science</div>
+      <h2 class="featured-title">
+        <a href="/blog/magnesium-glycinate-vs-bisglycinate.html">Magnesium Glycinate vs. Bisglycinate vs. Malate: Which Form Should You Take?</a>
+      </h2>
+      <p class="featured-excerpt">Magnesium glycinate and bisglycinate are the same compound &mdash; a labelling artefact, not a chemical difference. Malate is genuinely different. Here's the real breakdown, with 11 cited studies, a decision table, and EU brand picks.</p>
+      <div class="featured-meta">
+        <span>March 25, 2026</span>
+        <span>&middot;</span>
+        <span>11 min read</span>
+        <span>&middot;</span>
+        <span>11 studies cited</span>
+      </div>
+      <a href="/blog/magnesium-glycinate-vs-bisglycinate.html" class="featured-read">Read the full guide &rarr;</a>
+    </div>
+  </section>
+
+  <!-- MORE POSTS -->
+  <div class="grid-header">More Guides</div>
+  <div class="posts-grid">
+
+    <a href="/blog/huberman-sleep-stack-europe.html" class="post-card">
+      <div class="post-card-visual">
+        <div class="post-card-visual-number">Zz</div>
+      </div>
+      <div class="post-card-body">
+        <div class="post-card-cat">Sleep &middot; Protocol</div>
+        <div class="post-card-title">The Huberman Sleep Stack in Europe: What to Buy, What to Skip, and Exact Doses</div>
+        <div class="post-card-excerpt">Everything European buyers need to know about magnesium L-threonate, apigenin, and L-theanine &mdash; with EU vendor picks, pricing, and country-by-country melatonin legality.</div>
+        <div class="post-card-meta">
+          <span>March 25, 2026</span>
+          <span>&middot;</span>
+          <span>12 min read</span>
+          <span class="post-card-arrow">&rarr;</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="/blog/nmn-vs-nr-europe.html" class="post-card">
+      <div class="post-card-visual">
+        <div class="post-card-visual-number">NAD+</div>
+      </div>
+      <div class="post-card-body">
+        <div class="post-card-cat">Longevity &middot; NAD+</div>
+        <div class="post-card-title">NMN vs. NR: The Complete European Buyer's Guide to NAD+ Supplements (2026)</div>
+        <div class="post-card-excerpt">Which NAD+ precursor is worth your money in Europe? Clinical evidence from 10+ trials, EU Novel Food legal status, brand comparison, and practical dosing.</div>
+        <div class="post-card-meta">
+          <span>March 25, 2026</span>
+          <span>&middot;</span>
+          <span>15 min read</span>
+          <span class="post-card-arrow">&rarr;</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-cta">
+    <h3>Get the next guide first</h3>
+    <p>One evidence-based deep dive per week. EU focus. No spam. Unsubscribe anytime.</p>
+    <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+      <input type="email" class="newsletter-input" placeholder="your@email.com" required>
+      <button type="submit" class="newsletter-submit">Subscribe</button>
+    </form>
+  </section>
+
+</main>
+
+
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <div class="footer-row">
+      <a href="/" class="footer-logo"><svg width="20" height="20" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED">
+  <defs><linearGradient id="dG" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#C1FF33"/><stop offset="50%" stop-color="#AAFF00"/><stop offset="100%" stop-color="#7FBF00"/></linearGradient></defs>
+  <rect width="400" height="400" rx="72" fill="#0A0A0D"/>
+  <path d="M106 76 L186 76 C252 76 306 126 306 190 L306 192 L106 192 Z" fill="url(#dG)"/>
+  <path d="M162 132 L186 132 C222 132 252 158 252 190 L252 192 L162 192 Z" fill="#0A0A0D"/>
+  <path d="M106 208 L306 208 L306 210 C306 274 252 324 186 324 L106 324 Z" fill="url(#dG)"/>
+  <path d="M162 208 L252 208 L252 210 C252 242 222 268 186 268 L162 268 Z" fill="#0A0A0D"/>
+  <path d="M68 200 L148 200 L176 168 L192 232 L206 180 L216 218 L226 196 L240 200 L340 200" stroke="#AAFF00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg> DOSED</a>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#stacks">Stacks</a>
+        <a href="/#legality">Legality</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+        <a href="/#terms">Terms</a>
+        <a href="/#privacy">Privacy</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      &copy; 2026 Globotics sp. z o.o. &mdash; KRS: 0001101783, NIP: PL7011202159<br>
+      Marszałkowska 58/15, 00-545 Warsaw, Poland &middot; contact@dosed.pro<br>
+      DOSED is for informational purposes only. Not medical advice.
+    </div>
+  </div>
+</footer>
+
+<script>
+function handleSubscribe(e) {
+  e.preventDefault();
+  const form = e.target;
+  const email = form.querySelector('input').value.trim();
+  if (!email) return;
+  const btn = form.querySelector('button');
+  btn.textContent = 'Subscribing...'; btn.disabled = true;
+  fetch('/api/subscribe', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) {
+      form.innerHTML = '<p style="color:var(--primary);font-weight:600">You\'re in. Check your inbox.</p>';
+    } else {
+      btn.textContent = 'Subscribe'; btn.disabled = false;
+      alert(data.error || 'Something went wrong. Try again.');
+    }
+  })
+  .catch(() => { btn.textContent = 'Subscribe'; btn.disabled = false; });
+}
+</script>
+
+</body>
+</html>

@@ -2,3018 +2,512 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.beehiiv.com; img-src 'self' data: blob:; frame-src https://creem.io;">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DOSED — Get DOSED. Optimize Everything.</title>
-  <!-- Domain: dosed.pro -->
-  <link rel="canonical" href="https://dosed.pro">
-  <meta property="og:url" content="https://dosed.pro">
-  <meta property="og:site_name" content="DOSED">
-  <meta name="description" content="DOSED — Evidence-based biohacking protocols, EU legality checker, and supplement stack builder for European optimizers.">
-  <meta property="og:title" content="DOSED — Get DOSED. Optimize Everything.">
-  <meta property="og:description" content="Evidence-based biohacking protocols for Europe. Stack builder, EU legality checker, peptide database.">
+  <title>Blog | DOSED &mdash; Evidence-Based Supplement Guides for Europe</title>
+  <meta name="description" content="Science-backed supplement guides for European buyers. Deep dives on magnesium forms, sleep stacks, NAD+ precursors — with studies, EU legality, and vendor picks.">
+  <link rel="canonical" href="https://dosed.pro/blog/">
   <meta property="og:type" content="website">
+  <meta property="og:title" content="Blog | DOSED">
+  <meta property="og:description" content="Science-backed supplement guides for European buyers. Deep dives on magnesium, sleep stacks, NAD+ precursors.">
+  <meta property="og:url" content="https://dosed.pro/blog/">
+  <meta property="og:site_name" content="DOSED">
   <meta property="og:image" content="https://dosed.pro/og-image.png">
-  <meta property="og:image:width" content="1792">
-  <meta property="og:image:height" content="1024">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:locale" content="en_US">
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="DOSED — Get DOSED. Optimize Everything.">
-  <meta name="twitter:description" content="Evidence-based biohacking protocols for Europe. Stack builder, EU legality checker, peptide database.">
-  <meta name="twitter:image" content="https://dosed.pro/og-image.png">
-  <!-- Additional SEO -->
+  <meta name="twitter:title" content="Blog | DOSED">
+  <meta name="twitter:description" content="Science-backed supplement guides for European buyers.">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0A0A0D">
-  <meta name="keywords" content="biohacking, supplements, Europe, EU legality, supplement stack, peptides, nootropics, optimization, health protocols">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0C0C0F">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    /* ─── DESIGN TOKENS ─────────────────────────────────────────── */
-    :root {
-      --bg:           #0C0C0F;
-      --surface:      #141418;
-      --surface-2:    #1C1C22;
-      --surface-off:  #26262E;
-      --divider:      rgba(255,255,255,0.06);
-      --text:         #EEEEF0;
-      --muted:        #8A8A96;
-      --faint:        #55555F;
-      --primary:      #AAFF00;
-      --primary-dim:  rgba(170,255,0,0.12);
-      --secondary:    #8B5CF6;
-      --secondary-dim:rgba(139,92,246,0.12);
-      --tertiary:     #F59E0B;
-      --tertiary-dim: rgba(245,158,11,0.12);
-      --error:        #EF4444;
-      --success:      #22C55E;
-      --warning:      #F59E0B;
-      --radius-sm:    6px;
-      --radius-md:    10px;
-      --radius-lg:    14px;
-      --font-display: 'Space Grotesk', system-ui, sans-serif;
-      --font-body:    'Inter', system-ui, sans-serif;
-      --nav-h:        64px;
-    }
-
-    /* ─── RESET & BASE ──────────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
-    body {
-      font-family: var(--font-body);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-    a { color: var(--primary); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    img { max-width: 100%; }
-    button { cursor: pointer; font-family: var(--font-body); }
-    input, select, textarea {
-      font-family: var(--font-body);
-      background: var(--surface-2);
-      border: 1px solid var(--divider);
-      color: var(--text);
-      border-radius: var(--radius-md);
-      padding: 10px 14px;
-      outline: none;
-      transition: border-color .2s;
-      width: 100%;
-    }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--primary);
-    }
-    select option { background: var(--surface-2); }
-    h1,h2,h3,h4,h5 { font-family: var(--font-display); line-height: 1.2; }
-    table { border-collapse: collapse; width: 100%; }
-    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--divider); font-size: 14px; }
-    th { font-family: var(--font-display); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--surface); }
-    tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background: var(--surface); }
-
-    /* ─── NAV ───────────────────────────────────────────────────── */
-    #nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: var(--nav-h);
-      background: rgba(12,12,15,.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--divider);
-      z-index: 1000;
-      display: flex;
-      align-items: center;
-      padding: 0 24px;
-      gap: 8px;
-    }
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-    .nav-logo span {
-      font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -.01em;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      margin-left: auto;
-    }
-    .nav-links a {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--muted);
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: var(--radius-sm);
-      transition: color .2s, background .2s;
-      white-space: nowrap;
-    }
-    .nav-links a:hover, .nav-links a.active {
-      color: var(--text);
-      background: var(--surface-2);
-    }
-    .nav-links a.active { color: var(--primary); }
-    .nav-cta {
-      margin-left: 12px;
-      flex-shrink: 0;
-    }
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: none;
-      padding: 8px;
-      margin-left: auto;
-      cursor: pointer;
-    }
-    .hamburger span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--text);
-      border-radius: 2px;
-      transition: all .3s;
-    }
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      top: var(--nav-h);
-      left: 0; right: 0;
-      background: var(--surface);
-      border-bottom: 1px solid var(--divider);
-      padding: 12px 0;
-      z-index: 999;
-      flex-direction: column;
-    }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a {
-      display: block;
-      padding: 12px 24px;
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--muted);
-      text-decoration: none;
-      border-bottom: 1px solid var(--divider);
-      transition: color .15s, background .15s;
-    }
-    .mobile-menu a:last-child { border-bottom: none; }
-    .mobile-menu a:hover, .mobile-menu a.active {
-      color: var(--primary);
-      background: var(--primary-dim);
-    }
-
-
-
-    /* ─── LEGAL PAGES — ENTERPRISE STYLING ──────────────────────── */
-    .legal-entity-block {
-      background: var(--bg);
-      border-left: 3px solid var(--primary);
-      padding: 16px 20px;
-      border-radius: 0 var(--radius) var(--radius) 0;
-      margin: 16px 0;
-      font-size: 14px;
-      line-height: 1.8;
-      color: var(--text);
-    }
-    .legal-form-box {
-      background: var(--bg);
-      border: 1px solid var(--divider);
-      padding: 20px;
-      border-radius: var(--radius);
-      margin: 16px 0;
-      font-size: 13px;
-      line-height: 1.8;
-      color: var(--muted);
-    }
-    .legal-defs {
-      list-style: none;
-      padding: 0;
-    }
-    .legal-defs li {
-      padding: 8px 0;
-      border-bottom: 1px solid var(--divider);
-    }
-    .legal-defs li:last-child { border-bottom: none; }
-    .legal-content h2 {
-      margin-top: 36px;
-      padding-top: 24px;
-      border-top: 1px solid var(--divider);
-    }
-    .legal-content h2:first-of-type {
-      margin-top: 0;
-      padding-top: 0;
-      border-top: none;
-    }
-    .legal-content h3 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      margin: 20px 0 8px;
-    }
-    .legal-content p { margin: 12px 0; }
-    .legal-content ul, .legal-content ol { margin: 12px 0; padding-left: 24px; }
-    .legal-content li { margin: 6px 0; line-height: 1.6; }
-    /* ─── OWNED BADGE ──────────────────────────────────────────── */
-    .owned-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 20px;
-      background: rgba(170,255,0,0.1);
-      border: 1px solid var(--primary);
-      border-radius: var(--radius);
-      color: var(--primary);
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      width: 100%;
-      justify-content: center;
-    }
-    .legal-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
-    .legal-table th, .legal-table td { padding: 10px 12px; border: 1px solid var(--divider); text-align: left; vertical-align: top; }
-    .legal-table th { background: var(--bg); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-    .legal-table td { color: var(--text); line-height: 1.5; }
-    @media (max-width: 600px) {
-      .legal-table { font-size: 12px; }
-      .legal-table th, .legal-table td { padding: 8px; }
-    }
-    /* ─── BUTTONS ───────────────────────────────────────────────── */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 20px;
-      border-radius: var(--radius-md);
-      font-size: 14px;
-      font-weight: 600;
-      font-family: var(--font-body);
-      border: none;
-      transition: all .2s;
-      text-decoration: none;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #0C0C0F;
-    }
-    .btn-primary:hover {
-      background: #c4ff40;
-      text-decoration: none;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 16px rgba(170,255,0,.25);
-    }
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--divider);
-    }
-    .btn-secondary:hover {
-      background: var(--surface-off);
-      text-decoration: none;
-      border-color: rgba(255,255,255,.12);
-    }
-    .btn-ghost {
-      background: transparent;
-      color: var(--primary);
-      border: 1px solid var(--primary);
-    }
-    .btn-ghost:hover {
-      background: var(--primary-dim);
-      text-decoration: none;
-    }
-    .btn-violet {
-      background: var(--secondary);
-      color: #fff;
-    }
-    .btn-violet:hover {
-      background: #7c3aed;
-      text-decoration: none;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 16px rgba(139,92,246,.25);
-    }
-    .btn-sm { padding: 7px 14px; font-size: 13px; }
-    .btn-lg { padding: 14px 28px; font-size: 16px; }
-
-    /* ─── SECTIONS ──────────────────────────────────────────────── */
-    .section {
-      display: none;
-      min-height: 100vh;
-      padding-top: var(--nav-h);
-    }
-    .section.active { display: block; }
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-    .container-narrow {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* ─── BADGES ────────────────────────────────────────────────── */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 10px;
-      border-radius: 100px;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      white-space: nowrap;
-    }
-    .badge-legal    { background: rgba(34,197,94,.14);  color: #22C55E; }
-    .badge-grey     { background: rgba(245,158,11,.14); color: #F59E0B; }
-    .badge-prescription { background: rgba(139,92,246,.14); color: #A78BFA; }
-    .badge-banned   { background: rgba(239,68,68,.14);  color: #EF4444; }
-    .badge-pro      { background: var(--secondary-dim); color: var(--secondary); }
-    .badge-free     { background: var(--primary-dim);   color: var(--primary); }
-
-    /* ─── CARDS ─────────────────────────────────────────────────── */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-    }
-    .card-2 {
-      background: var(--surface-2);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-    }
-
-    /* ─── DISCLAIMER ────────────────────────────────────────────── */
-    .disclaimer {
-      background: rgba(245,158,11,.07);
-      border: 1px solid rgba(245,158,11,.2);
-      border-radius: var(--radius-md);
-      padding: 14px 18px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-    .disclaimer strong { color: var(--tertiary); }
-
-    /* ─── PAGE HEADER ───────────────────────────────────────────── */
-    .page-header {
-      padding: 56px 0 36px;
-      border-bottom: 1px solid var(--divider);
-      margin-bottom: 40px;
-    }
-    .page-header h1 {
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -.02em;
-      margin-bottom: 10px;
-    }
-    .page-header p {
-      font-size: 16px;
-      color: var(--muted);
-      max-width: 560px;
-    }
-
-    /* ─── TABLE WRAPPER ─────────────────────────────────────────── */
-    .table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
-    .table-scroll { overflow-x: auto; }
-
-    /* ─── HOME HERO ─────────────────────────────────────────────── */
-    .hero {
-      min-height: auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      padding: 64px 0 60px;
-    }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 700px 500px at 60% 50%, rgba(170,255,0,.04) 0%, transparent 70%),
-        radial-gradient(ellipse 400px 300px at 20% 80%, rgba(139,92,246,.06) 0%, transparent 60%);
-      pointer-events: none;
-    }
-    .hero-grid-lines {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-      background-size: 64px 64px;
-      pointer-events: none;
-    }
-    .hero-content { position: relative; z-index: 1; }
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--primary-dim);
-      border: 1px solid rgba(170,255,0,.2);
-      border-radius: 100px;
-      padding: 5px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--primary);
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      margin-bottom: 24px;
-    }
-    .hero h1 {
-      font-size: clamp(36px, 6vw, 72px);
-      font-weight: 700;
-      letter-spacing: -.03em;
-      line-height: 1.05;
-      margin-bottom: 20px;
-    }
-    .hero h1 em {
-      font-style: normal;
-      color: var(--primary);
-    }
-    .hero p.lead {
-      font-size: clamp(16px, 2vw, 20px);
-      color: var(--muted);
-      max-width: 540px;
-      margin-bottom: 36px;
-      line-height: 1.6;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 60px; }
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 32px;
-      padding-top: 40px;
-      border-top: 1px solid var(--divider);
-    }
-    .hero-stat-item .stat-num {
-      font-family: var(--font-display);
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -.02em;
-    }
-    .hero-stat-item .stat-label {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* ─── EMAIL CAPTURE ─────────────────────────────────────────── */
-    .email-section {
-      padding: 80px 0;
-      border-top: 1px solid var(--divider);
-    }
-    .email-card {
-      background: var(--surface);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-lg);
-      padding: 48px;
-      display: flex;
-      align-items: center;
-      gap: 48px;
-    }
-    .email-card-text { flex: 1; }
-    .email-card-text h2 {
-      font-size: clamp(22px, 3vw, 30px);
-      font-weight: 700;
-      letter-spacing: -.02em;
-      margin-bottom: 10px;
-    }
-    .email-card-text p { font-size: 15px; color: var(--muted); }
-    .email-card-form { flex: 1; min-width: 280px; }
-    .form-group { margin-bottom: 14px; }
-    .form-row { display: flex; gap: 12px; }
-    .form-row .form-group { flex: 1; }
-    .email-success {
-      display: none;
-      text-align: center;
-      padding: 32px;
-    }
-    .email-success .success-icon {
-      width: 48px; height: 48px;
-      background: var(--primary-dim);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 16px;
-      font-size: 22px;
-    }
-    .email-success h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
-    .email-success p { color: var(--muted); font-size: 14px; }
-
-    /* ─── PRICING ───────────────────────────────────────────────── */
-    .pricing-section { padding: 80px 0; }
-    .section-header { text-align: center; margin-bottom: 48px; }
-    .section-header h2 {
-      font-size: clamp(26px, 4vw, 40px);
-      font-weight: 700;
-      letter-spacing: -.02em;
-      margin-bottom: 12px;
-    }
-    .section-header p { font-size: 16px; color: var(--muted); max-width: 460px; margin: 0 auto; }
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .pricing-card {
-      background: var(--surface);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    .pricing-card.featured {
-      border-color: var(--primary);
-      background: linear-gradient(160deg, rgba(170,255,0,.05) 0%, var(--surface) 60%);
-    }
-    .featured-badge {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--primary);
-      color: #0C0C0F;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 12px;
-      border-radius: 100px;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      white-space: nowrap;
-    }
-    .pricing-name {
-      font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .pricing-price {
-      margin: 16px 0;
-    }
-    .pricing-price .amount {
-      font-family: var(--font-display);
-      font-size: 40px;
-      font-weight: 700;
-      letter-spacing: -.03em;
-      color: var(--text);
-    }
-    .pricing-price .period {
-      font-size: 14px;
-      color: var(--muted);
-      margin-left: 4px;
-    }
-    .pricing-desc { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
-    .pricing-features { list-style: none; margin-bottom: 28px; flex: 1; }
-    .pricing-features li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 14px;
-      color: var(--text);
-      padding: 7px 0;
-      border-bottom: 1px solid var(--divider);
-    }
-    .pricing-features li:last-child { border-bottom: none; }
-    .pricing-features .check {
-      color: var(--primary);
-      font-size: 14px;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    /* ─── STACK BUILDER ─────────────────────────────────────────── */
-    .stack-controls {
-      background: var(--surface);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      margin-bottom: 32px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr) auto;
-      gap: 16px;
-      align-items: end;
-    }
-    .form-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      margin-bottom: 8px;
-    }
-    .stack-result { display: none; }
-    .stack-result.visible { display: block; }
-    .stack-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .stack-title { font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
-    .stack-desc { font-size: 15px; color: var(--muted); margin-top: 6px; }
-    .stack-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      margin-bottom: 24px;
-    }
-    .stack-meta-item { font-size: 13px; }
-    .stack-meta-item .label { color: var(--muted); margin-bottom: 2px; }
-    .stack-meta-item .value { font-weight: 600; color: var(--primary); }
-    .stack-warning {
-      background: rgba(245,158,11,.08);
-      border: 1px solid rgba(245,158,11,.2);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 24px;
-    }
-    .stack-warning strong { color: var(--tertiary); }
-
-    /* ─── DAILY TIMELINE ────────────────────────────────────────── */
-    .timeline {
-      margin-top: 32px;
-      border-top: 1px solid var(--divider);
-      padding-top: 24px;
-    }
-    .timeline-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 20px;
-      letter-spacing: -.01em;
-    }
-    .timeline-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-    .timeline-slot {
-      background: var(--surface-2);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-    .timeline-slot-header {
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--divider);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .slot-icon {
-      width: 28px; height: 28px;
-      border-radius: var(--radius-sm);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 14px;
-      flex-shrink: 0;
-    }
-    .slot-icon.morning  { background: rgba(245,158,11,.15); }
-    .slot-icon.midday   { background: rgba(170,255,0,.1); }
-    .slot-icon.evening  { background: rgba(139,92,246,.15); }
-    .slot-icon.pre-bed  { background: rgba(59,130,246,.15); }
-    .timeline-slot-header .slot-name {
-      font-size: 13px;
-      font-weight: 700;
-      font-family: var(--font-display);
-      letter-spacing: .03em;
-    }
-    .timeline-items { padding: 10px 14px; }
-    .timeline-item {
-      font-size: 12px;
-      color: var(--muted);
-      padding: 5px 0;
-      border-bottom: 1px solid var(--divider);
-      line-height: 1.4;
-    }
-    .timeline-item:last-child { border-bottom: none; }
-    .timeline-item .compound-name { font-weight: 600; color: var(--text); font-size: 13px; }
-    .timeline-item .compound-dose { color: var(--primary); font-size: 11px; font-weight: 600; }
-    .timeline-empty {
-      font-size: 12px;
-      color: var(--faint);
-      padding: 8px 0;
-      font-style: italic;
-    }
-
-    /* ─── LEGALITY PAGE ─────────────────────────────────────────── */
-    .legality-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 24px;
-      align-items: flex-end;
-    }
-    .legality-controls .form-group { margin-bottom: 0; flex: 1; min-width: 180px; }
-    .search-wrap { position: relative; flex: 2; min-width: 240px; }
-    .search-wrap input { padding-left: 40px; }
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--faint);
-      font-size: 15px;
-      pointer-events: none;
-    }
-    .filter-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 12px;
-      border-radius: 100px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid var(--divider);
-      background: var(--surface-2);
-      color: var(--muted);
-      transition: all .15s;
-      user-select: none;
-    }
-    .chip:hover { border-color: rgba(255,255,255,.2); color: var(--text); }
-    .chip.active { border-color: var(--primary); color: var(--primary); background: var(--primary-dim); }
-    .chip[data-status="legal"].active    { border-color: #22C55E; color: #22C55E; background: rgba(34,197,94,.1); }
-    .chip[data-status="grey"].active     { border-color: #F59E0B; color: #F59E0B; background: rgba(245,158,11,.1); }
-    .chip[data-status="prescription"].active { border-color: #A78BFA; color: #A78BFA; background: rgba(139,92,246,.1); }
-    .chip[data-status="banned"].active   { border-color: #EF4444; color: #EF4444; background: rgba(239,68,68,.1); }
-    .empty-state {
-      text-align: center;
-      padding: 48px 24px;
-      color: var(--muted);
-    }
-    .empty-state .icon { font-size: 36px; margin-bottom: 12px; opacity: .5; }
-    .empty-state p { font-size: 14px; }
-
-    /* ─── PEPTIDES PAGE ─────────────────────────────────────────── */
-    .peptide-lock {
-      position: relative;
-    }
-    .peptide-blur-rows tr {
-      filter: blur(5px);
-      pointer-events: none;
-      user-select: none;
-    }
-    .peptide-overlay {
-      position: sticky;
-      bottom: 0;
-      left: 0; right: 0;
-      background: linear-gradient(0deg, var(--bg) 0%, var(--bg) 50%, transparent 100%);
-      padding: 60px 24px 32px;
-      text-align: center;
-      margin-top: -80px;
-    }
-    .peptide-overlay-card {
-      background: var(--surface);
-      border: 1px solid var(--secondary);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      max-width: 400px;
-      margin: 0 auto;
-      display: inline-block;
-    }
-    .lock-icon {
-      width: 44px; height: 44px;
-      background: var(--secondary-dim);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 14px;
-      font-size: 20px;
-    }
-    .peptide-overlay-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
-    .peptide-overlay-card p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
-
-    /* ─── PEPTIDE CALCULATOR ────────────────────────────────────── */
-    .section-badge {
-      display: inline-block;
-      background: var(--primary);
-      color: #000;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 12px;
-    }
-    .pcalc-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-    .pcalc-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      position: relative;
-    }
-    .pcalc-step {
-      position: absolute;
-      top: -10px;
-      left: 16px;
-      background: var(--primary);
-      color: #000;
-      width: 22px; height: 22px;
-      border-radius: 50%;
-      font-size: 12px;
-      font-weight: 800;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .pcalc-label {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      display: block;
-      margin-bottom: 14px;
-    }
-    .pcalc-card select {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: var(--radius);
-      font-size: 14px;
-    }
-    .pcalc-row {
-      display: flex;
-      gap: 12px;
-    }
-    .pcalc-field {
-      flex: 1;
-    }
-    .pcalc-field-label {
-      font-size: 11px;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      font-weight: 600;
-    }
-    .pcalc-input-wrap {
-      display: flex;
-      align-items: center;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-    .pcalc-input-wrap input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      padding: 10px 12px;
-      font-size: 14px;
-      width: 100%;
-    }
-    .pcalc-unit {
-      padding: 0 12px;
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .pcalc-result {
-      margin-top: 14px;
-      padding: 10px 14px;
-      background: rgba(170,255,0,0.06);
-      border: 1px solid rgba(170,255,0,0.15);
-      border-radius: var(--radius);
-      font-size: 13px;
-      color: var(--primary);
-      font-weight: 600;
-    }
-    .pcalc-results {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      margin-top: 8px;
-    }
-    .pcalc-results-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 22px;
-    }
-    .pcalc-results-header > span:first-child {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .pcalc-results-badge {
-      background: rgba(170,255,0,0.1);
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 14px;
-      border-radius: 20px;
-      border: 1px solid rgba(170,255,0,0.2);
-    }
-    .pcalc-results-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .pcalc-result-item {
-      text-align: center;
-      padding: 16px 10px;
-      background: var(--bg);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-    }
-    .pcalc-result-value {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-    .pcalc-result-label {
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      font-weight: 600;
-    }
-    /* Syringe Visual */
-    .pcalc-syringe-wrap {
-      margin: 24px 0;
-    }
-    .pcalc-syringe {
-      position: relative;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      height: 40px;
-      overflow: visible;
-    }
-    .pcalc-syringe-fill {
-      position: absolute;
-      top: 0; left: 0; bottom: 0;
-      background: linear-gradient(90deg, rgba(170,255,0,0.3), rgba(170,255,0,0.15));
-      border-radius: 8px 0 0 8px;
-      transition: width 0.3s ease;
-    }
-    .pcalc-syringe-ticks {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 8px;
-      pointer-events: none;
-    }
-    .pcalc-syringe-ticks span {
-      font-size: 10px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .pcalc-syringe-marker {
-      position: absolute;
-      bottom: -18px;
-      color: var(--primary);
-      font-size: 12px;
-      transition: left 0.3s ease;
-      transform: translateX(-50%);
-    }
-    .pcalc-syringe-caption {
-      text-align: center;
-      font-size: 11px;
-      color: var(--faint);
-      margin-top: 22px;
-    }
-    .pcalc-info {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-    }
-    .pcalc-info-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 8px;
-    }
-    .pcalc-info-range {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-    .pcalc-info-notes {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    @media (max-width: 768px) {
-      .pcalc-grid { grid-template-columns: 1fr; }
-      .pcalc-results-grid { grid-template-columns: 1fr 1fr; }
-      .pcalc-row { flex-direction: column; }
-    }
-
-    /* ─── ABOUT PAGE ────────────────────────────────────────────── */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-bottom: 48px;
-    }
-    .about-feature {
-      background: var(--surface);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-    }
-    .about-feature .feat-icon {
-      width: 44px; height: 44px;
-      border-radius: var(--radius-md);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 20px;
-      margin-bottom: 16px;
-    }
-    .about-feature h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
-    .about-feature p { font-size: 14px; color: var(--muted); line-height: 1.6; }
-
-    /* ─── CONTACT PAGE ──────────────────────────────────────────── */
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 48px; }
-
-    /* ─── LEGAL PAGES ───────────────────────────────────────────── */
-    .legal-content { padding: 48px 0 80px; }
-    .legal-content h2 { font-size: 22px; font-weight: 700; margin: 32px 0 12px; letter-spacing: -.01em; }
-    .legal-content h3 { font-size: 16px; font-weight: 700; margin: 24px 0 8px; }
-    .legal-content p { font-size: 15px; color: var(--muted); margin-bottom: 14px; line-height: 1.7; }
-    .legal-content ul { margin: 12px 0 14px 20px; }
-    .legal-content li { font-size: 15px; color: var(--muted); margin-bottom: 8px; line-height: 1.6; }
-    .legal-banner {
-      background: rgba(139,92,246,.08);
-      border: 1px solid rgba(139,92,246,.2);
-      border-radius: var(--radius-md);
-      padding: 14px 18px;
-      font-size: 13px;
-      color: var(--secondary);
-      margin-bottom: 32px;
-    }
-
-    /* ─── THANK YOU PAGE ────────────────────────────────────────── */
-    .thankyou-hero {
-      padding: 80px 0 56px;
-      text-align: center;
-    }
-    .thankyou-icon {
-      width: 72px; height: 72px;
-      background: var(--primary-dim);
-      border: 2px solid var(--primary);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 32px;
-      margin: 0 auto 24px;
-    }
-    .thankyou-hero h1 { font-size: 40px; font-weight: 700; letter-spacing: -.03em; margin-bottom: 12px; }
-    .thankyou-hero p { font-size: 17px; color: var(--muted); max-width: 480px; margin: 0 auto; }
-    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 48px 0; }
-    .step-card {
-      background: var(--surface);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-    }
-    .step-num {
-      width: 32px; height: 32px;
-      background: var(--primary-dim);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 14px;
-    }
-    .step-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
-    .step-card p { font-size: 13px; color: var(--muted); }
-
-    /* ─── FOOTER ────────────────────────────────────────────────── */
-    footer {
-      background: var(--surface);
-      border-top: 1px solid var(--divider);
-      padding: 40px 0 24px;
-      margin-top: 80px;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 40px;
-      margin-bottom: 32px;
-    }
-    .footer-brand .logo-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .footer-brand .logo-name {
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 700;
-    }
-    .footer-brand p { font-size: 13px; color: var(--muted); max-width: 280px; line-height: 1.6; }
-    .footer-col h4 {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-    .footer-col a {
-      display: block;
-      font-size: 13px;
-      color: var(--muted);
-      text-decoration: none;
-      padding: 4px 0;
-      transition: color .15s;
-    }
-    .footer-col a:hover { color: var(--text); }
-    .footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-top: 20px;
-      border-top: 1px solid var(--divider);
-    }
-    .footer-bottom p { font-size: 12px; color: var(--faint); }
-    .footer-company {
-      background: var(--surface-2);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-md);
-      padding: 14px 18px;
-      font-size: 12px;
-      color: var(--faint);
-      line-height: 1.8;
-      margin-top: 16px;
-    }
-
-    /* ─── TOOLS PAGE ────────────────────────────────────────────── */
-    .tools-search {
-      margin-bottom: 20px;
-    }
-
-    /* ─── LOADING STATE ─────────────────────────────────────────── */
-    .loading {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 60px;
-      gap: 12px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .spinner {
-      width: 20px; height: 20px;
-      border: 2px solid var(--divider);
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      animation: spin .7s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* ─── RESPONSIVE ────────────────────────────────────────────── */
-    @media (max-width: 900px) {
-      .pricing-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
-      .stack-controls { grid-template-columns: 1fr 1fr; }
-      .timeline-grid { grid-template-columns: 1fr 1fr; }
-      .about-grid { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .steps-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-      .email-card { flex-direction: column; gap: 28px; }
-    }
-    @media (max-width: 768px) {
-      .nav-links, .nav-cta { display: none; }
-      .hamburger { display: flex; }
-      .stack-controls { grid-template-columns: 1fr; }
-      .legality-controls { flex-direction: column; }
-      .form-row { flex-direction: column; }
-      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
-      .footer-bottom { flex-direction: column; text-align: center; }
-    }
-    @media (max-width: 480px) {
-      .timeline-grid { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 32px; }
-      .container { padding: 0 16px; }
-      .pricing-grid { max-width: 100%; }
-      .card, .card-2 { padding: 18px; }
-    }
-
-    /* ─── MOBILE TABLE FIXES ────────────────────────────────────── */
-    @media (max-width: 640px) {
-      /* Hide less important columns on mobile for stacks table */
-      #stackTable th:nth-child(5),
-      #stackTable td:nth-child(5) { display: none; }
-      /* Peptides table - hide EMA stage on mobile */
-      #section-peptides table th:nth-child(4),
-      #section-peptides table td:nth-child(4),
-      #section-peptides table th:nth-child(5),
-      #section-peptides table td:nth-child(5) { display: none; }
-      /* Stack table notes truncate */
-      #stackTable td:nth-child(4) {
-        max-width: 100px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      /* Vendors table hide region and notes */
-      #section-tools table th:nth-child(3),
-      #section-tools table td:nth-child(3),
-      #section-tools table th:nth-child(6),
-      #section-tools table td:nth-child(6) { display: none; }
-      /* Stack controls stacked */
-      .stack-controls {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-      /* Hero stats 2 columns on small */
-      .hero-stats { gap: 20px; }
-      .hero-stat-item { min-width: 100px; }
-      /* Email card responsive */
-      .email-card { padding: 24px; }
-      /* Page header */
-      .page-header { padding: 40px 0 24px; }
-      /* Pricing card */
-      .pricing-grid { padding: 0 4px; }
-    }
-    /* ─── HOW IT WORKS ──────────────────────────────────────────── */
-    .hiw-section { padding: 80px 0; border-top: 1px solid var(--divider); }
-    .hiw-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      position: relative;
-    }
-    .hiw-card {
-      background: var(--surface);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-lg);
-      padding: 32px 28px;
-      position: relative;
-      transition: transform .2s;
-    }
-    .hiw-card:hover { transform: translateY(-4px); }
-    .hiw-step-num {
-      font-family: var(--font-display);
-      font-size: 36px;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: -.02em;
-      margin-bottom: 16px;
-      line-height: 1;
-    }
-    .hiw-icon {
-      width: 48px; height: 48px;
-      background: var(--primary-dim);
-      border-radius: var(--radius-md);
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 16px;
-    }
-    .hiw-card h3 {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .hiw-card p {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-    .hiw-connector {
-      display: none;
-    }
-    @media (min-width: 769px) {
-      .hiw-connector {
-        display: block;
-        position: absolute;
-        top: 50%;
-        right: -16px;
-        transform: translateY(-50%);
-        color: var(--faint);
-        font-size: 18px;
-        z-index: 2;
-      }
-    }
-    @media (max-width: 768px) {
-      .hiw-grid { grid-template-columns: 1fr; }
-      .hiw-card { padding: 28px 24px; }
-    }
-
-    /* ─── TOOL SHOWCASE ───────────────────────────────────────────── */
-    .showcase-section { padding: 80px 0; border-top: 1px solid var(--divider); }
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-    .showcase-card {
-      background: var(--surface);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      transition: border-color .25s, box-shadow .25s;
-    }
-    .showcase-card:hover {
-      border-color: rgba(170,255,0,.3);
-      box-shadow: 0 0 24px rgba(170,255,0,.06);
-    }
-    .showcase-card-icon {
-      width: 44px; height: 44px;
-      background: var(--primary-dim);
-      border-radius: var(--radius-md);
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 16px;
-    }
-    .showcase-card h3 {
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .showcase-card p {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.7;
-      margin-bottom: 14px;
-    }
-    .showcase-badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 100px;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-    }
-    .showcase-badge-free { background: var(--primary-dim); color: var(--primary); }
-    .showcase-badge-pro  { background: var(--secondary-dim); color: var(--secondary); }
-    .showcase-badge-core { background: rgba(59,130,246,.12); color: #60A5FA; }
-    @media (max-width: 768px) {
-      .showcase-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ─── FAQ ACCORDION ───────────────────────────────────────────── */
-    .faq-section { padding: 80px 0; border-top: 1px solid var(--divider); }
-    .faq-list {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-    .faq-item {
-      background: var(--surface);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius-lg);
-      margin-bottom: 10px;
-      overflow: hidden;
-    }
-    .faq-question {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 20px 24px;
-      min-height: 48px;
-      background: none;
-      border: none;
-      color: var(--text);
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      gap: 16px;
-      transition: color .2s;
-    }
-    .faq-question:hover { color: var(--primary); }
-    .faq-toggle {
-      flex-shrink: 0;
-      width: 24px; height: 24px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px;
-      color: var(--muted);
-      transition: transform .3s;
-    }
-    .faq-item.open .faq-toggle { transform: rotate(45deg); }
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height .35s ease;
-    }
-    .faq-answer-inner {
-      padding: 0 24px 20px;
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-    .faq-item.open .faq-answer {
-      max-height: 300px;
-    }
-    @media (max-width: 768px) {
-      .faq-question { padding: 18px 20px; font-size: 14px; }
-      .faq-answer-inner { padding: 0 20px 18px; }
-    }
-
-  </style>
-  <!-- Structured Data -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "DOSED",
-    "url": "https://dosed.pro",
-    "description": "Evidence-based biohacking protocols, EU legality checker, and supplement stack builder for European optimizers.",
-    "applicationCategory": "HealthApplication",
-    "operatingSystem": "Web",
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "DOSED Core",
-        "price": "49",
-        "priceCurrency": "EUR",
-        "description": "Complete EU supplement optimization protocol guide"
-      },
-      {
-        "@type": "Offer",
-        "name": "DOSED Pro",
-        "price": "99",
-        "priceCurrency": "EUR",
-        "description": "Advanced guide with peptides, blood work decoder, and AI tools"
-      }
-    ],
-    "provider": {
-      "@type": "Organization",
-      "name": "Globotics sp. z o.o.",
-      "url": "https://dosed.pro",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Marszałkowska 58/15",
-        "addressLocality": "Warsaw",
-        "postalCode": "00-545",
-        "addressCountry": "PL"
-      }
-    }
+    "@type": "Blog",
+    "name": "DOSED Blog",
+    "description": "Evidence-based supplement guides for European buyers.",
+    "url": "https://dosed.pro/blog/",
+    "publisher": {"@type": "Organization", "name": "DOSED", "url": "https://dosed.pro"}
   }
   </script>
-  <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/_vercel/speed-insights/script.js"></script>
+  <style>
+    
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0C0C0F;
+      --surface: #111115;
+      --surface-2: #18181D;
+      --surface-3: #1F1F26;
+      --text: #EEEEF0;
+      --text-body: #C8C8CE;
+      --muted: #8A8A96;
+      --faint: #55555F;
+      --primary: #AAFF00;
+      --primary-dim: rgba(170,255,0,0.08);
+      --primary-glow: rgba(170,255,0,0.15);
+      --border: rgba(255,255,255,0.06);
+      --border-hover: rgba(255,255,255,0.12);
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --radius: 12px;
+      --max-w: 720px;
+      --max-w-wide: 1080px;
+    }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    a { color: var(--primary); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { text-decoration: underline; }
+    ::selection { background: rgba(170,255,0,0.2); color: var(--text); }
+
+    /* ── NAV ── */
+    .blog-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(12,12,15,0.88);
+      backdrop-filter: blur(20px) saturate(1.2);
+      -webkit-backdrop-filter: blur(20px) saturate(1.2);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+    .blog-nav-inner {
+      max-width: var(--max-w-wide); margin: 0 auto;
+      display: flex; align-items: center; gap: 16px; height: 56px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-display); font-weight: 700; font-size: 17px;
+      color: var(--text); text-decoration: none; flex-shrink: 0;
+    }
+    .nav-logo:hover { text-decoration: none; opacity: 0.85; }
+    .nav-logo svg { display: block; }
+    .nav-sep { color: var(--faint); font-size: 16px; font-weight: 300; }
+    .nav-label { font-family: var(--font-display); font-size: 14px; font-weight: 500; color: var(--muted); }
+    .nav-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+    .nav-link {
+      font-size: 13px; color: var(--muted); text-decoration: none;
+      transition: color 0.2s; font-weight: 500;
+    }
+    .nav-link:hover { color: var(--text); text-decoration: none; }
+    .nav-btn {
+      font-size: 12px; font-weight: 600; color: var(--bg);
+      background: var(--primary); padding: 6px 14px; border-radius: 6px;
+      text-decoration: none; transition: opacity 0.2s; letter-spacing: 0.01em;
+    }
+    .nav-btn:hover { opacity: 0.88; text-decoration: none; }
+
+    /* ── READING PROGRESS ── */
+    .reading-progress {
+      position: fixed; top: 56px; left: 0; height: 2px; z-index: 99;
+      background: var(--primary); width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    /* ── FOOTER ── */
+    .blog-footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 24px;
+      margin-top: 80px;
+    }
+    .blog-footer-inner {
+      max-width: var(--max-w-wide); margin: 0 auto;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .footer-row {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-logo {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-display); font-weight: 700; font-size: 15px;
+      color: var(--text); text-decoration: none;
+    }
+    .footer-logo:hover { text-decoration: none; opacity: 0.85; }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .footer-links a {
+      font-size: 13px; color: var(--muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text); text-decoration: none; }
+    .footer-legal {
+      font-size: 12px; color: var(--faint); line-height: 1.7;
+    }
+
+    @media (max-width: 640px) {
+      .nav-link { display: none; }
+      .blog-nav-inner { gap: 10px; }
+    }
+
+
+    /* ── INDEX LAYOUT ── */
+    .index-wrap { max-width: var(--max-w-wide); margin: 0 auto; padding: 56px 24px 0; }
+
+    /* ── HEADER ── */
+    .index-header {
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
+    }
+    .index-eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--primary);
+      margin-bottom: 16px;
+    }
+    .index-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700; line-height: 1.1;
+      color: var(--text); margin-bottom: 16px;
+    }
+    .index-desc {
+      font-size: 17px; color: var(--muted);
+      max-width: 540px; line-height: 1.65;
+    }
+
+    /* ── FEATURED POST (hero) ── */
+    .featured {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+      align-items: center;
+      margin-bottom: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--border);
+    }
+    .featured-visual {
+      aspect-ratio: 4/3;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .featured-visual-inner {
+      padding: 40px;
+      text-align: center;
+    }
+    .featured-visual-number {
+      font-family: var(--font-display);
+      font-size: 80px; font-weight: 700;
+      color: var(--primary); opacity: 0.15;
+      line-height: 1;
+    }
+    .featured-visual-label {
+      font-family: var(--font-display);
+      font-size: 18px; font-weight: 600;
+      color: var(--muted); margin-top: 8px;
+    }
+    .featured-badge {
+      position: absolute; top: 16px; left: 16px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--bg);
+      background: var(--primary); padding: 4px 10px; border-radius: 4px;
+    }
+    .featured-content { display: flex; flex-direction: column; gap: 16px; }
+    .featured-cat {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--primary);
+    }
+    .featured-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 700; line-height: 1.2;
+      color: var(--text);
+    }
+    .featured-title a { color: inherit; text-decoration: none; }
+    .featured-title a:hover { text-decoration: underline; text-decoration-color: var(--primary); text-underline-offset: 4px; }
+    .featured-excerpt { font-size: 15px; color: var(--muted); line-height: 1.65; }
+    .featured-meta {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 13px; color: var(--faint);
+    }
+    .featured-read {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 600; color: var(--primary);
+      margin-top: 4px;
+    }
+    .featured-read:hover { text-decoration: none; opacity: 0.8; }
+
+    /* ── POST GRID ── */
+    .grid-header {
+      font-family: var(--font-display);
+      font-size: 13px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--muted); margin-bottom: 24px;
+    }
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .post-card {
+      display: flex; flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-decoration: none;
+      transition: border-color 0.3s, transform 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s;
+    }
+    .post-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      text-decoration: none;
+    }
+    .post-card-visual {
+      height: 180px;
+      background: var(--surface-2);
+      display: flex; align-items: center; justify-content: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .post-card-visual-number {
+      font-family: var(--font-display);
+      font-size: 64px; font-weight: 700;
+      color: var(--primary); opacity: 0.1;
+    }
+    .post-card-body {
+      padding: 24px; flex: 1;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .post-card-cat {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--primary);
+    }
+    .post-card-title {
+      font-family: var(--font-display);
+      font-size: 18px; font-weight: 700;
+      color: var(--text); line-height: 1.3;
+    }
+    .post-card:hover .post-card-title { color: var(--primary); }
+    .post-card-excerpt {
+      font-size: 14px; color: var(--muted); line-height: 1.6;
+      flex: 1;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .post-card-meta {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 12px; color: var(--faint);
+      padding-top: 16px; border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+    .post-card-arrow {
+      margin-left: auto; font-size: 14px; color: var(--faint);
+      transition: color 0.2s, transform 0.2s;
+    }
+    .post-card:hover .post-card-arrow { color: var(--primary); transform: translateX(4px); }
+
+    /* ── NEWSLETTER CTA ── */
+    .newsletter-cta {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 48px 40px;
+      text-align: center;
+      margin-top: 48px;
+    }
+    .newsletter-cta h3 {
+      font-family: var(--font-display);
+      font-size: 24px; font-weight: 700;
+      color: var(--text); margin-bottom: 8px;
+    }
+    .newsletter-cta p {
+      font-size: 15px; color: var(--muted);
+      max-width: 420px; margin: 0 auto 24px; line-height: 1.6;
+    }
+    .newsletter-form {
+      display: flex; gap: 10px;
+      max-width: 400px; margin: 0 auto;
+    }
+    .newsletter-input {
+      flex: 1; padding: 10px 16px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text);
+      font-family: var(--font-body); font-size: 14px;
+      outline: none; transition: border-color 0.2s;
+    }
+    .newsletter-input:focus { border-color: var(--primary); }
+    .newsletter-input::placeholder { color: var(--faint); }
+    .newsletter-submit {
+      padding: 10px 20px; background: var(--primary);
+      color: var(--bg); border: none; border-radius: 8px;
+      font-family: var(--font-body); font-size: 14px;
+      font-weight: 600; cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .newsletter-submit:hover { opacity: 0.88; }
+
+    @media (max-width: 768px) {
+      .featured { grid-template-columns: 1fr; gap: 24px; }
+      .featured-visual { aspect-ratio: 16/9; }
+      .posts-grid { grid-template-columns: 1fr; }
+      .index-wrap { padding: 40px 16px 0; }
+      .newsletter-cta { padding: 32px 20px; }
+      .newsletter-form { flex-direction: column; }
+    }
+  </style>
 </head>
 <body>
 
-<!-- ═══ AGE VERIFICATION GATE ═══════════════════════════════════ -->
-<div id="ageGate" style="position:fixed;inset:0;z-index:99999;background:#0C0C0F;display:flex;align-items:center;justify-content:center;padding:24px">
-  <div style="max-width:480px;width:100%;text-align:center">
-    <svg width="56" height="56" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED" style="margin-bottom:24px">
-      <defs><linearGradient id="dGate" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#C1FF33"/><stop offset="50%" stop-color="#AAFF00"/><stop offset="100%" stop-color="#7FBF00"/></linearGradient></defs><rect width="400" height="400" rx="72" fill="#0A0A0D"/><path d="M106 76 L186 76 C252 76 306 126 306 190 L306 192 L106 192 Z" fill="url(#dGate)"/><path d="M162 132 L186 132 C222 132 252 158 252 190 L252 192 L162 192 Z" fill="#0A0A0D"/><path d="M106 208 L306 208 L306 210 C306 274 252 324 186 324 L106 324 Z" fill="url(#dGate)"/><path d="M162 208 L252 208 L252 210 C252 242 222 268 186 268 L162 268 Z" fill="#0A0A0D"/><path d="M68 200 L148 200 L176 168 L192 232 L206 180 L216 218 L226 196 L240 200 L340 200" stroke="#AAFF00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    </svg>
-    <h2 style="font-family:'Space Grotesk',sans-serif;color:#EEEEF0;font-size:24px;font-weight:700;margin:0 0 8px">Age Verification Required</h2>
-    <p style="color:#8A8A96;font-size:14px;line-height:1.6;margin:0 0 28px;font-family:'Inter',sans-serif">This website contains information about supplements, nootropics, and peptides intended for adults only. You must be at least 18 years old to access this content.</p>
-    <div style="text-align:left;margin-bottom:20px">
-      <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:14px 16px;border:1px solid rgba(255,255,255,0.08);border-radius:10px;background:#141418;transition:border-color 0.2s" id="ageCheckLabel">
-        <input type="checkbox" id="ageCheck" style="accent-color:#AAFF00;width:18px;height:18px;margin-top:2px;flex-shrink:0;cursor:pointer" onchange="updateAgeGateBtn();document.getElementById('ageCheckLabel').style.borderColor=this.checked?'#AAFF00':'rgba(255,255,255,0.08)'">
-        <span style="color:#EEEEF0;font-size:13px;line-height:1.5;font-family:'Inter',sans-serif">I confirm that I am at least <strong>18 years of age</strong> and I understand that the content on this website is for <strong>educational and informational purposes only</strong> and does not constitute medical advice.</span>
-      </label>
-    </div>
-    <div style="text-align:left;margin-bottom:24px">
-      <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:14px 16px;border:1px solid rgba(255,255,255,0.08);border-radius:10px;background:#141418;transition:border-color 0.2s" id="termsCheckLabel">
-        <input type="checkbox" id="termsCheck" style="accent-color:#AAFF00;width:18px;height:18px;margin-top:2px;flex-shrink:0;cursor:pointer" onchange="updateAgeGateBtn();document.getElementById('termsCheckLabel').style.borderColor=this.checked?'#AAFF00':'rgba(255,255,255,0.08)'">
-        <span style="color:#EEEEF0;font-size:13px;line-height:1.5;font-family:'Inter',sans-serif">I agree to the <a href='#' onclick='event.preventDefault();dismissAgeGate();navigate("terms")' style='color:#AAFF00;text-decoration:none'>Terms of Service</a> and <a href='#' onclick='event.preventDefault();dismissAgeGate();navigate("privacy")' style='color:#AAFF00;text-decoration:none'>Privacy Policy</a>.</span>
-      </label>
-    </div>
-    <button id="ageEnterBtn" disabled onclick="dismissAgeGate()" style="width:100%;padding:14px 24px;background:#AAFF00;color:#0C0C0F;border:none;border-radius:10px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all 0.2s;opacity:0.4" onmouseenter="if(!this.disabled)this.style.background='#C1FF33'" onmouseleave="this.style.background='#AAFF00'">Enter DOSED</button>
-    <p style="color:#55555F;font-size:11px;margin-top:16px;line-height:1.5;font-family:'Inter',sans-serif">By entering, you acknowledge that DOSED provides educational content only and does not sell supplements or provide medical advice. Always consult a healthcare professional before starting any supplement protocol.</p>
-  </div>
-</div>
-<style>
-  #ageGate { animation: ageFadeIn 0.4s ease }
-  @keyframes ageFadeIn { from { opacity: 0 } to { opacity: 1 } }
-  #ageEnterBtn:not(:disabled) { opacity: 1 !important; }
-  #ageEnterBtn:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 0 20px rgba(170,255,0,0.3); }
-  #ageEnterBtn:disabled { cursor: not-allowed; }
-  body.age-verified #ageGate { display: none !important; }
-</style>
-<script>
-function updateAgeGateBtn() {
-  const both = document.getElementById('ageCheck').checked && document.getElementById('termsCheck').checked;
-  document.getElementById('ageEnterBtn').disabled = !both;
-}
-function dismissAgeGate() {
-  const gate = document.getElementById('ageGate');
-  gate.style.transition = 'opacity 0.3s ease';
-  gate.style.opacity = '0';
-  setTimeout(() => { gate.style.display = 'none'; }, 300);
-  document.body.classList.add('age-verified');
-  try { localStorage.setItem('dosed_age_verified', '1'); } catch(e) {}
-}
-// Check if already verified this session
-if (typeof localStorage !== 'undefined' && localStorage.getItem('dosed_age_verified') === '1') {
-  document.getElementById('ageGate').style.display = 'none';
-  document.body.classList.add('age-verified');
-}
-</script>
 
-<!-- ═══ NAVIGATION ══════════════════════════════════════════════ -->
-<nav id="nav">
-  <a class="nav-logo" href="#home" onclick="navigate('home')">
-    <svg width="36" height="36" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED">
-      <defs><linearGradient id="dG1" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#C1FF33"/><stop offset="50%" stop-color="#AAFF00"/><stop offset="100%" stop-color="#7FBF00"/></linearGradient></defs><rect width="400" height="400" rx="72" fill="#0A0A0D"/><path d="M106 76 L186 76 C252 76 306 126 306 190 L306 192 L106 192 Z" fill="url(#dG1)"/><path d="M162 132 L186 132 C222 132 252 158 252 190 L252 192 L162 192 Z" fill="#0A0A0D"/><path d="M106 208 L306 208 L306 210 C306 274 252 324 186 324 L106 324 Z" fill="url(#dG1)"/><path d="M162 208 L252 208 L252 210 C252 242 222 268 186 268 L162 268 Z" fill="#0A0A0D"/><path d="M68 200 L148 200 L176 168 L192 232 L206 180 L216 218 L226 196 L240 200 L340 200" stroke="#AAFF00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    </svg>
-    <span>DOSED</span>
-  </a>
-  <div class="nav-links" id="navLinks">
-    <a href="#home"     onclick="navigate('home')"     id="nav-home">Home</a>
-    <a href="#stacks"   onclick="navigate('stacks')"   id="nav-stacks">Stacks</a>
-    <a href="#legality" onclick="navigate('legality')" id="nav-legality">Legality</a>
-    <a href="#peptides" onclick="navigate('peptides')" id="nav-peptides">Peptides</a>
-    <a href="#tools"    onclick="navigate('tools')"    id="nav-tools">Tools</a>
-    <a href="#about"    onclick="navigate('about')"    id="nav-about">About</a>
-    <a href="#contact"  onclick="navigate('contact')"  id="nav-contact">Contact</a>
+<nav class="blog-nav">
+  <div class="blog-nav-inner">
+    <a href="/" class="nav-logo"><svg width="24" height="24" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED">
+  <defs><linearGradient id="dG" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#C1FF33"/><stop offset="50%" stop-color="#AAFF00"/><stop offset="100%" stop-color="#7FBF00"/></linearGradient></defs>
+  <rect width="400" height="400" rx="72" fill="#0A0A0D"/>
+  <path d="M106 76 L186 76 C252 76 306 126 306 190 L306 192 L106 192 Z" fill="url(#dG)"/>
+  <path d="M162 132 L186 132 C222 132 252 158 252 190 L252 192 L162 192 Z" fill="#0A0A0D"/>
+  <path d="M106 208 L306 208 L306 210 C306 274 252 324 186 324 L106 324 Z" fill="url(#dG)"/>
+  <path d="M162 208 L252 208 L252 210 C252 242 222 268 186 268 L162 268 Z" fill="#0A0A0D"/>
+  <path d="M68 200 L148 200 L176 168 L192 232 L206 180 L216 218 L226 196 L240 200 L340 200" stroke="#AAFF00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg> DOSED</a>
+    <span class="nav-sep">/</span>
+    <span class="nav-label">Blog</span>
+    <div class="nav-right">
+      
+      <a href="/" class="nav-link">Home</a>
+      <a href="/#stacks" class="nav-btn">Explore Stacks</a>
+    </div>
   </div>
-  <div class="nav-cta" style="display:flex;gap:8px;align-items:center">
-    <a href="#stacks" onclick="navigate('stacks')" class="btn btn-primary btn-sm">Get Started →</a>
-    <a href="/login.html" id="authNavBtn" class="btn btn-secondary btn-sm" style="display:none">Login</a>
-  </div>
-  <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" onclick="toggleMenu()">
-    <span></span><span></span><span></span>
-  </button>
 </nav>
 
-<!-- Mobile Menu -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#home"     onclick="navigate('home');toggleMenu()">Home</a>
-  <a href="#stacks"   onclick="navigate('stacks');toggleMenu()">Stacks</a>
-  <a href="#legality" onclick="navigate('legality');toggleMenu()">Legality</a>
-  <a href="#peptides" onclick="navigate('peptides');toggleMenu()">Peptides</a>
-  <a href="#tools"    onclick="navigate('tools');toggleMenu()">Tools</a>
-  <a href="#about"    onclick="navigate('about');toggleMenu()">About</a>
-  <a href="#contact"  onclick="navigate('contact');toggleMenu()">Contact</a>
-  <a href="/login.html" id="authMobileBtn" style="display:none">Login</a>
-</div>
+<main class="index-wrap">
 
-<!-- ═══ HOME ═══════════════════════════════════════════════════ -->
-<section id="section-home" class="section active">
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-grid-lines"></div>
-    <div class="container hero-content">
-      <div class="hero-eyebrow">
-        <svg width="10" height="10" viewBox="0 0 10 10" fill="#AAFF00"><circle cx="5" cy="5" r="5"/></svg>
-        Europe's #1 Supplement Intelligence Platform
-      </div>
-      <h1>Your supplements. <em>Optimized.</em></h1>
-      <p class="lead">Science-backed stacks, EU legality data, and peptide intelligence — all in one place.</p>
-      <div class="hero-actions">
-        <a href="#stacks" onclick="navigate('stacks')" class="btn btn-primary btn-lg">Explore the Tools — Free →</a>
-      </div>
-      <p style="font-size:14px;color:var(--muted);margin-top:-36px;margin-bottom:60px">Already a member? <a href="/login.html" style="color:var(--primary)">Log in</a></p>
-      <div class="hero-stats">
-        <div class="hero-stat-item">
-          <div class="stat-num">15+</div>
-          <div class="stat-label">Protocols</div>
-        </div>
-        <div class="hero-stat-item">
-          <div class="stat-num">30+</div>
-          <div class="stat-label">Compounds</div>
-        </div>
-        <div class="hero-stat-item">
-          <div class="stat-num">21</div>
-          <div class="stat-label">EU Countries</div>
-        </div>
-        <div class="hero-stat-item">
-          <div class="stat-num">100%</div>
-          <div class="stat-label">Evidence-Based</div>
-        </div>
+  <header class="index-header">
+    <div class="index-eyebrow">Evidence-Based Guides</div>
+    <h1 class="index-title">The DOSED Blog</h1>
+    <p class="index-desc">Deep dives on supplements for European buyers &mdash; studies, EU legality, and real vendor picks. No hype.</p>
+  </header>
+
+  <!-- FEATURED POST -->
+  <section class="featured">
+    <div class="featured-visual">
+      <div class="featured-badge">Latest</div>
+      <div class="featured-visual-inner">
+        <div class="featured-visual-number">Mg</div>
+        <div class="featured-visual-label">Magnesium Deep Dive</div>
       </div>
     </div>
+    <div class="featured-content">
+      <div class="featured-cat">Nutrition &middot; Science</div>
+      <h2 class="featured-title">
+        <a href="/blog/magnesium-glycinate-vs-bisglycinate.html">Magnesium Glycinate vs. Bisglycinate vs. Malate: Which Form Should You Take?</a>
+      </h2>
+      <p class="featured-excerpt">Magnesium glycinate and bisglycinate are the same compound &mdash; a labelling artefact, not a chemical difference. Malate is genuinely different. Here's the real breakdown, with 11 cited studies, a decision table, and EU brand picks.</p>
+      <div class="featured-meta">
+        <span>March 25, 2026</span>
+        <span>&middot;</span>
+        <span>11 min read</span>
+        <span>&middot;</span>
+        <span>11 studies cited</span>
+      </div>
+      <a href="/blog/magnesium-glycinate-vs-bisglycinate.html" class="featured-read">Read the full guide &rarr;</a>
+    </div>
+  </section>
+
+  <!-- MORE POSTS -->
+  <div class="grid-header">More Guides</div>
+  <div class="posts-grid">
+
+    <a href="/blog/huberman-sleep-stack-europe.html" class="post-card">
+      <div class="post-card-visual">
+        <div class="post-card-visual-number">Zz</div>
+      </div>
+      <div class="post-card-body">
+        <div class="post-card-cat">Sleep &middot; Protocol</div>
+        <div class="post-card-title">The Huberman Sleep Stack in Europe: What to Buy, What to Skip, and Exact Doses</div>
+        <div class="post-card-excerpt">Everything European buyers need to know about magnesium L-threonate, apigenin, and L-theanine &mdash; with EU vendor picks, pricing, and country-by-country melatonin legality.</div>
+        <div class="post-card-meta">
+          <span>March 25, 2026</span>
+          <span>&middot;</span>
+          <span>12 min read</span>
+          <span class="post-card-arrow">&rarr;</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="/blog/nmn-vs-nr-europe.html" class="post-card">
+      <div class="post-card-visual">
+        <div class="post-card-visual-number">NAD+</div>
+      </div>
+      <div class="post-card-body">
+        <div class="post-card-cat">Longevity &middot; NAD+</div>
+        <div class="post-card-title">NMN vs. NR: The Complete European Buyer's Guide to NAD+ Supplements (2026)</div>
+        <div class="post-card-excerpt">Which NAD+ precursor is worth your money in Europe? Clinical evidence from 10+ trials, EU Novel Food legal status, brand comparison, and practical dosing.</div>
+        <div class="post-card-meta">
+          <span>March 25, 2026</span>
+          <span>&middot;</span>
+          <span>15 min read</span>
+          <span class="post-card-arrow">&rarr;</span>
+        </div>
+      </div>
+    </a>
+
   </div>
 
-  <!-- HOW IT WORKS -->
-  <div class="hiw-section">
-    <div class="container">
-      <div class="section-header">
-        <h2>How DOSED Works</h2>
+  <!-- NEWSLETTER -->
+  <section class="newsletter-cta">
+    <h3>Get the next guide first</h3>
+    <p>One evidence-based deep dive per week. EU focus. No spam. Unsubscribe anytime.</p>
+    <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+      <input type="email" class="newsletter-input" placeholder="your@email.com" required>
+      <button type="submit" class="newsletter-submit">Subscribe</button>
+    </form>
+  </section>
+
+</main>
+
+
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <div class="footer-row">
+      <a href="/" class="footer-logo"><svg width="20" height="20" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED">
+  <defs><linearGradient id="dG" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#C1FF33"/><stop offset="50%" stop-color="#AAFF00"/><stop offset="100%" stop-color="#7FBF00"/></linearGradient></defs>
+  <rect width="400" height="400" rx="72" fill="#0A0A0D"/>
+  <path d="M106 76 L186 76 C252 76 306 126 306 190 L306 192 L106 192 Z" fill="url(#dG)"/>
+  <path d="M162 132 L186 132 C222 132 252 158 252 190 L252 192 L162 192 Z" fill="#0A0A0D"/>
+  <path d="M106 208 L306 208 L306 210 C306 274 252 324 186 324 L106 324 Z" fill="url(#dG)"/>
+  <path d="M162 208 L252 208 L252 210 C252 242 222 268 186 268 L162 268 Z" fill="#0A0A0D"/>
+  <path d="M68 200 L148 200 L176 168 L192 232 L206 180 L216 218 L226 196 L240 200 L340 200" stroke="#AAFF00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg> DOSED</a>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#stacks">Stacks</a>
+        <a href="/#legality">Legality</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+        <a href="/#terms">Terms</a>
+        <a href="/#privacy">Privacy</a>
       </div>
-      <div class="hiw-grid">
-        <div class="hiw-card" style="position:relative">
-          <div class="hiw-step-num">01</div>
-          <div class="hiw-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-          </div>
-          <h3>Choose Your Goal</h3>
-          <p>Sleep, cognition, energy, longevity — pick what you want to optimize and we'll match you with a research-backed protocol.</p>
-          <span class="hiw-connector">→</span>
-        </div>
-        <div class="hiw-card" style="position:relative">
-          <div class="hiw-step-num">02</div>
-          <div class="hiw-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-          </div>
-          <h3>Check What's Legal</h3>
-          <p>Every compound mapped across 21 European countries. Know exactly what you can buy, what needs a prescription, and what's restricted.</p>
-          <span class="hiw-connector">→</span>
-        </div>
-        <div class="hiw-card">
-          <div class="hiw-step-num">03</div>
-          <div class="hiw-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          </div>
-          <h3>Track &amp; Optimize</h3>
-          <p>Log your daily stack, track energy, focus, and sleep quality over 90 days. Watch your data prove what works.</p>
-        </div>
-      </div>
+    </div>
+    <div class="footer-legal">
+      &copy; 2026 Globotics sp. z o.o. &mdash; KRS: 0001101783, NIP: PL7011202159<br>
+      Marszałkowska 58/15, 00-545 Warsaw, Poland &middot; contact@dosed.pro<br>
+      DOSED is for informational purposes only. Not medical advice.
     </div>
   </div>
-
-  <!-- TOOL SHOWCASE -->
-  <div class="showcase-section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Built for European Biohackers</h2>
-        <p>Every tool you need to optimize your supplements — legally, safely, and backed by research.</p>
-      </div>
-      <div class="showcase-grid">
-        <div class="showcase-card">
-          <div class="showcase-card-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-          </div>
-          <h3>Stack Builder</h3>
-          <p>Select your goal, budget, and country. Get a complete supplement protocol with dosages, timing, and EU-legal sources.</p>
-          <span class="showcase-badge showcase-badge-free">Free to try</span>
-        </div>
-        <div class="showcase-card">
-          <div class="showcase-card-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3>EU Legality Checker</h3>
-          <p>Filter 30+ compounds by legal status across 21 European countries. Legal, grey-area, prescription-only, or banned — instantly.</p>
-          <span class="showcase-badge showcase-badge-free">Free to try</span>
-        </div>
-        <div class="showcase-card">
-          <div class="showcase-card-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          </div>
-          <h3>Peptide Database</h3>
-          <p>EMA regulatory status, clinical applications, and dosing data for 15+ research peptides popular in Europe.</p>
-          <span class="showcase-badge showcase-badge-pro">Pro</span>
-        </div>
-        <div class="showcase-card">
-          <div class="showcase-card-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          </div>
-          <h3>90-Day Tracker</h3>
-          <p>Daily logging for supplements, energy, focus, mood, and sleep. Your personal biohacking score, calculated from real data.</p>
-          <span class="showcase-badge showcase-badge-core">Core</span>
-        </div>
-        <div class="showcase-card">
-          <div class="showcase-card-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#AAFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          </div>
-          <h3>Vendor Comparison</h3>
-          <p>Compare supplement prices across trusted European vendors. Find the best deals without the guesswork.</p>
-          <span class="showcase-badge showcase-badge-core">Core</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- EMAIL CAPTURE (Beehiiv) -->
-  <div class="email-section">
-    <div class="container">
-      <div class="email-card" id="emailCard">
-        <div class="email-card-text">
-          <h2>Free Weekly EU Biohacking Protocols</h2>
-          <p>Join European biohackers getting one practical, legal-first protocol tip every week.</p>
-        </div>
-        <div class="email-card-form">
-          <form id="emailForm" onsubmit="handleBeehiivSubmit(event)">
-            <div style="display:flex;gap:10px;align-items:stretch">
-              <input type="email" placeholder="Enter your email" name="email" id="emailInput" required style="flex:1;padding:14px 16px;background:var(--surface-2);border:1px solid var(--surface-off);border-radius:var(--radius-sm);color:var(--text);font-size:15px;font-family:var(--font-body);outline:none;transition:border-color .2s" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--surface-off)'">
-              <button type="submit" id="emailBtn" class="btn btn-primary" style="white-space:nowrap;padding:14px 28px;border-radius:var(--radius-sm)">Subscribe — Free →</button>
-            </div>
-            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--muted);margin-top:14px;line-height:1.4">
-              <input type="checkbox" required style="-webkit-appearance:none;appearance:none;width:16px;height:16px;min-width:16px;border:2px solid var(--surface-off);border-radius:3px;background:var(--surface-2);cursor:pointer;position:relative;transition:all .15s" onclick="this.style.background=this.checked?'var(--primary)':'var(--surface-2)';this.style.borderColor=this.checked?'var(--primary)':'var(--surface-off)'">
-              <span>I agree to the <a href="#terms" style="color:var(--primary);text-decoration:none">Terms of Service</a> and <a href="#privacy" style="color:var(--primary);text-decoration:none">Privacy Policy</a>.</span>
-            </label>
-          </form>
-          <div class="email-success" id="emailSuccess" style="display:none;text-align:center;padding:20px">
-            <div class="success-icon">✓</div>
-            <h3>You're in.</h3>
-            <p>Welcome to DOSED. Check your inbox.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <!-- END EMAIL CAPTURE -->
-
-  <!-- PRICING -->
-  <div class="pricing-section" id="pricingSection">
-    <div class="container">
-      <div class="section-header">
-        <h2>Simple Pricing. Real Information.</h2>
-        <p>One-time purchases. No subscriptions required. Access forever.</p>
-      </div>
-      <div class="pricing-grid">
-        <!-- DOSED Core -->
-        <div class="pricing-card">
-          <div class="pricing-name">DOSED Core</div>
-          <div class="pricing-desc">Everything you need to start optimizing</div>
-          <div class="pricing-price">
-            <span class="amount">€49</span>
-            <span class="period">one-time</span>
-          </div>
-          <ul class="pricing-features">
-            <li><span class="check">✓</span>Full protocol library (15+ stacks)</li>
-            <li><span class="check">✓</span>EU supplement source database</li>
-            <li><span class="check">✓</span>Country-by-country legality checker</li>
-            <li><span class="check">✓</span>90-day optimization tracker</li>
-            <li><span class="check">✓</span>Vendor price comparison tool</li>
-          </ul>
-          <!-- PLACEHOLDER_CHECKOUT_URL_CORE -->
-          <a href="https://creem.io/product/prod_5OqJEkjri4BgN4Xjl897gj" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" onclick="handleBuyClick(event, 'https://creem.io/product/prod_5OqJEkjri4BgN4Xjl897gj')" id="buyBtnCore">Buy DOSED Core →</a>
-        </div>
-        <!-- DOSED Pro (Featured) -->
-        <div class="pricing-card featured">
-          <div class="featured-badge">Most Popular</div>
-          <div class="pricing-name">DOSED Pro</div>
-          <div class="pricing-desc">Core + the full peptide intelligence layer</div>
-          <div class="pricing-price">
-            <span class="amount">€99</span>
-            <span class="period">one-time</span>
-          </div>
-          <ul class="pricing-features">
-            <li><span class="check">✓</span>Everything in Core</li>
-            <li><span class="check">✓</span>Full peptide database (15+ compounds)</li>
-            <li><span class="check">✓</span>EMA regulatory status + pipeline</li>
-            <li><span class="check">✓</span>Advanced protocol builder</li>
-            <li><span class="check">✓</span>Priority updates + new stacks</li>
-          </ul>
-          <!-- PLACEHOLDER_CHECKOUT_URL_PRO -->
-          <a href="https://creem.io/product/prod_4kBGNiZbjnwfWPhBqpVvNt" class="btn btn-primary" target="_blank" rel="noopener noreferrer" onclick="handleBuyClick(event, 'https://creem.io/product/prod_4kBGNiZbjnwfWPhBqpVvNt')" id="buyBtnPro">Buy DOSED Pro →</a>
-        </div>
-        <!-- DOSED Updates -->
-        <div class="pricing-card">
-          <div class="pricing-name">DOSED Updates</div>
-          <div class="pricing-desc">Stay ahead of EU regulatory changes</div>
-          <div class="pricing-price">
-            <span class="amount">€9</span>
-            <span class="period">/month</span>
-          </div>
-          <ul class="pricing-features">
-            <li><span class="check">✓</span>Monthly legal/status updates</li>
-            <li><span class="check">✓</span>New stacks as published</li>
-            <li><span class="check">✓</span>Early access to new features</li>
-            <li><span class="check">✓</span>EU regulatory alert notifications</li>
-            <li><span class="check">✓</span>Cancel any time</li>
-          </ul>
-          <!-- PLACEHOLDER_CHECKOUT_URL_SUBSCRIPTION -->
-          <a href="https://creem.io/product/prod_79rOOwcZkwiCx3dlEhilXV" class="btn btn-ghost" target="_blank" rel="noopener noreferrer" onclick="handleBuyClick(event, 'https://creem.io/product/prod_79rOOwcZkwiCx3dlEhilXV')" id="buyBtnUpdates">Subscribe →</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- FAQ -->
-  <div class="faq-section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Common Questions</h2>
-      </div>
-      <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>What is a supplement stack?</span>
-            <span class="faq-toggle">+</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">A stack is a combination of supplements taken together to achieve a specific goal — like better sleep, sharper focus, or more energy. Each DOSED protocol tells you exactly what to take, when to take it, and how much.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>Is this only for advanced biohackers?</span>
-            <span class="faq-toggle">+</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Not at all. DOSED is built for anyone who takes supplements and wants to do it smarter. Whether you're just starting with magnesium and vitamin D, or you're deep into nootropics and peptides — there's something here for you.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>How does the EU legality checker work?</span>
-            <span class="faq-toggle">+</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">We've mapped the legal status of 30+ compounds across 21 European countries. Select your country and see instantly whether a supplement is legal, requires a prescription, sits in a grey area, or is banned.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>Do I need a subscription?</span>
-            <span class="faq-toggle">+</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">No. Core and Pro are one-time purchases with lifetime access. The optional Updates subscription (&euro;9/month) gives you monthly legal status updates and new protocols as they're published.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>Can I try the tools before buying?</span>
-            <span class="faq-toggle">+</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Yes. The Stack Builder, Legality Checker, and Peptide Database are available on the free landing page. The 90-Day Tracker, Vendor Comparison, and advanced features require Core or Pro.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>What countries are covered?</span>
-            <span class="faq-toggle">+</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">We cover 21 European countries including all major EU members plus the UK, Switzerland, and Norway. The full list: Austria, Belgium, Czech Republic, Denmark, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Netherlands, Norway, Poland, Portugal, Romania, Spain, Sweden, Switzerland, Turkey, and the UK.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- FOOTER -->
-  <div id="footer-home"></div>
-</section>
-
-<!-- ═══ STACKS ══════════════════════════════════════════════════ -->
-<section id="section-stacks" class="section">
-  <div class="container">
-    <div class="page-header">
-      <h1>Stack Builder</h1>
-      <p>Select your goal, budget, and country to get a personalized supplement protocol.</p>
-    </div>
-
-    <div class="stack-controls">
-      <div class="form-group">
-        <label class="form-label">Goal</label>
-        <select id="stackGoal">
-          <option value="">Select goal...</option>
-          <option value="focus">Focus & Cognition</option>
-          <option value="sleep">Sleep & Recovery</option>
-          <option value="energy">Energy & Vitality</option>
-          <option value="mood">Mood & Resilience</option>
-          <option value="longevity">Longevity & Healthspan</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Budget</label>
-        <select id="stackBudget">
-          <option value="">Select budget...</option>
-          <option value="budget">Budget (€10–25/mo)</option>
-          <option value="mid">Mid (€25–65/mo)</option>
-          <option value="premium">Premium (€65–150/mo)</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Country</label>
-        <select id="stackCountry">
-          <option value="">Select country...</option>
-        </select>
-      </div>
-      <button class="btn btn-primary" onclick="buildStack()">Build Stack →</button>
-    </div>
-
-    <div class="stack-result" id="stackResult">
-      <div class="card">
-        <div class="stack-header">
-          <div>
-            <div class="stack-title" id="stackName"></div>
-            <div class="stack-desc" id="stackDesc"></div>
-          </div>
-        </div>
-        <div class="stack-meta" id="stackMeta"></div>
-        <div class="stack-warning" id="stackWarning"></div>
-
-        <div class="table-wrap">
-          <div class="table-scroll">
-            <table id="stackTable">
-              <thead>
-                <tr>
-                  <th>Compound</th>
-                  <th>Dose</th>
-                  <th>Timing</th>
-                  <th>Notes</th>
-                  <th>Source</th>
-                </tr>
-              </thead>
-              <tbody id="stackTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Daily Timeline -->
-        <div class="timeline">
-          <div class="timeline-title">Daily Protocol Timeline</div>
-          <div class="timeline-grid" id="timelineGrid"></div>
-        </div>
-      </div>
-    </div>
-
-    <div id="stackEmpty" style="padding:48px 0;text-align:center;color:var(--muted)">
-      <div style="font-size:40px;margin-bottom:16px">⚗️</div>
-      <p style="font-size:15px">Select your goal, budget, and country above to generate your protocol.</p>
-    </div>
-  </div>
-  <div id="footer-stacks"></div>
-</section>
-
-<!-- ═══ LEGALITY ════════════════════════════════════════════════ -->
-<section id="section-legality" class="section">
-  <div class="container">
-    <div class="page-header">
-      <h1>EU Legality Checker</h1>
-      <p>Check the legal status of nootropics and supplements in your country.</p>
-    </div>
-
-    <div class="disclaimer" style="margin-bottom:28px">
-      <strong>⚠ Disclaimer:</strong> This tool is for informational purposes only and does not constitute legal or medical advice. Legal status can change without notice. Always check your local regulations and consult a professional before using any substance.
-    </div>
-
-    <div class="legality-controls">
-      <div class="form-group" style="max-width:220px">
-        <label class="form-label">Country</label>
-        <select id="legalCountry" onchange="renderLegalityTable()">
-          <option value="">All countries</option>
-        </select>
-      </div>
-      <div class="search-wrap">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="legalSearch" placeholder="Search compounds..." oninput="renderLegalityTable()">
-      </div>
-    </div>
-
-    <div class="filter-chips" id="legalityChips">
-      <div class="chip active" data-status="all" onclick="setChip(this,'all')">All</div>
-      <div class="chip" data-status="legal" onclick="setChip(this,'legal')">✓ Legal</div>
-      <div class="chip" data-status="grey" onclick="setChip(this,'grey')">~ Grey Area</div>
-      <div class="chip" data-status="prescription" onclick="setChip(this,'prescription')">Rx Prescription</div>
-      <div class="chip" data-status="banned" onclick="setChip(this,'banned')">✗ Banned</div>
-    </div>
-
-    <div class="table-wrap" id="legalityTableWrap">
-      <div class="loading" id="legalityLoading">
-        <div class="spinner"></div> Loading data...
-      </div>
-      <div class="table-scroll" id="legalityTableContainer" style="display:none">
-        <table id="legalityTable">
-          <thead>
-            <tr>
-              <th>Compound</th>
-              <th>Category</th>
-              <th>Status</th>
-              <th>Notes</th>
-              <th>Updated</th>
-            </tr>
-          </thead>
-          <tbody id="legalityTableBody"></tbody>
-        </table>
-        <div class="empty-state" id="legalityEmpty" style="display:none">
-          <div class="icon">🔍</div>
-          <p>No compounds match your filters.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="disclaimer" style="margin-top:28px">
-      <strong>⚠ Reminder:</strong> Always check your local regulations and consult a professional before using any substance. DOSED accepts no liability for actions taken based on this information.
-    </div>
-  </div>
-  <div id="footer-legality"></div>
-</section>
-
-<!-- ═══ PEPTIDES ════════════════════════════════════════════════ -->
-<section id="section-peptides" class="section">
-  <div class="container">
-    <div class="page-header">
-      <h1>Peptide Database</h1>
-      <p>EU regulatory status and EMA pipeline for research peptides and approved pharmaceuticals.</p>
-    </div>
-
-    <div class="disclaimer" style="margin-bottom:20px">
-      <strong>⚠ Important:</strong> This section is for educational and legal informational purposes only. DOSED does not sell, promote, or encourage the use of non-approved peptides for human use. Many peptides are sold for 'research purposes only' and using them as drugs may be illegal and dangerous. Always consult a licensed medical professional before using any peptide or pharmaceutical compound.
-    </div>
-
-    <div class="table-wrap peptide-lock">
-      <div class="loading" id="peptidesLoading">
-        <div class="spinner"></div> Loading data...
-      </div>
-      <div id="peptidesTableContainer" style="display:none">
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Compound</th>
-                <th>Category</th>
-                <th>EU Status</th>
-                <th>EMA Stage</th>
-                <th>Rx Required</th>
-                <th>Notes</th>
-              </tr>
-            </thead>
-            <tbody id="peptidesTableBodyFree"></tbody>
-          </table>
-        </div>
-
-        <!-- Locked rows wrapper -->
-        <div style="position:relative;overflow:hidden">
-          <div class="table-scroll">
-            <table>
-              <tbody id="peptidesTableBodyLocked" class="peptide-blur-rows"></tbody>
-            </table>
-          </div>
-          <div class="peptide-overlay">
-            <div class="peptide-overlay-card">
-              <div class="lock-icon">🔒</div>
-              <h3>Unlock Full Peptide Database</h3>
-              <p>Access regulatory status for 10+ additional peptides including GHRPs, tissue repair peptides, and nootropic peptides.</p>
-              <!-- PLACEHOLDER_CHECKOUT_URL_PRO -->
-              <a href="https://creem.io/product/prod_4kBGNiZbjnwfWPhBqpVvNt" class="btn btn-violet" target="_blank" rel="noopener noreferrer" onclick="handleBuyClick(event, 'https://creem.io/product/prod_4kBGNiZbjnwfWPhBqpVvNt')">DOSED Pro — €99 →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Peptide Calculator CTA -->
-    <div style="text-align:center;margin-top:32px;padding:28px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg)">
-      <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--primary);margin-bottom:8px">NEW TOOL</div>
-      <h3 style="font-size:20px;font-weight:700;margin-bottom:8px;color:var(--text)">Peptide Reconstitution Calculator</h3>
-      <p style="font-size:14px;color:var(--muted);margin-bottom:18px;max-width:420px;margin-left:auto;margin-right:auto">Calculate exact dosing volumes, syringe units, and doses per vial for 14 research peptides.</p>
-      <a href="#peptide-calc" onclick="navigate('peptide-calc')" class="btn btn-primary">Open Peptide Calculator →</a>
-    </div>
-
-    <div class="disclaimer" style="margin-top:28px">
-      <strong>⚠ Legal Notice:</strong> DOSED does not sell, promote, or encourage the use of non-approved peptides for human use. This information is provided for educational purposes only. Regulatory status changes — always verify with current EMA/local authority databases.
-    </div>
-  </div>
-  <div id="footer-peptides"></div>
-</section>
-
-<!-- ═══ PEPTIDE CALCULATOR ════════════════════════════════════════ -->
-<section id="section-peptide-calc" class="section">
-  <div class="container">
-    <div class="section-badge">NEW</div>
-    <h1>Peptide Calculator</h1>
-    <p>Reconstitution and dosing reference based on published research protocols. Not medical advice.</p>
-    <div class="disclaimer" style="margin:18px 0 28px">
-      <strong>⚠ Important:</strong> This calculator is for educational and research reference purposes only. DOSED does not sell, promote, or encourage the use of non-approved peptides for human use. Always consult a licensed medical professional.
-    </div>
-
-    <div class="pcalc-grid">
-      <!-- Step 1: Select Peptide -->
-      <div class="pcalc-card">
-        <div class="pcalc-step">1</div>
-        <label class="pcalc-label">Select Peptide</label>
-        <select id="pcPeptide" onchange="updatePCalc()">
-          <option value="">Choose a peptide…</option>
-          <option value="BPC-157" data-dose-low="200" data-dose-high="500" data-unit="mcg" data-freq="1-2x daily" data-typical="250" data-notes="Subcutaneous near injury site. Common vials: 5mg.">BPC-157</option>
-          <option value="TB-500" data-dose-low="2000" data-dose-high="5000" data-unit="mcg" data-freq="2x per week (loading), 1x per week (maintenance)" data-typical="2500" data-notes="Subcutaneous. Loading phase: 4-6 weeks. Common vials: 5mg.">TB-500</option>
-          <option value="GHK-Cu" data-dose-low="200" data-dose-high="600" data-unit="mcg" data-freq="1x daily" data-typical="400" data-notes="Subcutaneous. Topical also available. Common vials: 50mg.">GHK-Cu</option>
-          <option value="CJC-1295 (no DAC)" data-dose-low="100" data-dose-high="300" data-unit="mcg" data-freq="1-3x daily" data-typical="100" data-notes="Subcutaneous. Often combined with Ipamorelin. Common vials: 2mg or 5mg.">CJC-1295 (no DAC)</option>
-          <option value="Ipamorelin" data-dose-low="100" data-dose-high="300" data-unit="mcg" data-freq="2-3x daily" data-typical="200" data-notes="Subcutaneous. Best on empty stomach. Often stacked with CJC-1295. Common vials: 5mg.">Ipamorelin</option>
-          <option value="Semaglutide" data-dose-low="250" data-dose-high="2500" data-unit="mcg" data-freq="1x per week" data-typical="500" data-notes="Subcutaneous. Titrate up slowly: start 250mcg/wk for 4 weeks, then increase. Common vials: 3mg or 5mg.">Semaglutide</option>
-          <option value="Tirzepatide" data-dose-low="2500" data-dose-high="15000" data-unit="mcg" data-freq="1x per week" data-typical="2500" data-notes="Subcutaneous. Start at 2.5mg/wk for 4 weeks before titrating. Common vials: 5mg, 10mg, 15mg.">Tirzepatide</option>
-          <option value="PT-141" data-dose-low="500" data-dose-high="2000" data-unit="mcg" data-freq="As needed (max 1x per 24h)" data-typical="1000" data-notes="Subcutaneous. Take 45-60 min before desired effect. Common vials: 10mg.">PT-141</option>
-          <option value="DSIP" data-dose-low="100" data-dose-high="400" data-unit="mcg" data-freq="1x daily (before bed)" data-typical="200" data-notes="Subcutaneous or intranasal. Use in cycles of 10-14 days. Common vials: 5mg.">DSIP</option>
-          <option value="Epithalon" data-dose-low="5000" data-dose-high="10000" data-unit="mcg" data-freq="1x daily for 10-20 days" data-typical="5000" data-notes="Subcutaneous. Protocol: 10-day cycle, 2-3x per year. Common vials: 10mg or 50mg.">Epithalon</option>
-          <option value="Selank" data-dose-low="250" data-dose-high="750" data-unit="mcg" data-freq="1-3x daily" data-typical="500" data-notes="Intranasal spray preferred. Anxiolytic/nootropic. Common vials: 5mg.">Selank</option>
-          <option value="Semax" data-dose-low="200" data-dose-high="900" data-unit="mcg" data-freq="2-3x daily" data-typical="600" data-notes="Intranasal spray preferred. Nootropic. Common vials: 3mg.">Semax</option>
-          <option value="AOD-9604" data-dose-low="250" data-dose-high="500" data-unit="mcg" data-freq="1x daily (morning, fasted)" data-typical="300" data-notes="Subcutaneous abdominal. Empty stomach required. Common vials: 5mg.">AOD-9604</option>
-          <option value="MOTS-c" data-dose-low="5000" data-dose-high="10000" data-unit="mcg" data-freq="3-5x per week" data-typical="5000" data-notes="Subcutaneous. Mitochondrial peptide for metabolism. Common vials: 10mg.">MOTS-c</option>
-        </select>
-      </div>
-
-      <!-- Step 2: Reconstitution -->
-      <div class="pcalc-card">
-        <div class="pcalc-step">2</div>
-        <label class="pcalc-label">Reconstitution</label>
-        <div class="pcalc-row">
-          <div class="pcalc-field">
-            <span class="pcalc-field-label">Vial Size</span>
-            <div class="pcalc-input-wrap">
-              <input type="number" id="pcVial" value="5" min="0.5" step="0.5" onchange="updatePCalc()" oninput="updatePCalc()">
-              <span class="pcalc-unit">mg</span>
-            </div>
-          </div>
-          <div class="pcalc-field">
-            <span class="pcalc-field-label">BAC Water Added</span>
-            <div class="pcalc-input-wrap">
-              <input type="number" id="pcWater" value="2" min="0.5" step="0.5" onchange="updatePCalc()" oninput="updatePCalc()">
-              <span class="pcalc-unit">mL</span>
-            </div>
-          </div>
-        </div>
-        <div class="pcalc-result" id="pcConcentration">—</div>
-      </div>
-
-      <!-- Step 3: Dosing -->
-      <div class="pcalc-card">
-        <div class="pcalc-step">3</div>
-        <label class="pcalc-label">Your Dose</label>
-        <div class="pcalc-row">
-          <div class="pcalc-field">
-            <span class="pcalc-field-label">Desired Dose</span>
-            <div class="pcalc-input-wrap">
-              <input type="number" id="pcDose" value="250" min="1" step="1" onchange="updatePCalc()" oninput="updatePCalc()">
-              <span class="pcalc-unit">mcg</span>
-            </div>
-          </div>
-          <div class="pcalc-field">
-            <span class="pcalc-field-label">Body Weight (optional)</span>
-            <div class="pcalc-input-wrap">
-              <input type="number" id="pcWeight" placeholder="75" min="30" step="1" onchange="updatePCalc()" oninput="updatePCalc()">
-              <span class="pcalc-unit">kg</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Results Panel -->
-    <div class="pcalc-results" id="pcResults" style="display:none">
-      <div class="pcalc-results-header">
-        <span id="pcResultTitle">BPC-157</span>
-        <span class="pcalc-results-badge" id="pcResultFreq">1-2x daily</span>
-      </div>
-
-      <div class="pcalc-results-grid">
-        <div class="pcalc-result-item">
-          <div class="pcalc-result-value" id="pcResVolume">—</div>
-          <div class="pcalc-result-label">Volume to inject</div>
-        </div>
-        <div class="pcalc-result-item">
-          <div class="pcalc-result-value" id="pcResUnits">—</div>
-          <div class="pcalc-result-label">Insulin syringe units</div>
-        </div>
-        <div class="pcalc-result-item">
-          <div class="pcalc-result-value" id="pcResDoses">—</div>
-          <div class="pcalc-result-label">Doses per vial</div>
-        </div>
-        <div class="pcalc-result-item">
-          <div class="pcalc-result-value" id="pcResMcgKg">—</div>
-          <div class="pcalc-result-label">mcg / kg bodyweight</div>
-        </div>
-      </div>
-
-      <!-- Syringe Visual -->
-      <div class="pcalc-syringe-wrap">
-        <div class="pcalc-syringe">
-          <div class="pcalc-syringe-fill" id="pcSyringeFill"></div>
-          <div class="pcalc-syringe-ticks">
-            <span data-u="0">0</span><span data-u="10">10</span><span data-u="20">20</span><span data-u="30">30</span><span data-u="40">40</span><span data-u="50">50</span><span data-u="60">60</span><span data-u="70">70</span><span data-u="80">80</span><span data-u="90">90</span><span data-u="100">100</span>
-          </div>
-          <div class="pcalc-syringe-marker" id="pcSyringeMarker">▲</div>
-        </div>
-        <div class="pcalc-syringe-caption">100-unit insulin syringe (U-100 = 1mL)</div>
-      </div>
-
-      <!-- Dose Range Info -->
-      <div class="pcalc-info" id="pcInfoBox">
-        <div class="pcalc-info-title">Research Dosing Range</div>
-        <div class="pcalc-info-range" id="pcInfoRange">—</div>
-        <div class="pcalc-info-notes" id="pcInfoNotes">—</div>
-      </div>
-    </div>
-  </div>
-  <div id="footer-peptide-calc"></div>
-</section>
-
-<!-- ═══ TOOLS ════════════════════════════════════════════════════ -->
-<section id="section-tools" class="section">
-  <div class="container">
-    <div class="page-header">
-      <h1>Vendor Price Comparison</h1>
-      <p>Compare EU-accessible supplement vendors by price, region, and quality.</p>
-    </div>
-
-    <div class="tools-search">
-      <div class="search-wrap" style="max-width:400px">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="vendorSearch" placeholder="Filter by product name..." oninput="renderVendors()">
-      </div>
-    </div>
-
-    <div class="table-wrap">
-      <div class="loading" id="vendorsLoading">
-        <div class="spinner"></div> Loading data...
-      </div>
-      <div class="table-scroll" id="vendorsContainer" style="display:none">
-        <table>
-          <thead>
-            <tr>
-              <th>Product</th>
-              <th>Vendor</th>
-              <th>Region</th>
-              <th>Per Unit</th>
-              <th>Per Month</th>
-              <th>Notes</th>
-            </tr>
-          </thead>
-          <tbody id="vendorsTableBody"></tbody>
-        </table>
-        <div class="empty-state" id="vendorsEmpty" style="display:none">
-          <div class="icon">🏪</div>
-          <p>No vendors match your search.</p>
-        </div>
-      </div>
-    </div>
-    <p style="margin-top:16px;font-size:12px;color:var(--faint)">Prices are approximate and may vary. DOSED is not affiliated with any vendor. Links go directly to vendor product pages.</p>
-  </div>
-  <div id="footer-tools"></div>
-</section>
-
-<!-- ═══ ABOUT ════════════════════════════════════════════════════ -->
-<section id="section-about" class="section">
-  <div class="container">
-    <div class="page-header">
-      <h1>About DOSED</h1>
-      <p>Built by a European biohacker, for European biohackers. No influencer BS.</p>
-    </div>
-
-    <div style="margin-bottom:40px">
-      <div class="card" style="margin-bottom:24px">
-        <h2 style="font-size:22px;font-weight:700;margin-bottom:14px;letter-spacing:-.01em">What is DOSED?</h2>
-        <p style="color:var(--muted);font-size:15px;line-height:1.8;max-width:680px">DOSED is a no-BS biohacking intelligence platform built for Europe. We give you protocols that work with EU laws, EU vendors, and the EU regulatory environment — because what works in one market doesn't always apply here. No hype. No miracle claims. Just what the evidence says, clearly explained.</p>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-feature">
-          <div class="feat-icon" style="background:var(--primary-dim)">🎯</div>
-          <h3>Who It's For</h3>
-          <p>Anyone aged 18–55 across Europe who wants to optimize performance, sleep, mood, and longevity using real supplements with real research behind them — and stay legal while doing it.</p>
-        </div>
-        <div class="about-feature">
-          <div class="feat-icon" style="background:var(--secondary-dim)">⚖️</div>
-          <h3>EU-First Approach</h3>
-          <p>Most biohacking advice isn't written with Europe in mind. What's OTC in one country may be prescription or banned in yours. DOSED maps every compound to every EU jurisdiction so you don't have to guess.</p>
-        </div>
-        <div class="about-feature">
-          <div class="feat-icon" style="background:var(--tertiary-dim)">🔬</div>
-          <h3>Evidence-Based Only</h3>
-          <p>Every protocol is built on published human research, not bro science. We cite mechanisms, not testimonials. We flag where evidence is weak or contradictory. Honest is our baseline.</p>
-        </div>
-        <div class="about-feature">
-          <div class="feat-icon" style="background:rgba(34,197,94,.1)">💬</div>
-          <h3>No Medical Claims</h3>
-          <p>We frame everything as personal experience + published research. We never tell you a supplement will cure, treat, or prevent anything. That's the law, and we respect it.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="card" style="margin-bottom:24px">
-      <h2 style="font-size:22px;font-weight:700;margin-bottom:14px;letter-spacing:-.01em">How DOSED Works</h2>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
-        <div>
-          <div style="font-size:28px;font-weight:700;color:var(--primary);font-family:var(--font-display);margin-bottom:6px">01</div>
-          <h3 style="font-size:15px;font-weight:700;margin-bottom:6px">Research</h3>
-          <p style="font-size:13px;color:var(--muted)">We go through PubMed so you don't have to. Every compound is analyzed for efficacy, safety, and regulatory status in your jurisdiction.</p>
-        </div>
-        <div>
-          <div style="font-size:28px;font-weight:700;color:var(--primary);font-family:var(--font-display);margin-bottom:6px">02</div>
-          <h3 style="font-size:15px;font-weight:700;margin-bottom:6px">Build</h3>
-          <p style="font-size:13px;color:var(--muted)">Stacks are built for your specific goal, budget, and country. Not generic "best 10 supplements" lists — actual protocols with timing and cycling.</p>
-        </div>
-        <div>
-          <div style="font-size:28px;font-weight:700;color:var(--primary);font-family:var(--font-display);margin-bottom:6px">03</div>
-          <h3 style="font-size:15px;font-weight:700;margin-bottom:6px">Optimize</h3>
-          <p style="font-size:13px;color:var(--muted)">Track what works. Update as new research drops. DOSED Updates subscribers get regulatory changes and new stacks monthly.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2 style="font-size:22px;font-weight:700;margin-bottom:14px;letter-spacing:-.01em">The No-BS Philosophy</h2>
-      <p style="color:var(--muted);font-size:15px;line-height:1.8;max-width:680px">We don't sell supplements. We don't take affiliate commissions that influence recommendations. We don't make health claims. We're a knowledge product — you pay for organized, verified, jurisdiction-checked information that saves you hours of research and keeps you safe. That's it.</p>
-      <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--divider)">
-        <div style="font-size:13px;color:var(--faint)">Built in Europe. Operates under Polish law. Payments by Creem.</div>
-      </div>
-    </div>
-  </div>
-  <div id="footer-about"></div>
-</section>
-
-<!-- ═══ CONTACT ══════════════════════════════════════════════════ -->
-<section id="section-contact" class="section">
-  <div class="container">
-    <div class="page-header">
-      <h1>Contact</h1>
-      <p>Questions, feedback, or partnership inquiries.</p>
-    </div>
-
-    <div class="contact-grid">
-      <div>
-        <div class="card" style="margin-bottom:20px">
-          <h3 style="font-size:16px;font-weight:700;margin-bottom:16px">Get in Touch</h3>
-          <div style="display:flex;flex-direction:column;gap:14px">
-            <div>
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px">Email</div>
-              <!-- contact@dosed.pro -->
-              <a href="mailto:contact@dosed.pro" style="font-size:14px;color:var(--primary)">contact@dosed.pro</a>
-            </div>
-            <div>
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px">Social</div>
-              <div style="display:flex;flex-direction:column;gap:6px">
-                <a href="https://x.com/dosedpro" target="_blank" rel="noopener noreferrer" style="font-size:14px;color:var(--muted)">𝕏 Twitter/X</a>
-                <a href="https://instagram.com/dosedpro" target="_blank" rel="noopener noreferrer" style="font-size:14px;color:var(--muted)">📱 Instagram</a>
-              </div>
-            </div>
-            <div>
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px">Response Time</div>
-              <p style="font-size:14px;color:var(--muted)">Usually within 48 hours.</p>
-            </div>
-          </div>
-        </div>
-        <div class="footer-company">
-          Globotics sp. z o.o.<br>
-          KRS: 0001101783<br>
-          NIP: PL7011202159<br>
-          Address: Marszałkowska 58/15, 00-545 Warsaw, Poland<br>
-          Email: contact@dosed.pro
-        </div>
-      </div>
-
-      <div>
-        <div class="card">
-          <h3 style="font-size:16px;font-weight:700;margin-bottom:20px">Send a Message</h3>
-          <form onsubmit="handleContactSubmit(event)" id="contactForm">
-            <div class="form-group" style="margin-bottom:14px">
-              <label class="form-label">Name</label>
-              <input type="text" name="name" id="contactName" placeholder="Your name" required>
-            </div>
-            <div class="form-group" style="margin-bottom:14px">
-              <label class="form-label">Email</label>
-              <input type="email" name="email" id="contactEmail" placeholder="your@email.com" required>
-            </div>
-            <div class="form-group" style="margin-bottom:14px">
-              <label class="form-label">Message</label>
-              <textarea name="message" id="contactMessage" placeholder="Your message..." rows="5" required style="resize:vertical"></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" id="contactSubmitBtn" style="width:100%">Send Message →</button>
-          </form>
-          <div id="contactSuccess" style="display:none;text-align:center;padding:24px">
-            <div style="font-size:32px;margin-bottom:12px">✓</div>
-            <h3 style="font-size:18px;font-weight:700;margin-bottom:8px">Message sent.</h3>
-            <p style="font-size:14px;color:var(--muted)">We'll get back to you within 48 hours.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div id="footer-contact"></div>
-</section>
-
-<!-- ═══ THANK YOU ════════════════════════════════════════════════ -->
-<section id="section-thankyou" class="section">
-  <div class="container">
-    <div class="thankyou-hero">
-      <div class="thankyou-icon">🎉</div>
-      <h1>You're DOSED.</h1>
-      <p>Welcome to the community. Here's how to get the most out of your purchase.</p>
-    </div>
-
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">1</div>
-        <h3>Access Your Content</h3>
-        <p>Check your email for your access link. Bookmark this page for quick reference to your protocols.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">2</div>
-        <h3>Build Your First Stack</h3>
-        <p>Head to the Stack Builder → choose your goal, budget, and country to get your personalized protocol.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">3</div>
-        <h3>Verify Your Compounds</h3>
-        <p>Use the Legality Checker to confirm every compound in your stack is legal in your specific country.</p>
-      </div>
-    </div>
-
-    <div class="card" style="max-width:600px;margin:0 auto 40px">
-      <h2 style="font-size:20px;font-weight:700;margin-bottom:8px">Get Weekly Updates</h2>
-      <p style="font-size:14px;color:var(--muted);margin-bottom:20px">Subscribe to receive monthly protocol updates and EU regulatory news.</p>
-      <!-- Beehiiv embed -->
-      <form onsubmit="handleBeehiivSubmit(event,'thankyou')" id="thankyouEmailForm">
-        <div style="display:flex;gap:10px;align-items:stretch">
-          <input type="email" placeholder="Enter your email" name="email" required style="flex:1;padding:14px 16px;background:var(--surface-2);border:1px solid var(--surface-off);border-radius:var(--radius-sm);color:var(--text);font-size:15px;font-family:var(--font-body);outline:none;transition:border-color .2s" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--surface-off)'">
-          <button type="submit" class="btn btn-primary" style="white-space:nowrap;padding:14px 28px;border-radius:var(--radius-sm)">Subscribe — Free →</button>
-        </div>
-        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--muted);margin-top:14px;line-height:1.4">
-          <input type="checkbox" required style="-webkit-appearance:none;appearance:none;width:16px;height:16px;min-width:16px;border:2px solid var(--surface-off);border-radius:3px;background:var(--surface-2);cursor:pointer;position:relative;transition:all .15s" onclick="this.style.background=this.checked?'var(--primary)':'var(--surface-2)';this.style.borderColor=this.checked?'var(--primary)':'var(--surface-off)'">
-          <span>I agree to the <a href="#terms" style="color:var(--primary);text-decoration:none">Terms of Service</a> and <a href="#privacy" style="color:var(--primary);text-decoration:none">Privacy Policy</a>.</span>
-        </label>
-      </form>
-      <div id="thankyouEmailSuccess" style="display:none;text-align:center;padding:20px">
-        <div style="font-size:28px;margin-bottom:8px">✓</div>
-        <p style="font-size:14px;color:var(--muted)">You're in. Welcome to DOSED.</p>
-      </div>
-    </div>
-
-    <div style="text-align:center;padding:32px 0">
-      <h2 style="font-size:22px;font-weight:700;margin-bottom:12px">Don't Have Pro Yet?</h2>
-      <p style="font-size:15px;color:var(--muted);margin-bottom:20px">Unlock the full peptide database and advanced protocol tools.</p>
-      <!-- PLACEHOLDER_CHECKOUT_URL_PRO -->
-      <a href="https://creem.io/product/prod_4kBGNiZbjnwfWPhBqpVvNt" class="btn btn-violet btn-lg" target="_blank" rel="noopener noreferrer" onclick="handleBuyClick(event, 'https://creem.io/product/prod_4kBGNiZbjnwfWPhBqpVvNt')">Upgrade to DOSED Pro — €99 →</a>
-    </div>
-  </div>
-  <div id="footer-thankyou"></div>
-</section>
-
-<!-- ═══ TERMS OF SERVICE ══════════════════════════════════════════ -->
-<section id="section-terms" class="section">
-  <div class="container-narrow">
-    <div class="page-header">
-      <h1>Terms of Service</h1>
-      <p>Effective: 10 March 2026</p>
-    </div>
-
-    <div class="legal-content">
-
-      <p>Please read these Terms of Service ("Terms") carefully before using the DOSED platform. By creating an account or purchasing any Product, you agree to be bound by these Terms. If you do not agree, do not use our services.</p>
-
-      <h2>1. Who We Are</h2>
-      <p>DOSED is operated by:</p>
-      <div class="legal-entity-block">
-        <strong>Globotics sp. z o.o.</strong><br>
-        KRS: 0001101783 &nbsp;|&nbsp; NIP: PL7011202159 &nbsp;|&nbsp; REGON: 52845411700000<br>
-        ul. Marszałkowska 58/15, 00-545 Warsaw, Poland<br>
-        <a href="mailto:contact@dosed.pro">contact@dosed.pro</a> &nbsp;|&nbsp; <a href="https://dosed.pro">dosed.pro</a>
-      </div>
-      <p>Payment processing is handled by Creem OÜ ("Creem"), acting as our Merchant of Record. Creem is registered in Estonia and handles all payment processing, tax calculation, and compliance. Purchases are also subject to the <a href="https://creem.io/terms" target="_blank" rel="noopener noreferrer">Creem Terms of Service</a>.</p>
-
-      <h2>2. Eligibility</h2>
-      <p>You must be at least <strong>18 years of age</strong> to use DOSED. By creating an account, you represent and warrant that you meet this requirement and that all registration information you provide is truthful and accurate.</p>
-
-      <h2>3. Definitions</h2>
-      <ul class="legal-defs">
-        <li><strong>"Consumer"</strong> — a natural person acting for purposes outside their trade, business, craft, or profession, as well as a sole proprietor for whom the contract is not of a professional nature (Art. 7aa, Consumer Rights Act).</li>
-        <li><strong>"Digital Content"</strong> — data produced and supplied in digital form, including protocol libraries, databases, and downloadable guides.</li>
-        <li><strong>"Digital Service"</strong> — the DOSED web application and its interactive features, including the tracker, calculators, and analysis tools.</li>
-        <li><strong>"Products"</strong> — collectively, the Digital Content and Digital Services offered under DOSED Core, DOSED Pro, and DOSED Updates.</li>
-      </ul>
-
-      <h2>4. Products and Pricing</h2>
-      <table class="legal-table">
-        <thead><tr><th>Product</th><th>Price</th><th>Type</th><th>What's Included</th></tr></thead>
-        <tbody>
-          <tr><td><strong>DOSED Core</strong></td><td>€49</td><td>One-time</td><td>Protocol library, EU source database, legality checker, 90-day tracker, vendor comparison, biohacker score, supplement schedule, streak milestones, mood tracking, shareable cards</td></tr>
-          <tr><td><strong>DOSED Pro</strong></td><td>€99</td><td>One-time</td><td>Everything in Core + peptide database, EMA pipeline, half-life visualizer, cycle planner, auto-scan interaction checker, peptide calculator, priority feature access</td></tr>
-          <tr><td><strong>DOSED Updates</strong></td><td>€9.99/mo</td><td>Subscription</td><td>Monthly regulatory updates, new protocol stacks, early access to features, EU regulatory alerts</td></tr>
-        </tbody>
-      </table>
-      <p>All prices include applicable VAT, calculated by Creem based on your billing country per EU digital services VAT rules. No physical goods are shipped.</p>
-
-      <h2>5. Account Registration</h2>
-      <p>To access DOSED, you must create an account using a valid email address. You are responsible for:</p>
-      <ul>
-        <li>Maintaining the confidentiality of your login credentials.</li>
-        <li>All activity that occurs under your account.</li>
-        <li>Notifying us immediately at <a href="mailto:contact@dosed.pro">contact@dosed.pro</a> if you suspect unauthorized access.</li>
-      </ul>
-      <p>We reserve the right to suspend or terminate accounts that violate these Terms or remain inactive for more than 24 months.</p>
-
-      <h2>6. Ordering and Payment</h2>
-      <p>Orders are placed through the DOSED website and processed via Creem's secure checkout. By completing a purchase, you confirm that your billing information is accurate and that you authorize the charge.</p>
-      <p>An electronic receipt is sent to your email immediately upon successful payment. Your account is upgraded automatically within minutes.</p>
-
-      <h2>7. Delivery of Digital Content</h2>
-      <p>Digital content is delivered immediately upon payment confirmation in accordance with Art. 43c of the Consumer Rights Act. If you do not receive access within 24 hours, contact <a href="mailto:contact@dosed.pro">contact@dosed.pro</a> with your order ID.</p>
-
-      <h2>8. Right of Withdrawal</h2>
-      <p>Under Art. 27 of the Consumer Rights Act (implementing Directive 2011/83/EU), you have the right to withdraw from this contract within <strong>14 calendar days</strong> without giving any reason.</p>
-      <p><strong>Exception:</strong> Pursuant to Art. 38(13) of the Consumer Rights Act, by requesting immediate access to digital content, you expressly consent to the commencement of performance before the withdrawal period expires and acknowledge that this results in the <strong>loss of your right of withdrawal</strong>. This consent is recorded during checkout.</p>
-      <p>If you have not accessed the digital content, you may withdraw by sending a clear statement to <a href="mailto:contact@dosed.pro">contact@dosed.pro</a> within 14 days of purchase.</p>
-      <div class="legal-form-box">
-        <strong>Model Withdrawal Form</strong><br><br>
-        To: Globotics sp. z o.o., contact@dosed.pro<br>
-        I hereby give notice that I withdraw from my contract for: <em>[product name]</em><br>
-        Ordered on: <em>[date]</em> &nbsp;|&nbsp; Order ID: <em>[order ID]</em><br>
-        Name: <em>[your name]</em> &nbsp;|&nbsp; Email: <em>[your email]</em><br>
-        Date: <em>[today's date]</em>
-      </div>
-      <p>Refunds are processed by Creem within 14 days using the original payment method.</p>
-
-      <h2>9. Conformity and Consumer Guarantees</h2>
-      <p>In accordance with Chapter 5b of the Consumer Rights Act (implementing Directive 2019/770):</p>
-      <ul>
-        <li>Products must conform to their description, functionality, and intended purpose.</li>
-        <li>We will provide necessary updates, including security updates, for a reasonable period.</li>
-        <li>If a Product is non-conforming, you may request remediation. If remediation fails or is disproportionate, you may request a price reduction or withdraw from the contract.</li>
-        <li>We are liable for non-conformity that becomes apparent within <strong>2 years</strong> of delivery.</li>
-      </ul>
-
-      <h2>10. Subscription Terms</h2>
-      <p>DOSED Updates renews automatically on the same calendar date each month.</p>
-      <ul>
-        <li><strong>Cancellation:</strong> Cancel any time via the Creem customer portal. Access continues until the end of the current billing period.</li>
-        <li><strong>Price changes:</strong> We will notify active subscribers at least 30 days before any price increase. Continued use after the effective date constitutes acceptance.</li>
-        <li><strong>No partial refunds</strong> for the remaining portion of a billing period after cancellation.</li>
-      </ul>
-
-      <h2>11. Acceptable Use</h2>
-      <p>You agree not to:</p>
-      <ul>
-        <li>Resell, redistribute, sublicense, or publicly share Product content.</li>
-        <li>Use automated tools (bots, scrapers) to extract data from the platform.</li>
-        <li>Reverse-engineer, decompile, or derive source code from the application.</li>
-        <li>Circumvent access controls, authentication, or security mechanisms.</li>
-        <li>Use the Products for any unlawful or harmful purpose.</li>
-        <li>Impersonate another person or misrepresent your affiliation.</li>
-      </ul>
-      <p>Violation may result in immediate suspension or termination of access without refund.</p>
-
-      <h2>12. Intellectual Property</h2>
-      <p>All content, designs, databases, code, trademarks, and trade names within the DOSED platform are the exclusive property of Globotics sp. z o.o. or used under license. Your purchase grants a <strong>personal, non-transferable, non-exclusive, revocable license</strong> to use the Products for their intended purpose.</p>
-      <p>You retain ownership of data you input into the platform (e.g., tracker logs, ratings). We do not claim ownership of your personal data.</p>
-
-      <h2>13. Disclaimer of Warranties</h2>
-      <p><strong>DOSED Products are provided "as is" and "as available."</strong> To the maximum extent permitted by applicable law, we disclaim all warranties, whether express, implied, or statutory, including but not limited to implied warranties of merchantability, fitness for a particular purpose, accuracy, and non-infringement.</p>
-      <p>Specifically:</p>
-      <ul>
-        <li>DOSED is an <strong>educational information product</strong>, not a medical, pharmaceutical, or professional health service.</li>
-        <li>Content is based on personal experience and published research references. It does not constitute medical advice.</li>
-        <li>We do not warrant that the Products will be uninterrupted, error-free, or free of harmful components.</li>
-        <li>We do not guarantee any specific health, performance, or optimization outcomes.</li>
-      </ul>
-      <p><strong>Always consult a qualified medical professional before starting any supplement protocol.</strong></p>
-      <p>This disclaimer does not affect your mandatory consumer rights under Polish and EU law, which cannot be excluded or limited.</p>
-
-      <h2>14. Limitation of Liability</h2>
-      <p>To the maximum extent permitted by applicable law:</p>
-      <ul>
-        <li>Our total aggregate liability arising out of or relating to these Terms or your use of the Products shall not exceed the <strong>total amount you paid us in the 12 months preceding the claim</strong>.</li>
-        <li>We are not liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data, or goodwill.</li>
-        <li>We are not liable for any harm, adverse health effects, or damages arising from the use or misuse of information provided in the Products.</li>
-      </ul>
-      <p>These limitations do not apply to liability that cannot be excluded under applicable law, including mandatory consumer protection provisions.</p>
-
-      <h2>15. Indemnification</h2>
-      <p>If you use the Products for business or commercial purposes (i.e., you are not acting as a Consumer), you agree to indemnify, defend, and hold harmless Globotics sp. z o.o. and its officers, directors, and employees from any claims, damages, losses, and expenses (including reasonable legal fees) arising from your use of the Products or violation of these Terms.</p>
-      <p>This section does not apply to Consumers.</p>
-
-      <h2>16. Complaint Procedure</h2>
-      <p>To file a complaint:</p>
-      <ol>
-        <li>Email <a href="mailto:contact@dosed.pro">contact@dosed.pro</a> with the subject <strong>"Complaint — [Order ID]"</strong>.</li>
-        <li>Include your name, email, order ID, description of the issue, and desired resolution.</li>
-      </ol>
-      <p>We will respond within <strong>14 calendar days</strong> (Art. 7a, Consumer Rights Act).</p>
-      <p>If unsatisfied, you may:</p>
-      <ul>
-        <li>Use the <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">EU Online Dispute Resolution (ODR) platform</a>.</li>
-        <li>Request mediation through the Polish Trade Inspection (Inspekcja Handlowa).</li>
-        <li>Submit a case to the Permanent Consumer Arbitration Court (Stały Polubowny Sąd Konsumencki).</li>
-        <li>Contact your local consumer ombudsman (Powiatowy/Miejski Rzecznik Konsumentów).</li>
-      </ul>
-
-      <h2>17. Termination</h2>
-      <p>You may terminate your account at any time by contacting <a href="mailto:contact@dosed.pro">contact@dosed.pro</a>. We will delete your account and associated data in accordance with our Privacy Policy, subject to legal retention obligations.</p>
-      <p>We may suspend or terminate your access if:</p>
-      <ul>
-        <li>You breach these Terms.</li>
-        <li>We are required to do so by law.</li>
-        <li>Your account has been inactive for more than 24 months.</li>
-      </ul>
-      <p>Termination does not affect any rights or obligations that accrued prior to termination, including your right to file complaints or exercise consumer rights.</p>
-
-      <h2>18. Force Majeure</h2>
-      <p>We are not liable for any failure or delay in performance resulting from events beyond our reasonable control, including but not limited to: natural disasters, pandemics, war, terrorism, government actions, power failures, internet disruptions, or third-party service outages.</p>
-
-      <h2>19. Severability</h2>
-      <p>If any provision of these Terms is found to be invalid, illegal, or unenforceable by a court of competent jurisdiction, that provision shall be modified to the minimum extent necessary to make it enforceable, or severed if modification is not possible. All remaining provisions shall continue in full force and effect.</p>
-
-      <h2>20. Entire Agreement</h2>
-      <p>These Terms, together with our Privacy Policy and any product-specific terms referenced herein, constitute the entire agreement between you and Globotics sp. z o.o. regarding your use of the Products. They supersede all prior agreements, communications, and understandings, whether written or oral.</p>
-
-      <h2>21. Assignment</h2>
-      <p>You may not assign or transfer your rights or obligations under these Terms without our prior written consent. We may assign our rights and obligations to an affiliate or successor in connection with a merger, acquisition, or sale of assets, provided your rights under these Terms are not diminished.</p>
-
-      <h2>22. Governing Law and Jurisdiction</h2>
-      <p>These Terms are governed by and construed in accordance with <strong>Polish law</strong>.</p>
-      <p>For Consumers residing in EU member states, mandatory consumer protection laws of your country of residence also apply insofar as they provide a higher level of protection (Art. 6(2), Regulation (EC) No 593/2008 — Rome I).</p>
-      <p>Disputes shall be resolved by the competent courts in Warsaw, Poland, unless mandatory provisions of the Consumer's country of residence designate a different jurisdiction.</p>
-
-      <h2>23. Changes to These Terms</h2>
-      <p>We may update these Terms from time to time. When we make material changes:</p>
-      <ul>
-        <li>The updated Terms will be published on this page with a new effective date.</li>
-        <li>Registered users and active subscribers will be notified by email at least <strong>30 days</strong> before changes take effect.</li>
-      </ul>
-      <p>Continued use after the effective date constitutes acceptance. If you disagree with the changes, you may terminate your account.</p>
-
-      <h2>24. Contact</h2>
-      <p><strong>Globotics sp. z o.o.</strong><br>
-      ul. Marszałkowska 58/15, 00-545 Warsaw, Poland<br>
-      Email: <a href="mailto:contact@dosed.pro">contact@dosed.pro</a></p>
-
-    </div>
-  </div>
-  <div id="footer-terms"></div>
-</section>
-
-<!-- ═══ PRIVACY POLICY ══════════════════════════════════════════ -->
-<section id="section-privacy" class="section">
-  <div class="container-narrow">
-    <div class="page-header">
-      <h1>Privacy Policy</h1>
-      <p>Effective: 10 March 2026</p>
-    </div>
-
-    <div class="legal-content">
-
-      <p>This Privacy Policy explains how we collect, use, store, and protect your personal data when you use the DOSED platform. We are committed to processing your data lawfully, fairly, and transparently in accordance with the General Data Protection Regulation (EU) 2016/679 ("GDPR") and Polish data protection law.</p>
-
-      <h2>1. Data Controller</h2>
-      <div class="legal-entity-block">
-        <strong>Globotics sp. z o.o.</strong><br>
-        KRS: 0001101783 &nbsp;|&nbsp; NIP: PL7011202159 &nbsp;|&nbsp; REGON: 52845411700000<br>
-        ul. Marszałkowska 58/15, 00-545 Warsaw, Poland<br>
-        Data protection inquiries: <a href="mailto:contact@dosed.pro">contact@dosed.pro</a>
-      </div>
-      <p>As the Data Controller within the meaning of Art. 4(7) GDPR, we determine the purposes and means of processing your personal data.</p>
-
-      <h2>2. Personal Data We Collect</h2>
-      <h3>Data you provide directly</h3>
-      <ul>
-        <li><strong>Account data:</strong> Email address (used for authentication and communication).</li>
-        <li><strong>Usage data:</strong> Supplement logs, sleep/energy/focus/mood ratings, tracker progress, and notes you enter into the application.</li>
-        <li><strong>Communication data:</strong> Correspondence when you contact us for support or feedback.</li>
-      </ul>
-      <h3>Data collected automatically</h3>
-      <ul>
-        <li><strong>Technical data:</strong> IP address, browser type and version, operating system, device type, referral URL, pages visited, and timestamps.</li>
-      </ul>
-      <h3>Data from third parties</h3>
-      <ul>
-        <li><strong>Transaction data (via Creem):</strong> Purchase confirmations, order IDs, billing country, product tier. We do not receive or store your payment card details — these are handled exclusively by Creem.</li>
-        <li><strong>Newsletter data (via Beehiiv):</strong> Subscription status and email engagement metrics.</li>
-      </ul>
-      <p>We do <strong>not</strong> collect special categories of personal data as defined in Art. 9 GDPR (health data, biometric data, genetic data, political opinions, religious beliefs, sexual orientation, racial or ethnic origin).</p>
-      <p>The supplement tracking and mood ratings in DOSED are self-reported lifestyle observations used for personal tracking purposes — they are not medical or health data and are not used for diagnosis, treatment, or medical research.</p>
-
-      <h2>3. How We Use Your Data</h2>
-      <table class="legal-table">
-        <thead><tr><th>Purpose</th><th>Legal Basis (GDPR)</th></tr></thead>
-        <tbody>
-          <tr><td>Creating and managing your account</td><td>Art. 6(1)(b) — Performance of contract</td></tr>
-          <tr><td>Delivering purchased digital products and services</td><td>Art. 6(1)(b) — Performance of contract</td></tr>
-          <tr><td>Processing payments (via Creem)</td><td>Art. 6(1)(b) — Performance of contract</td></tr>
-          <tr><td>Providing customer support</td><td>Art. 6(1)(b) — Performance of contract</td></tr>
-          <tr><td>Sending transactional emails (purchase confirmations, access credentials)</td><td>Art. 6(1)(b) — Performance of contract</td></tr>
-          <tr><td>Sending newsletter and product updates</td><td>Art. 6(1)(a) — Consent (withdrawable at any time)</td></tr>
-          <tr><td>Maintaining tax and accounting records</td><td>Art. 6(1)(c) — Legal obligation (Ustawa o rachunkowości)</td></tr>
-          <tr><td>Ensuring platform security and preventing abuse</td><td>Art. 6(1)(f) — Legitimate interest</td></tr>
-          <tr><td>Improving the platform and developing new features</td><td>Art. 6(1)(f) — Legitimate interest</td></tr>
-        </tbody>
-      </table>
-      <p>Where we rely on legitimate interest (Art. 6(1)(f)), you have the right to object (see Section 7).</p>
-
-      <h2>4. Who We Share Your Data With</h2>
-      <p>We share your data only with trusted third-party processors who are contractually bound to process data in accordance with our instructions and the GDPR (Art. 28).</p>
-      <table class="legal-table">
-        <thead><tr><th>Processor</th><th>Role</th><th>Location</th><th>Transfer Safeguards</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Cloud database provider</strong></td><td>Authentication and secure data storage</td><td>EU-hosted</td><td>Standard Contractual Clauses (SCCs), EU data residency</td></tr>
-          <tr><td><strong>Creem OÜ</strong></td><td>Payment processing, merchant of record</td><td>Estonia (EU)</td><td>GDPR-compliant; <a href="https://creem.io/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td></tr>
-          <tr><td><strong>Beehiiv, Inc.</strong></td><td>Newsletter delivery</td><td>USA</td><td>SCCs; <a href="https://www.beehiiv.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td></tr>
-          <tr><td><strong>Infrastructure providers</strong></td><td>Web hosting and content delivery</td><td>EU / Global CDN</td><td>SCCs; EU processing where available</td></tr>
-        </tbody>
-      </table>
-      <p>We do <strong>not</strong> sell, rent, or trade your personal data. We do not share data with advertisers or data brokers.</p>
-      <p>We may disclose personal data if required by law, regulation, legal process, or enforceable governmental request.</p>
-
-      <h2>5. International Data Transfers</h2>
-      <p>Some of our processors are located outside the European Economic Area (EEA). All international transfers are protected by:</p>
-      <ul>
-        <li><strong>Standard Contractual Clauses (SCCs)</strong> approved by the European Commission (Decision 2021/914), incorporated into Data Processing Agreements with each processor.</li>
-        <li>Where applicable, <strong>adequacy decisions</strong> by the European Commission (Art. 45 GDPR).</li>
-        <li>Supplementary technical measures where necessary based on transfer impact assessments.</li>
-      </ul>
-      <p>You may request information about the safeguards in place by contacting <a href="mailto:contact@dosed.pro">contact@dosed.pro</a>.</p>
-
-      <h2>6. Data Retention</h2>
-      <p>We retain personal data only for as long as necessary to fulfill the purposes for which it was collected, or as required by law.</p>
-      <table class="legal-table">
-        <thead><tr><th>Data Category</th><th>Retention Period</th><th>Basis</th></tr></thead>
-        <tbody>
-          <tr><td>Account data</td><td>Until you request account deletion</td><td>Contract performance</td></tr>
-          <tr><td>Transaction and billing data</td><td>5 years after the transaction</td><td>Polish accounting law (Art. 74, Ustawa o rachunkowości)</td></tr>
-          <tr><td>Usage data (tracker logs, ratings)</td><td>Until you request account deletion</td><td>Contract performance</td></tr>
-          <tr><td>Newsletter subscription</td><td>Until you unsubscribe</td><td>Consent</td></tr>
-          <tr><td>Technical/server logs</td><td>90 days</td><td>Legitimate interest (security)</td></tr>
-          <tr><td>Support correspondence</td><td>3 years after resolution</td><td>Legitimate interest</td></tr>
-        </tbody>
-      </table>
-      <p>When the retention period expires, data is permanently deleted or irreversibly anonymized.</p>
-
-      <h2>7. Your Rights</h2>
-      <p>Under the GDPR, you have the following rights regarding your personal data:</p>
-      <table class="legal-table">
-        <thead><tr><th>Right</th><th>GDPR Article</th><th>Description</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Access</strong></td><td>Art. 15</td><td>Request a copy of your personal data and information about how it is processed.</td></tr>
-          <tr><td><strong>Rectification</strong></td><td>Art. 16</td><td>Request correction of inaccurate or incomplete data.</td></tr>
-          <tr><td><strong>Erasure</strong></td><td>Art. 17</td><td>Request deletion of your data ("right to be forgotten"), subject to legal retention requirements.</td></tr>
-          <tr><td><strong>Restriction</strong></td><td>Art. 18</td><td>Request limited processing in certain circumstances.</td></tr>
-          <tr><td><strong>Data portability</strong></td><td>Art. 20</td><td>Receive your data in a structured, machine-readable format (JSON or CSV).</td></tr>
-          <tr><td><strong>Object</strong></td><td>Art. 21</td><td>Object to processing based on legitimate interest. We will cease unless compelling grounds exist.</td></tr>
-          <tr><td><strong>Withdraw consent</strong></td><td>Art. 7(3)</td><td>Withdraw consent for newsletter at any time. Withdrawal does not affect prior processing.</td></tr>
-          <tr><td><strong>Automated decisions</strong></td><td>Art. 22</td><td>Not to be subject to decisions based solely on automated processing. We do not use automated decision-making or profiling that produces legal or similarly significant effects.</td></tr>
-        </tbody>
-      </table>
-      <p><strong>How to exercise your rights:</strong> Send an email to <a href="mailto:contact@dosed.pro">contact@dosed.pro</a> with the subject <strong>"Data Rights Request"</strong>. We will verify your identity and respond within <strong>30 days</strong>. This period may be extended by up to 60 days for complex requests, with notification.</p>
-      <p>Exercising your rights is free of charge. However, we may charge a reasonable fee for manifestly unfounded or excessive requests (Art. 12(5) GDPR).</p>
-
-      <h2>8. Cookies and Local Storage</h2>
-      <p>In accordance with the Polish Telecommunications Law (Prawo telekomunikacyjne, Art. 173) and the ePrivacy Directive:</p>
-      <table class="legal-table">
-        <thead><tr><th>Technology</th><th>Purpose</th><th>Consent Required</th></tr></thead>
-        <tbody>
-          <tr><td>Authentication session token</td><td>Authentication (keeps you logged in)</td><td>No — strictly necessary</td></tr>
-          <tr><td>localStorage</td><td>Session state and user preferences</td><td>No — strictly necessary</td></tr>
-        </tbody>
-      </table>
-      <p>We do <strong>not</strong> use:</p>
-      <ul>
-        <li>Google Analytics or any third-party analytics platform.</li>
-        <li>Facebook Pixel, advertising cookies, or retargeting tags.</li>
-        <li>Cross-site tracking technologies.</li>
-        <li>Fingerprinting or similar identification techniques.</li>
-      </ul>
-      <p><strong>Do Not Track (DNT):</strong> We respect Do Not Track browser signals. Since we do not perform any tracking beyond essential functionality, no additional action is needed when DNT is enabled.</p>
-
-      <h2>9. Data Security</h2>
-      <p>We implement appropriate technical and organizational measures to protect your personal data in accordance with Art. 32 GDPR:</p>
-      <ul>
-        <li><strong>Encryption in transit:</strong> All connections use TLS/HTTPS.</li>
-        <li><strong>Encryption at rest:</strong> Database-level encryption on all stored data.</li>
-        <li><strong>Access controls:</strong> Row-Level Security (RLS) ensures users can only access their own data.</li>
-        <li><strong>Authentication:</strong> Secure token-based sessions with bcrypt password hashing.</li>
-        <li><strong>Principle of least privilege:</strong> Only necessary personnel have access to production systems.</li>
-        <li><strong>Content Security Policy:</strong> Restricts script execution and connection sources.</li>
-      </ul>
-
-      <h2>10. Data Breach Notification</h2>
-      <p>In the event of a personal data breach:</p>
-      <ul>
-        <li>We will notify the Polish Data Protection Authority (UODO) within <strong>72 hours</strong> of becoming aware of the breach, as required by Art. 33 GDPR.</li>
-        <li>If the breach is likely to result in a <strong>high risk</strong> to your rights and freedoms, we will notify affected individuals without undue delay (Art. 34 GDPR).</li>
-        <li>Notifications will include: the nature of the breach, the data affected, the likely consequences, and the measures taken to address it.</li>
-      </ul>
-
-      <h2>11. Children's Privacy</h2>
-      <p>DOSED is not directed at individuals under 18 years of age. We do not knowingly collect personal data from minors. If you believe a minor has created an account, please contact us immediately at <a href="mailto:contact@dosed.pro">contact@dosed.pro</a> and we will promptly delete the account and associated data.</p>
-
-      <h2>12. Supervisory Authority</h2>
-      <p>You have the right to lodge a complaint with your supervisory authority. For Poland:</p>
-      <div class="legal-entity-block">
-        <strong>Urząd Ochrony Danych Osobowych (UODO)</strong><br>
-        ul. Stawki 2, 00-193 Warsaw, Poland<br>
-        <a href="https://uodo.gov.pl" target="_blank" rel="noopener noreferrer">uodo.gov.pl</a> &nbsp;|&nbsp; +48 22 531 03 00
-      </div>
-      <p>Residents of other EU/EEA member states may contact their local data protection authority.</p>
-
-      <h2>13. Changes to This Policy</h2>
-      <p>We may update this Privacy Policy to reflect changes in our practices, legal requirements, or services. Material changes will be:</p>
-      <ul>
-        <li>Published on this page with a new effective date.</li>
-        <li>Communicated by email to registered users at least <strong>30 days</strong> before taking effect.</li>
-      </ul>
-      <p>We encourage you to review this policy periodically.</p>
-
-      <h2>14. Contact</h2>
-      <p>For any questions about this Privacy Policy or how we process your personal data:</p>
-      <p><strong>Globotics sp. z o.o.</strong><br>
-      ul. Marszałkowska 58/15, 00-545 Warsaw, Poland<br>
-      Email: <a href="mailto:contact@dosed.pro">contact@dosed.pro</a></p>
-
-    </div>
-  </div>
-  <div id="footer-privacy"></div>
-</section>
-
-<!-- ═══ FOOTER TEMPLATE ══════════════════════════════════════════ -->
-<template id="footerTemplate">
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="logo-row">
-            <svg width="28" height="28" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED">
-              <defs><linearGradient id="dG2" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#C1FF33"/><stop offset="50%" stop-color="#AAFF00"/><stop offset="100%" stop-color="#7FBF00"/></linearGradient></defs><rect width="400" height="400" rx="72" fill="#0A0A0D"/><path d="M106 76 L186 76 C252 76 306 126 306 190 L306 192 L106 192 Z" fill="url(#dG2)"/><path d="M162 132 L186 132 C222 132 252 158 252 190 L252 192 L162 192 Z" fill="#0A0A0D"/><path d="M106 208 L306 208 L306 210 C306 274 252 324 186 324 L106 324 Z" fill="url(#dG2)"/><path d="M162 208 L252 208 L252 210 C252 242 222 268 186 268 L162 268 Z" fill="#0A0A0D"/><path d="M68 200 L148 200 L176 168 L192 232 L206 180 L216 218 L226 196 L240 200 L340 200" stroke="#AAFF00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            </svg>
-            <span class="logo-name">DOSED</span>
-          </div>
-          <p>Evidence-based biohacking protocols for European optimizers. Legal-first. No-BS.</p>
-          <div class="footer-company" style="margin-top:14px">
-            Globotics sp. z o.o. — KRS: 0001101783, NIP: PL7011202159<br>
-            Address: Marszałkowska 58/15, 00-545 Warsaw, Poland<br>
-            Contact: contact@dosed.pro
-          </div>
-        </div>
-        <div class="footer-col">
-          <h4>Platform</h4>
-          <a href="#home" onclick="navigate('home')">Home</a>
-          <a href="#stacks" onclick="navigate('stacks')">Stack Builder</a>
-          <a href="#legality" onclick="navigate('legality')">Legality Checker</a>
-          <a href="#peptides" onclick="navigate('peptides')">Peptide Database</a>
-          <a href="#peptide-calc" onclick="navigate('peptide-calc')">Peptide Calculator</a>
-          <a href="#tools" onclick="navigate('tools')">Price Comparison</a>
-        </div>
-        <div class="footer-col">
-          <h4>Company</h4>
-          <a href="#about" onclick="navigate('about')">About</a>
-          <a href="#contact" onclick="navigate('contact')">Contact</a>
-          <a href="#terms" onclick="navigate('terms')">Terms of Service</a>
-          <a href="#privacy" onclick="navigate('privacy')">Privacy Policy</a>
-          <div style="margin-top:14px;display:flex;gap:12px">
-            <a href="https://x.com/dosedpro" target="_blank" rel="noopener noreferrer" style="color:var(--muted);font-size:13px">𝕏</a>
-            <a href="https://instagram.com/dosedpro" target="_blank" rel="noopener noreferrer" style="color:var(--muted);font-size:13px">IG</a>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>© 2026 Globotics sp. z o.o. — DOSED is for informational purposes only. Not medical advice.</p>
-        <div style="display:flex;gap:16px;flex-wrap:wrap">
-          <a href="#terms" onclick="navigate('terms')" style="font-size:12px;color:var(--faint)">Terms</a>
-          <a href="#privacy" onclick="navigate('privacy')" style="font-size:12px;color:var(--faint)">Privacy</a>
-
-        </div>
-      </div>
-    </div>
-  </footer>
-</template>
+</footer>
 
 <script>
-// ═══════════════════════════════════════════════════════════════
-// APP STATE
-// ═══════════════════════════════════════════════════════════════
-const APP = {
-  currentPage: 'home',
-  data: {
-    stacks: null,
-    legality: null,
-    peptides: null,
-    vendors: null
-  },
-  legalityFilter: 'all'
-};
-
-// ═══════════════════════════════════════════════════════════════
-// ROUTING
-// ═══════════════════════════════════════════════════════════════
-const PAGES = ['home','stacks','legality','peptides','peptide-calc','tools','about','contact','thankyou','terms','privacy'];
-
-function navigate(page) {
-  if (!PAGES.includes(page)) page = 'home';
-  APP.currentPage = page;
-
-  // Show/hide sections
-  PAGES.forEach(p => {
-    const el = document.getElementById('section-' + p);
-    if (el) el.classList.toggle('active', p === page);
-  });
-
-  // Update nav active state
-  PAGES.forEach(p => {
-    const link = document.getElementById('nav-' + p);
-    if (link) link.classList.toggle('active', p === page);
-  });
-
-  // Update URL hash
-  history.replaceState(null, '', '#' + page);
-
-  // Scroll to top
-  window.scrollTo(0, 0);
-
-  // Trigger page-specific init
-  if (page === 'legality' && !APP.data.legality) loadLegality();
-  if (page === 'peptides' && !APP.data.peptides) loadPeptides();
-  if (page === 'tools' && !APP.data.vendors) loadVendors();
-  if (page === 'stacks' && !APP.data.stacks) loadStacks();
-}
-
-function initRouter() {
-  const hash = window.location.hash.slice(1);
-  navigate(hash || 'home');
-}
-
-// ═══════════════════════════════════════════════════════════════
-// MOBILE MENU
-// ═══════════════════════════════════════════════════════════════
-function toggleMenu() {
-  const menu = document.getElementById('mobileMenu');
-  menu.classList.toggle('open');
-}
-
-// ═══════════════════════════════════════════════════════════════
-// FOOTER INJECTION
-// ═══════════════════════════════════════════════════════════════
-function injectFooters() {
-  const template = document.getElementById('footerTemplate');
-  PAGES.forEach(p => {
-    const slot = document.getElementById('footer-' + p);
-    if (slot && template) {
-      const clone = template.content.cloneNode(true);
-      slot.appendChild(clone);
-    }
-  });
-}
-
-// ═══════════════════════════════════════════════════════════════
-// EMAIL FORMS (Beehiiv integration)
-// ═══════════════════════════════════════════════════════════════
-function handleBeehiivSubmit(e, variant) {
+function handleSubscribe(e) {
   e.preventDefault();
   const form = e.target;
-  const emailInput = form.querySelector('input[type="email"]');
-  const email = emailInput.value.trim();
+  const email = form.querySelector('input').value.trim();
   if (!email) return;
-
-  const btn = form.querySelector('button[type="submit"]');
-  const originalText = btn ? btn.textContent : '';
-  if (btn) { btn.textContent = 'Subscribing...'; btn.disabled = true; }
-
-  // Submit via server-side API (bypasses Cloudflare bot protection)
+  const btn = form.querySelector('button');
+  btn.textContent = 'Subscribing...'; btn.disabled = true;
   fetch('/api/subscribe', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -3022,597 +516,15 @@ function handleBeehiivSubmit(e, variant) {
   .then(r => r.json())
   .then(data => {
     if (data.success) {
-      if (variant === 'thankyou') {
-        document.getElementById('thankyouEmailForm').style.display = 'none';
-        document.getElementById('thankyouEmailSuccess').style.display = 'block';
-      } else {
-        document.getElementById('emailForm').style.display = 'none';
-        document.getElementById('emailSuccess').style.display = 'block';
-      }
+      form.innerHTML = '<p style="color:var(--primary);font-weight:600">You\'re in. Check your inbox.</p>';
     } else {
-      if (btn) { btn.textContent = 'Try again'; btn.disabled = false; }
+      btn.textContent = 'Subscribe'; btn.disabled = false;
+      alert(data.error || 'Something went wrong. Try again.');
     }
   })
-  .catch(() => {
-    if (btn) { btn.textContent = 'Try again'; btn.disabled = false; }
-  });
+  .catch(() => { btn.textContent = 'Subscribe'; btn.disabled = false; });
 }
-
-function handleContactSubmit(e) {
-  e.preventDefault();
-  const name = document.getElementById('contactName').value.trim();
-  const email = document.getElementById('contactEmail').value.trim();
-  const message = document.getElementById('contactMessage').value.trim();
-  if (!name || !email || !message) return;
-
-  const btn = document.getElementById('contactSubmitBtn');
-  btn.textContent = 'Sending...';
-  btn.disabled = true;
-
-  // Send via mailto as primary method
-  const subject = encodeURIComponent('DOSED Contact: Message from ' + name);
-  const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message);
-
-  // Also send via Supabase edge function or external service if available
-  // For now, use reliable mailto + fetch to a webhook
-  try {
-    // Attempt to send via Supabase edge function
-    fetch('https://iymmuhvoebfkqtwzilkw.supabase.co/rest/v1/contact_messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5bW11aHZvZWJma3F0d3ppbGt3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMwNTY0MzQsImV4cCI6MjA4ODYzMjQzNH0.Hn2k3YVrI2XgmUJ64WIH50yHteLJFaJEkOB0i3BZuDc',
-        'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5bW11aHZvZWJma3F0d3ppbGt3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMwNTY0MzQsImV4cCI6MjA4ODYzMjQzNH0.Hn2k3YVrI2XgmUJ64WIH50yHteLJFaJEkOB0i3BZuDc',
-        'Prefer': 'return=minimal'
-      },
-      body: JSON.stringify({ name, email, message, created_at: new Date().toISOString() })
-    }).catch(() => {});
-  } catch(err) {}
-
-  // Open mailto as fallback/notification
-  window.open('mailto:contact@dosed.pro?subject=' + subject + '&body=' + body, '_self');
-
-  // Show success
-  document.getElementById('contactForm').style.display = 'none';
-  document.getElementById('contactSuccess').style.display = 'block';
-}
-
-// ═══════════════════════════════════════════════════════════════
-// DATA LOADING
-// ═══════════════════════════════════════════════════════════════
-async function fetchJSON(path) {
-  const res = await fetch(path);
-  if (!res.ok) throw new Error('Failed to load ' + path);
-  return res.json();
-}
-
-// ═══════════════════════════════════════════════════════════════
-// STACKS PAGE
-// ═══════════════════════════════════════════════════════════════
-async function loadStacks() {
-  try {
-    APP.data.stacks = await fetchJSON('data/stacks.json');
-    // Populate country dropdown
-    const sel = document.getElementById('stackCountry');
-    APP.data.stacks.countries.forEach(c => {
-      const opt = document.createElement('option');
-      opt.value = c;
-      opt.textContent = c;
-      sel.appendChild(opt);
-    });
-  } catch(e) {
-    console.error(e);
-  }
-}
-
-// ═══ COUNTRY-AWARE VENDOR ROUTING ═══════════════════════════════
-// Maps compounds to the best vendor based on user's selected country.
-// Tier 1: Specialty vendors with verified direct product URLs (best quality)
-// Tier 2: Regional vendors where they genuinely excel
-// Tier 3: iHerb as universal fallback (ships to 180+ countries, 100% catalog coverage, handles VAT/customs)
-function getVendorForCountry(compoundName, country) {
-  const name = compoundName.toLowerCase();
-  const enc = (q) => encodeURIComponent(compoundName.replace(/[()]/g,'').trim());
-
-  // Country -> region mapping
-  const UK_IE = ['United Kingdom','Ireland'];
-  const DACH = ['Germany','Austria','Switzerland'];
-
-  let region = 'eu';
-  if (UK_IE.includes(country)) region = 'uk';
-  else if (DACH.includes(country)) region = 'dach';
-
-  // ── TIER 1: Specialty (direct product URLs, verified, best-in-class quality) ──
-  const specialty = {
-    'apigenin': { name: 'Nootropics Depot', url: 'https://nootropicsdepot.com/apigenin-capsules/' },
-    "lion's mane extract": { name: 'Nootropics Depot', url: 'https://nootropicsdepot.com/lions-mane-mushroom-capsules/' },
-    "lion's mane (dual extract)": { name: 'Nootropics Depot', url: 'https://nootropicsdepot.com/lions-mane-mushroom-capsules/' },
-    "lion's mane": { name: 'Nootropics Depot', url: 'https://nootropicsdepot.com/lions-mane-mushroom-capsules/' },
-    'curcumin (longvida)': { name: 'Nootropics Depot', url: 'https://nootropicsdepot.com/longvida-curcumin-capsules/' },
-    'curcumin': { name: 'Nootropics Depot', url: 'https://nootropicsdepot.com/longvida-curcumin-capsules/' },
-    'magnesium l-threonate': { name: 'Nootropics Depot', url: 'https://nootropicsdepot.com/magtein-magnesium-l-threonate-capsules/' },
-    'nmn': { name: 'ProHealth', url: 'https://www.prohealth.com/collections/nmn-supplements' },
-  };
-  if (specialty[name]) return specialty[name];
-
-  // ── TIER 1: Creatine → Myprotein (best EU price, direct product link) ──
-  if (name === 'creatine' || name === 'creatine monohydrate') {
-    return { name: 'Myprotein', url: 'https://www.myprotein.com/sports-nutrition/creatine-monohydrate-powder/10852411.html' };
-  }
-
-  // ── TIER 2: DACH → Sunday Natural (premium German brand, ships DACH) ──
-  if (region === 'dach') {
-    return { name: 'Sunday Natural', url: `https://www.sunday.de/en/catalogsearch/result/?q=${enc()}` };
-  }
-
-  // ── TIER 3: iHerb — universal (ships to all 27 DOSED countries, 100% catalog) ──
-  // Verified: every compound in every DOSED stack returns real purchasable products.
-  // Localized stores (pl.iherb.com, es.iherb.com, etc.), local payment methods,
-  // IOSS VAT registered, free shipping thresholds per country.
-  return { name: 'iHerb', url: `https://www.iherb.com/search?kw=${enc()}` };
-}
-
-function buildStack() {
-  const goal    = document.getElementById('stackGoal').value;
-  const budget  = document.getElementById('stackBudget').value;
-  const country = document.getElementById('stackCountry').value;
-
-  if (!goal || !budget || !country) {
-    alert('Please select a goal, budget, and country.');
-    return;
-  }
-  if (!APP.data.stacks) {
-    alert('Data still loading, please try again.');
-    return;
-  }
-
-  const stack = APP.data.stacks.stacks.find(s => s.goal === goal && s.budget === budget);
-  if (!stack) {
-    alert('No stack found for this combination.');
-    return;
-  }
-
-  // Render
-  document.getElementById('stackEmpty').style.display = 'none';
-  const result = document.getElementById('stackResult');
-  result.classList.add('visible');
-
-  document.getElementById('stackName').textContent = stack.name;
-  document.getElementById('stackDesc').textContent = stack.description;
-
-  // Meta
-  document.getElementById('stackMeta').innerHTML = `
-    <div class="stack-meta-item">
-      <div class="label">Monthly Estimate</div>
-      <div class="value">${stack.monthlyEstimate}</div>
-    </div>
-    <div class="stack-meta-item">
-      <div class="label">Country</div>
-      <div class="value" style="color:var(--text)">${country}</div>
-    </div>
-    <div class="stack-meta-item">
-      <div class="label">Cycling</div>
-      <div class="value" style="color:var(--muted);font-weight:400;font-size:13px;max-width:380px">${stack.cycling}</div>
-    </div>
-  `;
-
-  // Warning
-  document.getElementById('stackWarning').innerHTML = `<strong>⚠ Note:</strong> ${stack.warnings}`;
-
-  // Compounds table — vendor links matched to selected country
-  const tbody = document.getElementById('stackTableBody');
-  tbody.innerHTML = stack.compounds.map(c => {
-    const v = getVendorForCountry(c.name, country);
-    return `
-    <tr>
-      <td style="font-weight:600">${c.name}</td>
-      <td style="color:var(--primary);font-weight:600">${c.dose}</td>
-      <td style="color:var(--muted)">${c.timing}</td>
-      <td style="font-size:13px;color:var(--muted)">${c.notes}</td>
-      <td><a href="${v.url}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="font-size:11px;padding:4px 10px">${v.name} ↗</a></td>
-    </tr>`;
-  }).join('');
-
-  // Timeline
-  const slots = ['morning','midday','evening','pre-bed'];
-  const slotConfig = {
-    'morning':  { icon: '☀️',  label: 'Morning',  cls: 'morning' },
-    'midday':   { icon: '🌤',  label: 'Midday',   cls: 'midday' },
-    'evening':  { icon: '🌆',  label: 'Evening',  cls: 'evening' },
-    'pre-bed':  { icon: '🌙',  label: 'Pre-Bed',  cls: 'pre-bed' }
-  };
-
-  const timelineGrid = document.getElementById('timelineGrid');
-  timelineGrid.innerHTML = slots.map(slot => {
-    const cfg = slotConfig[slot];
-    const compounds = stack.compounds.filter(c => c.slot === slot);
-    return `
-      <div class="timeline-slot">
-        <div class="timeline-slot-header">
-          <div class="slot-icon ${cfg.cls}">${cfg.icon}</div>
-          <span class="slot-name">${cfg.label}</span>
-        </div>
-        <div class="timeline-items">
-          ${compounds.length ? compounds.map(c => `
-            <div class="timeline-item">
-              <div class="compound-name">${c.name}</div>
-              <div class="compound-dose">${c.dose} — ${c.timing}</div>
-            </div>
-          `).join('') : '<div class="timeline-empty">Nothing scheduled</div>'}
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  // Scroll to result
-  result.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-// ═══════════════════════════════════════════════════════════════
-// LEGALITY PAGE
-// ═══════════════════════════════════════════════════════════════
-const COUNTRY_CODES = {
-  'Austria':'AT','Belgium':'BE','Bulgaria':'BG','Croatia':'HR',
-  'Czech Republic':'CZ','Denmark':'DK','Estonia':'EE','Finland':'FI',
-  'France':'FR','Germany':'DE','Greece':'GR','Hungary':'HU',
-  'Ireland':'IE','Italy':'IT','Latvia':'LV','Lithuania':'LT',
-  'Netherlands':'NL','Norway':'NO','Poland':'PL','Portugal':'PT',
-  'Romania':'RO','Slovakia':'SK','Slovenia':'SI','Spain':'ES',
-  'Sweden':'SE','Switzerland':'CH','United Kingdom':'UK'
-};
-
-async function loadLegality() {
-  try {
-    APP.data.legality = await fetchJSON('data/legality.json');
-
-    // Populate country dropdown
-    const sel = document.getElementById('legalCountry');
-    Object.keys(COUNTRY_CODES).forEach(name => {
-      const opt = document.createElement('option');
-      opt.value = COUNTRY_CODES[name];
-      opt.textContent = name;
-      sel.appendChild(opt);
-    });
-
-    document.getElementById('legalityLoading').style.display = 'none';
-    document.getElementById('legalityTableContainer').style.display = 'block';
-    renderLegalityTable();
-  } catch(e) {
-    document.getElementById('legalityLoading').innerHTML = '<span style="color:var(--error)">Failed to load legality data.</span>';
-    console.error(e);
-  }
-}
-
-function getStatus(row, countryCode) {
-  if (!countryCode) return row.countries.default;
-  if (row.countries.exceptions && row.countries.exceptions[countryCode]) {
-    return row.countries.exceptions[countryCode];
-  }
-  return row.countries.default;
-}
-
-function statusBadge(status) {
-  const map = {
-    'legal':        '<span class="badge badge-legal">✓ Legal</span>',
-    'grey':         '<span class="badge badge-grey">~ Grey Area</span>',
-    'prescription': '<span class="badge badge-prescription">Rx Prescription</span>',
-    'banned':       '<span class="badge badge-banned">✗ Banned</span>'
-  };
-  return map[status] || `<span class="badge">${status}</span>`;
-}
-
-function setChip(el, status) {
-  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-  el.classList.add('active');
-  APP.legalityFilter = status;
-  renderLegalityTable();
-}
-
-function renderLegalityTable() {
-  if (!APP.data.legality) return;
-
-  const search  = (document.getElementById('legalSearch').value || '').toLowerCase();
-  const country = document.getElementById('legalCountry').value;
-  const filter  = APP.legalityFilter;
-
-  const rows = APP.data.legality.filter(row => {
-    const status = getStatus(row, country);
-    const matchSearch = !search || row.compound.toLowerCase().includes(search) || row.category.toLowerCase().includes(search);
-    const matchFilter = filter === 'all' || status === filter;
-    return matchSearch && matchFilter;
-  });
-
-  const tbody = document.getElementById('legalityTableBody');
-  const empty = document.getElementById('legalityEmpty');
-
-  if (rows.length === 0) {
-    tbody.innerHTML = '';
-    empty.style.display = 'block';
-  } else {
-    empty.style.display = 'none';
-    tbody.innerHTML = rows.map(row => {
-      const status = getStatus(row, country);
-      const notes  = row.countries.notes || '';
-      return `
-        <tr>
-          <td style="font-weight:600">${row.compound}</td>
-          <td><span style="font-size:12px;color:var(--muted)">${row.category}</span></td>
-          <td>${statusBadge(status)}</td>
-          <td style="font-size:13px;color:var(--muted);max-width:320px">${notes}</td>
-          <td style="font-size:12px;color:var(--faint)">${row.lastUpdated}</td>
-        </tr>
-      `;
-    }).join('');
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════
-// PEPTIDES PAGE
-// ═══════════════════════════════════════════════════════════════
-async function loadPeptides() {
-  try {
-    APP.data.peptides = await fetchJSON('data/peptides.json');
-    document.getElementById('peptidesLoading').style.display = 'none';
-    document.getElementById('peptidesTableContainer').style.display = 'block';
-    renderPeptides();
-  } catch(e) {
-    document.getElementById('peptidesLoading').innerHTML = '<span style="color:var(--error)">Failed to load peptide data.</span>';
-    console.error(e);
-  }
-}
-
-function renderPeptides() {
-  if (!APP.data.peptides) return;
-
-  const freePeptides   = APP.data.peptides.filter(p => p.free);
-  const lockedPeptides = APP.data.peptides.filter(p => !p.free);
-
-  const renderRow = p => `
-    <tr>
-      <td style="font-weight:600">${p.compound}</td>
-      <td style="font-size:13px;color:var(--muted)">${p.category}</td>
-      <td>
-        ${p.euStatus.includes('Approved') ?
-          '<span class="badge badge-legal">' + p.euStatus + '</span>' :
-          '<span class="badge badge-grey">' + p.euStatus + '</span>'
-        }
-      </td>
-      <td style="font-size:13px;color:var(--muted)">${p.emaStage}</td>
-      <td>${p.prescriptionRequired ?
-        '<span class="badge badge-prescription">Yes</span>' :
-        '<span class="badge" style="background:var(--surface-off);color:var(--muted)">No</span>'
-      }</td>
-      <td style="font-size:12px;color:var(--muted);max-width:260px">${p.notes}</td>
-    </tr>
-  `;
-
-  document.getElementById('peptidesTableBodyFree').innerHTML   = freePeptides.map(renderRow).join('');
-  document.getElementById('peptidesTableBodyLocked').innerHTML = lockedPeptides.map(renderRow).join('');
-}
-
-// ═══════════════════════════════════════════════════════════════
-// VENDORS PAGE
-// ═══════════════════════════════════════════════════════════════
-async function loadVendors() {
-  try {
-    APP.data.vendors = await fetchJSON('data/vendors.json');
-    document.getElementById('vendorsLoading').style.display = 'none';
-    document.getElementById('vendorsContainer').style.display = 'block';
-    renderVendors();
-  } catch(e) {
-    document.getElementById('vendorsLoading').innerHTML = '<span style="color:var(--error)">Failed to load vendor data.</span>';
-    console.error(e);
-  }
-}
-
-function renderVendors() {
-  if (!APP.data.vendors) return;
-
-  const search = (document.getElementById('vendorSearch').value || '').toLowerCase();
-  const rows   = APP.data.vendors.filter(v =>
-    !search || v.product.toLowerCase().includes(search) || v.vendor.toLowerCase().includes(search)
-  );
-
-  const tbody  = document.getElementById('vendorsTableBody');
-  const empty  = document.getElementById('vendorsEmpty');
-
-  if (rows.length === 0) {
-    tbody.innerHTML = '';
-    empty.style.display = 'block';
-  } else {
-    empty.style.display = 'none';
-    tbody.innerHTML = rows.map(v => `
-      <tr>
-        <td style="font-weight:600">${v.product}</td>
-        <td>
-          <a href="${v.url}" target="_blank" rel="noopener noreferrer"
-             style="color:var(--primary);font-weight:600;font-size:14px">${v.vendor}</a>
-        </td>
-        <td style="font-size:13px;color:var(--muted)">${v.region}</td>
-        <td style="font-family:var(--font-display);font-weight:600;color:var(--primary)">${v.pricePerUnit}</td>
-        <td style="font-family:var(--font-display);font-weight:700">${v.pricePerMonth}</td>
-        <td style="font-size:12px;color:var(--muted)">${v.notes}</td>
-      </tr>
-    `).join('');
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════
-// AUTH (Supabase)
-// ═══════════════════════════════════════════════════════════════
-const DOSED_SUPABASE_URL = 'https://iymmuhvoebfkqtwzilkw.supabase.co';
-const DOSED_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5bW11aHZvZWJma3F0d3ppbGt3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMwNTY0MzQsImV4cCI6MjA4ODYzMjQzNH0.Hn2k3YVrI2XgmUJ64WIH50yHteLJFaJEkOB0i3BZuDc';
-
-let dosedSupabase = null;
-let dosedUser = null;
-
-async function initAuth() {
-  try {
-    dosedSupabase = window.supabase.createClient(DOSED_SUPABASE_URL, DOSED_SUPABASE_ANON_KEY);
-    const { data: { session } } = await dosedSupabase.auth.getSession();
-    dosedUser = session ? session.user : null;
-  } catch(e) {
-    dosedUser = null;
-  }
-  updateAuthUI();
-  // Check purchase tier and unlock gated content
-  if (dosedUser) {
-    try {
-      const { data } = await dosedSupabase
-        .from('customers')
-        .select('tier')
-        .eq('email', dosedUser.email)
-        .eq('active', true);
-      const tiers = data ? data.map(p => p.tier) : [];
-      if (tiers.includes('pro')) {
-        unlockPeptideDatabase();
-        markOwned('buyBtnPro', 'DOSED Pro');
-        markOwned('buyBtnCore', 'DOSED Core'); // Pro includes Core
-      } else if (tiers.includes('core')) {
-        markOwned('buyBtnCore', 'DOSED Core');
-      }
-      if (tiers.includes('updates')) {
-        markOwned('buyBtnUpdates', 'DOSED Updates');
-      }
-    } catch(e) { /* silent */ }
-  }
-}
-
-function unlockPeptideDatabase() {
-  // Remove blur from locked rows
-  const blurRows = document.querySelector('.peptide-blur-rows');
-  if (blurRows) blurRows.classList.remove('peptide-blur-rows');
-  // Remove overlay
-  const overlay = document.querySelector('.peptide-overlay');
-  if (overlay) overlay.remove();
-}
-
-function markOwned(btnId, productName) {
-  const btn = document.getElementById(btnId);
-  if (!btn) return;
-  const badge = document.createElement('div');
-  badge.className = 'owned-badge';
-  badge.innerHTML = '✓ You own ' + productName;
-  btn.parentNode.replaceChild(badge, btn);
-}
-
-function updateAuthUI() {
-  const navBtn = document.getElementById('authNavBtn');
-  const mobileBtn = document.getElementById('authMobileBtn');
-  if (!navBtn || !mobileBtn) return;
-
-  if (dosedUser) {
-    navBtn.textContent = 'Dashboard';
-    navBtn.href = '/dashboard.html';
-    mobileBtn.textContent = 'Dashboard';
-    mobileBtn.href = '/dashboard.html';
-  } else {
-    navBtn.textContent = 'Login';
-    navBtn.href = '/login.html';
-    mobileBtn.textContent = 'Login';
-    mobileBtn.href = '/login.html';
-  }
-  navBtn.style.display = 'inline-flex';
-  mobileBtn.style.display = 'block';
-}
-
-// ═══════════════════════════════════════════════════════════════
-// PEPTIDE CALCULATOR
-// ═══════════════════════════════════════════════════════════════
-function updatePCalc() {
-  const sel = document.getElementById('pcPeptide');
-  const opt = sel.options[sel.selectedIndex];
-  const results = document.getElementById('pcResults');
-  if (!opt.value) { results.style.display = 'none'; return; }
-
-  const vialMg = parseFloat(document.getElementById('pcVial').value) || 0;
-  const waterMl = parseFloat(document.getElementById('pcWater').value) || 0;
-  const doseMcg = parseFloat(document.getElementById('pcDose').value) || 0;
-  const weightKg = parseFloat(document.getElementById('pcWeight').value) || 0;
-
-  if (!vialMg || !waterMl || !doseMcg) { results.style.display = 'none'; return; }
-
-  // Concentration: vial_mg * 1000 = total mcg, divided by waterMl
-  const totalMcg = vialMg * 1000;
-  const concMcgPerMl = totalMcg / waterMl;
-  document.getElementById('pcConcentration').textContent =
-    `Concentration: ${concMcgPerMl.toLocaleString()} mcg/mL (${(concMcgPerMl/1000).toFixed(2)} mg/mL)`;
-
-  // Volume to inject
-  const volumeMl = doseMcg / concMcgPerMl;
-  // Insulin syringe units (100 units = 1 mL)
-  const syringeUnits = volumeMl * 100;
-  // Doses per vial
-  const dosesPerVial = Math.floor(totalMcg / doseMcg);
-  // mcg/kg
-  const mcgKg = weightKg > 0 ? (doseMcg / weightKg).toFixed(1) : '—';
-
-  // Populate
-  document.getElementById('pcResultTitle').textContent = opt.value;
-  document.getElementById('pcResultFreq').textContent = opt.dataset.freq || '';
-  document.getElementById('pcResVolume').textContent = volumeMl < 0.01 ? volumeMl.toFixed(4) + ' mL' : volumeMl.toFixed(3) + ' mL';
-  document.getElementById('pcResUnits').textContent = syringeUnits.toFixed(1) + ' IU';
-  document.getElementById('pcResDoses').textContent = dosesPerVial;
-  document.getElementById('pcResMcgKg').textContent = mcgKg;
-
-  // Syringe visual
-  const fillPct = Math.min(syringeUnits / 100 * 100, 100);
-  document.getElementById('pcSyringeFill').style.width = fillPct + '%';
-  const markerLeft = Math.min(fillPct, 98);
-  const marker = document.getElementById('pcSyringeMarker');
-  marker.style.left = Math.max(markerLeft, 2) + '%';
-  marker.textContent = syringeUnits.toFixed(1) + ' IU ▲';
-
-  // Dose range info
-  const low = opt.dataset.doseLow;
-  const high = opt.dataset.doseHigh;
-  document.getElementById('pcInfoRange').textContent = low + ' – ' + high + ' mcg ' + (opt.dataset.freq || '');
-  document.getElementById('pcInfoNotes').textContent = opt.dataset.notes || '';
-
-  // Set typical dose in input on first select
-  results.style.display = 'block';
-}
-
-function handleBuyClick(e, checkoutUrl) {
-  e.preventDefault();
-  if (dosedUser) {
-    // Logged in — go directly to checkout
-    window.open(checkoutUrl, '_blank');
-  } else {
-    // Not logged in — store checkout URL and redirect to login
-    localStorage.setItem('dosed_pending_checkout', checkoutUrl);
-    window.location.href = '/login.html?checkout=' + encodeURIComponent(checkoutUrl);
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════
-// FAQ ACCORDION
-// ═══════════════════════════════════════════════════════════════
-function toggleFaq(btn) {
-  const item = btn.closest('.faq-item');
-  const wasOpen = item.classList.contains('open');
-  // Close all
-  document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
-  // Toggle clicked
-  if (!wasOpen) item.classList.add('open');
-}
-
-// ═══════════════════════════════════════════════════════════════
-// INIT
-// ═══════════════════════════════════════════════════════════════
-document.addEventListener('DOMContentLoaded', () => {
-  injectFooters();
-  initRouter();
-  initAuth();
-
-  // Preload stacks data for country dropdown
-  loadStacks();
-});
-
-window.addEventListener('hashchange', () => {
-  const hash = window.location.hash.slice(1);
-  navigate(hash || 'home');
-});
 </script>
+
 </body>
 </html>
