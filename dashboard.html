@@ -5124,62 +5124,6 @@
 // V3 — INTERACTION CHECKER (tab-interactions)
 // ═══════════════════════════════════════════════════════════════
 
-const IC_COMPOUNDS = [
-  'Ashwagandha','Caffeine','Creatine','Magnesium','Zinc','Vitamin D',
-  "Lion's Mane",'Omega-3','Rhodiola','NAC','Berberine','Melatonin',
-  'CoQ10','Alpha-GPC','L-Theanine','EGCG','Quercetin','Resveratrol',
-  'Tongkat Ali','Shilajit','Turkesterone','NMN','NR','Apigenin',
-  'Fisetin','Spermidine','Glycine','TMG','TUDCA','Taurine',
-  'B12','Folate','Iron','Iodine','Selenium','Chromium','Boron'
-];
-
-const IC_PAIRS_DB = {
-  'Ashwagandha+Caffeine':    { type: 'caution',  note: 'Ashwagandha may blunt caffeine's anxiogenic effects. Generally well-tolerated, but monitor energy levels. Take caffeine AM, ashwagandha PM for best results.' },
-  'Ashwagandha+Melatonin':   { type: 'synergy',  note: 'Both support sleep and cortisol reduction. Excellent combination taken 60–90 min before bed. Additive sedating effect — start low.' },
-  'Caffeine+L-Theanine':     { type: 'synergy',  note: 'Classic stack. L-Theanine (200mg) smooths caffeine jitters while preserving alertness. Ratio 1:2 (caffeine:theanine) is optimal.' },
-  'Caffeine+Magnesium':      { type: 'synergy',  note: 'Caffeine depletes magnesium. Supplementing magnesium alongside caffeine can reduce associated anxiety and muscle tension.' },
-  'Caffeine+Melatonin':      { type: 'conflict', note: 'Caffeine directly antagonizes adenosine — the same pathway melatonin relies on. Avoid caffeine within 6–8 hours of melatonin use.' },
-  'Caffeine+Ashwagandha':    { type: 'caution',  note: 'See Ashwagandha+Caffeine.' },
-  'Zinc+Copper':             { type: 'conflict', note: 'High zinc supplementation (>40mg/day) can deplete copper by competing for absorption. Use zinc:copper ratio of ~10:1 if supplementing both.' },
-  'Zinc+Iron':               { type: 'conflict', note: 'Zinc and iron compete for intestinal absorption. Take at different times, ideally 2+ hours apart.' },
-  'Iron+Caffeine':           { type: 'conflict', note: 'Caffeine and tannins reduce non-heme iron absorption. Take iron supplements away from coffee and tea.' },
-  'Zinc+Magnesium':          { type: 'synergy',  note: 'ZMA (Zinc-Magnesium-B6) is a well-researched combination that supports testosterone levels, sleep quality, and recovery.' },
-  "Lion's Mane+Caffeine":    { type: 'synergy',  note: "Lion's Mane supports neuroplasticity and BDNF. Combined with caffeine for a clean focus stack. Take AM." },
-  'Omega-3+Vitamin D':       { type: 'synergy',  note: 'Fat-soluble vitamin D absorption is enhanced when taken with omega-3 fatty acids. Take together with a meal.' },
-  'Vitamin D+Magnesium':     { type: 'synergy',  note: 'Magnesium is essential for vitamin D metabolism. Deficiency in magnesium can reduce vitamin D effectiveness significantly.' },
-  'Vitamin D+Zinc':          { type: 'synergy',  note: 'Both support immune function via complementary pathways. Zinc enhances vitamin D receptor activity.' },
-  'Rhodiola+Caffeine':       { type: 'synergy',  note: 'Rhodiola reduces caffeine-induced anxiety and tolerance buildup while maintaining alertness. Stack for demanding cognitive tasks.' },
-  'Rhodiola+Ashwagandha':    { type: 'caution',  note: 'Both are adaptogenic but with different mechanisms. Together may be too sedating for some individuals. Consider alternating.' },
-  'NAC+Glycine':             { type: 'synergy',  note: 'GlyNAC (Glycine + N-Acetylcysteine) is a researched combination that precursors glutathione more effectively than NAC alone.' },
-  'Berberine+Caffeine':      { type: 'caution',  note: 'Both affect AMPK and energy metabolism. May interact with blood sugar regulation. Monitor if diabetic or pre-diabetic.' },
-  'Melatonin+Magnesium':     { type: 'synergy',  note: 'Both support GABA activity and sleep quality. A highly effective sleep stack when taken 60 min before bed.' },
-  'CoQ10+Omega-3':           { type: 'synergy',  note: 'Both support cardiovascular and mitochondrial health via complementary pathways. Take with a fatty meal for optimal absorption.' },
-  'Alpha-GPC+Caffeine':      { type: 'synergy',  note: 'Alpha-GPC boosts acetylcholine; caffeine enhances alertness. Together, a potent focus stack with lower anxiety than caffeine alone.' },
-  'EGCG+Iron':               { type: 'conflict', note: 'EGCG chelates non-heme iron, significantly reducing absorption. Avoid green tea extract around iron supplementation.' },
-  'Quercetin+Zinc':          { type: 'synergy',  note: 'Quercetin is a zinc ionophore, helping zinc enter cells more effectively. Take together for enhanced immune support.' },
-  'Resveratrol+NMN':         { type: 'synergy',  note: 'Resveratrol activates SIRT1; NMN provides NAD+ to fuel SIRT1 activity. A cornerstone longevity combination.' },
-  'Resveratrol+NR':          { type: 'synergy',  note: 'Similar to NMN+Resveratrol. NR is a NAD+ precursor that pairs well with sirtuin activators like resveratrol.' },
-  'Tongkat Ali+Zinc':        { type: 'synergy',  note: 'Both support testosterone production via complementary mechanisms. Zinc provides the raw material; Tongkat Ali modulates LH.' },
-  'Shilajit+Zinc':           { type: 'synergy',  note: 'Shilajit enhances CoQ10 effectiveness and testosterone; zinc is a co-factor. Commonly stacked in men's health protocols.' },
-  'Apigenin+Melatonin':      { type: 'synergy',  note: 'Apigenin inhibits CD38, preserving NAD+. Also has mild sedative effects that complement melatonin for sleep.' },
-  'Glycine+Melatonin':       { type: 'synergy',  note: 'Glycine lowers core body temperature and improves sleep quality. Stacks well with melatonin for deep sleep protocols.' },
-  'TMG+NMN':                 { type: 'synergy',  note: 'TMG (trimethylglycine) donates methyl groups used in NAD+ metabolism, preventing methyl depletion when taking NMN long-term.' },
-  'TUDCA+NAC':               { type: 'synergy',  note: 'Both are hepatoprotective. TUDCA supports bile acid homeostasis; NAC boosts glutathione. Useful alongside other supplements for liver support.' },
-  'Taurine+Magnesium':       { type: 'synergy',  note: 'Both support cardiovascular function and electrolyte balance. Often combined in pre-workout and relaxation formulas.' },
-  'B12+Folate':              { type: 'synergy',  note: 'B12 and folate work in concert for methylation, homocysteine metabolism, and DNA synthesis. Always supplement together.' },
-  'Selenium+Iodine':         { type: 'synergy',  note: 'Both are essential for thyroid hormone synthesis and conversion. Selenium protects the thyroid from oxidative damage caused by iodine metabolism.' },
-  'Boron+Vitamin D':         { type: 'synergy',  note: 'Boron reduces renal excretion of vitamin D and magnesium. Can significantly extend the half-life of vitamin D.' },
-  'Creatine+Caffeine':       { type: 'neutral',  note: 'Once thought to conflict, research shows minimal negative interaction when both are well-hydrated. Both are ergogenic — effective for performance.' },
-  'Creatine+Taurine':        { type: 'synergy',  note: 'Both are osmolytes that draw water into muscle cells. Useful post-workout for hydration and muscle fullness.' },
-  'Magnesium+Taurine':       { type: 'synergy',  note: 'Magnesium taurate is a well-absorbed chelate. Both compounds support cardiovascular and neurological health.' },
-};
-
-function lookupPair(a, b) {
-  const keys = [a+'+'+b, b+'+'+a];
-  for (const k of keys) { if (IC_PAIRS_DB[k]) return { compounds: [a,b], ...IC_PAIRS_DB[k] }; }
-  return { compounds: [a,b], type: 'neutral', note: 'No known significant interaction. Generally safe to combine, but always start with individual compounds to assess personal tolerance.' };
-}
-
 let icTabSelected = [];
 
 function initICTab() {
@@ -5199,6 +5143,42 @@ function icTabToggle(compound, el) {
     btn.disabled = icTabSelected.length < 2;
     btn.textContent = icTabSelected.length < 2 ? 'Select at least 2 compounds' : `Check ${icTabSelected.length} Compounds`;
   }
+}
+
+
+function lookupPair(a, b) {
+  // Search IC_DATABASE for this pair
+  const pair = [a, b];
+  
+  // Check contraindications
+  for (const item of (IC_DATABASE.contraindications || [])) {
+    if (item.compounds.includes(a) && item.compounds.includes(b)) {
+      return { compounds: pair, type: 'conflict', note: item.desc };
+    }
+  }
+  
+  // Check timing conflicts
+  for (const item of (IC_DATABASE.timing || [])) {
+    if (item.compounds.includes(a) && item.compounds.includes(b)) {
+      return { compounds: pair, type: 'caution', note: item.desc };
+    }
+  }
+  
+  // Check synergies
+  for (const item of (IC_DATABASE.synergies || [])) {
+    if (item.compounds.includes(a) && item.compounds.includes(b)) {
+      return { compounds: pair, type: 'synergy', note: item.desc };
+    }
+  }
+  
+  // Check notes
+  for (const item of (IC_DATABASE.notes || [])) {
+    if (item.compounds.includes(a) && item.compounds.includes(b)) {
+      return { compounds: pair, type: 'neutral', note: item.desc };
+    }
+  }
+  
+  return { compounds: pair, type: 'neutral', note: 'No known interaction documented between these compounds.' };
 }
 
 function runICTabCheck() {
