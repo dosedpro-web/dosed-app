@@ -4671,6 +4671,73 @@
           </div>
         </div>
 
+
+        <!-- ═══ TAB: HALF-LIFE VISUALIZER (PRO) ═══ -->
+        <div class="tab-panel" id="tab-halflife">
+          <div id="halflifeGate" style="display:none">
+            <div style="text-align:center;padding:60px 24px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2" width="48" height="48" style="margin-bottom:16px"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              <h3 style="font-size:20px;font-weight:700;margin-bottom:8px">Half-Life Visualizer</h3>
+              <p style="font-size:14px;color:var(--muted);max-width:400px;margin:0 auto 20px;line-height:1.6">See estimated blood concentration curves for your supplements over 24 hours. Understand why timing matters.</p>
+              <a href="https://creem.io/product/prod_4kBGNiZbjnwfWPhBqpVvNt" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Unlock with DOSED Pro</a>
+            </div>
+          </div>
+          <div id="halflifeContent" style="display:none">
+            <p style="font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6">Select compounds to visualize their estimated blood concentration over a 24-hour period. Based on published pharmacokinetic data.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px">
+              <select id="hlCompound1" class="settings-select" style="min-width:180px" onchange="renderHalfLife()">
+                <option value="">Select compound 1...</option>
+                <option value="caffeine">Caffeine (t1/2: 5h)</option>
+                <option value="ltheanine">L-Theanine (t1/2: 3h)</option>
+                <option value="magnesium">Magnesium (t1/2: 6h)</option>
+                <option value="ashwagandha">Ashwagandha (t1/2: 4h)</option>
+                <option value="vitaminD">Vitamin D3 (t1/2: 15 days)</option>
+                <option value="creatine">Creatine (t1/2: 3h plasma)</option>
+                <option value="omega3">Omega-3 DHA (t1/2: 48h)</option>
+                <option value="melatonin">Melatonin (t1/2: 0.75h)</option>
+              </select>
+              <select id="hlCompound2" class="settings-select" style="min-width:180px" onchange="renderHalfLife()">
+                <option value="">Select compound 2 (optional)...</option>
+                <option value="caffeine">Caffeine (t1/2: 5h)</option>
+                <option value="ltheanine">L-Theanine (t1/2: 3h)</option>
+                <option value="magnesium">Magnesium (t1/2: 6h)</option>
+                <option value="ashwagandha">Ashwagandha (t1/2: 4h)</option>
+                <option value="melatonin">Melatonin (t1/2: 0.75h)</option>
+              </select>
+            </div>
+            <canvas id="hlChart" height="300" style="width:100%;background:var(--surface);border-radius:10px;border:1px solid var(--divider);padding:16px"></canvas>
+            <p style="font-size:11px;color:var(--faint);margin-top:12px">Estimates based on published pharmacokinetic data. Individual metabolism varies. Not medical advice.</p>
+          </div>
+        </div>
+
+        <!-- ═══ TAB: CYCLE PLANNER (PRO) ═══ -->
+        <div class="tab-panel" id="tab-cyclePlanner">
+          <div id="cycleGate" style="display:none">
+            <div style="text-align:center;padding:60px 24px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2" width="48" height="48" style="margin-bottom:16px"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <h3 style="font-size:20px;font-weight:700;margin-bottom:8px">Cycle Planner</h3>
+              <p style="font-size:14px;color:var(--muted);max-width:400px;margin:0 auto 20px;line-height:1.6">Plan on/off supplement cycles with a visual calendar. Ashwagandha 8-on/2-off, Rhodiola 5-on/2-off, and custom cycles.</p>
+              <a href="https://creem.io/product/prod_4kBGNiZbjnwfWPhBqpVvNt" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Unlock with DOSED Pro</a>
+            </div>
+          </div>
+          <div id="cycleContent" style="display:none">
+            <p style="font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6">Plan your supplement cycling schedule. Select a compound and see the recommended on/off pattern visualized on a calendar.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px">
+              <select id="cycleCompound" class="settings-select" style="min-width:200px" onchange="renderCyclePlan()">
+                <option value="">Select compound...</option>
+                <option value="ashwagandha" data-on="56" data-off="14">Ashwagandha (8 weeks on / 2 off)</option>
+                <option value="rhodiola" data-on="5" data-off="2">Rhodiola (5 days on / 2 off)</option>
+                <option value="tongkat" data-on="5" data-off="2">Tongkat Ali (5 days on / 2 off)</option>
+                <option value="apigenin" data-on="5" data-off="2">Apigenin (5 days on / 2 off)</option>
+                <option value="creatine" data-on="0" data-off="0">Creatine (no cycling needed)</option>
+                <option value="magnesium" data-on="0" data-off="0">Magnesium (no cycling needed)</option>
+              </select>
+            </div>
+            <div id="cycleCalendar" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:500px"></div>
+            <p style="font-size:11px;color:var(--faint);margin-top:12px">Based on published cycling recommendations. Adjust based on your response.</p>
+          </div>
+        </div>
+
         <!-- ═══ TAB: PEPTIDE DATABASE ═══ -->
         <div class="tab-panel" id="tab-peptides">
           <div style="margin-bottom:24px">
@@ -5803,6 +5870,79 @@ function dashRenderVendors() {
   });
   html += '</tbody></table>';
   container.innerHTML = html;
+}
+
+
+
+function renderHalfLife() {
+  const sel1 = document.getElementById('hlCompound1');
+  const sel2 = document.getElementById('hlCompound2');
+  const canvas = document.getElementById('hlChart');
+  if (!sel1?.value || !canvas) return;
+  
+  const halfLives = { caffeine:5, ltheanine:3, magnesium:6, ashwagandha:4, vitaminD:360, creatine:3, omega3:48, melatonin:0.75 };
+  const colors = { caffeine:'#F5BE5A', ltheanine:'#78A5FF', magnesium:'#78A5FF', ashwagandha:'#82C8A0', vitaminD:'#DCC08C', creatine:'#F0826E', omega3:'#DCC08C', melatonin:'#AA82FF' };
+  
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width = canvas.offsetWidth * 2;
+  const h = canvas.height = 600;
+  ctx.clearRect(0,0,w,h);
+  ctx.scale(2,2);
+  const cw = w/2, ch = h/2;
+  
+  // Grid
+  ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+  ctx.lineWidth = 1;
+  for (let i=0;i<=24;i+=4) { const x=40+(i/24)*(cw-60); ctx.beginPath();ctx.moveTo(x,10);ctx.lineTo(x,ch-30);ctx.stroke(); }
+  for (let i=0;i<=4;i++) { const y=10+i*((ch-40)/4); ctx.beginPath();ctx.moveTo(40,y);ctx.lineTo(cw-20,y);ctx.stroke(); }
+  
+  // Labels
+  ctx.fillStyle = '#8A8A96'; ctx.font = '11px Inter, sans-serif';
+  for (let i=0;i<=24;i+=4) { const x=40+(i/24)*(cw-60); ctx.fillText(i+'h',x-8,ch-14); }
+  ctx.fillText('100%',2,18); ctx.fillText('50%',8,(ch-40)/2+10); ctx.fillText('0%',14,ch-28);
+  
+  function drawCurve(hl, color) {
+    ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 2.5;
+    for (let t=0;t<=24;t+=0.1) {
+      const conc = Math.pow(0.5, t/hl);
+      const x = 40 + (t/24)*(cw-60);
+      const y = 10 + (1-conc)*(ch-40);
+      t===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  }
+  
+  drawCurve(halfLives[sel1.value], colors[sel1.value] || '#DCC08C');
+  if (sel2?.value) drawCurve(halfLives[sel2.value], colors[sel2.value] || '#AA82FF');
+}
+
+function renderCyclePlan() {
+  const sel = document.getElementById('cycleCompound');
+  const cal = document.getElementById('cycleCalendar');
+  if (!sel?.value || !cal) return;
+  
+  const opt = sel.options[sel.selectedIndex];
+  const onDays = parseInt(opt.dataset.on) || 0;
+  const offDays = parseInt(opt.dataset.off) || 0;
+  
+  if (onDays === 0) {
+    cal.innerHTML = '<div style="grid-column:span 7;text-align:center;padding:24px;color:var(--muted);font-size:14px">No cycling needed for this compound. Take daily.</div>';
+    return;
+  }
+  
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  let html = days.map(d => '<div style="text-align:center;font-size:10px;color:var(--faint);padding:4px">' + d + '</div>').join('');
+  
+  const totalDays = 90;
+  const cycle = onDays + offDays;
+  for (let i=0; i<totalDays; i++) {
+    const dayInCycle = i % cycle;
+    const isOn = dayInCycle < onDays;
+    const color = isOn ? 'var(--primary)' : 'var(--surface-2)';
+    const textColor = isOn ? 'var(--bg)' : 'var(--faint)';
+    html += '<div style="text-align:center;font-size:10px;padding:6px 2px;border-radius:4px;background:' + color + ';color:' + textColor + '">' + (i+1) + '</div>';
+  }
+  cal.innerHTML = html;
 }
 
 
@@ -8317,6 +8457,8 @@ const TAB_TITLES = {
   legality: 'EU Legality Checker',
   pepCalc: 'Peptide Calculator',
   vendors: 'Vendor Comparison',
+  halflife: 'Half-Life Visualizer',
+  cyclePlanner: 'Cycle Planner',
   peptides: 'Peptide Database',
   downloads: 'Downloads'
 };
