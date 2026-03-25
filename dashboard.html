@@ -8536,6 +8536,32 @@ function switchTab(tabName) {
     }
   }
 
+  // Half-Life Visualizer: gate for Pro
+  if (tabName === 'halflife') {
+    const gate = document.getElementById('halflifeGate');
+    const content = document.getElementById('halflifeContent');
+    if (hasTier('pro')) {
+      if (gate) gate.style.display = 'none';
+      if (content) content.style.display = 'block';
+    } else {
+      if (gate) gate.style.display = 'block';
+      if (content) content.style.display = 'none';
+    }
+  }
+
+  // Cycle Planner: gate for Pro
+  if (tabName === 'cyclePlanner') {
+    const gate = document.getElementById('cycleGate');
+    const content = document.getElementById('cycleContent');
+    if (hasTier('pro')) {
+      if (gate) gate.style.display = 'none';
+      if (content) content.style.display = 'block';
+    } else {
+      if (gate) gate.style.display = 'block';
+      if (content) content.style.display = 'none';
+    }
+  }
+
   // FAB visibility
   updateFABVisibility(tabName);
 }
