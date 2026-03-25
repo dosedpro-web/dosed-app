@@ -262,12 +262,8 @@
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // Check if user came from a buy button — store the intended checkout URL
-    const params = new URLSearchParams(window.location.search);
-    const pendingCheckout = params.get('checkout');
-    if (pendingCheckout) {
-      localStorage.setItem('dosed_pending_checkout', pendingCheckout);
-    }
+    // Clear any stale checkout redirect
+    localStorage.removeItem('dosed_pending_checkout');
 
     // If already logged in, redirect to dashboard
     sb.auth.getSession().then(({ data: { session } }) => {

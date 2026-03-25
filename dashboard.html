@@ -5597,7 +5597,22 @@ let focusChartInstance = null;
 // AUTH CHECK
 // ═══════════════════════════════════════════════════════════════
 async function init() {
-  const { data: { session } } = await sb.auth.getSession();
+  // Try to get existing session first
+  let { data: { session } } = await sb.auth.getSession();
+
+  // If no session, wait briefly for auth state change (handles magic link token exchange race)
+  if (!session) {
+    session = await new Promise((resolve) => {
+      const timeout = setTimeout(() => resolve(null), 4000); // 4 sec max wait
+      const { data: { subscription } } = sb.auth.onAuthStateChange((event, sess) => {
+        if (event === 'SIGNED_IN' && sess) {
+          clearTimeout(timeout);
+          subscription.unsubscribe();
+          resolve(sess);
+        }
+      });
+    });
+  }
 
   if (!session) {
     window.location.href = '/login.html';
@@ -5619,12 +5634,19 @@ async function init() {
   const sidebarAvatarEl = document.getElementById('sidebarAvatar');
   if (sidebarEmailEl) sidebarEmailEl.textContent = email;
   if (sidebarAvatarEl) sidebarAvatarEl.textContent = email.charAt(0).toUpperCase();
-  document.getElementById('welcomeMsg').textContent = 'Welcome back, ' + email.split('@')[0] + '.';
+  const welcomeEl = document.getElementById('welcomeMsg');
+  if (welcomeEl) welcomeEl.textContent = 'Welcome back, ' + email.split('@')[0] + '.';
 
-  // Load data — tracker logs first, then purchases (which triggers render), then profile
-  await loadTrackerLogs();
-  await loadPurchases();
-  await loadProfile();
+  // Load data with error handling — never leave loading screen stuck
+  try {
+    await loadTrackerLogs();
+  } catch (e) { console.error('Tracker load error:', e); }
+  try {
+    await loadPurchases();
+  } catch (e) { console.error('Purchases load error:', e); }
+  try {
+    if (typeof loadProfile === 'function') await loadProfile();
+  } catch (e) { console.error('Profile load error:', e); }
 }
 
 // ═══════════════════════════════════════════════════════════════

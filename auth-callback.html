@@ -143,27 +143,18 @@
 
         if (error) throw error;
 
+        // Always clear any stale checkout redirect
+          localStorage.removeItem('dosed_pending_checkout');
+
         if (session) {
-          // Check for pending checkout redirect
-          const pendingCheckout = localStorage.getItem('dosed_pending_checkout');
-          if (pendingCheckout) {
-            localStorage.removeItem('dosed_pending_checkout');
-            window.location.href = pendingCheckout;
-            return;
-          }
-          // Default: redirect to dashboard
+          // Session found — go directly to dashboard
           window.location.href = '/dashboard.html';
         } else {
-          // No session yet — wait for auth state change
+          // No session yet — wait for auth state change (magic link token exchange)
           const { data: { subscription } } = sb.auth.onAuthStateChange((event, session) => {
             if (event === 'SIGNED_IN' && session) {
               subscription.unsubscribe();
-              const pendingCheckout = localStorage.getItem('dosed_pending_checkout');
-              if (pendingCheckout) {
-                localStorage.removeItem('dosed_pending_checkout');
-                window.location.href = pendingCheckout;
-                return;
-              }
+              localStorage.removeItem('dosed_pending_checkout');
               window.location.href = '/dashboard.html';
             }
           });
