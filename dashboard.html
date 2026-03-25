@@ -3673,6 +3673,7 @@
       .progress-charts-grid { grid-template-columns: 1fr; }
       .encyc-grid { grid-template-columns: 1fr 1fr; }
       .tool-showcase-grid { grid-template-columns: 1fr; }
+      #dashStackBuilder > div:first-child + div { grid-template-columns: 1fr !important; }
       .charts-grid { grid-template-columns: 1fr; }
       .products-grid { grid-template-columns: 1fr !important; max-width: none !important; gap: 8px !important; }
       .product-card { display: flex; flex-direction: row; align-items: center; gap: 14px; padding: 14px 18px !important; text-align: left; border-radius: var(--radius-lg) !important; }
@@ -3687,6 +3688,7 @@
       .today-stats-row { grid-template-columns: repeat(2, 1fr); }
       .encyc-grid { grid-template-columns: 1fr; }
     }
+    @media(max-width:640px) { #dashStackBuilder > div:first-child + div { grid-template-columns: 1fr !important; } }
 
   </style>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -3826,7 +3828,7 @@
           Compound Encyclopedia
         </button>
 
-        <button class="sidebar-item" onclick="switchTab('library')" data-tab="library">
+        <button class="sidebar-item" onclick="switchTab('peptides')" data-tab="peptides">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           Peptide Database
         </button>
@@ -3835,6 +3837,14 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
           EMA Pipeline
           <span class="sidebar-badge sidebar-badge-pro">Pro</span>
+        </button>
+
+        <div class="sidebar-divider"></div>
+
+        <button class="sidebar-item" onclick="switchTab('downloads')" data-tab="downloads">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Downloads
+          <span class="sidebar-badge sidebar-badge-core">CORE</span>
         </button>
 
         <div class="sidebar-divider"></div>
@@ -3912,7 +3922,8 @@
               </div>
               <div class="today-date-badge" id="todayDateBadge">—</div>
             </div>
-            <div id="todayProtocolContent">
+            <div id="todayProtocolContent"></div>
+            <div id="todayEmptyState">
               <div class="today-empty-state">
                 <div class="today-empty-icon">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
@@ -4451,13 +4462,56 @@
 
         <!-- ═══ TAB: TOOLS (Stack Builder, Pro Tools) ═══ -->
         <div class="tab-panel" id="tab-tools">
+
+          <!-- ─── INLINE STACK BUILDER ─────────────────────────── -->
+          <div id="dashStackBuilder" style="margin-bottom:32px">
+            <div class="section-title" style="margin-top:0;margin-bottom:16px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              Stack Builder
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px">
+              <div>
+                <label style="display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em">Goal</label>
+                <select id="dashStackGoal" class="settings-select">
+                  <option value="">Select goal...</option>
+                  <option value="focus">Focus &amp; Cognition</option>
+                  <option value="sleep">Sleep &amp; Recovery</option>
+                  <option value="energy">Energy &amp; Vitality</option>
+                  <option value="mood">Mood &amp; Resilience</option>
+                  <option value="longevity">Longevity &amp; Healthspan</option>
+                  <option value="muscle">Muscle Building &amp; Recovery</option>
+                  <option value="nootropics">Nootropics</option>
+                  <option value="stress">Stress Management</option>
+                  <option value="immunity">Immune Support</option>
+                  <option value="gut">Gut Health</option>
+                </select>
+              </div>
+              <div>
+                <label style="display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em">Budget</label>
+                <select id="dashStackBudget" class="settings-select">
+                  <option value="">Select budget...</option>
+                  <option value="budget">Budget</option>
+                  <option value="mid">Mid-Range</option>
+                  <option value="premium">Premium</option>
+                </select>
+              </div>
+              <div>
+                <button class="btn btn-primary" style="margin-top:22px;width:100%" onclick="dashBuildStack()">Build Stack</button>
+              </div>
+            </div>
+            <div id="dashStackResult" style="display:none"></div>
+            <div id="dashStackEmpty" style="text-align:center;padding:32px;color:var(--muted);font-size:14px">
+              Select your goal and budget above to generate your protocol.
+            </div>
+          </div>
+
           <!-- Free Tools showcase -->
           <div class="section-title" style="margin-top:0">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
             Free Tools
           </div>
           <div class="tool-showcase-grid" id="toolShowcaseFree">
-            <a class="tool-showcase-card" href="/#stacks" style="text-decoration:none;color:inherit">
+            <div class="tool-showcase-card" onclick="switchTab('tools')">
               <div class="tsc-top">
                 <div class="tsc-icon" style="background:var(--primary-dim)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="#DCC08C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
@@ -4466,8 +4520,8 @@
               </div>
               <div class="tsc-desc">Browse 15+ evidence-based supplement protocols by goal. Dosages, timing, and EU-legal sources.</div>
               <span class="tsc-badge tsc-badge-free">FREE</span>
-            </a>
-            <a class="tool-showcase-card" href="/#legality" style="text-decoration:none;color:inherit">
+            </div>
+            <div class="tool-showcase-card" onclick="window.open('/#legality','_blank')">
               <div class="tsc-top">
                 <div class="tsc-icon" style="background:rgba(59,130,246,.12)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
@@ -4476,7 +4530,7 @@
               </div>
               <div class="tsc-desc">Check legal status of 30+ compounds across 21 European countries instantly.</div>
               <span class="tsc-badge tsc-badge-free">FREE</span>
-            </a>
+            </div>
             <div class="tool-showcase-card" onclick="switchTab('interactions')">
               <div class="tsc-top">
                 <div class="tsc-icon" style="background:rgba(34,197,94,0.1)">
@@ -4497,7 +4551,7 @@
               <div class="tsc-desc">10-question assessment to identify your likely nutritional gaps.</div>
               <span class="tsc-badge tsc-badge-free">FREE</span>
             </div>
-            <a class="tool-showcase-card" href="/#peptides" style="text-decoration:none;color:inherit">
+            <div class="tool-showcase-card" onclick="switchTab('peptides')">
               <div class="tsc-top">
                 <div class="tsc-icon" style="background:var(--tertiary-dim)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -4506,12 +4560,9 @@
               </div>
               <div class="tsc-desc">EMA regulatory status, clinical applications, and dosing data for 15+ research peptides.</div>
               <span class="tsc-badge tsc-badge-free">FREE</span>
-            </a>
+            </div>
           </div>
-              <div class="tsc-desc">EMA regulatory status, clinical applications, and dosing data for 15+ research peptides.</div>
-              <span class="tsc-badge tsc-badge-free">FREE</span>
-            </a>
-            <a class="tool-showcase-card" href="/#peptide-calc" style="text-decoration:none;color:inherit">
+            <div class="tool-showcase-card" onclick="window.open('/#peptide-calc','_blank')"  style="cursor:pointer">
               <div class="tsc-top">
                 <div class="tsc-icon" style="background:var(--tertiary-dim)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
@@ -4521,7 +4572,7 @@
               <div class="tsc-desc">Reconstitution and dosing reference based on published research protocols.</div>
               <span class="tsc-badge tsc-badge-free">FREE</span>
             </a>
-            <a class="tool-showcase-card" href="/#tools" style="text-decoration:none;color:inherit">
+            <div class="tool-showcase-card" onclick="window.open('/#tools','_blank')"  style="cursor:pointer">
               <div class="tsc-top">
                 <div class="tsc-icon" style="background:rgba(34,197,94,.12)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
@@ -4815,7 +4866,7 @@
         <!-- ═══ TAB: LIBRARY ═══ -->
 
         <!-- ═══ TAB: LIBRARY ═══ -->
-        <div class="tab-panel" id="tab-library">
+        <div class="tab-panel" id="tab-downloads">
           <div id="librarySection">
             <div class="library-section">
               <div class="section-title">
@@ -4826,6 +4877,26 @@
             </div>
           </div>
         </div>
+        <!-- ═══ TAB: PEPTIDE DATABASE ═══ -->
+        <div class="tab-panel" id="tab-peptides">
+          <div style="margin-bottom:24px">
+            <p style="font-size:14px;color:var(--muted);line-height:1.6;max-width:640px">
+              Regulatory status, clinical applications, and safety data for research peptides in Europe. 
+              Data sourced from EMA public assessment reports and published literature.
+            </p>
+          </div>
+          <div id="peptideTableContainer">
+            <!-- Peptide tables rendered here by renderProTools -->
+          </div>
+          <div id="peptideProGate" style="display:none">
+            <div class="cta-box" style="margin-top:24px">
+              <h3>Unlock Full Peptide Database</h3>
+              <p>Access all 25 compounds with detailed regulatory status, clinical notes, and EMA pipeline data.</p>
+              <a href="https://creem.io/product/prod_4kBGNiZbjnwfWPhBqpVvNt" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Get DOSED Pro</a>
+            </div>
+          </div>
+        </div>
+
         <!-- ═══ TAB: SETTINGS ═══ -->
         <div class="tab-panel" id="tab-settings">
           <div class="settings-grid">
@@ -4936,7 +5007,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         Explore
       </button>
-      <button class="mob-tab" onclick="switchTab('library')" data-tab="library">
+      <button class="mob-tab" onclick="switchTab('peptides')" data-tab="peptides">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         Research
       </button>
@@ -5574,6 +5645,121 @@ let energyChartInstance = null;
 let focusChartInstance = null;
 
 // ═══════════════════════════════════════════════════════════════
+// DASH STACK BUILDER
+// ═══════════════════════════════════════════════════════════════
+let dashStackData = null;
+
+async function loadDashStacks() {
+  try {
+    const res = await fetch('/data/stacks.json');
+    dashStackData = await res.json();
+  } catch(e) { console.error('Stack data:', e); }
+}
+
+function dashBuildStack() {
+  const goal = document.getElementById('dashStackGoal').value;
+  const budget = document.getElementById('dashStackBudget').value;
+  if (!goal || !budget || !dashStackData) return;
+
+  const stack = dashStackData.stacks.find(s => s.goal === goal && s.budget === budget);
+  if (!stack) { alert('No stack found.'); return; }
+
+  const result = document.getElementById('dashStackResult');
+  const empty = document.getElementById('dashStackEmpty');
+  empty.style.display = 'none';
+  result.style.display = 'block';
+
+  result.innerHTML = `
+    <div style="background:var(--surface);border:1px solid var(--divider);border-radius:12px;padding:24px;margin-bottom:16px">
+      <h3 style="font-size:18px;font-weight:700;margin-bottom:4px">${stack.name}</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px">${stack.description}</p>
+      <div style="display:flex;gap:16px;margin-bottom:16px;font-size:12px;color:var(--faint)">
+        <span>Monthly: ${stack.monthlyEstimate}</span>
+        <span>Compounds: ${stack.compounds.length}</span>
+      </div>
+      <table style="width:100%;font-size:13px;border-collapse:collapse">
+        <thead><tr style="border-bottom:1px solid var(--divider)">
+          <th style="text-align:left;padding:8px 12px;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase">Compound</th>
+          <th style="text-align:left;padding:8px 12px;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase">Dose</th>
+          <th style="text-align:left;padding:8px 12px;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase">Timing</th>
+          <th style="text-align:left;padding:8px 12px;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase">Notes</th>
+        </tr></thead>
+        <tbody>${stack.compounds.map(c => `
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.03)">
+            <td style="padding:10px 12px;font-weight:600;color:var(--text)">${c.name}</td>
+            <td style="padding:10px 12px;color:var(--primary)">${c.dose}</td>
+            <td style="padding:10px 12px;color:var(--muted)">${c.timing}</td>
+            <td style="padding:10px 12px;color:var(--faint);font-size:12px">${c.notes}</td>
+          </tr>
+        `).join('')}</tbody>
+      </table>
+      <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--divider);font-size:12px;color:var(--faint)">
+        <strong style="color:var(--muted)">Cycling:</strong> ${stack.cycling}<br>
+        <strong style="color:var(--muted)">Warnings:</strong> ${stack.warnings}
+      </div>
+      <button class="btn btn-primary btn-sm" style="margin-top:16px" onclick="saveProtocol('${stack.goal}','${stack.budget}')">Load as Today's Protocol</button>
+    </div>
+  `;
+}
+
+function saveProtocol(goal, budget) {
+  localStorage.setItem('dosed_active_protocol', JSON.stringify({goal, budget}));
+  switchTab('overview');
+  renderTodayProtocol();
+}
+
+function renderTodayProtocol() {
+  const saved = localStorage.getItem('dosed_active_protocol');
+  const container = document.getElementById('todayProtocolContent');
+  const empty = document.getElementById('todayEmptyState');
+  if (!container) return;
+
+  if (!saved || !dashStackData) {
+    if (empty) empty.style.display = 'block';
+    container.innerHTML = '';
+    return;
+  }
+  if (empty) empty.style.display = 'none';
+
+  const {goal, budget} = JSON.parse(saved);
+  const stack = dashStackData.stacks.find(s => s.goal === goal && s.budget === budget);
+  if (!stack) return;
+
+  const todayKey = 'dosed_today_' + new Date().toISOString().slice(0,10);
+  const checked = JSON.parse(localStorage.getItem(todayKey) || '{}');
+
+  container.innerHTML = `
+    <div style="font-size:13px;color:var(--faint);margin-bottom:12px">
+      ${stack.name} &middot; ${stack.monthlyEstimate}
+    </div>
+    ${stack.compounds.map((c, i) => `
+      <label style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.04);cursor:pointer;font-size:14px;color:${checked[i] ? 'var(--faint)' : 'var(--text)'};${checked[i] ? 'text-decoration:line-through' : ''}">
+        <input type="checkbox" ${checked[i] ? 'checked' : ''} onchange="toggleTodaySupp(${i}, this.checked)" style="accent-color:var(--primary);width:18px;height:18px">
+        <span style="font-weight:600">${c.name}</span>
+        <span style="color:var(--primary);font-size:12px;margin-left:auto">${c.dose}</span>
+        <span style="color:var(--faint);font-size:11px">${c.timing}</span>
+      </label>
+    `).join('')}
+    <div style="margin-top:12px;text-align:right">
+      <button style="font-size:11px;color:var(--faint);background:none;border:1px solid var(--divider);padding:4px 12px;border-radius:6px;cursor:pointer" onclick="clearProtocol()">Change Protocol</button>
+    </div>
+  `;
+}
+
+function toggleTodaySupp(idx, val) {
+  const todayKey = 'dosed_today_' + new Date().toISOString().slice(0,10);
+  const checked = JSON.parse(localStorage.getItem(todayKey) || '{}');
+  checked[idx] = val;
+  localStorage.setItem(todayKey, JSON.stringify(checked));
+  renderTodayProtocol();
+}
+
+function clearProtocol() {
+  localStorage.removeItem('dosed_active_protocol');
+  renderTodayProtocol();
+}
+
+// ═══════════════════════════════════════════════════════════════
 // AUTH CHECK
 // ═══════════════════════════════════════════════════════════════
 async function init() {
@@ -5624,6 +5810,10 @@ async function init() {
   try {
     await loadPurchases();
   } catch (e) { console.error('Purchases load error:', e); }
+  try {
+    await loadDashStacks();
+    renderTodayProtocol();
+  } catch (e) { console.error('Dash stacks load error:', e); }
   try {
     if (typeof loadProfile === 'function') await loadProfile();
   } catch (e) { console.error('Profile load error:', e); }
@@ -8070,7 +8260,9 @@ const TAB_TITLES = {
   quiz: 'Deficiency Quiz',
   progress: 'Progress Analytics',
   encyclopedia: 'Compound Encyclopedia',
-  pipeline: 'EMA Pipeline'
+  pipeline: 'EMA Pipeline',
+  peptides: 'Peptide Database',
+  downloads: 'Downloads'
 };
 
 function switchTab(tabName) {
