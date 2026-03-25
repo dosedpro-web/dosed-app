@@ -4571,7 +4571,7 @@
               </div>
               <div class="tsc-desc">Reconstitution and dosing reference based on published research protocols.</div>
               <span class="tsc-badge tsc-badge-free">FREE</span>
-            </a>
+            </div>
             <div class="tool-showcase-card" onclick="window.open('/#tools','_blank')"  style="cursor:pointer">
               <div class="tsc-top">
                 <div class="tsc-icon" style="background:rgba(34,197,94,.12)">
@@ -4581,7 +4581,7 @@
               </div>
               <div class="tsc-desc">Compare supplement prices across trusted European vendors.</div>
               <span class="tsc-badge tsc-badge-free">FREE</span>
-            </a>
+            </div>
           </div>
 
           <!-- Dashboard Tools (Core / Pro) -->
@@ -5762,6 +5762,85 @@ function clearProtocol() {
 // ═══════════════════════════════════════════════════════════════
 // AUTH CHECK
 // ═══════════════════════════════════════════════════════════════
+
+async function renderPeptideTab() {
+  const container = document.getElementById('peptideTableContainer');
+  const gate = document.getElementById('peptideProGate');
+  if (!container) return;
+  
+  try {
+    const res = await fetch('/data/peptides.json');
+    const peptides = await res.json();
+    
+    const free = peptides.filter(p => p.free);
+    const locked = peptides.filter(p => !p.free);
+    const isPro = hasTier('pro');
+    
+    const statusColor = (s) => {
+      if (s.includes('Approved')) return '#22C55E';
+      if (s.includes('Phase')) return '#F5BE5A';
+      if (s.includes('Not Approved')) return '#EF4444';
+      return '#8A8A96';
+    };
+    
+    const renderRow = (p) => `
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
+        <td style="padding:12px;font-weight:600;color:var(--text)">${p.compound}</td>
+        <td style="padding:12px;color:var(--muted);font-size:13px">${p.category}</td>
+        <td style="padding:12px"><span style="color:${statusColor(p.euStatus)};font-size:12px;font-weight:600">${p.euStatus}</span></td>
+        <td style="padding:12px;color:var(--muted);font-size:12px">${p.emaStage}</td>
+        <td style="padding:12px;color:var(--faint);font-size:12px">${p.prescriptionRequired ? 'Yes' : 'No'}</td>
+        <td style="padding:12px;color:var(--faint);font-size:12px;max-width:280px">${p.notes}</td>
+      </tr>`;
+    
+    let html = `
+      <div style="margin-bottom:24px">
+        <h3 style="font-size:14px;font-weight:600;color:var(--primary);margin-bottom:8px">Free Access (${free.length} compounds)</h3>
+        <div style="overflow-x:auto;border:1px solid var(--divider);border-radius:10px">
+          <table style="width:100%;border-collapse:collapse;font-size:13px">
+            <thead><tr style="background:var(--surface-2)">
+              <th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">Compound</th>
+              <th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">Category</th>
+              <th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">EU Status</th>
+              <th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">EMA Stage</th>
+              <th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">Rx?</th>
+              <th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">Notes</th>
+            </tr></thead>
+            <tbody>${free.map(renderRow).join('')}</tbody>
+          </table>
+        </div>
+      </div>`;
+    
+    if (isPro) {
+      html += `
+        <div style="margin-top:24px">
+          <h3 style="font-size:14px;font-weight:600;color:var(--secondary);margin-bottom:8px">Pro Access (${locked.length} additional compounds)</h3>
+          <div style="overflow-x:auto;border:1px solid var(--divider);border-radius:10px">
+            <table style="width:100%;border-collapse:collapse;font-size:13px">
+              <thead><tr style="background:var(--surface-2)">
+                <th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">Compound</th>
+                <th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">Category</th>
+                <th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">EU Status</th>
+                <th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">EMA Stage</th>
+                <th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">Rx?</th>
+                <th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">Notes</th>
+              </tr></thead>
+              <tbody>${locked.map(renderRow).join('')}</tbody>
+            </table>
+          </div>
+        </div>`;
+      if (gate) gate.style.display = 'none';
+    } else {
+      if (gate) gate.style.display = 'block';
+    }
+    
+    container.innerHTML = html;
+  } catch(e) {
+    container.innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px">Loading peptide data...</p>';
+    console.error('Peptide render:', e);
+  }
+}
+
 async function init() {
   // Try to get existing session first
   let { data: { session } } = await sb.auth.getSession();
@@ -8286,6 +8365,8 @@ function switchTab(tabName) {
   document.querySelector('.main-scroll')?.scrollTo(0, 0);
 
   // Re-render charts if switching to tracker (Chart.js needs visible canvas)
+  if (tabName === 'peptides') { renderPeptideTab(); }
+  if (tabName === 'downloads' && typeof renderLibrary === 'function') { renderLibrary(); }
   if (tabName === 'tracker' && (hasTier('core') || hasTier('pro'))) {
     setTimeout(() => { renderCharts(); }, 100);
   }
