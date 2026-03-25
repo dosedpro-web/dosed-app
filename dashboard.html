@@ -3688,7 +3688,7 @@
       .today-stats-row { grid-template-columns: repeat(2, 1fr); }
       .encyc-grid { grid-template-columns: 1fr; }
     }
-    @media(max-width:640px) { #dashStackBuilder > div:first-child + div { grid-template-columns: 1fr !important; } }
+    @media(max-width:640px) { #tab-pepCalc > div:nth-child(2) { grid-template-columns: 1fr !important; } #dashStackBuilder > div:first-child + div { grid-template-columns: 1fr !important; } }
 
   </style>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -3782,7 +3782,7 @@
           <span class="sidebar-badge sidebar-badge-free">Free</span>
         </button>
 
-        <a class="sidebar-item" href="/#legality" target="_blank" rel="noopener">
+        <button class="sidebar-item" onclick="switchTab('legality')" data-tab="legality">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
           Legality Checker
           <span class="sidebar-badge sidebar-badge-free">Free</span>
@@ -4521,7 +4521,7 @@
               <div class="tsc-desc">Browse 15+ evidence-based supplement protocols by goal. Dosages, timing, and EU-legal sources.</div>
               <span class="tsc-badge tsc-badge-free">FREE</span>
             </div>
-            <div class="tool-showcase-card" onclick="window.open('/#legality','_blank')">
+            <div class="tool-showcase-card" onclick="switchTab('legality')">
               <div class="tsc-top">
                 <div class="tsc-icon" style="background:rgba(59,130,246,.12)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
@@ -4562,7 +4562,7 @@
               <span class="tsc-badge tsc-badge-free">FREE</span>
             </div>
           </div>
-            <div class="tool-showcase-card" onclick="window.open('/#peptide-calc','_blank')"  style="cursor:pointer">
+            <div class="tool-showcase-card" onclick="switchTab('pepCalc')"  style="cursor:pointer">
               <div class="tsc-top">
                 <div class="tsc-icon" style="background:var(--tertiary-dim)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
@@ -4572,7 +4572,7 @@
               <div class="tsc-desc">Reconstitution and dosing reference based on published research protocols.</div>
               <span class="tsc-badge tsc-badge-free">FREE</span>
             </div>
-            <div class="tool-showcase-card" onclick="window.open('/#tools','_blank')"  style="cursor:pointer">
+            <div class="tool-showcase-card" onclick="switchTab('vendors')"  style="cursor:pointer">
               <div class="tsc-top">
                 <div class="tsc-icon" style="background:rgba(34,197,94,.12)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
@@ -4877,6 +4877,79 @@
             </div>
           </div>
         </div>
+
+        <!-- ═══ TAB: LEGALITY CHECKER (inline) ═══ -->
+        <div class="tab-panel" id="tab-legality">
+          <p style="font-size:14px;color:var(--muted);line-height:1.6;max-width:640px;margin-bottom:20px">
+            Check the legal status of supplements and compounds across 21 European countries. Data sourced from EFSA, national health authorities, and EU Novel Food catalogue.
+          </p>
+          <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+            <input type="text" id="dashLegalSearch" placeholder="Search compounds..." oninput="dashRenderLegality()" style="flex:1;min-width:200px;padding:10px 14px;background:var(--surface);border:1px solid var(--divider);border-radius:8px;color:var(--text);font-size:14px;outline:none">
+            <select id="dashLegalCountry" onchange="dashRenderLegality()" style="padding:10px 14px;background:var(--surface);border:1px solid var(--divider);border-radius:8px;color:var(--text);font-size:14px;min-width:160px">
+              <option value="">All Countries</option>
+              <option value="DE">Germany</option><option value="UK">United Kingdom</option><option value="FR">France</option>
+              <option value="NL">Netherlands</option><option value="PL">Poland</option><option value="ES">Spain</option>
+              <option value="IT">Italy</option><option value="SE">Sweden</option><option value="NO">Norway</option>
+              <option value="DK">Denmark</option><option value="FI">Finland</option><option value="AT">Austria</option>
+              <option value="BE">Belgium</option><option value="CH">Switzerland</option><option value="IE">Ireland</option>
+              <option value="PT">Portugal</option><option value="CZ">Czech Republic</option><option value="RO">Romania</option>
+              <option value="HU">Hungary</option><option value="GR">Greece</option><option value="HR">Croatia</option>
+            </select>
+          </div>
+          <div id="dashLegalResults" style="border:1px solid var(--divider);border-radius:10px;overflow:hidden">
+            <div style="padding:40px;text-align:center;color:var(--faint);font-size:14px">Loading legality data...</div>
+          </div>
+        </div>
+
+        <!-- ═══ TAB: PEPTIDE CALCULATOR (inline) ═══ -->
+        <div class="tab-panel" id="tab-pepCalc">
+          <p style="font-size:14px;color:var(--muted);line-height:1.6;max-width:640px;margin-bottom:20px">
+            Reconstitution and dosing calculator for research peptides. Select a peptide, enter vial size and desired dose.
+          </p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:24px">
+            <div>
+              <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">Peptide</label>
+              <select id="pcPeptide" onchange="calcPeptide()" class="settings-select">
+                <option value="">Select peptide...</option>
+                <option value="BPC-157" data-mg="5" data-dose="250" data-unit="mcg">BPC-157 (5mg vial)</option>
+                <option value="TB-500" data-mg="5" data-dose="2000" data-unit="mcg">TB-500 (5mg vial)</option>
+                <option value="Semaglutide" data-mg="3" data-dose="250" data-unit="mcg">Semaglutide (3mg vial)</option>
+                <option value="CJC-1295" data-mg="2" data-dose="100" data-unit="mcg">CJC-1295 (2mg vial)</option>
+                <option value="Ipamorelin" data-mg="5" data-dose="200" data-unit="mcg">Ipamorelin (5mg vial)</option>
+                <option value="GHK-Cu" data-mg="50" data-dose="200" data-unit="mcg">GHK-Cu (50mg vial)</option>
+                <option value="Selank" data-mg="5" data-dose="500" data-unit="mcg">Selank (5mg vial)</option>
+                <option value="Semax" data-mg="10" data-dose="600" data-unit="mcg">Semax (10mg vial)</option>
+                <option value="DSIP" data-mg="5" data-dose="100" data-unit="mcg">DSIP (5mg vial)</option>
+                <option value="Epithalon" data-mg="10" data-dose="5000" data-unit="mcg">Epithalon (10mg vial)</option>
+                <option value="PT-141" data-mg="10" data-dose="1750" data-unit="mcg">PT-141 (10mg vial)</option>
+                <option value="AOD-9604" data-mg="5" data-dose="300" data-unit="mcg">AOD-9604 (5mg vial)</option>
+                <option value="MOTS-c" data-mg="10" data-dose="5000" data-unit="mcg">MOTS-c (10mg vial)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">BAC Water (mL)</label>
+              <input type="number" id="pcWater" value="2" min="0.5" max="10" step="0.5" onchange="calcPeptide()" class="settings-input">
+            </div>
+            <div>
+              <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">Desired Dose</label>
+              <input type="number" id="pcDose" value="" placeholder="mcg" onchange="calcPeptide()" class="settings-input">
+            </div>
+          </div>
+          <div id="pcResult" style="display:none;background:var(--surface);border:1px solid var(--divider);border-radius:12px;padding:24px"></div>
+          <div id="pcEmpty" style="text-align:center;padding:40px;color:var(--faint);font-size:14px">Select a peptide to calculate reconstitution and dosing.</div>
+        </div>
+
+        <!-- ═══ TAB: VENDOR COMPARISON (inline) ═══ -->
+        <div class="tab-panel" id="tab-vendors">
+          <p style="font-size:14px;color:var(--muted);line-height:1.6;max-width:640px;margin-bottom:20px">
+            Compare supplement vendors across Europe. Prices, shipping, testing standards, and available forms.
+          </p>
+          <input type="text" id="dashVendorSearch" placeholder="Search by product or vendor..." oninput="dashRenderVendors()" style="width:100%;max-width:400px;padding:10px 14px;background:var(--surface);border:1px solid var(--divider);border-radius:8px;color:var(--text);font-size:14px;outline:none;margin-bottom:20px">
+          <div id="dashVendorResults" style="border:1px solid var(--divider);border-radius:10px;overflow:hidden">
+            <div style="padding:40px;text-align:center;color:var(--faint);font-size:14px">Loading vendor data...</div>
+          </div>
+        </div>
+
         <!-- ═══ TAB: PEPTIDE DATABASE ═══ -->
         <div class="tab-panel" id="tab-peptides">
           <div style="margin-bottom:24px">
@@ -5840,6 +5913,163 @@ async function renderPeptideTab() {
     console.error('Peptide render:', e);
   }
 }
+
+
+let dashLegalData = null;
+let dashVendorData = null;
+
+async function loadDashLegality() {
+  try {
+    const res = await fetch('/data/legality.json');
+    dashLegalData = await res.json();
+    dashRenderLegality();
+  } catch(e) { console.error('Legality data:', e); }
+}
+
+function dashRenderLegality() {
+  const container = document.getElementById('dashLegalResults');
+  if (!container || !dashLegalData) return;
+  const search = (document.getElementById('dashLegalSearch')?.value || '').toLowerCase();
+  const country = document.getElementById('dashLegalCountry')?.value || '';
+  
+  let filtered = dashLegalData;
+  if (search) filtered = filtered.filter(c => c.name.toLowerCase().includes(search));
+  
+  const statusColor = (s) => {
+    if (!s) return '#8A8A96';
+    s = s.toLowerCase();
+    if (s.includes('legal') || s.includes('otc') || s.includes('approved')) return '#22C55E';
+    if (s.includes('grey') || s.includes('restrict') || s.includes('novel')) return '#F5BE5A';
+    if (s.includes('ban') || s.includes('prohib') || s.includes('prescription')) return '#EF4444';
+    return '#8A8A96';
+  };
+  
+  if (filtered.length === 0) {
+    container.innerHTML = '<div style="padding:40px;text-align:center;color:var(--faint)">No compounds match your search.</div>';
+    return;
+  }
+  
+  let html = '<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="background:var(--surface-2)">';
+  html += '<th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">Compound</th>';
+  
+  if (country) {
+    html += '<th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">Status</th>';
+  } else {
+    html += '<th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">General EU Status</th>';
+  }
+  html += '<th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">Notes</th></tr></thead><tbody>';
+  
+  filtered.forEach(c => {
+    let status = country && c.countries ? (c.countries[country] || c.status || 'Unknown') : (c.status || 'Unknown');
+    html += `<tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
+      <td style="padding:10px 12px;font-weight:600;color:var(--text)">${c.name}</td>
+      <td style="padding:10px 12px"><span style="color:${statusColor(status)};font-weight:600;font-size:12px">${status}</span></td>
+      <td style="padding:10px 12px;color:var(--faint);font-size:12px;max-width:300px">${c.notes || ''}</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  container.innerHTML = html;
+}
+
+function calcPeptide() {
+  const sel = document.getElementById('pcPeptide');
+  const waterInput = document.getElementById('pcWater');
+  const doseInput = document.getElementById('pcDose');
+  const result = document.getElementById('pcResult');
+  const empty = document.getElementById('pcEmpty');
+  
+  if (!sel.value) { result.style.display='none'; empty.style.display='block'; return; }
+  
+  const opt = sel.options[sel.selectedIndex];
+  const vialMg = parseFloat(opt.dataset.mg);
+  const defaultDose = parseFloat(opt.dataset.dose);
+  const unit = opt.dataset.unit;
+  const waterMl = parseFloat(waterInput.value) || 2;
+  const dose = parseFloat(doseInput.value) || defaultDose;
+  
+  if (!doseInput.value) doseInput.value = defaultDose;
+  
+  const concentration = (vialMg * 1000) / waterMl; // mcg per mL
+  const volumePerDose = dose / concentration; // mL per dose
+  const dosesPerVial = Math.floor((vialMg * 1000) / dose);
+  const iu = volumePerDose * 100; // 1mL = 100 IU on insulin syringe
+  
+  empty.style.display = 'none';
+  result.style.display = 'block';
+  result.innerHTML = `
+    <h3 style="font-size:16px;font-weight:700;margin-bottom:16px;color:var(--text)">${sel.value} Reconstitution</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:20px">
+      <div style="background:var(--bg);padding:16px;border-radius:8px;text-align:center">
+        <div style="font-size:24px;font-weight:700;color:var(--primary)">${volumePerDose.toFixed(3)} mL</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">Volume per dose</div>
+      </div>
+      <div style="background:var(--bg);padding:16px;border-radius:8px;text-align:center">
+        <div style="font-size:24px;font-weight:700;color:var(--primary)">${iu.toFixed(1)} IU</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">On insulin syringe</div>
+      </div>
+      <div style="background:var(--bg);padding:16px;border-radius:8px;text-align:center">
+        <div style="font-size:24px;font-weight:700;color:var(--primary)">${dosesPerVial}</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">Doses per vial</div>
+      </div>
+      <div style="background:var(--bg);padding:16px;border-radius:8px;text-align:center">
+        <div style="font-size:24px;font-weight:700;color:var(--primary)">${concentration.toFixed(0)} ${unit}/mL</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">Concentration</div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:var(--faint);line-height:1.6">
+      Vial: ${vialMg}mg &middot; BAC water: ${waterMl}mL &middot; Desired dose: ${dose}${unit}<br>
+      For informational/research purposes only. Not medical advice. Verify all calculations independently.
+    </div>
+  `;
+}
+
+async function loadDashVendors() {
+  try {
+    const res = await fetch('/data/vendors.json');
+    dashVendorData = await res.json();
+    dashRenderVendors();
+  } catch(e) { console.error('Vendor data:', e); }
+}
+
+function dashRenderVendors() {
+  const container = document.getElementById('dashVendorResults');
+  if (!container || !dashVendorData) return;
+  const search = (document.getElementById('dashVendorSearch')?.value || '').toLowerCase();
+  
+  let vendors = dashVendorData.vendors || dashVendorData;
+  if (!Array.isArray(vendors)) vendors = Object.values(vendors);
+  
+  if (search) {
+    vendors = vendors.filter(v => 
+      (v.name || '').toLowerCase().includes(search) || 
+      (v.product || '').toLowerCase().includes(search) ||
+      (v.category || '').toLowerCase().includes(search)
+    );
+  }
+  
+  if (vendors.length === 0) {
+    container.innerHTML = '<div style="padding:40px;text-align:center;color:var(--faint)">No vendors match your search.</div>';
+    return;
+  }
+  
+  let html = '<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="background:var(--surface-2)">';
+  const cols = Object.keys(vendors[0]).filter(k => !['id','url','link'].includes(k)).slice(0, 6);
+  cols.forEach(c => {
+    html += `<th style="text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:600">${c.replace(/_/g,' ')}</th>`;
+  });
+  html += '</tr></thead><tbody>';
+  vendors.forEach(v => {
+    html += '<tr style="border-bottom:1px solid rgba(255,255,255,0.04)">';
+    cols.forEach(c => {
+      const val = v[c] || '';
+      html += `<td style="padding:10px 12px;color:var(--text);font-size:13px">${val}</td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</tbody></table>';
+  container.innerHTML = html;
+}
+
 
 async function init() {
   // Try to get existing session first
@@ -8340,6 +8570,9 @@ const TAB_TITLES = {
   progress: 'Progress Analytics',
   encyclopedia: 'Compound Encyclopedia',
   pipeline: 'EMA Pipeline',
+  legality: 'EU Legality Checker',
+  pepCalc: 'Peptide Calculator',
+  vendors: 'Vendor Comparison',
   peptides: 'Peptide Database',
   downloads: 'Downloads'
 };
@@ -8365,7 +8598,9 @@ function switchTab(tabName) {
   document.querySelector('.main-scroll')?.scrollTo(0, 0);
 
   // Re-render charts if switching to tracker (Chart.js needs visible canvas)
-  if (tabName === 'peptides') { renderPeptideTab(); }
+  if (tabName === 'peptides') { renderPeptideTab();
+  loadDashLegality();
+  loadDashVendors(); }
   if (tabName === 'downloads' && typeof renderLibrary === 'function') { renderLibrary(); }
   if (tabName === 'tracker' && (hasTier('core') || hasTier('pro'))) {
     setTimeout(() => { renderCharts(); }, 100);
