@@ -24,8 +24,8 @@
       --text:         #EEEEF0;
       --muted:        #8A8A96;
       --faint:        #55555F;
-      --primary:      #0D7C66;
-      --primary-dim:  rgba(13,124,102,0.12);
+      --primary:      #00C896;
+      --primary-dim:  rgba(0,200,150,0.12);
       --secondary:    #8B5CF6;
       --secondary-dim:rgba(139,92,246,0.12);
       --tertiary:     #F59E0B;
@@ -70,7 +70,7 @@
     }
     input:focus, select:focus, textarea:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(13,124,102,0.08);
+      box-shadow: 0 0 0 3px rgba(0,200,150,0.08);
     }
     textarea { resize: vertical; min-height: 60px; }
     h1,h2,h3,h4,h5 { font-family: var(--font-display); line-height: 1.2; }
@@ -83,7 +83,7 @@
       left: -20%;
       width: 60%;
       height: 60%;
-      background: radial-gradient(ellipse, rgba(13,124,102,0.04) 0%, transparent 70%);
+      background: radial-gradient(ellipse, rgba(0,200,150,0.04) 0%, transparent 70%);
       pointer-events: none;
       z-index: 0;
     }
@@ -110,8 +110,8 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 2px var(--primary), 0 0 12px rgba(13,124,102,0.25); }
-      50% { box-shadow: 0 0 0 2px var(--primary), 0 0 24px rgba(13,124,102,0.4); }
+      0%, 100% { box-shadow: 0 0 0 2px var(--primary), 0 0 12px rgba(0,200,150,0.25); }
+      50% { box-shadow: 0 0 0 2px var(--primary), 0 0 24px rgba(0,200,150,0.4); }
     }
     @keyframes pulseBadge {
       0%, 100% { box-shadow: 0 0 6px rgba(34,197,94,0.3); }
@@ -148,13 +148,13 @@
       75% { transform: scale(1.05) rotate(3deg); filter: drop-shadow(0 0 10px rgba(255,60,0,0.8)); }
     }
     @keyframes ringGlow {
-      0%, 100% { filter: drop-shadow(0 0 4px rgba(13,124,102,0.3)); }
-      50% { filter: drop-shadow(0 0 12px rgba(13,124,102,0.6)); }
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(0,200,150,0.3)); }
+      50% { filter: drop-shadow(0 0 12px rgba(0,200,150,0.6)); }
     }
     @keyframes savePulse {
-      0% { box-shadow: 0 0 0 0 rgba(13,124,102,0.5); }
-      70% { box-shadow: 0 0 0 12px rgba(13,124,102,0); }
-      100% { box-shadow: 0 0 0 0 rgba(13,124,102,0); }
+      0% { box-shadow: 0 0 0 0 rgba(0,200,150,0.5); }
+      70% { box-shadow: 0 0 0 12px rgba(0,200,150,0); }
+      100% { box-shadow: 0 0 0 0 rgba(0,200,150,0); }
     }
     @keyframes insightSlide {
       from { opacity: 0; transform: translateX(-8px); }
@@ -319,7 +319,7 @@
       cursor: pointer;
     }
     .btn-primary { background: var(--primary); color: #FFFFFF; }
-    .btn-primary:hover { background: #c4ff40; text-decoration: none; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(13,124,102,.3); }
+    .btn-primary:hover { background: #c4ff40; text-decoration: none; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0,200,150,.3); }
     .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--divider); }
     .btn-secondary:hover { background: var(--surface-off); text-decoration: none; border-color: rgba(255,255,255,.12); }
     .btn-ghost { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
@@ -396,7 +396,7 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      background: linear-gradient(135deg, rgba(13,124,102,0.2) 0%, rgba(13,124,102,0.05) 100%);
+      background: linear-gradient(135deg, rgba(0,200,150,0.2) 0%, rgba(0,200,150,0.05) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -404,7 +404,7 @@
       font-weight: 700;
       color: var(--primary);
       flex-shrink: 0;
-      border: 1px solid rgba(13,124,102,0.2);
+      border: 1px solid rgba(0,200,150,0.2);
     }
     .user-email {
       font-size: 14px;
@@ -458,8 +458,8 @@
       border-color: rgba(255,255,255,0.1);
     }
     .product-card.owned {
-      border-color: rgba(13,124,102,.25);
-      background: linear-gradient(160deg, rgba(13,124,102,.06) 0%, rgba(20,20,24,0.6) 60%);
+      border-color: rgba(0,200,150,.25);
+      background: linear-gradient(160deg, rgba(0,200,150,.06) 0%, rgba(20,20,24,0.6) 60%);
     }
     .product-card.owned::after {
       content: '';
@@ -467,7 +467,7 @@
       top: 0; left: -100%;
       width: 200%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(13,124,102,0.03), transparent);
+      background: linear-gradient(90deg, transparent, rgba(0,200,150,0.03), transparent);
       animation: shimmer 3s infinite linear;
       pointer-events: none;
     }
@@ -484,7 +484,7 @@
       width: 24px;
       height: 24px;
     }
-    .product-icon.core { background: linear-gradient(135deg, rgba(13,124,102,0.15), rgba(13,124,102,0.05)); }
+    .product-icon.core { background: linear-gradient(135deg, rgba(0,200,150,0.15), rgba(0,200,150,0.05)); }
     .product-icon.pro { background: linear-gradient(135deg, rgba(139,92,246,0.2), rgba(139,92,246,0.06)); }
     .product-icon.sub { background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(245,158,11,0.06)); }
     .product-name {
@@ -535,7 +535,7 @@
       inset: 0;
       border-radius: inherit;
       padding: 1px;
-      background: linear-gradient(160deg, rgba(13,124,102,0.1), transparent 40%);
+      background: linear-gradient(160deg, rgba(0,200,150,0.1), transparent 40%);
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
@@ -555,12 +555,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: linear-gradient(160deg, rgba(13,124,102,0.04) 0%, rgba(20,20,24,0.7) 60%);
+      background: linear-gradient(160deg, rgba(0,200,150,0.04) 0%, rgba(20,20,24,0.7) 60%);
     }
     .stat-card-completion:hover {
       transform: translateY(-3px);
-      border-color: rgba(13,124,102,0.2);
-      box-shadow: 0 8px 28px rgba(13,124,102,0.08);
+      border-color: rgba(0,200,150,0.2);
+      box-shadow: 0 8px 28px rgba(0,200,150,0.08);
     }
     /* Days logged: cool blue-cyan gradient */
     .stat-card-logged {
@@ -613,7 +613,7 @@
       stroke-dasharray: 238.76;
       stroke-dashoffset: 238.76;
       transition: stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1);
-      filter: drop-shadow(0 0 4px rgba(13,124,102,0.3));
+      filter: drop-shadow(0 0 4px rgba(0,200,150,0.3));
     }
     .progress-ring-fill.glowing {
       animation: ringGlow 2s ease-in-out infinite;
@@ -679,7 +679,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(13,124,102,0.08);
+      background: rgba(0,200,150,0.08);
       border-radius: 8px;
     }
     .insight-icon svg {
@@ -790,16 +790,16 @@
       border-color: rgba(255,255,255,0.08);
     }
     .day-cell.heat-min {
-      background: rgba(13,124,102,0.12);
-      border-color: rgba(13,124,102,0.15);
+      background: rgba(0,200,150,0.12);
+      border-color: rgba(0,200,150,0.15);
     }
     .day-cell.heat-mid {
-      background: rgba(13,124,102,0.25);
-      border-color: rgba(13,124,102,0.25);
+      background: rgba(0,200,150,0.25);
+      border-color: rgba(0,200,150,0.25);
     }
     .day-cell.heat-full {
-      background: rgba(13,124,102,0.45);
-      border-color: rgba(13,124,102,0.4);
+      background: rgba(0,200,150,0.45);
+      border-color: rgba(0,200,150,0.4);
     }
     .day-cell.today {
       animation: pulseGlow 2s infinite;
@@ -882,7 +882,7 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 20% 80%, rgba(13,124,102,0.02) 0%, transparent 50%),
+        radial-gradient(circle at 20% 80%, rgba(0,200,150,0.02) 0%, transparent 50%),
         repeating-linear-gradient(
           0deg,
           transparent,
@@ -919,7 +919,7 @@
       border-radius: 50%;
       flex-shrink: 0;
     }
-    .chart-title-dot.lime { background: var(--primary); box-shadow: 0 0 6px rgba(13,124,102,0.4); }
+    .chart-title-dot.lime { background: var(--primary); box-shadow: 0 0 6px rgba(0,200,150,0.4); }
     .chart-title-dot.violet { background: var(--secondary); box-shadow: 0 0 6px rgba(139,92,246,0.4); }
     .chart-wrap {
       position: relative;
@@ -995,8 +995,8 @@
 
     /* ─── CTA BOX ──────────────────────────────────────────────── */
     .cta-box {
-      background: linear-gradient(160deg, rgba(13,124,102,.06) 0%, var(--surface) 60%);
-      border: 1px solid rgba(13,124,102,.2);
+      background: linear-gradient(160deg, rgba(0,200,150,.06) 0%, var(--surface) 60%);
+      border: 1px solid rgba(0,200,150,.2);
       border-radius: var(--radius-xl);
       padding: 36px;
       text-align: center;
@@ -1011,7 +1011,7 @@
       left: -50%;
       width: 200%;
       height: 200%;
-      background: radial-gradient(ellipse at center, rgba(13,124,102,0.04) 0%, transparent 60%);
+      background: radial-gradient(ellipse at center, rgba(0,200,150,0.04) 0%, transparent 60%);
       pointer-events: none;
     }
     .cta-box h3 {
@@ -1118,14 +1118,14 @@
       user-select: none;
     }
     .checkbox-item:hover {
-      border-color: rgba(13,124,102,0.3);
-      background: rgba(13,124,102,0.04);
+      border-color: rgba(0,200,150,0.3);
+      background: rgba(0,200,150,0.04);
     }
     .checkbox-item.checked {
-      background: linear-gradient(135deg, rgba(13,124,102,0.15), rgba(13,124,102,0.06));
-      border-color: rgba(13,124,102,.3);
+      background: linear-gradient(135deg, rgba(0,200,150,0.15), rgba(0,200,150,0.06));
+      border-color: rgba(0,200,150,.3);
       color: var(--primary);
-      box-shadow: 0 0 8px rgba(13,124,102,0.08);
+      box-shadow: 0 0 8px rgba(0,200,150,0.08);
     }
     .checkbox-item input[type="checkbox"] {
       display: none;
@@ -1140,7 +1140,7 @@
     }
     .checkbox-item.checked .pill-indicator {
       background: var(--primary);
-      box-shadow: 0 0 6px rgba(13,124,102,0.4);
+      box-shadow: 0 0 6px rgba(0,200,150,0.4);
     }
     .checkbox-none {
       border-style: dashed;
@@ -1181,7 +1181,7 @@
     .custom-supp-btn:hover {
       border-color: var(--primary);
       color: var(--primary);
-      background: rgba(13,124,102,0.04);
+      background: rgba(0,200,150,0.04);
     }
     .custom-supp-input-wrap {
       display: flex;
@@ -1288,7 +1288,7 @@
     .modal-progress-dot.filled {
       background: var(--primary);
       border-color: var(--primary);
-      box-shadow: 0 0 8px rgba(13,124,102,0.4);
+      box-shadow: 0 0 8px rgba(0,200,150,0.4);
     }
     .modal-progress-label {
       font-size: 9px;
@@ -1308,7 +1308,7 @@
       margin-top: 3px;
       transition: background .3s;
     }
-    .modal-progress-connector.filled { background: rgba(13,124,102,0.4); }
+    .modal-progress-connector.filled { background: rgba(0,200,150,0.4); }
 
     /* Sleep slider */
     .sleep-slider-wrap {
@@ -1368,11 +1368,11 @@
       background: var(--primary);
       border: 2px solid #0C0C0F;
       cursor: pointer;
-      box-shadow: 0 0 6px rgba(13,124,102,0.3);
+      box-shadow: 0 0 6px rgba(0,200,150,0.3);
       transition: box-shadow .2s;
     }
     input[type="range"]:hover::-webkit-slider-thumb {
-      box-shadow: 0 0 12px rgba(13,124,102,0.5);
+      box-shadow: 0 0 12px rgba(0,200,150,0.5);
     }
     input[type="range"]::-moz-range-thumb {
       width: 18px;
@@ -1427,13 +1427,13 @@
       transform: translateY(-1px);
     }
     .rating-btn.active {
-      background: linear-gradient(135deg, rgba(13,124,102,0.18), rgba(13,124,102,0.06));
+      background: linear-gradient(135deg, rgba(0,200,150,0.18), rgba(0,200,150,0.06));
       color: var(--primary);
-      border-color: rgba(13,124,102,0.35);
-      box-shadow: 0 0 12px rgba(13,124,102,0.12);
+      border-color: rgba(0,200,150,0.35);
+      box-shadow: 0 0 12px rgba(0,200,150,0.12);
     }
     .rating-btn.active .r-num { color: var(--primary); }
-    .rating-btn.active .r-hint { color: rgba(13,124,102,0.5); }
+    .rating-btn.active .r-hint { color: rgba(0,200,150,0.5); }
 
     /* Save btn + delete link */
     .save-btn-full {
@@ -1577,8 +1577,8 @@
       font-size: 14px;
       font-weight: 600;
       font-family: var(--font-body);
-      border: 1px solid rgba(13,124,102,0.25);
-      background: linear-gradient(160deg, rgba(13,124,102,0.08) 0%, rgba(20,20,24,0.6) 60%);
+      border: 1px solid rgba(0,200,150,0.25);
+      background: linear-gradient(160deg, rgba(0,200,150,0.08) 0%, rgba(20,20,24,0.6) 60%);
       color: var(--primary);
       text-decoration: none;
       transition: all .25s cubic-bezier(0.4,0,0.2,1);
@@ -1587,10 +1587,10 @@
       -webkit-backdrop-filter: blur(8px);
     }
     .library-download-all-btn:hover {
-      background: linear-gradient(160deg, rgba(13,124,102,0.14) 0%, rgba(20,20,24,0.8) 60%);
-      border-color: rgba(13,124,102,0.4);
+      background: linear-gradient(160deg, rgba(0,200,150,0.14) 0%, rgba(20,20,24,0.8) 60%);
+      border-color: rgba(0,200,150,0.4);
       transform: translateY(-1px);
-      box-shadow: 0 4px 20px rgba(13,124,102,0.15);
+      box-shadow: 0 4px 20px rgba(0,200,150,0.15);
       text-decoration: none;
     }
     .library-download-all-btn.pro-zip {
@@ -1732,7 +1732,7 @@
     }
     .library-file-dl:hover {
       background: var(--primary-dim);
-      border-color: rgba(13,124,102,0.3);
+      border-color: rgba(0,200,150,0.3);
       color: var(--primary);
       text-decoration: none;
     }
@@ -2190,12 +2190,12 @@
       background: var(--primary);
       color: #0C0C0F;
       border-color: var(--primary);
-      box-shadow: 0 0 12px rgba(13,124,102,0.3);
+      box-shadow: 0 0 12px rgba(0,200,150,0.3);
     }
     .sb-progress-step.done {
-      background: rgba(13,124,102,0.15);
+      background: rgba(0,200,150,0.15);
       color: var(--primary);
-      border-color: rgba(13,124,102,0.3);
+      border-color: rgba(0,200,150,0.3);
     }
     .sb-progress-line {
       flex: 1;
@@ -2204,7 +2204,7 @@
       transition: background .3s;
     }
     .sb-progress-line.filled {
-      background: rgba(13,124,102,0.3);
+      background: rgba(0,200,150,0.3);
     }
     .sb-step {
       display: none;
@@ -2239,15 +2239,15 @@
       font-weight: 500;
     }
     .sb-option:hover {
-      border-color: rgba(13,124,102,0.3);
-      background: rgba(13,124,102,0.04);
+      border-color: rgba(0,200,150,0.3);
+      background: rgba(0,200,150,0.04);
       transform: translateY(-2px);
     }
     .sb-option.selected {
-      background: linear-gradient(135deg, rgba(13,124,102,0.12), rgba(13,124,102,0.04));
-      border-color: rgba(13,124,102,0.4);
+      background: linear-gradient(135deg, rgba(0,200,150,0.12), rgba(0,200,150,0.04));
+      border-color: rgba(0,200,150,0.4);
       color: var(--primary);
-      box-shadow: 0 0 12px rgba(13,124,102,0.08);
+      box-shadow: 0 0 12px rgba(0,200,150,0.08);
     }
     .sb-option-icon {
       font-size: 24px;
@@ -2289,11 +2289,11 @@
       user-select: none;
     }
     .sb-multi-item:hover {
-      border-color: rgba(13,124,102,0.3);
+      border-color: rgba(0,200,150,0.3);
     }
     .sb-multi-item.selected {
-      background: linear-gradient(135deg, rgba(13,124,102,0.12), rgba(13,124,102,0.04));
-      border-color: rgba(13,124,102,0.4);
+      background: linear-gradient(135deg, rgba(0,200,150,0.12), rgba(0,200,150,0.04));
+      border-color: rgba(0,200,150,0.4);
       color: var(--primary);
     }
     .sb-multi-dot {
@@ -2305,7 +2305,7 @@
     }
     .sb-multi-item.selected .sb-multi-dot {
       background: var(--primary);
-      box-shadow: 0 0 6px rgba(13,124,102,0.4);
+      box-shadow: 0 0 6px rgba(0,200,150,0.4);
     }
 
     /* Stack Builder Results */
@@ -2438,7 +2438,7 @@
     .bw-tab.active {
       background: var(--primary-dim);
       color: var(--primary);
-      border-color: rgba(13,124,102,0.3);
+      border-color: rgba(0,200,150,0.3);
     }
     .bw-search-wrap {
       margin-bottom: 16px;
@@ -2496,8 +2496,8 @@
       border: 1px solid var(--divider);
     }
     .bw-range-box.optimal {
-      background: rgba(13,124,102,0.06);
-      border: 1px solid rgba(13,124,102,0.15);
+      background: rgba(0,200,150,0.06);
+      border: 1px solid rgba(0,200,150,0.15);
     }
     .bw-range-label {
       font-weight: 700;
@@ -2561,8 +2561,8 @@
     .bw-schedule {
       margin-top: 20px;
       padding: 18px;
-      background: rgba(13,124,102,0.04);
-      border: 1px solid rgba(13,124,102,0.1);
+      background: rgba(0,200,150,0.04);
+      border: 1px solid rgba(0,200,150,0.1);
       border-radius: var(--radius-lg);
     }
     .bw-schedule-title {
@@ -2694,8 +2694,8 @@
 
     /* ═══ STREAK MILESTONES ═════════════════════════════════════ */
     .milestone-banner {
-      background: linear-gradient(135deg, rgba(13,124,102,0.08), rgba(13,124,102,0.02));
-      border: 1px solid rgba(13,124,102,0.2);
+      background: linear-gradient(135deg, rgba(0,200,150,0.08), rgba(0,200,150,0.02));
+      border: 1px solid rgba(0,200,150,0.2);
       border-radius: var(--radius-lg);
       padding: 20px 24px;
       margin-bottom: 18px;
@@ -2705,7 +2705,7 @@
     }
     .milestone-badge {
       width: 48px; height: 48px;
-      background: rgba(13,124,102,0.1);
+      background: rgba(0,200,150,0.1);
       border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       font-size: 22px; flex-shrink: 0;
@@ -2721,7 +2721,7 @@
       background: rgba(255,255,255,0.08);
     }
     .milestone-dot.reached { background: var(--primary); }
-    .milestone-dot.next { background: rgba(13,124,102,0.3); animation: milestonePulse 2s infinite; }
+    .milestone-dot.next { background: rgba(0,200,150,0.3); animation: milestonePulse 2s infinite; }
     @keyframes milestonePulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
 
     /* ═══ DAILY SUPPLEMENT SCHEDULE ═════════════════════════════ */
@@ -2825,14 +2825,14 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      border: 1px solid rgba(13,124,102,0.3);
-      background: rgba(13,124,102,0.06);
+      border: 1px solid rgba(0,200,150,0.3);
+      background: rgba(0,200,150,0.06);
       color: var(--primary);
       margin-bottom: 12px;
       transition: all 0.2s;
     }
     .ic-autoscan-btn:hover {
-      background: rgba(13,124,102,0.12);
+      background: rgba(0,200,150,0.12);
       border-color: var(--primary);
     }
 
@@ -2880,7 +2880,7 @@
       position: relative;
     }
     .cycle-day:hover { border-color: var(--primary); }
-    .cycle-day.on { background: rgba(13,124,102,0.15); border-color: rgba(13,124,102,0.3); color: var(--primary); }
+    .cycle-day.on { background: rgba(0,200,150,0.15); border-color: rgba(0,200,150,0.3); color: var(--primary); }
     .cycle-day.off { background: rgba(255,80,80,0.08); border-color: rgba(255,80,80,0.2); color: #ff5050; }
     .cycle-day.empty { border: none; background: transparent; cursor: default; }
     .cycle-controls {
@@ -3055,7 +3055,7 @@
     .settings-input:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(13,124,102,0.1);
+      box-shadow: 0 0 0 2px rgba(0,200,150,0.1);
     }
     .settings-input::placeholder { color: var(--faint); }
     .settings-row {
@@ -3083,7 +3083,7 @@
     .settings-select:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(13,124,102,0.1);
+      box-shadow: 0 0 0 2px rgba(0,200,150,0.1);
     }
     .settings-save-btn {
       padding: 12px 32px;
@@ -3258,11 +3258,11 @@
     .sidebar-avatar {
       width: 32px; height: 32px;
       border-radius: 50%;
-      background: linear-gradient(135deg, rgba(13,124,102,0.2), rgba(13,124,102,0.05));
+      background: linear-gradient(135deg, rgba(0,200,150,0.2), rgba(0,200,150,0.05));
       display: flex; align-items: center; justify-content: center;
       font-size: 13px; font-weight: 700; color: var(--primary);
       flex-shrink: 0;
-      border: 1px solid rgba(13,124,102,0.2);
+      border: 1px solid rgba(0,200,150,0.2);
     }
     .sidebar-email {
       font-size: 12px; color: var(--muted);
@@ -3317,7 +3317,7 @@
       position: fixed;
       top: -40%; left: 20%;
       width: 50%; height: 50%;
-      background: radial-gradient(ellipse, rgba(13,124,102,0.03) 0%, transparent 70%);
+      background: radial-gradient(ellipse, rgba(0,200,150,0.03) 0%, transparent 70%);
       pointer-events: none; z-index: 0;
     }
 
@@ -3386,7 +3386,7 @@
       width: 8px; height: 8px; border-radius: 50%;
       background: var(--surface-off); transition: background .2s;
     }
-    .pg-dot.filled { background: var(--primary); box-shadow: 0 0 6px rgba(13,124,102,0.4); }
+    .pg-dot.filled { background: var(--primary); box-shadow: 0 0 6px rgba(0,200,150,0.4); }
     .pg-dot.current { background: var(--primary); animation: pulseGlow 2s infinite; }
     .pg-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
     .pg-option {
@@ -3397,9 +3397,9 @@
       cursor: pointer; transition: all .2s;
       font-size: 14px; font-weight: 500;
     }
-    .pg-option:hover { border-color: rgba(13,124,102,0.3); background: rgba(13,124,102,0.04); }
+    .pg-option:hover { border-color: rgba(0,200,150,0.3); background: rgba(0,200,150,0.04); }
     .pg-option.selected {
-      background: var(--primary-dim); border-color: rgba(13,124,102,0.4);
+      background: var(--primary-dim); border-color: rgba(0,200,150,0.4);
       color: var(--primary);
     }
     .pg-option-dot {
@@ -3425,9 +3425,9 @@
       font-size: 13px; font-weight: 500;
       cursor: pointer; transition: all .2s;
     }
-    .pg-chip:hover { border-color: rgba(13,124,102,0.3); }
+    .pg-chip:hover { border-color: rgba(0,200,150,0.3); }
     .pg-chip.selected {
-      background: var(--primary-dim); border-color: rgba(13,124,102,0.4);
+      background: var(--primary-dim); border-color: rgba(0,200,150,0.4);
       color: var(--primary);
     }
     .pg-nav { display: flex; gap: 12px; }
@@ -3469,7 +3469,7 @@
     .pg-why-item {
       font-size: 13px; color: var(--muted); line-height: 1.6;
       margin-bottom: 8px; padding-left: 12px;
-      border-left: 2px solid rgba(13,124,102,0.2);
+      border-left: 2px solid rgba(0,200,150,0.2);
     }
 
     /* ─── BLOOD TEST ANALYZER ───────────────────────────────────── */
@@ -3538,8 +3538,8 @@
       border-radius: var(--radius-sm);
     }
     .bta-score-card {
-      background: linear-gradient(160deg, rgba(13,124,102,0.06), var(--surface));
-      border: 1px solid rgba(13,124,102,0.2);
+      background: linear-gradient(160deg, rgba(0,200,150,0.06), var(--surface));
+      border: 1px solid rgba(0,200,150,0.2);
       border-radius: var(--radius-xl); padding: 28px;
       text-align: center; margin-bottom: 20px;
     }
@@ -3738,7 +3738,7 @@
       border: 1px solid var(--divider);
     }
     .qa-card:hover {
-      border-color: rgba(13,124,102,.25);
+      border-color: rgba(0,200,150,.25);
       transform: translateY(-1px);
     }
     .qa-icon {
@@ -3776,8 +3776,8 @@
       transition: border-color .25s, box-shadow .25s;
     }
     .tool-showcase-card:hover {
-      border-color: rgba(13,124,102,.25);
-      box-shadow: 0 0 20px rgba(13,124,102,.05);
+      border-color: rgba(0,200,150,.25);
+      box-shadow: 0 0 20px rgba(0,200,150,.05);
     }
     .tool-showcase-card .tsc-top {
       display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
@@ -3828,7 +3828,7 @@
     <!-- Step 1 -->
     <div class="onboard-step active" data-ob-step="0">
       <div class="onboard-icon">
-        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="obG" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#14A085"/><stop offset="50%" stop-color="#0D7C66"/><stop offset="100%" stop-color="#0A5E4D"/></linearGradient></defs><rect width="400" height="400" rx="64" fill="#0A0A0D"/><path d="M110 80 L190 80 C260 80 310 125 310 190 L310 195 L110 195 Z" fill="url(#obG)"/><path d="M155 125 L190 125 C232 125 262 150 262 190 L262 195 L155 195 Z" fill="#0A0A0D"/><path d="M110 205 L310 205 L310 210 C310 275 260 320 190 320 L110 320 Z" fill="url(#obG)"/><path d="M155 205 L262 205 L262 210 C262 250 232 275 190 275 L155 275 Z" fill="#0A0A0D"/></svg>
+        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="obG" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#00E6AC"/><stop offset="50%" stop-color="#00C896"/><stop offset="100%" stop-color="#009E78"/></linearGradient></defs><rect width="400" height="400" rx="64" fill="#0A0A0D"/><path d="M110 80 L190 80 C260 80 310 125 310 190 L310 195 L110 195 Z" fill="url(#obG)"/><path d="M155 125 L190 125 C232 125 262 150 262 190 L262 195 L155 195 Z" fill="#0A0A0D"/><path d="M110 205 L310 205 L310 210 C310 275 260 320 190 320 L110 320 Z" fill="url(#obG)"/><path d="M155 205 L262 205 L262 210 C262 250 232 275 190 275 L155 275 Z" fill="#0A0A0D"/></svg>
       </div>
       <h2>Welcome to DOSED</h2>
       <p>Your supplement intelligence platform. Science-backed protocols, EU legality data, and tracking tools — all in one dashboard.</p>
@@ -3841,21 +3841,21 @@
       <h2>Your Tools</h2>
       <div class="onboard-tools-grid">
         <div class="onboard-tool-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#0D7C66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
           <div>
             <div class="ob-tool-name">Stack Builder</div>
             <div class="ob-tool-desc">Build goal-based protocols</div>
           </div>
         </div>
         <div class="onboard-tool-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#0D7C66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <div>
             <div class="ob-tool-name">Legality Checker</div>
             <div class="ob-tool-desc">EU legal status for 30+ compounds</div>
           </div>
         </div>
         <div class="onboard-tool-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#0D7C66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
           <div>
             <div class="ob-tool-name">90-Day Tracker</div>
             <div class="ob-tool-desc">Log supplements and track results</div>
@@ -3869,7 +3869,7 @@
     <!-- Step 3 -->
     <div class="onboard-step" data-ob-step="2">
       <div class="onboard-icon" style="background: var(--primary-dim);">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#0D7C66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
       </div>
       <h2>Get Started</h2>
       <p>Log your first day in the Tracker to start building your biohacking score — or explore the Tools to build your first stack.</p>
@@ -3881,7 +3881,7 @@
 <!-- ═══ LOADING STATE ═══ -->
 <div class="page-loading" id="pageLoading">
   <svg width="36" height="36" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED">
-    <defs><linearGradient id="dG1" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#14A085"/><stop offset="50%" stop-color="#0D7C66"/><stop offset="100%" stop-color="#0A5E4D"/></linearGradient></defs><rect width="400" height="400" rx="64" fill="#0A0A0D"/><path d="M110 80 L190 80 C260 80 310 125 310 190 L310 195 L110 195 Z" fill="#0D7C66"/><path d="M155 125 L190 125 C232 125 262 150 262 190 L262 195 L155 195 Z" fill="#0A0A0D"/><path d="M110 205 L310 205 L310 210 C310 275 260 320 190 320 L110 320 Z" fill="#0D7C66"/><path d="M155 205 L262 205 L262 210 C262 250 232 275 190 275 L155 275 Z" fill="#0A0A0D"/><path d="M60 200 L140 200 L165 172 L185 228 L205 178 L220 222 L235 192 L255 200 L340 200" stroke="#0D7C66" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <defs><linearGradient id="dG1" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#00E6AC"/><stop offset="50%" stop-color="#00C896"/><stop offset="100%" stop-color="#009E78"/></linearGradient></defs><rect width="400" height="400" rx="64" fill="#0A0A0D"/><path d="M110 80 L190 80 C260 80 310 125 310 190 L310 195 L110 195 Z" fill="#00C896"/><path d="M155 125 L190 125 C232 125 262 150 262 190 L262 195 L155 195 Z" fill="#0A0A0D"/><path d="M110 205 L310 205 L310 210 C310 275 260 320 190 320 L110 320 Z" fill="#00C896"/><path d="M155 205 L262 205 L262 210 C262 250 232 275 190 275 L155 275 Z" fill="#0A0A0D"/><path d="M60 200 L140 200 L165 172 L185 228 L205 178 L220 222 L235 192 L255 200 L340 200" stroke="#00C896" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   </svg>
   <div class="spinner"></div>
   <span style="font-size:14px;color:var(--muted)">Loading dashboard…</span>
@@ -3895,7 +3895,7 @@
   <div class="mobile-top-bar">
     <a class="sidebar-logo" href="/">
       <svg width="36" height="36" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED">
-        <defs><linearGradient id="dG2" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#14A085"/><stop offset="50%" stop-color="#0D7C66"/><stop offset="100%" stop-color="#0A5E4D"/></linearGradient></defs><rect width="400" height="400" rx="64" fill="#0A0A0D"/><path d="M110 80 L190 80 C260 80 310 125 310 190 L310 195 L110 195 Z" fill="#0D7C66"/><path d="M155 125 L190 125 C232 125 262 150 262 190 L262 195 L155 195 Z" fill="#0A0A0D"/><path d="M110 205 L310 205 L310 210 C310 275 260 320 190 320 L110 320 Z" fill="#0D7C66"/><path d="M155 205 L262 205 L262 210 C262 250 232 275 190 275 L155 275 Z" fill="#0A0A0D"/><path d="M60 200 L140 200 L165 172 L185 228 L205 178 L220 222 L235 192 L255 200 L340 200" stroke="#0D7C66" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <defs><linearGradient id="dG2" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#00E6AC"/><stop offset="50%" stop-color="#00C896"/><stop offset="100%" stop-color="#009E78"/></linearGradient></defs><rect width="400" height="400" rx="64" fill="#0A0A0D"/><path d="M110 80 L190 80 C260 80 310 125 310 190 L310 195 L110 195 Z" fill="#00C896"/><path d="M155 125 L190 125 C232 125 262 150 262 190 L262 195 L155 195 Z" fill="#0A0A0D"/><path d="M110 205 L310 205 L310 210 C310 275 260 320 190 320 L110 320 Z" fill="#00C896"/><path d="M155 205 L262 205 L262 210 C262 250 232 275 190 275 L155 275 Z" fill="#0A0A0D"/><path d="M60 200 L140 200 L165 172 L185 228 L205 178 L220 222 L235 192 L255 200 L340 200" stroke="#00C896" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
       </svg>
       <span>DOSED</span>
     </a>
@@ -3907,7 +3907,7 @@
     <aside class="sidebar">
       <a class="sidebar-logo" href="/">
         <svg width="36" height="36" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DOSED">
-        <defs><linearGradient id="dG3" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#14A085"/><stop offset="50%" stop-color="#0D7C66"/><stop offset="100%" stop-color="#0A5E4D"/></linearGradient></defs><rect width="400" height="400" rx="64" fill="#0A0A0D"/><path d="M110 80 L190 80 C260 80 310 125 310 190 L310 195 L110 195 Z" fill="#0D7C66"/><path d="M155 125 L190 125 C232 125 262 150 262 190 L262 195 L155 195 Z" fill="#0A0A0D"/><path d="M110 205 L310 205 L310 210 C310 275 260 320 190 320 L110 320 Z" fill="#0D7C66"/><path d="M155 205 L262 205 L262 210 C262 250 232 275 190 275 L155 275 Z" fill="#0A0A0D"/><path d="M60 200 L140 200 L165 172 L185 228 L205 178 L220 222 L235 192 L255 200 L340 200" stroke="#0D7C66" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <defs><linearGradient id="dG3" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#00E6AC"/><stop offset="50%" stop-color="#00C896"/><stop offset="100%" stop-color="#009E78"/></linearGradient></defs><rect width="400" height="400" rx="64" fill="#0A0A0D"/><path d="M110 80 L190 80 C260 80 310 125 310 190 L310 195 L110 195 Z" fill="#00C896"/><path d="M155 125 L190 125 C232 125 262 150 262 190 L262 195 L155 195 Z" fill="#0A0A0D"/><path d="M110 205 L310 205 L310 210 C310 275 260 320 190 320 L110 320 Z" fill="#00C896"/><path d="M155 205 L262 205 L262 210 C262 250 232 275 190 275 L155 275 Z" fill="#0A0A0D"/><path d="M60 200 L140 200 L165 172 L185 228 L205 178 L220 222 L235 192 L255 200 L340 200" stroke="#00C896" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
       </svg>
         <span>DOSED</span>
       </a>
@@ -3985,7 +3985,7 @@
           <div class="products-grid" id="productsGrid">
             <div class="product-card" id="productCore">
               <div class="product-icon core">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#0D7C66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
               </div>
               <div class="product-name">DOSED Core</div>
               <div class="product-status inactive" id="statusCore">Not purchased</div>
@@ -4017,7 +4017,7 @@
           <div class="quick-actions">
             <div class="qa-card" onclick="switchTab('tracker')">
               <div class="qa-icon" style="background:var(--primary-dim)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#0D7C66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
               </div>
               <div>
                 <div class="qa-label">Log Today</div>
@@ -4051,7 +4051,7 @@
                 <div class="bh-ring-wrap">
                   <svg viewBox="0 0 120 120">
                     <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,0.06)" stroke-width="8" fill="none"/>
-                    <circle class="bh-ring-fill" id="bhRingFill" cx="60" cy="60" r="52" stroke="#0D7C66"
+                    <circle class="bh-ring-fill" id="bhRingFill" cx="60" cy="60" r="52" stroke="#00C896"
                       stroke-width="8" fill="none" stroke-linecap="round"
                       stroke-dasharray="326.73" stroke-dashoffset="326.73"
                       transform="rotate(-90 60 60)"/>
@@ -4062,7 +4062,7 @@
                   <div class="bh-title">Biohacker Score™</div>
                   <div class="bh-breakdown">
                     <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarSleep" style="width:0%;background:#8b5cf6"></div></div>Sleep</div>
-                    <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarEnergy" style="width:0%;background:#0D7C66"></div></div>Energy</div>
+                    <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarEnergy" style="width:0%;background:#00C896"></div></div>Energy</div>
                     <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarFocus" style="width:0%;background:#3b82f6"></div></div>Focus</div>
                     <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarCompliance" style="width:0%;background:#f59e0b"></div></div>Compliance</div>
                     <div class="bh-factor"><div class="bh-factor-bar"><div class="bh-factor-bar-fill" id="bhBarStreak" style="width:0%;background:#FF8040"></div></div>Streak</div>
@@ -4152,9 +4152,9 @@
                   <div class="heatmap-legend" id="heatmapLegend">
                     <span>Less</span>
                     <div class="legend-sq" style="background:rgba(255,255,255,0.05)"></div>
-                    <div class="legend-sq" style="background:rgba(13,124,102,0.12)"></div>
-                    <div class="legend-sq" style="background:rgba(13,124,102,0.25)"></div>
-                    <div class="legend-sq" style="background:rgba(13,124,102,0.45)"></div>
+                    <div class="legend-sq" style="background:rgba(0,200,150,0.12)"></div>
+                    <div class="legend-sq" style="background:rgba(0,200,150,0.25)"></div>
+                    <div class="legend-sq" style="background:rgba(0,200,150,0.45)"></div>
                     <span>More</span>
                   </div>
                 </div>
@@ -4204,7 +4204,7 @@
             <a class="tool-showcase-card" href="/#stacks" style="text-decoration:none;color:inherit">
               <div class="tsc-top">
                 <div class="tsc-icon" style="background:var(--primary-dim)">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#0D7C66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
                 </div>
                 <div class="tsc-name">Stack Builder</div>
               </div>
@@ -4262,7 +4262,7 @@
             <div class="tool-showcase-card" onclick="document.getElementById('pgContainer')?.scrollIntoView({behavior:'smooth',block:'start'})">
               <div class="tsc-top">
                 <div class="tsc-icon" style="background:var(--primary-dim)">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#0D7C66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
                 </div>
                 <div class="tsc-name">AI Protocol Generator</div>
               </div>
@@ -5315,9 +5315,9 @@ function renderCharts() {
   // Energy Chart
   const eCtx = document.getElementById('energyChart').getContext('2d');
   const energyGradient = eCtx.createLinearGradient(0, 0, 0, 200);
-  energyGradient.addColorStop(0, 'rgba(13,124,102,0.2)');
-  energyGradient.addColorStop(0.5, 'rgba(13,124,102,0.05)');
-  energyGradient.addColorStop(1, 'rgba(13,124,102,0)');
+  energyGradient.addColorStop(0, 'rgba(0,200,150,0.2)');
+  energyGradient.addColorStop(0.5, 'rgba(0,200,150,0.05)');
+  energyGradient.addColorStop(1, 'rgba(0,200,150,0)');
 
   energyChartInstance = new Chart(eCtx, {
     type: 'line',
@@ -5325,17 +5325,17 @@ function renderCharts() {
       labels,
       datasets: [{
         data: energyData,
-        borderColor: '#0D7C66',
+        borderColor: '#00C896',
         backgroundColor: energyGradient,
         borderWidth: 2.5,
         fill: true,
         tension: 0.4,
-        pointBackgroundColor: '#0D7C66',
+        pointBackgroundColor: '#00C896',
         pointBorderColor: '#0C0C0F',
         pointBorderWidth: 2,
         pointRadius: 3,
         pointHoverRadius: 6,
-        pointHoverBackgroundColor: '#0D7C66',
+        pointHoverBackgroundColor: '#00C896',
         pointHoverBorderColor: '#0C0C0F',
         pointHoverBorderWidth: 3
       }]
@@ -6819,7 +6819,7 @@ function renderBiohackerScore() {
   const circ = 2 * Math.PI * 52;
   ring.style.strokeDasharray = circ;
   ring.style.strokeDashoffset = circ - (score.total / 100) * circ;
-  ring.style.stroke = score.total >= 75 ? '#0D7C66' : score.total >= 50 ? '#f59e0b' : score.total >= 25 ? '#FF8040' : '#ef4444';
+  ring.style.stroke = score.total >= 75 ? '#00C896' : score.total >= 50 ? '#f59e0b' : score.total >= 25 ? '#FF8040' : '#ef4444';
   valueEl.textContent = score.total;
   document.getElementById('bhBarSleep').style.width = (score.sleep / 20 * 100) + '%';
   document.getElementById('bhBarEnergy').style.width = (score.energy / 20 * 100) + '%';
@@ -6906,7 +6906,7 @@ function drawLogoIcon(ctx, x, y, size) {
   roundRect(ctx, 0, 0, 400, 400, 72); ctx.fillStyle = '#0A0A0D'; ctx.fill();
   // Gradient
   const grad = ctx.createLinearGradient(60, 0, 340, 400);
-  grad.addColorStop(0, '#14A085'); grad.addColorStop(0.5, '#0D7C66'); grad.addColorStop(1, '#0A5E4D');
+  grad.addColorStop(0, '#00E6AC'); grad.addColorStop(0.5, '#00C896'); grad.addColorStop(1, '#009E78');
   // Top D
   ctx.beginPath(); ctx.moveTo(106,76); ctx.lineTo(186,76); ctx.bezierCurveTo(252,76,306,126,306,190); ctx.lineTo(306,192); ctx.lineTo(106,192); ctx.closePath(); ctx.fillStyle = grad; ctx.fill();
   ctx.beginPath(); ctx.moveTo(162,132); ctx.lineTo(186,132); ctx.bezierCurveTo(222,132,252,158,252,190); ctx.lineTo(252,192); ctx.lineTo(162,192); ctx.closePath(); ctx.fillStyle = '#0A0A0D'; ctx.fill();
@@ -6915,7 +6915,7 @@ function drawLogoIcon(ctx, x, y, size) {
   ctx.beginPath(); ctx.moveTo(162,208); ctx.lineTo(252,208); ctx.lineTo(252,210); ctx.bezierCurveTo(252,242,222,268,186,268); ctx.lineTo(162,268); ctx.closePath(); ctx.fillStyle = '#0A0A0D'; ctx.fill();
   // Pulse line
   ctx.beginPath(); ctx.moveTo(68,200); ctx.lineTo(148,200); ctx.lineTo(176,168); ctx.lineTo(192,232); ctx.lineTo(206,180); ctx.lineTo(216,218); ctx.lineTo(226,196); ctx.lineTo(240,200); ctx.lineTo(340,200);
-  ctx.strokeStyle = '#0D7C66'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.strokeStyle = '#00C896'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
   ctx.restore();
 }
 
@@ -6929,18 +6929,18 @@ function openShareCard() {
   let streak = 0; const today = getDaysSinceStart();
   for (let d = today; d >= 1; d--) { if (loggedSet.has(d)) streak++; else break; }
   ctx.fillStyle = '#0C0C0F'; ctx.fillRect(0, 0, 540, 960);
-  const grd = ctx.createLinearGradient(0, 0, 540, 400); grd.addColorStop(0, 'rgba(13,124,102,0.08)'); grd.addColorStop(1, 'rgba(13,124,102,0)'); ctx.fillStyle = grd; ctx.fillRect(0, 0, 540, 400);
+  const grd = ctx.createLinearGradient(0, 0, 540, 400); grd.addColorStop(0, 'rgba(0,200,150,0.08)'); grd.addColorStop(1, 'rgba(0,200,150,0)'); ctx.fillStyle = grd; ctx.fillRect(0, 0, 540, 400);
   drawLogoIcon(ctx, 30, 40, 44);
   ctx.fillStyle = '#fff'; ctx.font = 'bold 20px sans-serif'; ctx.fillText('DOSED', 84, 70);
-  ctx.fillStyle = '#0D7C66'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('DAY ' + today, 30, 130);
+  ctx.fillStyle = '#00C896'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('DAY ' + today, 30, 130);
   ctx.beginPath(); ctx.arc(270, 320, 110, 0, 2*Math.PI); ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.lineWidth = 10; ctx.stroke();
   const progress = score.total / 100;
-  ctx.beginPath(); ctx.arc(270, 320, 110, -Math.PI/2, -Math.PI/2 + progress*2*Math.PI); ctx.strokeStyle = score.total >= 75 ? '#0D7C66' : score.total >= 50 ? '#f59e0b' : '#ef4444'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(270, 320, 110, -Math.PI/2, -Math.PI/2 + progress*2*Math.PI); ctx.strokeStyle = score.total >= 75 ? '#00C896' : score.total >= 50 ? '#f59e0b' : '#ef4444'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.stroke();
   ctx.fillStyle = '#fff'; ctx.font = 'bold 64px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(score.total, 270, 340);
   ctx.font = '600 14px sans-serif'; ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fillText('BIOHACKER SCORE™', 270, 370); ctx.textAlign = 'left';
   ctx.fillStyle = '#FF8040'; ctx.font = 'bold 40px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🔥 ' + streak, 270, 520);
   ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.font = '600 13px sans-serif'; ctx.fillText('DAY STREAK', 270, 545); ctx.textAlign = 'left';
-  const factors = [{name:'Sleep',val:score.sleep,max:20,color:'#8b5cf6'},{name:'Energy',val:score.energy,max:20,color:'#0D7C66'},{name:'Focus',val:score.focus,max:20,color:'#3b82f6'},{name:'Compliance',val:score.compliance,max:20,color:'#f59e0b'},{name:'Streak',val:score.streak,max:20,color:'#FF8040'}];
+  const factors = [{name:'Sleep',val:score.sleep,max:20,color:'#8b5cf6'},{name:'Energy',val:score.energy,max:20,color:'#00C896'},{name:'Focus',val:score.focus,max:20,color:'#3b82f6'},{name:'Compliance',val:score.compliance,max:20,color:'#f59e0b'},{name:'Streak',val:score.streak,max:20,color:'#FF8040'}];
   let y = 600;
   factors.forEach(f => {
     ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.font = '600 12px sans-serif'; ctx.fillText(f.name, 50, y+13);
@@ -6969,16 +6969,16 @@ function openProgressSnapshot() {
   const ctx = canvas.getContext('2d');
   canvas.width = 1080; canvas.height = 1920; ctx.scale(2, 2);
   ctx.fillStyle = '#0C0C0F'; ctx.fillRect(0, 0, 540, 960);
-  const grd = ctx.createLinearGradient(0, 0, 540, 300); grd.addColorStop(0, 'rgba(13,124,102,0.1)'); grd.addColorStop(1, 'rgba(13,124,102,0)'); ctx.fillStyle = grd; ctx.fillRect(0, 0, 540, 300);
+  const grd = ctx.createLinearGradient(0, 0, 540, 300); grd.addColorStop(0, 'rgba(0,200,150,0.1)'); grd.addColorStop(1, 'rgba(0,200,150,0)'); ctx.fillStyle = grd; ctx.fillRect(0, 0, 540, 300);
   drawLogoIcon(ctx, 30, 40, 44);
   ctx.fillStyle = '#fff'; ctx.font = 'bold 20px sans-serif'; ctx.fillText('DOSED', 84, 70);
-  ctx.fillStyle = '#0D7C66'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('PROGRESS SNAPSHOT', 30, 130);
+  ctx.fillStyle = '#00C896'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('PROGRESS SNAPSHOT', 30, 130);
   const totalDays = trackerLogs.length;
   if (totalDays < 7) { ctx.fillStyle = '#fff'; ctx.font = '600 16px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Log at least 7 days to see progress', 270, 480); ctx.textAlign = 'left'; modal.classList.add('open'); return; }
   const firstWeek = trackerLogs.filter(l => l.day_number <= 7);
   const lastWeek = trackerLogs.slice(-7);
   function avg(arr, key) { const v = arr.filter(l => l[key] && l[key] > 0); return v.length === 0 ? 0 : v.reduce((s,l) => s+l[key],0)/v.length; }
-  const metrics = [{name:'Energy',first:avg(firstWeek,'energy_level'),last:avg(lastWeek,'energy_level'),max:5,color:'#0D7C66'},{name:'Focus',first:avg(firstWeek,'focus_level'),last:avg(lastWeek,'focus_level'),max:5,color:'#3b82f6'},{name:'Sleep',first:avg(firstWeek,'sleep_hours'),last:avg(lastWeek,'sleep_hours'),max:10,color:'#8b5cf6'}];
+  const metrics = [{name:'Energy',first:avg(firstWeek,'energy_level'),last:avg(lastWeek,'energy_level'),max:5,color:'#00C896'},{name:'Focus',first:avg(firstWeek,'focus_level'),last:avg(lastWeek,'focus_level'),max:5,color:'#3b82f6'},{name:'Sleep',first:avg(firstWeek,'sleep_hours'),last:avg(lastWeek,'sleep_hours'),max:10,color:'#8b5cf6'}];
   ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.font = '700 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(totalDays + ' DAYS TRACKED', 270, 180); ctx.textAlign = 'left';
   let y = 230;
   metrics.forEach(m => {
@@ -6993,7 +6993,7 @@ function openProgressSnapshot() {
     ctx.fillStyle = 'rgba(255,255,255,0.06)'; roundRect(ctx, 120, y+68, 340, 16, 8); ctx.fill();
     ctx.fillStyle = m.color; roundRect(ctx, 120, y+68, Math.max(340*(m.last/m.max),4), 16, 8); ctx.fill();
     ctx.fillText(m.last.toFixed(1), 470, y+82);
-    if (m.first > 0) { ctx.fillStyle = isPositive ? 'rgba(13,124,102,0.15)' : 'rgba(239,68,68,0.15)'; roundRect(ctx, 420, y+5, 70, 24, 12); ctx.fill(); ctx.fillStyle = isPositive ? '#0D7C66' : '#ef4444'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText((isPositive ? '+' : '')+change+'%', 455, y+22); ctx.textAlign = 'left'; }
+    if (m.first > 0) { ctx.fillStyle = isPositive ? 'rgba(0,200,150,0.15)' : 'rgba(239,68,68,0.15)'; roundRect(ctx, 420, y+5, 70, 24, 12); ctx.fill(); ctx.fillStyle = isPositive ? '#00C896' : '#ef4444'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText((isPositive ? '+' : '')+change+'%', 455, y+22); ctx.textAlign = 'left'; }
     y += 120;
   });
   const score = computeBiohackerScore(); y += 30;
