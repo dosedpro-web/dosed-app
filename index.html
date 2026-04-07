@@ -95,7 +95,7 @@
     a:hover { text-decoration: underline; }
     img { max-width: 100%; }
     button { cursor: pointer; font-family: var(--font-body); }
-    input, select, textarea { font-family: var(--font-body); background: var(--surface-2); border: 1px solid var(--divider); color: var(--text); border-radius: var(--radius-md); padding: 10px 14px; outline: none; transition: border-color .2s; width: 100%; }
+    input, select, textarea { font-family: var(--font-body); background: var(--surface-2); border: 1px solid var(--divider); color: var(--text); border-radius: var(--radius-md); padding: 10px 14px; outline: none; transition: border-color .2s; width: 100%; font-size: 16px; }
     input:focus, select:focus, textarea:focus { border-color: var(--primary); }
     select option { background: var(--surface-2); }
     h1,h2,h3,h4,h5 { font-family: var(--font-display); line-height: 1.2; }
@@ -198,7 +198,10 @@
 
     /* ─── TABLE WRAPPER ─────────────────────────────────────────── */
     .table-wrap { background: var(--surface); border: 1px solid var(--divider); border-radius: var(--radius-lg); overflow: hidden; }
-    .table-scroll { overflow-x: auto; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .table-scroll table { min-width: 480px; }
+    .table-scroll th, .table-scroll td { padding: 12px 14px; font-size: 14px; white-space: nowrap; }
+    .table-scroll td:last-child { white-space: normal; }
 
     /* ─── HERO SECTION ──────────────────────────────────────────── */
     .hero { position: relative; min-height: 92vh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding-bottom: 80px; }
@@ -522,20 +525,54 @@
       .blog-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
+      /* Stack table — hide Source col on mobile */
       #stackTable th:nth-child(5), #stackTable td:nth-child(5) { display: none; }
+      #stackTable td:nth-child(4) { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      /* Legality table — hide Category + Updated cols */
+      #legalityTable th:nth-child(2), #legalityTable td:nth-child(2),
+      #legalityTable th:nth-child(5), #legalityTable td:nth-child(5) { display: none; }
+      /* Peptides table — hide less critical cols */
       #section-peptides table th:nth-child(4), #section-peptides table td:nth-child(4),
       #section-peptides table th:nth-child(5), #section-peptides table td:nth-child(5) { display: none; }
-      #stackTable td:nth-child(4) { max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      /* Vendor + tools tables */
       #section-tools table th:nth-child(3), #section-tools table td:nth-child(3),
       #section-tools table th:nth-child(6), #section-tools table td:nth-child(6) { display: none; }
+      /* Vendor buttons — min tap target */
+      .table-scroll .btn-sm { padding: 10px 14px; font-size: 13px; min-height: 44px; }
+      /* Controls */
       .stack-controls { grid-template-columns: 1fr; gap: 12px; }
-      .email-card { padding: 24px; }
+      .legality-controls { gap: 10px; }
+      /* Cards and layout */
+      .email-card { padding: 20px; }
       .page-header { padding: 40px 0 24px; }
+      /* Section headers */
+      .section-title { font-size: 22px; }
+      /* Peptide calculator */
+      .pcalc-input-wrap { flex-direction: column; }
+      .pcalc-input-wrap input { font-size: 16px; }
+      /* Chip filters — scrollable row */
+      .chips { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+      .chip { flex-shrink: 0; min-height: 44px; display: inline-flex; align-items: center; }
+      /* Buttons — min 44px tap target */
+      .btn { min-height: 44px; }
+      .btn-sm { min-height: 36px; }
     }
     @media (max-width: 480px) {
       .timeline-grid { grid-template-columns: 1fr; }
-      .container { padding: 0 16px; }
+      .container { padding: 0 14px; }
       .stats-row { grid-template-columns: 1fr 1fr; }
+      .hero h1 { font-size: 30px; line-height: 1.2; }
+      .hero p { font-size: 15px; }
+      .btn-xl { padding: 14px 24px; font-size: 15px; }
+      .section-title { font-size: 20px; }
+      /* Stack table — only show Compound + Dose on tiny screens */
+      #stackTable th:nth-child(3), #stackTable td:nth-child(3),
+      #stackTable th:nth-child(4), #stackTable td:nth-child(4) { display: none; }
+      /* Legality — show only Compound + Status */
+      #legalityTable th:nth-child(4), #legalityTable td:nth-child(4) { display: none; }
+      /* Pricing cards full width */
+      .pricing-grid { max-width: 100%; }
+      .pricing-card { padding: 20px; }
     }
   </style>
 
