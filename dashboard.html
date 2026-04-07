@@ -1435,6 +1435,23 @@
     .rating-btn.active .r-num { color: var(--primary); }
     .rating-btn.active .r-hint { color: rgba(255,255,255,0.5); }
 
+    /* Check-in widget buttons */
+    .ci-btn {
+      flex: 1;
+      padding: 6px 0;
+      background: var(--surface-2);
+      border: 1px solid var(--divider);
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: var(--font-body);
+    }
+    .ci-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .ci-btn.active { background: var(--primary-dim); border-color: var(--primary); color: var(--primary); }
+
     /* Save btn + delete link */
     .save-btn-full {
       width: 100%;
@@ -3814,12 +3831,6 @@
           <span class="sidebar-badge sidebar-badge-core">Core</span>
         </button>
 
-        <button class="sidebar-item" onclick="switchTab('progress')" data-tab="progress">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          Progress
-          <span class="sidebar-badge sidebar-badge-core">Core</span>
-        </button>
-
         <!-- Zone: RESEARCH -->
         <div class="sidebar-zone">Research</div>
 
@@ -3831,6 +3842,7 @@
         <button class="sidebar-item" onclick="switchTab('peptides')" data-tab="peptides">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           Peptide Database
+          <span class="sidebar-badge sidebar-badge-pro">PRO</span>
         </button>
 
         <button class="sidebar-item" onclick="switchTab('pipeline')" data-tab="pipeline">
@@ -3849,6 +3861,12 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           Cycle Planner
           <span class="sidebar-badge sidebar-badge-pro">PRO</span>
+        </button>
+
+        <button class="sidebar-item" onclick="switchTab('updates')" data-tab="updates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Updates Feed
+          <span class="sidebar-badge sidebar-badge-sub" style="background:rgba(245,158,11,0.15);color:#F59E0B">SUB</span>
         </button>
 
         <div class="sidebar-divider"></div>
@@ -3922,7 +3940,7 @@
           <div class="cta-box" id="noPurchaseCta" style="display:none">
             <h3>Get Started with DOSED</h3>
             <p>Unlock the full protocol library, 90-day tracker, and EU legality database.</p>
-            <a href="https://creem.io/product/prod_5OqJEkjri4BgN4Xjl897gj" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">Get DOSED Core — €49 →</a>
+            <a href="https://creem.io/product/prod_5OqJEkjri4BgN4Xjl897gj" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">Get DOSED Core — €29 →</a>
           </div>
 
           <!-- TODAY'S PROTOCOL CARD -->
@@ -4084,10 +4102,52 @@
               <div class="cta-box">
                 <h3>Unlock the 90-Day Tracker</h3>
                 <p>Track your daily stack, sleep, energy, and focus. Watch your Biohacker Score grow over 90 days.</p>
-                <a href="https://creem.io/product/prod_5OqJEkjri4BgN4Xjl897gj" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">Get DOSED Core — €49 →</a>
+                <a href="https://creem.io/product/prod_5OqJEkjri4BgN4Xjl897gj" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">Get DOSED Core — €29 →</a>
               </div>
             </div>
             <div id="trackerSection" style="display:none">
+              <div class="checkin-widget" id="dailyCheckin" style="background:var(--surface);border:1px solid var(--divider);border-radius:14px;padding:20px;margin-bottom:24px">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+                  <div>
+                    <div style="font-size:16px;font-weight:700;color:var(--text)">Today's Check-in</div>
+                    <div style="font-size:12px;color:var(--muted)" id="checkinDate"></div>
+                  </div>
+                  <div id="checkinDoneLabel" style="display:none;background:rgba(130,200,160,0.12);color:#82C8A0;font-size:11px;font-weight:700;padding:4px 12px;border-radius:100px">Logged</div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px">
+                  <div>
+                    <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:600">ENERGY</div>
+                    <div style="display:flex;gap:4px" id="ratingEnergy">
+                      <button onclick="setCheckinRating('energy',1)" class="ci-btn" data-val="1">1</button>
+                      <button onclick="setCheckinRating('energy',2)" class="ci-btn" data-val="2">2</button>
+                      <button onclick="setCheckinRating('energy',3)" class="ci-btn" data-val="3">3</button>
+                      <button onclick="setCheckinRating('energy',4)" class="ci-btn" data-val="4">4</button>
+                      <button onclick="setCheckinRating('energy',5)" class="ci-btn" data-val="5">5</button>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:600">FOCUS</div>
+                    <div style="display:flex;gap:4px" id="ratingFocus">
+                      <button onclick="setCheckinRating('focus',1)" class="ci-btn" data-val="1">1</button>
+                      <button onclick="setCheckinRating('focus',2)" class="ci-btn" data-val="2">2</button>
+                      <button onclick="setCheckinRating('focus',3)" class="ci-btn" data-val="3">3</button>
+                      <button onclick="setCheckinRating('focus',4)" class="ci-btn" data-val="4">4</button>
+                      <button onclick="setCheckinRating('focus',5)" class="ci-btn" data-val="5">5</button>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:600">MOOD</div>
+                    <div style="display:flex;gap:4px" id="ratingMood">
+                      <button onclick="setCheckinRating('mood',1)" class="ci-btn" data-val="1">1</button>
+                      <button onclick="setCheckinRating('mood',2)" class="ci-btn" data-val="2">2</button>
+                      <button onclick="setCheckinRating('mood',3)" class="ci-btn" data-val="3">3</button>
+                      <button onclick="setCheckinRating('mood',4)" class="ci-btn" data-val="4">4</button>
+                      <button onclick="setCheckinRating('mood',5)" class="ci-btn" data-val="5">5</button>
+                    </div>
+                  </div>
+                </div>
+                <button class="btn btn-primary" onclick="submitDailyCheckin()" id="checkinBtn" style="width:100%">Log Today</button>
+              </div>
               <div class="tracker-section">
                 <div class="section-title">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -4141,7 +4201,7 @@
             <div class="cta-box">
               <h3>Unlock Progress Analytics</h3>
               <p>See your mood, energy, and focus trends over time. Biohacker Score history and adherence charts require DOSED Core.</p>
-              <a href="https://creem.io/product/prod_5OqJEkjri4BgN4Xjl897gj" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">Get DOSED Core — €49 →</a>
+              <a href="https://creem.io/product/prod_5OqJEkjri4BgN4Xjl897gj" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">Get DOSED Core — €29 →</a>
             </div>
           </div>
           <div id="progressContent">
@@ -4609,6 +4669,11 @@
               <div id="libraryContent"></div>
             </div>
           </div>
+        </div>
+
+        <!-- ═══ TAB: UPDATES FEED ═══ -->
+        <div class="tab-panel" id="tab-updates">
+          <div id="updatesContent"></div>
         </div>
 
         <!-- ═══ TAB: LEGALITY CHECKER (inline) ═══ -->
@@ -5570,7 +5635,10 @@ function dashBuildStack() {
         <strong style="color:var(--muted)">Cycling:</strong> ${stack.cycling}<br>
         <strong style="color:var(--muted)">Warnings:</strong> ${stack.warnings}
       </div>
-      <button class="btn btn-primary btn-sm" style="margin-top:16px" onclick="saveProtocol('${stack.goal}','${stack.budget}')">Load as Today's Protocol</button>
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <button class="btn btn-primary btn-sm" onclick="saveProtocol('${stack.goal}','${stack.budget}')">Load as Today's Protocol</button>
+        <button class="btn btn-sm" onclick="shareProtocol()" style="background:var(--surface-2);border:1px solid var(--divider);color:var(--muted)">Share My Protocol</button>
+      </div>
     </div>
   `;
 }
@@ -5579,6 +5647,27 @@ function saveProtocol(goal, budget) {
   localStorage.setItem('dosed_active_protocol', JSON.stringify({goal, budget}));
   switchTab('overview');
   renderTodayProtocol();
+}
+
+function shareProtocol() {
+  const result = document.getElementById('dashStackResult');
+  const title = result?.querySelector('h3')?.textContent || 'My DOSED Protocol';
+  const rows = result?.querySelectorAll('tbody tr') || [];
+  const supplements = Array.from(rows).map(r => {
+    const cells = r.querySelectorAll('td');
+    return cells.length >= 2 ? `${cells[0].textContent.trim()} \u2014 ${cells[1].textContent.trim()}` : '';
+  }).filter(Boolean).slice(0, 8);
+
+  const text = `My supplement protocol from dosed.pro:\n\n${title}\n${supplements.length > 0 ? supplements.join('\n') : ''}\n\nBuild yours free at dosed.pro`;
+
+  if (navigator.share) {
+    navigator.share({ title: 'My DOSED Protocol', text, url: 'https://dosed.pro' }).catch(() => {});
+  } else {
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = event?.target;
+      if (btn) { const orig = btn.textContent; btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = orig, 2000); }
+    });
+  }
 }
 
 function renderTodayProtocol() {
@@ -5640,7 +5729,26 @@ async function renderPeptideTab() {
   const container = document.getElementById('peptideTableContainer');
   const gate = document.getElementById('peptideProGate');
   if (!container) return;
-  
+
+  if (!hasTier('pro')) {
+    container.innerHTML = `
+      <div class="cta-box" style="text-align:center;padding:48px 24px">
+        <div style="width:52px;height:52px;border-radius:14px;background:rgba(139,92,246,0.12);display:flex;align-items:center;justify-content:center;margin:0 auto 16px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h3 style="font-size:20px;font-weight:700;margin-bottom:8px;color:var(--text)">Peptide Database</h3>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:8px;max-width:400px;margin-left:auto;margin-right:auto">Full access to 25+ research peptides — EU legal status, EMA stage, mechanisms, dosing reference, and safety notes. Pro exclusive.</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:24px">
+          <span style="background:rgba(139,92,246,0.1);color:#8B5CF6;font-size:12px;padding:4px 10px;border-radius:100px">25+ compounds</span>
+          <span style="background:rgba(139,92,246,0.1);color:#8B5CF6;font-size:12px;padding:4px 10px;border-radius:100px">EU legal status</span>
+          <span style="background:rgba(139,92,246,0.1);color:#8B5CF6;font-size:12px;padding:4px 10px;border-radius:100px">EMA pipeline</span>
+          <span style="background:rgba(139,92,246,0.1);color:#8B5CF6;font-size:12px;padding:4px 10px;border-radius:100px">Dosing reference</span>
+        </div>
+        <a href="https://creem.io/product/prod_4kBGNiZbjnwfWPhBqpVvNt" class="btn btn-violet" target="_blank" rel="noopener noreferrer">Unlock with Pro \u2014 \u20ac59 \u2192</a>
+      </div>`;
+    return;
+  }
+
   try {
     const res = await fetch('/data/peptides.json');
     const peptides = await res.json();
@@ -6970,7 +7078,7 @@ function renderProTools() {
         <div class="lock-badge">${lockSvg}</div>
         <div class="lock-label">Upgrade to Pro</div>
         <div class="lock-sub">${descriptions[id]}</div>
-        <a href="${proCheckoutUrl}" class="btn btn-violet" target="_blank" rel="noopener noreferrer">Unlock Pro Tools — €99 →</a>
+        <a href="${proCheckoutUrl}" class="btn btn-violet" target="_blank" rel="noopener noreferrer">Unlock Pro Tools — €59 →</a>
       `;
       container.appendChild(overlay);
     });
@@ -7876,7 +7984,7 @@ function renderLibrary() {
       <div class="upgrade-cta-card sub-upgrade">
         <h3>Stay Updated</h3>
         <p>Monthly research drops, protocol updates, and early access to new features.</p>
-        <a href="https://creem.io/product/prod_79rOOwcZkwiCx3dlEhilXV" class="btn btn-amber btn-lg" target="_blank" rel="noopener noreferrer">Subscribe \u2014 \u20ac9.99/mo \u2192</a>
+        <a href="https://creem.io/product/prod_79rOOwcZkwiCx3dlEhilXV" class="btn btn-amber btn-lg" target="_blank" rel="noopener noreferrer">Subscribe \u2014 \u20ac4.99/mo \u2192</a>
       </div>
     `;
   }
@@ -8472,10 +8580,12 @@ const TAB_TITLES = {
   halflife: 'Half-Life Visualizer',
   cyclePlanner: 'Cycle Planner',
   peptides: 'Peptide Database',
-  downloads: 'Downloads'
+  downloads: 'Downloads',
+  updates: 'Updates Feed'
 };
 
 function switchTab(tabName) {
+  if (tabName === 'progress') tabName = 'tracker';
   // Update panels
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   const target = document.getElementById('tab-' + tabName);
@@ -8500,8 +8610,10 @@ function switchTab(tabName) {
   loadDashLegality();
   loadDashVendors(); }
   if (tabName === 'downloads' && typeof renderLibrary === 'function') { renderLibrary(); }
+  if (tabName === 'updates') { renderUpdatesTab(); }
   if (tabName === 'tracker' && (hasTier('core') || hasTier('pro'))) {
     setTimeout(() => { renderCharts(); }, 100);
+    initDailyCheckin();
   }
 
   // Progress tab: render progress charts
@@ -8721,7 +8833,7 @@ function renderProtocolGeneratorGate() {
       <div class="lock-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
       <div class="lock-label">AI Protocol Generator</div>
       <div class="lock-sub">Available with DOSED Core</div>
-      <a href="https://creem.io/product/prod_5OqJEkjri4BgN4Xjl897gj" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Get Core — €49 →</a>
+      <a href="https://creem.io/product/prod_5OqJEkjri4BgN4Xjl897gj" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Get Core — €29 →</a>
     `;
     container.appendChild(overlay);
   }
@@ -9048,7 +9160,7 @@ function renderBTAGate() {
       <div class="lock-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
       <div class="lock-label">Blood Test Analyzer</div>
       <div class="lock-sub">Available with DOSED Pro</div>
-      <a href="https://creem.io/product/prod_4kBGNiZbjnwfWPhBqpVvNt" class="btn btn-violet btn-sm" target="_blank" rel="noopener noreferrer">Get Pro — €99 →</a>
+      <a href="https://creem.io/product/prod_4kBGNiZbjnwfWPhBqpVvNt" class="btn btn-violet btn-sm" target="_blank" rel="noopener noreferrer">Get Pro — €59 →</a>
     `;
     container.appendChild(overlay);
   }
@@ -9196,6 +9308,140 @@ function obDismiss() {
     overlay.style.opacity = '0';
     setTimeout(() => { overlay.style.display = 'none'; }, 350);
   }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DAILY CHECK-IN WIDGET
+// ═══════════════════════════════════════════════════════════════
+const checkinState = { energy: 0, focus: 0, mood: 0 };
+
+function setCheckinRating(type, val) {
+  checkinState[type] = val;
+  const container = document.getElementById('rating' + type.charAt(0).toUpperCase() + type.slice(1));
+  if (!container) return;
+  container.querySelectorAll('.ci-btn').forEach(btn => {
+    btn.classList.toggle('active', parseInt(btn.dataset.val) <= val);
+  });
+}
+
+function initDailyCheckin() {
+  const dateEl = document.getElementById('checkinDate');
+  if (dateEl) {
+    dateEl.textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  const todayKey = 'checkin_' + new Date().toISOString().split('T')[0];
+  if (localStorage.getItem(todayKey)) {
+    const doneLabel = document.getElementById('checkinDoneLabel');
+    const btn = document.getElementById('checkinBtn');
+    if (doneLabel) doneLabel.style.display = 'block';
+    if (btn) { btn.textContent = 'Already logged today'; btn.disabled = true; btn.style.opacity = '0.5'; }
+  }
+}
+
+function submitDailyCheckin() {
+  const todayKey = 'checkin_' + new Date().toISOString().split('T')[0];
+  localStorage.setItem(todayKey, JSON.stringify(checkinState));
+  const day = typeof getDaysSinceStart === 'function' ? getDaysSinceStart() : 1;
+  if (typeof openModal === 'function') {
+    openModal(day);
+  }
+  const doneLabel = document.getElementById('checkinDoneLabel');
+  const btn = document.getElementById('checkinBtn');
+  if (doneLabel) doneLabel.style.display = 'block';
+  if (btn) { btn.textContent = 'Logged'; btn.disabled = true; btn.style.opacity = '0.5'; }
+}
+
+// UPDATES FEED TAB
+// ═══════════════════════════════════════════════════════════════
+function renderUpdatesTab() {
+  const el = document.getElementById('updatesContent');
+  if (!el) return;
+  const hasSub = hasTier('subscription');
+
+  if (!hasSub) {
+    el.innerHTML = `
+      <div class="cta-box" style="text-align:center;padding:48px 24px">
+        <div style="width:52px;height:52px;border-radius:14px;background:rgba(245,158,11,0.12);display:flex;align-items:center;justify-content:center;margin:0 auto 16px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        </div>
+        <h3 style="font-size:20px;font-weight:700;margin-bottom:8px;color:var(--text)">Updates Feed</h3>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:24px;max-width:400px;margin-left:auto;margin-right:auto">Monthly EU regulatory alerts, new stacks, new research compounds, and early access to features \u2014 delivered to your dashboard first.</p>
+        <a href="https://creem.io/product/prod_79rOOwcZkwiCx3dlEhilXV" class="btn btn-amber" target="_blank" rel="noopener noreferrer" style="background:rgba(245,158,11,0.12);color:#F59E0B;border:1px solid rgba(245,158,11,0.3)">Subscribe \u2014 \u20ac4.99/mo \u2192</a>
+        <p style="color:var(--faint);font-size:12px;margin-top:12px">Cancel anytime. Works alongside Core or Pro.</p>
+      </div>`;
+    return;
+  }
+
+  const updates = [
+    {
+      date: 'April 2026',
+      badge: 'New Stacks',
+      color: '#DCC08C',
+      items: [
+        'Added: Longevity Foundations stack (NMN + Resveratrol + TMG)',
+        'Added: Gut Reset Protocol (L-Glutamine + Zinc Carnosine + Probiotic)',
+        'Updated: Sleep Stack \u2014 added Glycine timing guidance'
+      ]
+    },
+    {
+      date: 'April 2026',
+      badge: 'Regulatory Alert',
+      color: '#F0826E',
+      items: [
+        'UK: NMN remains legal as food supplement post-MHRA review',
+        'EU: EFSA publishes updated guidance on melatonin dosing (0.5mg threshold)',
+        'Germany: BfR updates quercetin safety assessment \u2014 no new restrictions'
+      ]
+    },
+    {
+      date: 'March 2026',
+      badge: 'New Research',
+      color: '#78A5FF',
+      items: [
+        'Added: Creatine cognitive benefits deep dive (blog + compound notes)',
+        'Added: 3 new blog posts \u2014 Ashwagandha vs Rhodiola, D3+K2 Guide, Creatine Brain',
+        'Updated: Peptide calculator with Tirzepatide and MOTS-c dosing'
+      ]
+    },
+    {
+      date: 'March 2026',
+      badge: 'Platform',
+      color: '#AA82FF',
+      items: [
+        'Launched: Blog section with 6 evidence-based guides',
+        'Improved: Legality Checker \u2014 updated Poland, Czech Republic entries',
+        'Fixed: Stack Builder mobile layout on iOS Safari'
+      ]
+    }
+  ];
+
+  let html = `
+    <div class="section-title" style="margin-top:0">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+      Updates Feed
+    </div>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:24px">Latest regulatory changes, new stacks, and platform updates \u2014 subscriber exclusive.</p>
+    <div style="display:flex;flex-direction:column;gap:16px">`;
+
+  updates.forEach(u => {
+    html += `
+      <div style="background:var(--surface);border:1px solid var(--divider);border-radius:12px;padding:20px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <span style="background:${u.color}22;color:${u.color};font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;text-transform:uppercase;letter-spacing:.04em">${u.badge}</span>
+          <span style="color:var(--faint);font-size:12px">${u.date}</span>
+        </div>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+          ${u.items.map(item => `
+            <li style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.5">
+              <span style="color:${u.color};margin-top:3px;flex-shrink:0">\u2192</span>
+              <span>${item}</span>
+            </li>`).join('')}
+        </ul>
+      </div>`;
+  });
+
+  html += '</div>';
+  el.innerHTML = html;
 }
 
 // BOOT — after all overrides are registered
