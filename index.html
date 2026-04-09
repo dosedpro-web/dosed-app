@@ -535,10 +535,10 @@
       /* Legality table — hide Category + Updated cols */
       #legalityTable th:nth-child(2), #legalityTable td:nth-child(2),
       #legalityTable th:nth-child(5), #legalityTable td:nth-child(5) { display: none; }
-      /* Peptides table — hide EMA Stage, Rx Required, Notes on mobile */
-      #section-peptides table th:nth-child(4), #section-peptides table td:nth-child(4),
-      #section-peptides table th:nth-child(5), #section-peptides table td:nth-child(5),
-      #section-peptides table th:nth-child(6), #section-peptides table td:nth-child(6) { display: none; }
+      /* Peptides database table — hide EMA Stage + Rx Required on mobile, keep Notes */
+      .peptide-lock table th:nth-child(4), .peptide-lock table td:nth-child(4),
+      .peptide-lock table th:nth-child(5), .peptide-lock table td:nth-child(5) { display: none; }
+      .peptide-lock .peptide-notes-cell { min-width: 140px; font-size: 11px; }
       /* Vendor + tools tables */
       #section-tools table th:nth-child(3), #section-tools table td:nth-child(3),
       #section-tools table th:nth-child(6), #section-tools table td:nth-child(6) { display: none; }
