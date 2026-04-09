@@ -376,12 +376,15 @@
     /* ─── PEPTIDES PAGE ─────────────────────────────────────────── */
     .peptide-lock { position: relative; }
     .peptide-blur-rows tr { filter: blur(5px); pointer-events: none; user-select: none; }
-    .peptide-blur-wrap { max-height: 180px; overflow: hidden; position: relative; }
+    .peptide-blur-wrap { max-height: 120px; overflow: hidden; position: relative; }
     .peptide-overlay { position: relative; background: linear-gradient(0deg, var(--bg) 0%, var(--bg) 60%, transparent 100%); padding: 48px 24px 32px; text-align: center; margin-top: -100px; position: relative; z-index: 2; }
     .peptide-overlay-card { background: var(--surface); border: 1px solid var(--secondary); border-radius: var(--radius-lg); padding: 32px; max-width: 440px; margin: 0 auto; }
     .lock-icon { width: 44px; height: 44px; background: var(--secondary-dim); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; font-size: 20px; }
     .peptide-overlay-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
     .peptide-overlay-card p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+    .peptide-notes-cell { font-size: 12px; color: var(--muted); min-width: 220px; max-width: 360px; white-space: normal; line-height: 1.5; overflow-wrap: break-word; word-break: normal; hyphens: none; }
+    #peptideLockedNames { background: var(--surface); border-radius: 10px; padding: 16px 20px; margin-top: 8px; }
+    #peptideLockedNames span { display: inline; }
 
     /* ─── PEPTIDE CALCULATOR ────────────────────────────────────── */
     .section-badge { display: inline-block; background: var(--primary); color: #000; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; }
@@ -2602,7 +2605,7 @@ function renderPeptides() {
         '<span class="badge badge-prescription">Yes</span>' :
         '<span class="badge" style="background:var(--surface-off);color:var(--muted)">No</span>'
       }</td>
-      <td style="font-size:12px;color:var(--muted);max-width:260px;white-space:normal;word-break:break-word">${p.notes}</td>
+      <td class="peptide-notes-cell">${p.notes}</td>
     </tr>
   `;
 
@@ -2613,7 +2616,7 @@ function renderPeptides() {
   const namesEl = document.getElementById('peptideLockedNames');
   if (namesEl && lockedPeptides.length > 0) {
     namesEl.style.display = 'block';
-    namesEl.innerHTML = '<span style="font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em">Also in Pro:</span> ' + lockedPeptides.map(p => '<span style="color:var(--muted)">' + p.compound + '</span>').join(' &middot; ');
+    namesEl.innerHTML = '<div style="font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px">Also in Pro:</div><div style="display:flex;flex-wrap:wrap;gap:6px">' + lockedPeptides.map(p => '<span style="background:rgba(139,92,246,0.08);color:#AA82FF;font-size:12px;padding:4px 10px;border-radius:100px;white-space:nowrap">' + p.compound + '</span>').join('') + '</div>';
   }
 }
 
