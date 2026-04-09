@@ -599,7 +599,7 @@
   }
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is DOSED?","acceptedAnswer":{"@type":"Answer","text":"DOSED is an evidence-based supplement optimization platform built for Europe. It provides stack building, EU legality checking across 21 countries, peptide databases, and vendor comparison — all backed by published research."}},{"@type":"Question","name":"Is DOSED free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Explorer tier is free and includes the stack builder, legality checker, peptide calculator, and blog. Core (29 EUR) and Pro (59 EUR) unlock advanced features."}},{"@type":"Question","name":"What countries does DOSED cover?","acceptedAnswer":{"@type":"Answer","text":"DOSED covers 21 European countries including all major EU markets, UK, Switzerland, and Norway with compound-by-compound regulatory data."}},{"@type":"Question","name":"Does DOSED provide medical advice?","acceptedAnswer":{"@type":"Answer","text":"No. DOSED provides educational information based on published clinical research. It is not a substitute for professional medical advice."}},{"@type":"Question","name":"How many protocols does DOSED offer?","acceptedAnswer":{"@type":"Answer","text":"30 evidence-based protocols across 10 health goals at three budget tiers each."}}]}
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is DOSED?","acceptedAnswer":{"@type":"Answer","text":"DOSED is an evidence-based supplement optimization platform built for Europe. It provides stack building, EU legality checking across 21 countries, peptide databases, and vendor comparison — all backed by published research."}},{"@type":"Question","name":"Is DOSED free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Explorer tier is free and includes the stack builder (3 stacks), legality checker, peptide calculator, and blog access. Core (29 EUR) unlocks all stacks, the 90-day tracker, and vendor comparison. Pro (59 EUR) adds the full peptide database and advanced tools."}},{"@type":"Question","name":"What countries does DOSED cover?","acceptedAnswer":{"@type":"Answer","text":"DOSED covers 21 European countries including all major EU markets, UK, Switzerland, and Norway with compound-by-compound regulatory data."}},{"@type":"Question","name":"Does DOSED provide medical advice?","acceptedAnswer":{"@type":"Answer","text":"No. DOSED provides educational information based on published clinical research. It is not a substitute for professional medical advice."}},{"@type":"Question","name":"How many protocols does DOSED offer?","acceptedAnswer":{"@type":"Answer","text":"30 evidence-based protocols across 10 health goals at three budget tiers each."}}]}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"DOSED","alternateName":"dosed.pro","url":"https://dosed.pro","logo":"https://dosed.pro/logo-v3-512.png","description":"Evidence-based supplement optimization platform for European markets.","foundingDate":"2026","areaServed":"Europe","sameAs":["https://x.com/dosedpro","https://instagram.com/dosedpro","https://reddit.com/u/protocolminded"],"contactPoint":{"@type":"ContactPoint","email":"contact@dosed.pro","contactType":"customer service"}}
@@ -819,7 +819,7 @@ function dismissCookieBanner() {
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#AA82FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           </div>
           <h3>Peptide Database</h3>
-          <p>EMA regulatory status, clinical applications, and dosing data for 15+ research peptides popular in Europe.</p>
+          <p>EMA regulatory status, clinical applications, and dosing data for 25+ research peptides popular in Europe.</p>
           <span class="showcase-badge showcase-badge-pro">Pro</span>
         </div>
         <div class="showcase-card">
@@ -1074,7 +1074,7 @@ function dismissCookieBanner() {
             <span class="faq-toggle">+</span>
           </button>
           <div class="faq-answer">
-            <div class="faq-answer-inner">Yes. The Stack Builder, Legality Checker, and Peptide Calculator are available on the free Explorer tier. The 90-Day Tracker, Vendor Comparison, and advanced features require Core or Pro.</div>
+            <div class="faq-answer-inner">Yes. The Stack Builder (3 stacks), Legality Checker (all countries), and Peptide Calculator are free on the Explorer tier. Core (€29) unlocks all stacks, the 90-Day Tracker, and Vendor Comparison. Pro (€59) adds the full Peptide Database and advanced tools.</div>
           </div>
         </div>
         <div class="faq-item">
@@ -1298,11 +1298,15 @@ function dismissCookieBanner() {
 
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:24px">
       <a href="#peptide-calc" onclick="navigate('peptide-calc')" class="btn btn-primary" style="padding:14px 28px;font-size:15px">Peptide Calculator &rarr;</a>
-      <span style="font-size:13px;color:var(--muted)">Reconstitution &amp; dosing reference for 14 research peptides</span>
+      <span style="font-size:13px;color:var(--muted)">Reconstitution &amp; dosing reference for 25+ research peptides</span>
     </div>
 
     <div class="disclaimer" style="margin-bottom:20px">
       <strong>&#9888; Important:</strong> This section is for educational and legal informational purposes only. DOSED does not sell, promote, or encourage the use of non-approved peptides for human use. Many peptides are sold for 'research purposes only' and using them as drugs may be illegal and dangerous. Always consult a licensed medical professional before using any peptide or pharmaceutical compound.
+    </div>
+
+    <div style="margin-bottom:16px">
+      <input type="text" id="peptideSearchInput" placeholder="Search peptides..." oninput="filterPeptideTable()" style="max-width:360px;padding:12px 16px;font-size:16px;background:var(--surface-2);border:1px solid var(--divider);border-radius:var(--radius-md);color:var(--text);width:100%">
     </div>
 
     <div class="table-wrap peptide-lock">
@@ -1329,13 +1333,15 @@ function dismissCookieBanner() {
           <div class="table-scroll">
             <table>
               <tbody id="peptidesTableBodyLocked" class="peptide-blur-rows"></tbody>
-            </table>
+          </table>
           </div>
+          <!-- Show compound names unblurred but lock details -->
+          <div id="peptideLockedNames" style="display:none;padding:16px 20px;font-size:13px;color:var(--muted);line-height:2"></div>
           <div class="peptide-overlay">
             <div class="peptide-overlay-card">
               <div class="lock-icon">&#x1F512;</div>
               <h3>Unlock Full Peptide Database</h3>
-              <p>Access regulatory status for 10+ additional peptides including GHRPs, tissue repair peptides, and nootropic peptides.</p>
+              <p>Access regulatory status for 25+ peptides including GHRPs, tissue repair peptides, nootropic peptides, and GLP-1 receptor agonists.</p>
               <!-- PLACEHOLDER_CHECKOUT_URL_PRO -->
               <a href="https://creem.io/product/prod_4kBGNiZbjnwfWPhBqpVvNt" class="btn btn-violet" target="_blank" rel="noopener noreferrer" onclick="handleBuyClick(event, 'https://creem.io/product/prod_4kBGNiZbjnwfWPhBqpVvNt')">DOSED Pro &mdash; &euro;59 &rarr;</a>
             </div>
@@ -2549,7 +2555,7 @@ function renderLegalityTable() {
           <td style="font-weight:600">${row.compound}</td>
           <td><span style="font-size:12px;color:var(--muted)">${row.category}</span></td>
           <td>${statusBadge(status)}</td>
-          <td style="font-size:13px;color:var(--muted);max-width:320px">${notes}</td>
+          <td style="font-size:13px;color:var(--muted);max-width:320px;white-space:normal;word-break:break-word">${notes}</td>
           <td style="font-size:12px;color:var(--faint)">${row.lastUpdated}</td>
         </tr>
       `;
@@ -2593,12 +2599,31 @@ function renderPeptides() {
         '<span class="badge badge-prescription">Yes</span>' :
         '<span class="badge" style="background:var(--surface-off);color:var(--muted)">No</span>'
       }</td>
-      <td style="font-size:12px;color:var(--muted);max-width:260px">${p.notes}</td>
+      <td style="font-size:12px;color:var(--muted);max-width:260px;white-space:normal;word-break:break-word">${p.notes}</td>
     </tr>
   `;
 
   document.getElementById('peptidesTableBodyFree').innerHTML   = freePeptides.map(renderRow).join('');
   document.getElementById('peptidesTableBodyLocked').innerHTML = lockedPeptides.map(renderRow).join('');
+
+  // Show locked compound names (unblurred) so users know what's behind the paywall
+  const namesEl = document.getElementById('peptideLockedNames');
+  if (namesEl && lockedPeptides.length > 0) {
+    namesEl.style.display = 'block';
+    namesEl.innerHTML = '<span style="font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em">Also in Pro:</span> ' + lockedPeptides.map(p => '<span style="color:var(--muted)">' + p.compound + '</span>').join(' &middot; ');
+  }
+}
+
+function filterPeptideTable() {
+  const q = (document.getElementById('peptideSearchInput')?.value || '').toLowerCase().trim();
+  const freeRows = document.querySelectorAll('#peptidesTableBodyFree tr');
+  const lockedRows = document.querySelectorAll('#peptidesTableBodyLocked tr');
+  [freeRows, lockedRows].forEach(rows => {
+    rows.forEach(row => {
+      const text = row.textContent.toLowerCase();
+      row.style.display = !q || text.includes(q) ? '' : 'none';
+    });
+  });
 }
 
 // ═══════════════════════════════════════════════════════════════
