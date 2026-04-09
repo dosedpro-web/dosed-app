@@ -376,8 +376,9 @@
     /* ─── PEPTIDES PAGE ─────────────────────────────────────────── */
     .peptide-lock { position: relative; }
     .peptide-blur-rows tr { filter: blur(5px); pointer-events: none; user-select: none; }
-    .peptide-overlay { position: sticky; bottom: 0; left: 0; right: 0; background: linear-gradient(0deg, var(--bg) 0%, var(--bg) 50%, transparent 100%); padding: 60px 24px 32px; text-align: center; margin-top: -80px; }
-    .peptide-overlay-card { background: var(--surface); border: 1px solid var(--secondary); border-radius: var(--radius-lg); padding: 28px; max-width: 400px; margin: 0 auto; display: inline-block; }
+    .peptide-blur-wrap { max-height: 180px; overflow: hidden; position: relative; }
+    .peptide-overlay { position: relative; background: linear-gradient(0deg, var(--bg) 0%, var(--bg) 60%, transparent 100%); padding: 48px 24px 32px; text-align: center; margin-top: -100px; position: relative; z-index: 2; }
+    .peptide-overlay-card { background: var(--surface); border: 1px solid var(--secondary); border-radius: var(--radius-lg); padding: 32px; max-width: 440px; margin: 0 auto; }
     .lock-icon { width: 44px; height: 44px; background: var(--secondary-dim); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; font-size: 20px; }
     .peptide-overlay-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
     .peptide-overlay-card p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
@@ -531,9 +532,10 @@
       /* Legality table — hide Category + Updated cols */
       #legalityTable th:nth-child(2), #legalityTable td:nth-child(2),
       #legalityTable th:nth-child(5), #legalityTable td:nth-child(5) { display: none; }
-      /* Peptides table — hide less critical cols */
+      /* Peptides table — hide EMA Stage, Rx Required, Notes on mobile */
       #section-peptides table th:nth-child(4), #section-peptides table td:nth-child(4),
-      #section-peptides table th:nth-child(5), #section-peptides table td:nth-child(5) { display: none; }
+      #section-peptides table th:nth-child(5), #section-peptides table td:nth-child(5),
+      #section-peptides table th:nth-child(6), #section-peptides table td:nth-child(6) { display: none; }
       /* Vendor + tools tables */
       #section-tools table th:nth-child(3), #section-tools table td:nth-child(3),
       #section-tools table th:nth-child(6), #section-tools table td:nth-child(6) { display: none; }
@@ -1329,15 +1331,16 @@ function dismissCookieBanner() {
             <tbody id="peptidesTableBodyFree"></tbody>
           </table>
         </div>
-        <div style="position:relative;overflow:hidden">
+        <div class="peptide-blur-wrap">
           <div class="table-scroll">
             <table>
               <tbody id="peptidesTableBodyLocked" class="peptide-blur-rows"></tbody>
-          </table>
+            </table>
           </div>
-          <!-- Show compound names unblurred but lock details -->
-          <div id="peptideLockedNames" style="display:none;padding:16px 20px;font-size:13px;color:var(--muted);line-height:2"></div>
-          <div class="peptide-overlay">
+        </div>
+        <!-- Compound names visible (not blurred) -->
+        <div id="peptideLockedNames" style="display:none;padding:16px 20px;font-size:13px;color:var(--muted);line-height:2"></div>
+        <div class="peptide-overlay">
             <div class="peptide-overlay-card">
               <div class="lock-icon">&#x1F512;</div>
               <h3>Unlock Full Peptide Database</h3>
