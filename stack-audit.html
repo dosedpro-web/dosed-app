@@ -237,7 +237,18 @@
   <div class="success-icon">&#10003;</div>
   <div class="success-title">Stack received.</div>
   <div class="success-sub">We'll review your protocol against published research and EU legality. Your personalised PDF will arrive within 48 hours at the email you provided.</div>
-  <a href="/" class="success-back">Back to dosed.pro &rarr;</a>
+
+  <div style="margin-top:40px;padding:28px;background:var(--surface);border:1px solid var(--divider);border-radius:14px;text-align:left;max-width:440px;margin-left:auto;margin-right:auto">
+    <div style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">While you wait</div>
+    <p style="font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:20px">Explore the free DOSED tools or unlock the full platform to track and optimize your protocol once your audit arrives.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a href="/#stacks" style="flex:1;min-width:140px;text-align:center;padding:12px 16px;background:var(--surface-2);border:1px solid var(--divider);border-radius:8px;color:var(--text);font-size:13px;font-weight:600;text-decoration:none">Explore Free Tools</a>
+      <a href="https://creem.io/product/prod_5OqJEkjri4BgN4Xjl897gj" target="_blank" rel="noopener noreferrer" style="flex:1;min-width:140px;text-align:center;padding:12px 16px;background:var(--primary);border-radius:8px;color:#0C0C0F;font-size:13px;font-weight:700;text-decoration:none">Get Core &mdash; &euro;29</a>
+      <a href="https://creem.io/product/prod_4kBGNiZbjnwfWPhBqpVvNt" target="_blank" rel="noopener noreferrer" style="flex:1;min-width:140px;text-align:center;padding:12px 16px;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);border-radius:8px;color:#AA82FF;font-size:13px;font-weight:700;text-decoration:none">Get Pro &mdash; &euro;59</a>
+    </div>
+  </div>
+
+  <a href="/" style="display:inline-block;margin-top:24px;color:var(--muted);font-size:13px;text-decoration:none">Back to dosed.pro &rarr;</a>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -289,6 +300,16 @@ async function submitAudit(e) {
   try {
     const { error } = await sb.from('stack_audits').insert([payload]);
     if (error) throw error;
+
+    // Notify owner via email
+    try {
+      await fetch('/api/notify-audit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: payload.name, email: payload.email, goal: payload.goal, country: payload.country })
+      });
+    } catch(e) { /* don't block user flow */ }
+
     document.getElementById('mainForm').style.display = 'none';
     document.getElementById('successState').style.display = 'block';
     window.scrollTo(0, 0);

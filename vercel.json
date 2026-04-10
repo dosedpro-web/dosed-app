@@ -2,6 +2,7 @@
   "rewrites": [
     { "source": "/api/webhooks/creem", "destination": "/api/webhooks/creem" },
     { "source": "/api/webhooks/creem-subscription", "destination": "/api/creem-subscription" },
-    { "source": "/api/subscribe", "destination": "/api/subscribe" }
+    { "source": "/api/subscribe", "destination": "/api/subscribe" },
+    { "source": "/api/notify-audit", "destination": "/api/notify-audit" }
   ]
 }
