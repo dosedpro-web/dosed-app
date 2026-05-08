@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EU Compound Legality Map — DOSED</title>
+<meta name="description" content="Compound legality across European countries. BPC-157, modafinil, NMN, peptides, and more — country-by-country regulatory status, customs reality, and prescription pathways.">
+<link rel="canonical" href="https://dosed.pro/legality/">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0C0C0F; --surface: #141418; --primary: #DCC08C; --text: #F0EEEB; --muted: #8A8A96; --border: rgba(220,192,140,0.15); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.65; }
+  a { color: var(--primary); }
+  .blog-header { position: sticky; top: 0; z-index: 50; background: rgba(12,12,15,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 16px 32px; }
+  .blog-header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+  .header-logo { color: var(--text); text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; }
+  .header-nav { display: flex; gap: 24px; }
+  .header-nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .container { max-width: 920px; margin: 64px auto; padding: 0 32px; }
+  h1 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .lede { font-size: 19px; line-height: 1.6; color: var(--muted); margin-bottom: 32px; max-width: 720px; }
+  h2 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; margin-top: 48px; margin-bottom: 16px; }
+  .cross-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .cross-card { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--text); font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 500; transition: border-color 0.2s; }
+  .cross-card:hover { border-color: var(--primary); }
+  .cross-card-arrow { color: var(--muted); }
+  .tier-tag { display: inline-block; padding: 3px 10px; border-radius: 4px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .tier-tag.research-only, .tier-tag.unapproved-research-only { background: rgba(245,190,90,0.15); color: #F5BE5A; }
+  .tier-tag.prescription-only { background: rgba(120,165,255,0.15); color: #78A5FF; }
+  .tier-tag.otc-supplement, .tier-tag.supplement { background: rgba(130,200,160,0.15); color: #82C8A0; }
+  .tier-tag.controlled-substance, .tier-tag.banned { background: rgba(240,130,110,0.15); color: #F0826E; }
+  .status-legend { margin: 32px 0 24px; padding: 20px 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+  .legend-label { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .legend-grid { display: flex; flex-wrap: wrap; gap: 18px 28px; }
+  .legend-item { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); font-family: 'Space Grotesk', sans-serif; font-weight: 500; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  footer { padding: 48px 32px; border-top: 1px solid var(--border); margin-top: 80px; text-align: center; color: var(--muted); font-size: 13px; }
+  @media (max-width: 768px) { .cross-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="blog-header">
+  <div class="blog-header-inner">
+    <a href="/" class="header-logo">DOSED</a>
+    <nav class="header-nav">
+      <a href="/blog/">Blog</a>
+      <a href="/legality/">Legality</a>
+      <a href="/#stacks">Free Tools</a>
+      <a href="/#pricing">Pro</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h1>EU Compound Legality Map</h1>
+  <p class="lede">Country-by-country regulatory status for compounds biohackers actually use. Updated quarterly. Evidence over influence.</p>
+  
+  <div class="status-legend">
+    <div class="legend-label">Status legend</div>
+    <div class="legend-grid">
+      <span class="legend-item"><span class="legend-dot" style="background:#82C8A0"></span>OTC supplement</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#78A5FF"></span>Prescription-only</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#F5BE5A"></span>Research / unapproved grey-zone</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#F0826E"></span>Controlled / banned</span>
+    </div>
+  </div>
+
+<h2 style="margin-top:48px;">Germany</h2>
+<div class="cross-grid">
+  <a href="/legality/germany/armodafinil.html" class="cross-card">
+    <span><span class="tier-tag unapproved-research-only">Research-only</span> &nbsp; Armodafinil</span>
+    <span class="cross-card-arrow">&rarr;</span>
+  </a>
+  <a href="/legality/germany/bpc-157.html" class="cross-card">
+    <span><span class="tier-tag unapproved-research-only">Research-only</span> &nbsp; BPC-157</span>
+    <span class="cross-card-arrow">&rarr;</span>
+  </a>
+  <a href="/legality/germany/cardarine.html" class="cross-card">
+    <span><span class="tier-tag unapproved-research-only">Research-only</span> &nbsp; Cardarine</span>
+    <span class="cross-card-arrow">&rarr;</span>
+  </a>
+  <a href="/legality/germany/methylene-blue.html" class="cross-card">
+    <span><span class="tier-tag unapproved-research-only">Research-only</span> &nbsp; Methylene Blue</span>
+    <span class="cross-card-arrow">&rarr;</span>
+  </a>
+  <a href="/legality/germany/mk-677.html" class="cross-card">
+    <span><span class="tier-tag unapproved-research-only">Research-only</span> &nbsp; MK-677</span>
+    <span class="cross-card-arrow">&rarr;</span>
+  </a>
+  <a href="/legality/germany/modafinil.html" class="cross-card">
+    <span><span class="tier-tag prescription-only">Prescription only</span> &nbsp; Modafinil</span>
+    <span class="cross-card-arrow">&rarr;</span>
+  </a>
+  <a href="/legality/germany/nmn.html" class="cross-card">
+    <span><span class="tier-tag unapproved-research-only">Research-only</span> &nbsp; NMN</span>
+    <span class="cross-card-arrow">&rarr;</span>
+  </a>
+  <a href="/legality/germany/nr.html" class="cross-card">
+    <span><span class="tier-tag otc-supplement">OTC supplement</span> &nbsp; NR</span>
+    <span class="cross-card-arrow">&rarr;</span>
+  </a>
+  <a href="/legality/germany/semaglutide.html" class="cross-card">
+    <span><span class="tier-tag prescription-only">Prescription only</span> &nbsp; Semaglutide</span>
+    <span class="cross-card-arrow">&rarr;</span>
+  </a>
+  <a href="/legality/germany/sr-9009.html" class="cross-card">
+    <span><span class="tier-tag unapproved-research-only">Research-only</span> &nbsp; SR-9009</span>
+    <span class="cross-card-arrow">&rarr;</span>
+  </a>
+  <a href="/legality/germany/tb-500.html" class="cross-card">
+    <span><span class="tier-tag unapproved-research-only">Research-only</span> &nbsp; TB-500</span>
+    <span class="cross-card-arrow">&rarr;</span>
+  </a>
+  <a href="/legality/germany/tirzepatide.html" class="cross-card">
+    <span><span class="tier-tag prescription-only">Prescription only</span> &nbsp; Tirzepatide</span>
+    <span class="cross-card-arrow">&rarr;</span>
+  </a>
+  <a href="/legality/germany/tongkat-ali.html" class="cross-card">
+    <span><span class="tier-tag unapproved-research-only">Research-only</span> &nbsp; Tongkat Ali</span>
+    <span class="cross-card-arrow">&rarr;</span>
+  </a>
+</div>
+</main>
+
+<footer>
+  <p>DOSED &middot; <a href="/">dosed.pro</a> &middot; Evidence over influence. We share science, not prescriptions.</p>
+</footer>
+
+</body>
+</html>
