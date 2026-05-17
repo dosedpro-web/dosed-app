@@ -1,0 +1,85 @@
+/* ──────────────────────────────────────────────────────────────
+   DOSED · Brand design tokens
+   Import once at the root of your app (e.g. globals.css).
+   ────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Core trio */
+  --dosed-near-black: #0C0C0F;
+  --dosed-warm-white: #F0EEEB;
+  --dosed-gold:       #DCC08C;
+
+  /* Category sub-palette — carousel taxonomy only.
+     NEVER apply to the wordmark dot or core CTAs. */
+  --dosed-sleep:     #78A5FF;
+  --dosed-focus:     #F5BE5A;
+  --dosed-muscle:    #F0826E;
+  --dosed-longevity: #AA82FF;
+  --dosed-gut:       #82C8A0;
+
+  /* Neutrals derived from the warm-white base */
+  --dosed-gray-100: #E8E6E2;
+  --dosed-gray-300: #BDBBB8;
+  --dosed-gray-500: #8C8C90;
+  --dosed-gray-700: #5A5A5F;
+  --dosed-gray-900: #1E1E22;
+
+  /* Typography */
+  --dosed-font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --dosed-font-body:    'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Type scale (rem) */
+  --dosed-text-xs:   0.75rem;   /* 12px — captions */
+  --dosed-text-sm:   0.875rem;  /* 14px */
+  --dosed-text-base: 1rem;      /* 16px — body */
+  --dosed-text-lg:   1.125rem;  /* 18px */
+  --dosed-text-xl:   1.5rem;    /* 24px */
+  --dosed-text-2xl:  2rem;      /* 32px */
+  --dosed-text-3xl:  3rem;      /* 48px — section headlines */
+  --dosed-text-4xl:  4.75rem;   /* 76px — hero */
+
+  /* Motion */
+  --dosed-ease:       cubic-bezier(0.16, 1, 0.3, 1);
+  --dosed-duration:   0.35s;
+
+  /* Radii */
+  --dosed-radius-sm:  6px;
+  --dosed-radius-md:  10px;
+  --dosed-radius-lg:  14px;
+
+  /* Spacing scale (8pt grid) */
+  --dosed-space-1: 0.25rem;
+  --dosed-space-2: 0.5rem;
+  --dosed-space-3: 0.75rem;
+  --dosed-space-4: 1rem;
+  --dosed-space-6: 1.5rem;
+  --dosed-space-8: 2rem;
+  --dosed-space-12: 3rem;
+  --dosed-space-16: 4rem;
+}
+
+/* Optional: dark mode is the default — DOSED is born dark.
+   If you ever ship a light variant, swap surfaces here. */
+html { background: var(--dosed-near-black); color: var(--dosed-warm-white); }
+body { font-family: var(--dosed-font-body); }
+
+h1, h2, h3, h4 {
+  font-family: var(--dosed-font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Wordmark CTA — gold pill */
+.dosed-cta {
+  background: var(--dosed-gold);
+  color: var(--dosed-near-black);
+  font-family: var(--dosed-font-display);
+  font-weight: 700;
+  border-radius: var(--dosed-radius-md);
+  padding: 0.875rem 1.5rem;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform var(--dosed-duration) var(--dosed-ease),
+              opacity var(--dosed-duration) var(--dosed-ease);
+}
+.dosed-cta:hover { transform: translateY(-1px); opacity: 0.92; }
